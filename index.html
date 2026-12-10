@@ -197,6 +197,15 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     @keyframes dmILetter { 0% { transform: translateY(0); z-index: 2; } 45% { transform: translateY(-150px); z-index: 2; } 46% { z-index: 8; } 100% { transform: translateY(-90px) scale(1.5); opacity: 0; z-index: 8; } }
     @keyframes dmIEnvAway { to { opacity: 0; transform: translateY(70px); } }
     @keyframes dmIOut { to { opacity: 0; } }
+    .thabs { display: flex; gap: 12px; overflow-x: auto; padding: 4px 2px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .thabs::-webkit-scrollbar { display: none; }
+    .thab { flex: none; width: 58px; border: none; background: transparent; padding: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; -webkit-tap-highlight-color: transparent; }
+    .thdot { position: relative; width: 46px; height: 46px; border-radius: 50%; border: 2.5px solid; box-sizing: border-box; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 0 rgba(120,90,50,.12); transition: background .2s; }
+    .thab:active .thdot { transform: scale(.9); }
+    .thfire { position: absolute; right: -8px; top: -6px; align-items: center; gap: 1px; padding: 1px 5px 1px 4px; border-radius: 999px; background: #FFF8EE; box-shadow: 0 0 0 1.5px #F1D9B5; font-size: 10px; font-weight: 700; color: #B2561C; }
+    .thname { width: 100%; font-size: 11px; color: #4A3424; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .migb { border: 1px solid #E6DCCB; font-size: 12px; min-height: 36px; border-radius: 10px; cursor: pointer; }
+    @keyframes dmHabFlip { 0% { transform: rotateY(90deg) scale(.8); } 60% { transform: rotateY(-12deg) scale(1.12); } 100% { transform: rotateY(0) scale(1); } }
     @keyframes dmMileIn { from { opacity: 0; transform: translate(-50%, 24px) scale(.9); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
     @keyframes dmMileHop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-7px) rotate(-6deg); } 70% { transform: translateY(0) rotate(4deg); } }
     @keyframes dmCelebBg { from { opacity: 0; } to { opacity: 1; } }
@@ -304,6 +313,18 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <div style="background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #6B625A">建议入睡</span><span style="font-size: 17px; font-weight: 700">{{sleepT}}</span></div>
           <div style="background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column"><span style="font-size: 11px; color: #6B625A">今日收获</span><span style="font-size: 17px; font-weight: 700">{{harvest}} 件</span></div>
         </div>
+        <sc-if value="{{todayHabOn}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin: 2px 2px -4px"><b style="font-size: 13px; color: #3D2A18">今天的习惯</b><button type="button" onClick="{{openHabs}}" style="border: none; background: transparent; color: #8A7A66; font-size: 12px; cursor: pointer; padding: 4px">看整月 ›</button></div>
+          <div class="thabs">
+            <sc-for list="{{todayHabs}}" as="th" hint-placeholder-count="3">
+              <button type="button" onClick="{{th.tap}}" aria-label="{{th.aria}}" aria-pressed="{{th.pressed}}" class="thab">
+                <span class="thdot" style="background: {{th.bg}}; border-color: {{th.ring}}; animation: {{th.anim}}"><svg style="display: {{th.chk}}" width="20" height="20" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" stroke="#3D2A18" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+                  <span class="thfire" style="display: {{th.stDisp}}"><svg width="9" height="11" viewBox="0 0 11 13" aria-hidden="true"><path d="M5.6 0.6C6 3 8.8 4.4 9.6 7.2C10.4 10.2 8.2 12.5 5.5 12.5C2.8 12.5 0.8 10.6 1.3 7.9C1.6 6.3 2.6 5.4 3.2 4.6C3.4 6 4 6.8 4.8 7C4.4 4.8 4.6 2.6 5.6 0.6Z" fill="{{th.flame}}"/></svg>{{th.streak}}</span></span>
+                <span class="thname">{{th.name}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </sc-if>
         <sc-if value="{{restOn}}" hint-placeholder-val="{{false}}">
           <div style="position: relative; overflow: hidden; border-radius: 18px; padding: 16px 16px 14px; background: linear-gradient(160deg, #3A4263, #2E3550); color: #F4EFE7; display: flex; flex-direction: column; gap: 6px">
             <span aria-hidden="true" style="position: absolute; right: 22px; top: 14px; font-size: 13px; font-weight: 700; color: #F4E6C0; animation: dmFloatZ 2.6s ease-out infinite">z</span>
@@ -506,6 +527,18 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <button type="button" onClick="{{editWeek}}" style="display: {{wgSetDisp}}; border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 40px; border-radius: 12px; cursor: pointer">调整本周目标</button>
         </div>
         <span style="font-size: 12px; color: #6B625A; text-align: center">周报会在周日晚上自动弹出，之后在「我的 › 报告」里随时重看。</span>
+        <sc-if value="{{somedayOn}}" hint-placeholder-val="{{false}}">
+          <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #2B2622">以后再说 · {{somedayN}} 件</b><span style="font-size: 12px; color: #8A7A66">想做的时候，点「排进今天」拿出来</span></span>
+            <sc-for list="{{somedayList}}" as="sd" hint-placeholder-count="2">
+              <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #F4EDE2; padding-top: 8px">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; color: #2B2622">{{sd.name}}</span><span style="font-size: 11px; color: #8A7A66">{{sd.from}}</span></span>
+                <button type="button" onClick="{{sd.pull}}" style="flex: none; border: none; background: #F6D58A; color: #3D2A08; font-size: 12px; font-weight: 600; min-height: 34px; padding: 0 10px; border-radius: 10px; cursor: pointer">排进今天</button>
+                <button type="button" onClick="{{sd.del}}" aria-label="删掉" style="flex: none; border: none; background: transparent; color: #B0A492; font-size: 16px; min-height: 34px; padding: 0 6px; cursor: pointer">×</button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
       </div>
     </sc-if>
 
@@ -1155,6 +1188,22 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               <span>{{nr.name}}</span><span>{{nr.plan}}</span><span style="color: {{nr.fg}}">{{nr.real}}</span>
             </sc-for>
           </div>
+          <sc-if value="{{migOn}}" hint-placeholder-val="{{false}}">
+            <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; flex-direction: column; gap: 12px">
+              <span style="display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #2B2622">没做完的，你来定</b><span style="font-size: 12px; color: #8A7A66">不选的话，默认明天接着做</span></span>
+              <sc-for list="{{migRows}}" as="mg" hint-placeholder-count="2">
+                <div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #F4EDE2; padding-top: 10px">
+                  <span style="font-size: 14px; color: #2B2622; text-decoration: {{mg.deco}}">{{mg.name}}</span>
+                  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
+                    <button type="button" onClick="{{mg.tmr}}" class="migb" style="background: {{mg.tmrBg}}; color: {{mg.tmrFg}}">› 明天</button>
+                    <button type="button" onClick="{{mg.later}}" class="migb" style="background: {{mg.laterBg}}; color: {{mg.laterFg}}">‹ 以后再说</button>
+                    <button type="button" onClick="{{mg.drop}}" class="migb" style="background: {{mg.dropBg}}; color: {{mg.dropFg}}">× 划掉</button>
+                  </div>
+                  <span style="font-size: 11px; color: #8A7A66">{{mg.sub}}</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
           <sc-if value="{{nightAsk}}" hint-placeholder-val="{{true}}">
             <button type="button" onClick="{{goSleep}}" style="border: none; background: #2E3550; color: #FFFFFF; font-size: 15px; font-weight: 500; min-height: 50px; border-radius: 14px; cursor: pointer">我准备睡了</button>
             <button type="button" onClick="{{notYet}}" style="border: 1px solid #E6DCCB; background: #FFFFFF; color: #2B2622; font-size: 14px; min-height: 48px; border-radius: 14px; cursor: pointer">我还没睡</button>
@@ -2184,7 +2233,7 @@ class Component extends DCLogic {
       if (st.s !== 'cancel') { counted += 1; done += frac; }
       if (field && st.s === 'done') { harvest += 1; todaySales += 10; }
       if (field && st.s === 'part') { harvest += 1; todaySales += 5; }
-      var label = st.s === 'done' ? '已完成' : st.s === 'part' ? '做了一半 · 剩下的明天继续' : st.s === 'later' ? '已推迟到' + st.when : st.s === 'cancel' ? '已取消 · 不计入统计' : '待完成';
+      var label = st.s === 'done' ? '已完成' : st.s === 'part' ? '做了一半 · 剩下的明天继续' : st.s === 'later' ? '已推迟到' + st.when : st.s === 'cancel' ? (st.someday ? '放进「以后再说」了' : '已取消 · 不计入统计') : '待完成';
       return Object.assign({
         name: r[2], mins: r[3], cat: c[0], color: c[1], img: c[3], label: label, id: id, rb: (META[id] || {}).rb || '',
         at: RT[id] || (META[id] || {}).at || '', dur: r[3] >= 60 ? (r[3] / 60).toFixed(r[3] % 60 ? 1 : 0) + 'h' : r[3] + 'm', blk: RT[id] ? (+RT[id].slice(0, 2) < 12 ? 'am' : +RT[id].slice(0, 2) < 18 ? 'pm' : 'eve') : (META[id] || {}).blk || 'pm', size: (META[id] || {}).size || 'small', q: (META[id] || {}).q || 3,
@@ -2347,6 +2396,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       if (!on && day === CAL.d) { var st = streakOf(nx); if (MILES[st.cur]) { self._mile = { n: st.cur, name: x.name, line: MILES[st.cur] }; try { if (navigator.vibrate) navigator.vibrate([10, 50, 10, 50, 24]); } catch (e) {} } }
       return nx;
     };
+    var tick = function (on) { try { var A = window.AudioContext || window.webkitAudioContext; if (!A) return; var c = self._ac || (self._ac = new A()); if (c.state === 'suspended') c.resume(); [[on ? 784 : 523, 0], [on ? 1175 : 392, 0.07]].forEach(function (n) { var o = c.createOscillator(), g = c.createGain(), t0 = c.currentTime + n[1]; o.type = 'triangle'; o.frequency.value = n[0]; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.12, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.11); o.connect(g); g.connect(c.destination); o.start(t0); o.stop(t0 + 0.12); }); } catch (e) {} };
     var streakView = function (h) {
       var st = streakOf(h), show = st.cur >= 2 || st.best >= 3;
       var txt = st.cur >= 2 ? '连续 ' + st.cur + ' 天' + (st.todayOn ? '' : ' · 今天还没打') : st.best >= 3 ? '最长 ' + st.best + ' 天' : '';
@@ -2525,6 +2575,25 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         toastOn: !!S.toast, toast: S.toast,
         introOn: false && S.ob !== 'done' && !S.introSeen && !S.demo, introCls: S.introOp ? 'op' : '', introDate: CAL.m + '.' + CAL.d,
         introTap: function () { if (S.introOp) return; try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {} self.setState({ introOp: true }); setTimeout(function () { self.setState({ introOp: false, introSeen: true, sheet: 'ob', ob: (S.ob && S.ob !== 'done') ? S.ob : 'welcome', toast: '' }); }, 1950); },
+        todayHabOn: OBS === 'done' && (S.habs || []).length > 0,
+        todayHabs: (S.habs || []).map(function (h) { var on = h.done.indexOf(CAL.d) >= 0, st = streakOf(h);
+          return { name: h.name, color: h.color, bg: on ? h.color : '#FFFFFF', chk: on ? 'block' : 'none', ring: on ? h.color : '#E3D6C0', anim: on ? 'dmHabFlip .42s cubic-bezier(.3,1.5,.5,1)' : 'none', streak: st.cur, stDisp: st.cur >= 2 ? 'inline-flex' : 'none', flame: on ? '#E8893C' : '#C9B79C', aria: h.name + (on ? '，今天已打卡' : '，点一下打卡'), pressed: on ? 'true' : 'false',
+            tap: function () { self._mile = ''; var hs = S.habs.map(function (x) { return x.id !== h.id ? x : togHab(x, CAL.d); }); tick(!on); try { if (navigator.vibrate) navigator.vibrate(on ? 8 : 14); } catch (e) {} self.setState(self._mile ? { habs: hs, mile: self._mile } : { habs: hs }); if (self._mile) { clearTimeout(self._mileT); self._mileT = setTimeout(function () { self.setState({ mile: null }); }, 5200); } } }; }),
+        openHabs: function () { self.setState({ sheet: 'hcal', toast: '' }); },
+        migSrc: null,
+        migRows: tasks.concat((S.extra || []).filter(function (x) { return (S.st[x.id] || {}).mig && !tasks.some(function (t) { return t.id === x.id; }); }).map(function (x) { return { id: x.id, name: x.name, mins: x.mins, cat0: x.cat }; })).filter(function (t) { var s0 = (S.st[t.id] || {}).s || 'todo'; return s0 === 'todo' || s0 === 'later' || s0 === 'part' || (S.st[t.id] || {}).mig; }).map(function (t) { var cur = S.st[t.id] || { s: 'todo' }, ch = cur.mig ? (cur.someday ? 'later' : 'drop') : 'tmr';
+          var go = function (v) { return function () { if (v === ch) return; var prev = cur.mig ? cur.prev : cur, n = Object.assign({}, S.st), sd = (S.someday || []).filter(function (x) { return x.id !== t.id; });
+            if (v === 'tmr') n[t.id] = prev || { s: 'todo' }; else n[t.id] = { s: 'cancel', mig: true, someday: v === 'later', prev: prev };
+            if (v === 'later') sd = sd.concat([{ id: t.id, name: t.name, cat: t.cat0 || (S.extra || []).filter(function (x) { return x.id === t.id; }).map(function (x) { return x.cat; })[0] || 'life', mins: t.mins, from: CAL.m + '月' + CAL.d + '日' }]);
+            tick(v !== 'drop'); self.setState({ st: n, someday: sd }); }; };
+          var b = function (v) { return v === ch ? '#4A3424' : '#FFFFFF'; }, f = function (v) { return v === ch ? '#FFF8EE' : '#6B625A'; };
+          return { name: t.name, sub: ch === 'tmr' ? '明天接着做' : ch === 'later' ? '放进「以后再说」，想做时再拿出来' : '这件不做了，划掉', deco: ch === 'drop' ? 'line-through' : 'none',
+            tmr: go('tmr'), later: go('later'), drop: go('drop'), tmrBg: b('tmr'), tmrFg: f('tmr'), laterBg: b('later'), laterFg: f('later'), dropBg: b('drop'), dropFg: f('drop') }; }),
+        migOn: OBS === 'done' && Object.keys(S.st || {}).some(function (k) { return (S.st[k] || {}).mig; }) || OBS === 'done' && tasks.some(function (t) { var s0 = (S.st[t.id] || {}).s || 'todo'; return s0 === 'todo' || s0 === 'later' || s0 === 'part' || (S.st[t.id] || {}).mig; }),
+        somedayOn: (S.someday || []).length > 0, somedayN: (S.someday || []).length,
+        somedayList: (S.someday || []).map(function (x) { return { name: x.name, from: '从 ' + x.from + ' 放进来的 · ' + x.mins + ' 分钟',
+          pull: function () { var h = Math.floor(CAL.nowMin / 60); self.setState({ someday: (S.someday || []).filter(function (y) { return y.id !== x.id; }), extra: (S.extra || []).concat([{ id: 'x' + Date.now(), src: 'me', cat: x.cat, name: x.name, mins: x.mins, blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', why: '从「以后再说」里拿回来的。' }]), dayPlanned: true, toast: '' }); tick(true); },
+          del: function () { self.setState({ someday: (S.someday || []).filter(function (y) { return y.id !== x.id; }) }); } }; }),
         mileOn: !!S.mile, mileN: S.mile ? S.mile.n : 0, mileName: S.mile ? S.mile.name : '', mileLine: S.mile ? S.mile.line : '', mileFace: mooFace('happy'), mileClose: function () { clearTimeout(self._mileT); self.setState({ mile: null }); },
         chickAnim: S.winter ? 'none' : 'dmPeck 3.2s ease-in-out infinite', signAnim: S.winter ? 'none' : 'dmBob 2.2s ease-in-out infinite',
         cowAnim: S.winter ? 'none' : 'dmSway 4s ease-in-out infinite', cowAnim2: S.winter ? 'none' : 'dmSway 5s ease-in-out -1.5s infinite',
@@ -2806,7 +2875,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       nightCtaDisp: !CAL.real || CAL.nowMin >= 19 * 60 || CAL.nowMin < 5 * 60 ? 'block' : 'none', nightCtaLabel: CAL.real ? (S.sleptToday ? '已经说过晚安了 · 看今天的小结' : '准备睡了 · 看今天的小结') : '演示：到了建议入睡时间 00:15',
       nightCtaBorder: CAL.real ? 'none' : '1px dashed #C9B999', nightCtaBg: CAL.real ? '#2E3550' : 'transparent', nightCtaFg: CAL.real ? '#FFFFFF' : '#6E4A12',
       nightHead: CAL.real ? (('0' + Math.floor(CAL.nowMin / 60)).slice(-2) + ':' + ('0' + CAL.nowMin % 60).slice(-2)) + ' · 建议 ' + (S.sleepT || '00:00') + ' 睡' : '00:15 · 到了建议入睡时间',
-      nightRows: tasks.filter(function (t) { return t.label !== '已取消 · 不计入统计'; }).slice(0, 8).map(function (t) { var st2 = (S.st[t.id] || {}).s || 'todo'; return { name: t.name, plan: t.mins + '′', real: st2 === 'done' ? '完成' : st2 === 'part' ? '做了一半' : st2 === 'later' ? '推迟了' : '没做', fg: st2 === 'done' ? '#2F6B2E' : st2 === 'part' ? '#A0721A' : '#8A8178' }; }),
+      nightRows: tasks.filter(function (t) { return ((S.st[t.id] || {}).s || 'todo') !== 'cancel'; }).slice(0, 8).map(function (t) { var st2 = (S.st[t.id] || {}).s || 'todo'; return { name: t.name, plan: t.mins + '′', real: st2 === 'done' ? '完成' : st2 === 'part' ? '做了一半' : st2 === 'later' ? '推迟了' : '没做', fg: st2 === 'done' ? '#2F6B2E' : st2 === 'part' ? '#A0721A' : '#8A8178' }; }),
       sleptMsg: CAL.real ? (S.sleptOnTime ? '晚安！按时睡的，明早睡眠奶牛会多产一瓶牛奶。' : '晚安。今天比计划睡得晚一点，明天早点休息吧。') : '晚安！明天早上奶牛会产一瓶牛奶。',
       wakeOn: CAL.real && OBS === 'done' && !S.wokeToday && CAL.nowMin >= 4 * 60 && CAL.nowMin < 14 * 60 && S.sleepOn,
       wakeSub: '目标 ' + (S.wakeT || '09:00') + ' · 按时起床，睡眠奶牛多产一瓶牛奶',
