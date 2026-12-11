@@ -414,7 +414,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span style="font-size: 12px; line-height: 1.6; color: #D9D4E6">小moo不催你。没做的事明天自动接上，作物和小动物也在睡觉，杂货店店休，不扣任何东西。</span>
           </div>
         </sc-if>
-        <div style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; justify-content: space-between; font-size: 12px; color: #6B625A"><span>今天 <b style="color: #2B2622">{{progTxt}}</b></span><span>收获 <b style="color: #2F6B2E">{{harvest}}</b> 件</span></span><div style="height: 8px; background: #F0E6D6; border-radius: 999px; overflow: hidden"><div style="height: 8px; width: {{pct}}; background: #7FB77E; border-radius: 999px; transition: width 300ms ease"></div></div></div>
+        
         <sc-if value="{{wakeOn}}" hint-placeholder-val="{{false}}">
           <button type="button" onClick="{{wakeUp}}" class="wakebtn"><span aria-hidden="true" style="font-size: 22px">☀️</span><span style="flex: 1; display: flex; flex-direction: column; text-align: left"><b style="font-size: 14px; color: #3D2A18">起床打卡</b><span style="font-size: 12px; color: #8A7A66">{{wakeSub}}</span></span><span style="font-size: 13px; font-weight: 700; color: #A0721A">打卡 ›</span></button>
         </sc-if>
@@ -2693,8 +2693,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         habAllDone: (S.habs || []).length > 0 && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }),
         habSum: (S.habs || []).filter(function (h) { return h.done.indexOf(CAL.d) >= 0; }).length + ' / ' + (S.habs || []).length,
         habExpand: function () { self.setState({ habOpen: true }); },
-        habMini: OBS === 'done' && (S.habs || []).length > 0 && !S.habOpen && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }),
-        habFull: OBS === 'done' && (S.habs || []).length > 0 && (S.habOpen || !(S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; })),
+        habMini: false && OBS === 'done' && (S.habs || []).length > 0 && !S.habOpen && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }),
+        habFull: false && OBS === 'done' && (S.habs || []).length > 0 && (S.habOpen || !(S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; })),
         progTxt: counted ? (Math.round(done * 10) / 10) + ' / ' + counted + ' 件' : '还没排事情',
         dailyLine: (function () {
           if ((S.restDays || {})[CAL.key]) return '今天就好好休息吧';
@@ -2713,7 +2713,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           return 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">' + SV[k] + '</svg>'); })(),
         wxOn: !!S.wxOn, wxOnStr: S.wxOn ? 'true' : 'false', wxTrack: S.wxOn ? '#C9962E' : '#E3D9C9', wxKnob: S.wxOn ? 21 : 3, wxNote: S.wxOn ? (S.wx && S.wx.key === CAL.key ? '已开启 · 今天 ' + S.wx.min + '°～' + S.wx.max + '°' : S.wxErr === CAL.key ? '没拿到天气，可能没给位置权限' : '正在查今天的天气……') : '日期后面会显示今天的天气。会问一次你的位置，只用来查天气',
         toggleWx: function () { self._wxBusy = false; self.setState({ wxOn: !S.wxOn, wx: null, wxErr: '' }); },
-        todayHabOn: OBS === 'done' && (S.habs || []).length > 0,
+        todayHabOn: false,
         todayHabs: (S.habs || []).map(function (h) { var on = h.done.indexOf(CAL.d) >= 0, st = streakOf(h);
           return { name: h.name, color: h.color, bg: on ? h.color : '#FFFFFF', chk: on ? 'block' : 'none', ring: on ? h.color : '#E3D6C0', anim: on ? 'dmHabFlip .42s cubic-bezier(.3,1.5,.5,1)' : 'none', streak: st.cur, stDisp: st.cur >= 2 ? 'inline-flex' : 'none', flame: on ? '#E8893C' : '#C9B79C', aria: h.name + (on ? '，今天已打卡' : '，点一下打卡'), pressed: on ? 'true' : 'false',
             tap: function () { self._mile = ''; var hs = S.habs.map(function (x) { return x.id !== h.id ? x : togHab(x, CAL.d); }); tick(!on); try { if (navigator.vibrate) navigator.vibrate(on ? 8 : 14); } catch (e) {} self.setState(self._mile ? { habs: hs, mile: self._mile } : { habs: hs }); if (self._mile) { clearTimeout(self._mileT); self._mileT = setTimeout(function () { self.setState({ mile: null }); }, 5200); } } }; }),
