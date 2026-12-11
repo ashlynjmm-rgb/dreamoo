@@ -980,7 +980,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </button>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
           <button type="button" onClick="{{open.rep}}" class="metile"><span class="mtk">报告</span><b class="mtv">{{repTileV}}</b><span class="mts">{{repTileS}}</span></button>
-          <button type="button" onClick="{{open.cats}}" class="metile"><span class="mtk">分类和作物</span><span style="display: flex; gap: 4px; margin: 7px 0 3px"><sc-for list="{{catRows}}" as="cd" hint-placeholder-count="5"><i style="width: 10px; height: 10px; border-radius: 50%; background: {{cd.color}}"></i></sc-for></span><span class="mts">{{catCount}} 个分类</span></button>
+          <button type="button" onClick="{{open.cats}}" class="metile"><span class="mtk">分类和作物</span><span style="display: flex; gap: 4px; margin: 7px 0 3px"><sc-for list="{{catRows}}" as="cd" hint-placeholder-count="5"><i style="width: 10px; height: 10px; border-radius: 50%; background: {{cd.color}}"></i></sc-for></span><span class="mts">{{catTileSub}}</span></button>
           <button type="button" onClick="{{open.method}}" class="metile"><span class="mtk">规划方法</span><b class="mtv" style="font-size: 16px">{{methodName}}</b><span class="mts">小moo 按它排时间表</span></button>
           <button type="button" onClick="{{openMove}}" class="metile"><span class="mtk">搬家</span><b class="mtv" style="font-size: 16px">复制 / 粘贴</b><span class="mts">换手机时用</span></button>
         </div>
@@ -1125,7 +1125,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <input id="add-name" placeholder="{{addPh}}" onChange="{{typeAdd}}" style="border: 1px solid #E6DCCB; border-radius: 12px; min-height: 46px; padding: 0 12px; font-size: 15px; background: #FFFFFF; color: #2B2622">
           <sc-if value="{{addIsTask}}" hint-placeholder-val="{{true}}">
             <span style="font-size: 12px; color: #6B625A">分类</span>
-            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+            <span style="display: {{addCatsNone}}; font-size: 12px; color: #A39684">还没有分类，这件事会先放在「未分类」。想分类的话，去「我的 → 分类和作物」建一个。</span>
+            <div style="display: {{addCatsDisp}}; flex-wrap: wrap; gap: 6px">
               <sc-for list="{{addCats}}" as="ac" hint-placeholder-count="5">
                 <button type="button" onClick="{{ac.go}}" style="border: 2px solid {{ac.border}}; background: {{ac.bg}}; color: #2B2622; font-size: 13px; min-height: 38px; padding: 0 12px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{ac.color}}"></span>{{ac.name}}</button>
               </sc-for>
@@ -1229,6 +1230,11 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <button type="button" onClick="{{applyHex}}" style="border: none; background: {{hexBtnBg}}; color: {{hexBtnFg}}; font-size: 14px; min-height: 42px; padding: 0 14px; border-radius: 10px; cursor: pointer">用这个</button>
           </div>
           <span style="font-size: 12px; color: #8A8178">想换对应的作物或动物，去农场点那块田就可以。</span>
+          <div style="display: {{catEditMode}}; flex-direction: column; gap: 8px">
+            <label for="cat-rename" style="font-size: 13px; font-weight: 700">名字</label>
+            <input id="cat-rename" value="{{catNameVal}}" maxlength="8" onChange="{{typeCatName}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 42px; padding: 0 10px; font-size: 14px; background: #FFFFFF; color: #2B2622">
+            <button type="button" onClick="{{delCat}}" style="border: none; background: transparent; color: #C0533F; font-size: 13px; min-height: 40px; cursor: pointer">{{delCatLabel}}</button>
+          </div>
         </sc-if>
 
         <sc-if value="{{sh.task}}" hint-placeholder-val="{{false}}">
@@ -1558,6 +1564,12 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
         <sc-if value="{{sh.cats}}" hint-placeholder-val="{{false}}">
           <span style="font-size: 12px; color: #6B625A; line-height: 1.6">每个分类有自己的颜色，也对应农场里的一块田或一种动物。点开可以改。</span>
+          <div style="display: {{catEmptyDisp}}; background: #FFFFFF; border-radius: 16px; padding: 22px 16px; text-align: center; font-size: 13px; color: #8A7A66; line-height: 1.7">还没有分类。<br>想好你最近在忙的几件大事，比如「工作」「学英语」「健身」，<br>在下面建一个吧。</div>
+          <div style="display: {{catNewDisp}}; gap: 8px; align-items: center">
+            <input id="cat-new" placeholder="新分类的名字" maxlength="8" onChange="{{typeCatNew}}" onKeyDown="{{catNewKey}}" style="flex: 1; min-width: 0; border: 1px solid #E6DCCB; border-radius: 12px; min-height: 44px; padding: 0 12px; font-size: 15px; background: #FFFFFF; color: #2B2622">
+            <button type="button" onClick="{{addCatNew}}" style="flex: none; border: none; background: #2B2622; color: #FFF8EE; font-size: 14px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 12px; cursor: pointer">新建</button>
+          </div>
+          <span style="display: {{catFullDisp}}; font-size: 12px; color: #A39684">已经有 5 个分类了，小镇一共 5 块田。想换的话，点开一个分类删掉再建。</span>
           <div style="background: #FFFFFF; border-radius: 16px; padding: 6px 14px; display: flex; flex-direction: column">
           <sc-for list="{{catRows}}" as="cr" hint-placeholder-count="5">
             <button type="button" onClick="{{cr.go}}" style="border: none; background: transparent; padding: 6px 0; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left; border-bottom: 1px solid #F4EDE2">
@@ -2182,6 +2194,10 @@ class Component extends DCLogic {
     var tint = function (hex) { var n = parseInt(hex.slice(1), 16), r = n >> 16 & 255, g = n >> 8 & 255, b = n & 255; var m = function (v) { return Math.round(v + (255 - v) * 0.78); }; return 'rgb(' + m(r) + ',' + m(g) + ',' + m(b) + ')'; };
     var CAT_DEF = { job: '#8FA6C1', jp: '#93B3A6', art: '#CDA77E', life: '#C99A9E', sport: '#A3A0C4' };
     Object.keys(C).forEach(function (k) { var hx = (S.catColor && S.catColor[k]) || CAT_DEF[k]; C[k][1] = hx; C[k][2] = tint(hx); if (S.catName && S.catName[k]) C[k][0] = S.catName[k]; });
+    var SLOTS = ['job', 'jp', 'art', 'life', 'sport'], CATMODE = !!S.logBlank && Array.isArray(S.catOn);
+    var ACT = CATMODE ? SLOTS.filter(function (k) { return S.catOn.indexOf(k) >= 0; }) : SLOTS.slice();
+    SLOTS.forEach(function (k) { if (ACT.indexOf(k) < 0) { C[k][0] = '未分类'; C[k][1] = '#B9AE9E'; C[k][2] = '#F1ECE4'; } });
+    C.none = ['未分类', '#B9AE9E', '#F1ECE4', IMG.wheat, ''];
     var list = [['t1', 'job', '投递 3 个职位', 90], ['t2', 'jp', '日语 · 上午块', 50], ['t3', 'jp', '日语 · 晚间块', 40], ['t4', 'art', 'Photoshop 海报练习', 60], ['t5', 'life', '读书 30 分钟', 30], ['t6', 'sport', '散步 30 分钟', 30]];
     if (S.logBlank) list = [];
     (S.extra || []).forEach(function (x) { list.push([x.id, x.cat, x.name, x.mins]); });
@@ -2367,11 +2383,14 @@ class Component extends DCLogic {
       var log = (S.chatLog || []).map(function (m, i) { return (i === idx && !mid) || (m.r === 'plan' && m.state === 'pending' && mid) ? Object.assign({}, m, { state: i === idx && !mid ? 'applied' : 'old' }) : m; }).concat([{ r: 'm', t: '好，那就这么定了。今天先把第一件做完，做完回来告诉我。' }]);
       var up = { mbox: (S.mbox || []).map(function (x) { return x.plan && x.planState === 'pending' ? Object.assign({}, x, { planState: x.id === mid ? 'applied' : 'old' }) : x; }), ob: 'done', chatLog: log, extra: kept.concat(extra), dayPlanned: kept.length + extra.length > 0, mailFlag: false, carryover: [], wakeT: d.wake || S.wakeT, sleepT: d.sleep || S.sleepT, w1: { letter: true, week: true, year: true }, cowbw: true, chick: true, storeOn: true, gift: true };
       if (newRT) up.routine = newRT;
-      if (d.year.length) { up.yearGoals = d.year; var cn = {}; d.year.forEach(function (g) { if (g.label && !cn[g.cat]) cn[g.cat] = g.label; }); if (Object.keys(cn).length) up.catName = Object.assign({}, S.catName || {}, cn); }
+      if (d.year.length) { up.yearGoals = d.year; var cn = {}; d.year.forEach(function (g) { if (g.label && !cn[g.cat]) cn[g.cat] = g.label; }); if (Object.keys(cn).length) { up.catName = Object.assign({}, S.catName || {}, cn); if (CATMODE) up.catOn = SLOTS.filter(function (k) { return ACT.indexOf(k) >= 0 || cn[k]; }); } }
       if (d.habits && d.habits.length) { var HC = ['#93B3A6', '#D6B46A', '#A3A0C4', '#C99A9E'], hs = (S.habs || []).slice(), hn = {}; hs.forEach(function (h) { hn[h.name] = 1; }); d.habits.forEach(function (h, i) { if (hn[h.name]) return; hs.push({ id: 'h' + now + i, name: h.name, color: HC[hs.length % 4], goal: h.goal, done: [] }); }); up.habs = hs; }
       if (d.week.length) { up.weekGoals = d.week.map(function (g, i) { return { id: 'g' + now + i, cat: g.cat, name: g.name, from: '来自年度目标「' + (g.from || '') + '」· 和小moo一起定的', done: 0, total: g.total }; }); up.weekSet = true; up.wgEdit = false; }
       self.setState(up);
     };
+    var mkCat = function (v) { var el0 = null; try { el0 = document.getElementById('cat-new'); } catch (e) {} var n = String(v != null ? v : (el0 && el0.value) || S.catNew || '').trim(); if (!n) return; var free = SLOTS.filter(function (k) { return ACT.indexOf(k) < 0; })[0]; if (!free) { self.setState({ toast: '最多 5 个分类，小镇只有 5 块田。' }); return; }
+      var cn = Object.assign({}, S.catName || {}), cc = Object.assign({}, S.catColor || {}); cn[free] = n.slice(0, 8); cc[free] = CAT_DEF[free];
+      self.setState({ catOn: ACT.concat([free]), catName: cn, catColor: cc, catNew: '', addCat: S.sheet === 'add' ? free : S.addCat, toast: '新分类「' + n.slice(0, 8) + '」建好了，对应' + (C[free][4] || '一块田') + '。' }); try { var el = document.getElementById('cat-new'); if (el) el.value = ''; } catch (e) {} };
     var nudge = function (el) { if (!el) return; el.classList.remove('nudge'); void el.offsetWidth; el.classList.add('nudge'); };
     var lpFns = function (onLong, onTap) {
       var clr = function () { clearTimeout(self._t); if (self._hel) { try { self._hel.classList.remove('holding'); } catch (e) {} } self._hel = null; self._hx = null; };
@@ -2732,7 +2751,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var stage = whole >= 1 ? 'ripe' : half ? 'young' : 'sprout';
         var img = stage === 'ripe' ? SPR[w[1]] : SPR[stage], sz = stage === 'ripe' ? 40 : stage === 'young' ? 30 : 20;
         crops.push({ img: img, x: CX[i] - sz / 2, y: CY[0] + 16 - sz, s: sz, anim: !S.winter && stage === 'ripe' ? 'dmWind 2.6s ease-in-out infinite' : 'none' });
-        var chip = C[k][0] + ' · ' + (whole >= 1 ? '今晚收 ' + whole : half ? '半格' : '幼苗');
+        var chip = (ACT.indexOf(k) >= 0 ? C[k][0] : '还没分类') + ' · ' + (whole >= 1 ? '今晚收 ' + whole : half ? '半格' : '幼苗');
         tiles.push({ bg: 'repeating-linear-gradient(0deg, #7B4B2B 0 7px, #6A3E22 7px 14px)', border: whole >= 1 ? '3px solid #F2B84B' : '3px solid transparent',
           img: img, imgDisp: 'block', lockDisp: 'none', ih: stage === 'ripe' ? 64 : stage === 'young' ? 50 : 32, anim: !S.winter && stage === 'ripe' ? 'dmWind 2.6s ease-in-out infinite' : 'none',
           badgeDisp: whole >= 1 ? 'block' : 'none', n: whole, chip: chip, chipBg: whole >= 1 ? '#F2B84B' : 'rgba(255,255,255,0.85)', chipFg: '#3D2A08',
@@ -2918,7 +2937,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       methods: METHODS.map(function (m) { var on = S.method === m[0]; return { name: m[1], desc: m[2], ico: m[3], ibg: m[4], fit: m[5], bg: on ? '#FFFDF6' : '#FFFFFF', border: on ? '#C9962E' : '#EFE6D6', onDisp: on ? 'inline' : 'none', go: function () { self.setState({ method: m[0], sheet: null, toast: '' }); } }; }),
       methodIco: (METHODS.filter(function (m) { return m[0] === S.method; })[0] || METHODS[0])[3], methodIbg: (METHODS.filter(function (m) { return m[0] === S.method; })[0] || METHODS[0])[4],
       typeAdd: function (e) { self.setState({ addName: e && e.target ? e.target.value : '' }); },
-      addCats: Object.keys(C).map(function (k) { var on = S.addCat === k; return { name: C[k][0], color: C[k][1], bg: on ? C[k][2] : '#FFFFFF', border: on ? C[k][1] : '#EADFCB', go: function () { self.setState({ addCat: k }); } }; }),
+      addCatsDisp: ACT.length ? 'flex' : 'none', addCatsNone: ACT.length ? 'none' : 'block',
+      addCats: ACT.map(function (k) { var on = S.addCat === k; return { name: C[k][0], color: C[k][1], bg: on ? C[k][2] : '#FFFFFF', border: on ? C[k][1] : '#EADFCB', go: function () { self.setState({ addCat: k }); } }; }),
       addMinsOpts: [15, 30, 60, 90].map(function (m) { var on = S.addMins === m; return { label: m + ' 分钟', bg: on ? '#F6D58A' : '#F4EDE2', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ addMins: m }); } }; }),
       addKinds: [['task', '待办', '要做的事'], ['event', '日程', '约好的时间'], ['quick', '顺手做', '几分钟小事']].map(function (k) { var on = AK === k[0]; return { label: k[1], sub: k[2], bg: on ? '#FFFFFF' : 'transparent', fw: on ? 700 : 400, go: function () { self.setState({ addKind: k[0] }); } }; }),
       addIsTask: AK === 'task', addIsEvent: AK === 'event', addIsQuick: AK === 'quick',
@@ -2942,7 +2962,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         else if (AK === 'quick') { up.quick = QUICK.concat([{ id: id, name: n, due: addDue, pin: !!S.addPin, done: false }]); }
         else { var big = S.addMins >= 60; var at = addUrg === 2 ? '13:00' : big ? '16:00' : '20:30', rb0 = '';
           if (hasRT) { rb0 = S.addRb === undefined ? (rtNow ? rtNow.id : '') : S.addRb; var rr0 = ROUT.filter(function (r) { return r.id === rb0; })[0]; at = rr0 ? rr0.start : ''; up.addRb = undefined; }
-          up.extra = (S.extra || []).concat([{ id: id, cat: S.addCat, name: n, mins: S.addMins, at: at, rb: rb0, blk: addUrg === 2 || big ? 'pm' : 'eve', urg: addUrg }]);
+          up.extra = (S.extra || []).concat([{ id: id, cat: ACT.indexOf(S.addCat) >= 0 ? S.addCat : (ACT[0] || 'none'), name: n, mins: S.addMins, at: at, rb: rb0, blk: addUrg === 2 || big ? 'pm' : 'eve', urg: addUrg }]);
           var u = Object.assign({}, URG); u[id] = addUrg; up.urg = u; if (S.addPin) { var p = Object.assign({}, PIN); p[id] = true; up.pin = p; } }
         self.setState(up);
       },
@@ -2992,7 +3012,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       rtRows: ROUT.map(function (r) { var put = function (k, v) { self.setState({ routine: (S.routine || []).map(function (x) { if (x.id !== r.id) return x; var o = Object.assign({}, x); o[k] = v; return o; }) }); };
         return { id: r.id, name: r.name, start: r.start, end: r.end, nid: 'rt-n-' + r.id, color: (C[r.cat] || C.life)[1],
           setName: function (e) { put('name', e && e.target ? e.target.value : r.name); }, setStart: function (e) { if (e && e.target && e.target.value) put('start', e.target.value); }, setEnd: function (e) { if (e && e.target && e.target.value) put('end', e.target.value); },
-          cats: Object.keys(C).map(function (k) { var on = r.cat === k; return { l: C[k][0], bg: on ? C[k][2] : '#FFFFFF', bd: on ? C[k][1] : '#E6DCCB', go: function () { put('cat', k); } }; }),
+          cats: ACT.map(function (k) { var on = r.cat === k; return { l: C[k][0], bg: on ? C[k][2] : '#FFFFFF', bd: on ? C[k][1] : '#E6DCCB', go: function () { put('cat', k); } }; }),
           del: function () { self.setState({ routine: (S.routine || []).filter(function (x) { return x.id !== r.id; }) }); } }; }),
       rtAdd: function () { var last = ROUT[ROUT.length - 1], st0 = last ? last.end : (S.wakeT || '09:00'), h = Math.min(23, +st0.slice(0, 2) + 1); self.setState({ routine: (S.routine || []).concat([{ id: 'r' + Date.now(), name: '', start: st0, end: ('0' + h).slice(-2) + st0.slice(2), cat: 'life' }]) }); },
       rtEmpty: !hasRT, rtNone: !hasRT, rtGen: function () { self.setState({ routine: genRoutine(S.wakeT || '09:00', (S.yearGoals || []).map(function (g) { return g.cat; })) }); },
@@ -3040,7 +3060,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       delEv: function () { self.setState({ events: EVENTS.filter(function (e) { return e.id !== S.evSel; }), sheet: null }); },
       menuUrgOpts: URGL.map(function (l) { return urgBtn(URG[S.menu] || 0, l, function () { var u = Object.assign({}, URG); u[S.menu] = l[0]; self.setState({ urg: u }); }); }),
       toggleMenuPin: function () { var p = Object.assign({}, PIN); p[S.menu] = !p[S.menu]; self.setState({ pin: p }); }, menuPinStr: PIN[S.menu] ? 'true' : 'false', mpTrack: sw(PIN[S.menu]).t, mpKnob: sw(PIN[S.menu]).k,
-      catRows: Object.keys(C).map(function (k) { var p = S.map[k], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋' }; return { name: C[k][0], color: C[k][1], img: C[k][3], item: p ? nm[p] || C[k][4] : '未配', go: function () { self.setState({ sheet: 'cat', catSel: k, hexIn: '' }); } }; }),
+      catRows: ACT.map(function (k) { var p = S.map[k], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋' }; return { name: C[k][0], color: C[k][1], img: C[k][3], item: p ? nm[p] || C[k][4] : '未配', go: function () { self.setState({ sheet: 'cat', catSel: k, hexIn: '' }); } }; }),
       catEdit: (function () { var k = C[S.catSel] ? S.catSel : 'job', p = S.map[k], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋' }; return { name: C[k][0], color: C[k][1], img: C[k][3], item: p ? nm[p] || C[k][4] : '还没配' }; })(),
       swatches: SWATCHES.map(function (w) { var k = C[S.catSel] ? S.catSel : 'job', on = C[k][1].toLowerCase() === w[1].toLowerCase(); return { name: w[0], hex: w[1], ring: on ? '0 0 0 3px #FFF8EE, 0 0 0 5px #2B2622' : 'inset 0 0 0 1px rgba(0,0,0,0.06)', go: function () { var cc = Object.assign({}, S.catColor); cc[k] = w[1]; self.setState({ catColor: cc }); } }; }),
       swName: (function () { var k = C[S.catSel] ? S.catSel : 'job', hit = SWATCHES.filter(function (w) { return w[1].toLowerCase() === C[k][1].toLowerCase(); })[0]; return hit ? '现在：' + hit[0] + ' ' + hit[1] : '现在：自选 ' + C[k][1]; })(),
@@ -3125,7 +3145,15 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       cloudLabel: { ok: '已同步', saving: '保存中', pulled: '已从云端恢复', off: '只存在本机' }[S.cloudSt] || '只存在本机', cloudFg: S.cloudSt === 'off' || !S.cloudSt ? '#8A8178' : '#2F6B2E', cloudBg: S.cloudSt === 'off' || !S.cloudSt ? '#F1EADF' : '#EAF3E2',
       cloudSub: S.cloudSt && S.cloudSt !== 'off' ? '进度存在你的 Claude 账号下，换手机或清缓存都不会丢。' : '在这里连不上云端，进度只存在这台设备的浏览器里。',
       repTileV: (R.stats[0] || [''])[0], repTileS: (R.stats[0] || ['', ''])[1] + (R.stats[1] ? ' · ' + R.stats[1][1] + ' ' + R.stats[1][0] : ''),
-      catCount: Object.keys(C).length,
+      catCount: ACT.length, catTileSub: ACT.length ? ACT.length + ' 个分类' : '还没有 · 点这里新建', catEmptyDisp: ACT.length ? 'none' : 'block',
+      catNewDisp: CATMODE && ACT.length < 5 ? 'flex' : 'none', catFullDisp: CATMODE && ACT.length >= 5 ? 'block' : 'none', catEditMode: CATMODE ? 'flex' : 'none',
+      catNewVal: S.catNew || '', typeCatNew: function (e) { self.setState({ catNew: e && e.target ? e.target.value : '' }); },
+      catNewKey: function (e) { if (e && e.key === 'Enter' && !e.isComposing) { e.preventDefault(); mkCat(e.target.value); } },
+      addCatNew: function () { mkCat(); },
+      catNameVal: C[S.catSel] && ACT.indexOf(S.catSel) >= 0 ? C[S.catSel][0] : '',
+      typeCatName: function (e) { var v = (e && e.target ? e.target.value : '').trim(); if (!v || !C[S.catSel]) return; var cn = Object.assign({}, S.catName || {}); cn[S.catSel] = v.slice(0, 8); self.setState({ catName: cn }); },
+      delCat: function () { if (!S.catDelAsk) { self.setState({ catDelAsk: true }); return; } var k = S.catSel, cn = Object.assign({}, S.catName || {}), cc = Object.assign({}, S.catColor || {}); delete cn[k]; delete cc[k]; self.setState({ catOn: (S.catOn || []).filter(function (x) { return x !== k; }), catName: cn, catColor: cc, catDelAsk: false, sheet: 'cats', toast: '分类删掉了，原来的任务会显示成「未分类」。' }); },
+      delCatLabel: S.catDelAsk ? '再点一次确认删掉' : '删掉这个分类',
       idName: S.nick || '小镇主人',
       idDays: (function () { var ks = Object.keys(S.history || {}).sort(); if (!ks.length) return 1; var k = ks[0], d0 = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)); return Math.max(1, Math.round((new Date(CAL.y, CAL.m - 1, CAL.d) - d0) / 864e5) + 1); })(),
       idStreak: (S.habs || []).reduce(function (m, h) { return Math.max(m, streakOf(h).cur); }, 0),
@@ -3558,7 +3586,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       logMilestone: logs[S.logTab].ms, logW: logs[S.logTab].w,
       repTabs: [['day', '日'], ['week', '周'], ['month', '月']].map(function (t) { var on = S.rep === t[0]; return { label: t[1], bg: on ? '#FFFFFF' : 'transparent', fw: on ? 700 : 400, go: function () { self.setState({ rep: t[0] }); } }; }),
       rep: { stats: R.stats.map(function (s) { return { v: s[0], k: s[1] }; }), chartTitle: R.chartTitle, note: R.note, bars: R.bars.map(function (b) { return { l: b[0], h: Math.max(b[1], 2) + '%', c: b[1] ? '#A3A0C4' : '#EDE5D8' }; }) },
-      fields: ['job', 'jp', 'art', 'life', 'sport'].map(function (k) {
+      fields: ACT.map(function (k) {
         var p = S.map[k], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', duck: '鸭蛋' };
         return { cat: C[k][0], item: p ? nm[p] : '还没有对应的田地', img: p ? IMG[p] : '', hasImg: !!p, noImg: !p };
       })
@@ -3631,7 +3659,7 @@ function dmBurst(el){try{
 function dmFx(){try{var tb=comp.state.tab+'|'+(comp.state.planSeg||'');if(window._fxTab&&window._fxTab!==tb)document.querySelectorAll('.dm-fx-layer').forEach(function(l){l.remove();});window._fxTab=tb;}catch(e){}try{var first=!window._fxSeen;window._fxSeen=window._fxSeen||{};var P=window._fxPrev=window._fxPrev||{};root.querySelectorAll('[data-fx]').forEach(function(e){var k=e.getAttribute('data-fx'),on=e.getAttribute('data-on')==='true';if(on&&!P[k]&&!first&&window._fxSeen[k])dmBurst(e);P[k]=on;window._fxSeen[k]=1;});}catch(e){}}
 function saveLocal(){try{var js=serial();if(js!==window._lastLocal){window._lastLocal=js;localStorage.setItem(STORE_KEY,js);if(!window._fresh){localStorage.setItem(STORE_KEY+':at',String(Date.now()));cloudQueue(js);}}}catch(e){}}
 window.addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',function(){if(document.hidden)saveLocal();});
-var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1};
+var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1,catNew:1,catDelAsk:1};
 function serial(){var o={};for(var k in comp.state){if(!SKIP[k])o[k]=comp.state[k];}if(o.chatLog&&o.chatLog.length>80)o.chatLog=o.chatLog.slice(-80);if(o.history){var ks=Object.keys(o.history).sort();if(ks.length>150){var h={};ks.slice(-150).forEach(function(k){h[k]=o.history[k];});o.history=h;}}return JSON.stringify(o);}
 var CLOUD={ref:null,last:'',timer:0,busy:false,want:''};
 function setCloud(v){if(comp.state.cloudSt!==v){comp.state.cloudSt=v;schedule();}}
@@ -3643,7 +3671,7 @@ async function cloudInit(){try{if(!window.claude||!window.claude.use){setCloud('
  if(d&&d.state&&(window._fresh||(d.at||0)>localAt+1000)){var st=JSON.parse(d.state);comp.state=Object.assign(new Component({}).state,st,{sheet:null,menu:null,cloudSt:'pulled'});window._lastAt=d.at||window._lastAt;try{comp.dayCheck&&comp.dayCheck();}catch(e){}CLOUD.last=d.state;window._lastLocal='';window._fresh=false;schedule();setTimeout(function(){setCloud('ok');},4000);return;}
  window._fresh=false;setCloud('ok');CLOUD.want=serial();cloudPush();}catch(e){setCloud('off');CLOUD.ref=null;}finally{window._fresh=false;}}
 var pending=false;window._typing=0;function schedule(){if(window._silent){window._dirtyAll=true;return;}if(pending)return;pending=true;var go=function(){if(window._cmpOn){setTimeout(go,150);return;}var w=280-(Date.now()-window._typing);if(w>0){setTimeout(go,w);return;}requestAnimationFrame(function(){pending=false;render();});};go();}
-window.dreamooBlank=function(){var b=new Component({}).state;var habs=[];comp.state=Object.assign({},b,{logBlank:true,st:{},habs:habs,openH:{},carry:{job:0,jp:0,art:0},calStamp:[false,false,false,false,false,false,false],slept:false,woke:false,resetAsk:false,tab:'today',events:[],quick:[],urg:{},pin:{},extra:[],stamps:{},ob:'welcome',sheet:'ob',weekGoals:[],weekSet:false});schedule();};
+window.dreamooBlank=function(){var b=new Component({}).state;var habs=[];comp.state=Object.assign({},b,{logBlank:true,st:{},habs:habs,openH:{},carry:{job:0,jp:0,art:0},calStamp:[false,false,false,false,false,false,false],slept:false,woke:false,resetAsk:false,tab:'today',events:[],quick:[],urg:{},pin:{},extra:[],stamps:{},ob:'welcome',sheet:'ob',weekGoals:[],weekSet:false,catOn:[],catName:{},catColor:{}});schedule();};
 window.dreamooReset=function(){comp.state=new Component({}).state;schedule();};
 window._fresh=!comp._loaded;if(!comp._loaded){window.dreamooBlank();}
 setTimeout(cloudInit,300);
