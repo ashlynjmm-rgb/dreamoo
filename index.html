@@ -211,8 +211,9 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     .qchip { border: none; background: #FFF1D0; color: #6E4A12; font-size: 12px; font-weight: 700; min-height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer; align-items: center; gap: 5px; }
     .qbadge { min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #E8893C; color: #FFFFFF; font-size: 10px; align-items: center; justify-content: center; }
     .whylink { border: none; background: transparent; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; padding: 4px 2px; }
-    .duerow { border: none; background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 0 1.5px #F2C7B9; cursor: pointer; }
-    .duetag { flex: none; font-size: 11px; font-weight: 700; color: #B5483D; background: #FBE3DF; border-radius: 6px; padding: 2px 6px; }
+    .duerow { border: none; background: #FBF1DF; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .duetag { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #B5483D; background: transparent; padding: 0; }
+    .duetag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #C4553F; }
     .qcirc { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CDBEA6; box-sizing: border-box; }
     .qpad { position: relative; background: #FFFDF6; border-radius: 6px 6px 16px 16px; padding: 26px 14px 14px; box-shadow: 0 1px 0 #EFE5D4, 0 10px 24px rgba(120,90,50,.10); background-image: linear-gradient(90deg, transparent 47px, #F2C7B9 47px, #F2C7B9 48.5px, transparent 48.5px); }
     .qrings { position: absolute; left: 18px; right: 18px; top: -7px; height: 16px; background: radial-gradient(circle at 8px 8px, #FFF8EE 0 4px, #D9C7A6 4px 5.5px, transparent 5.5px) repeat-x; background-size: 26px 16px; }
@@ -288,6 +289,8 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     .qpop-del { flex: none; border: none; background: transparent; color: #CDBFA8; font-size: 15px; cursor: pointer; padding: 0 2px; }
     .hdots { margin-left: auto; align-items: center; gap: 6px; }
     .hdot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid; box-sizing: border-box; padding: 0; font-size: 11px; font-weight: 700; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+    .habchip { border: 1px solid #D7E6CC; background: #F1F7EC; color: #4F7A45; font-size: 11px; font-weight: 600; min-height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; align-items: center; gap: 4px; }
+    .habchip b { font-weight: 800; }
     @keyframes dmMileIn { from { opacity: 0; transform: translate(-50%, 24px) scale(.9); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
     @keyframes dmMileHop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-7px) rotate(-6deg); } 70% { transform: translateY(0) rotate(4deg); } }
     @keyframes dmCelebBg { from { opacity: 0; } to { opacity: 1; } }
@@ -385,8 +388,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
       <div style="display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; align-items: center; gap: 10px">
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 13px; color: #6B625A; font-weight: 600; display: flex; align-items: center; gap: 6px">{{calDate}}{{demoTag}}<span style="display: {{wxIcoDisp}}; align-items: center; gap: 3px; font-weight: 500"><img src="{{wxIco}}" alt="" style="width: 16px; height: 16px">{{wxTemp}}</span><span class="hdots" style="display: {{hdotsDisp}}"><sc-for list="{{todayHabs}}" as="hd" hint-placeholder-count="3"><button type="button" onClick="{{hd.tap}}" aria-label="{{hd.aria}}" aria-pressed="{{hd.pressed}}" class="hdot" style="background: {{hd.dotBg}}; border-color: {{hd.color}}; color: {{hd.dotFg}}; animation: {{hd.anim}}">{{hd.ch}}</button></sc-for></span></span>
+            <span style="font-size: 13px; color: #6B625A; font-weight: 600; display: flex; align-items: center; gap: 6px">{{calDate}}{{demoTag}}<span style="display: {{wxIcoDisp}}; align-items: center; gap: 3px; font-weight: 500"><img src="{{wxIco}}" alt="" style="width: 16px; height: 16px">{{wxTemp}}</span><button type="button" onClick="{{openHabs}}" class="habchip" style="display: {{hdotsDisp}}; margin-left: auto" aria-label="打开今日打卡"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="3" width="11.6" height="11" rx="2.4"/><path d="M5.2 1.6v2.6M10.8 1.6v2.6M5.4 9l1.8 1.8L10.8 7.2"/></svg>打卡 <b>{{habDoneTxt}}</b></button></span>
             <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px"><span class="tpill" style="background: #FFF1D6; color: #8A5A12"><svg width="14" height="13" viewBox="0 0 14 12" aria-hidden="true"><path d="M3.6 9a3.4 3.4 0 0 1 6.8 0z" fill="#E8A83A"/><path d="M1 9.6h12" stroke="#C98A1E" stroke-width="1.2" stroke-linecap="round"/><path d="M7 1.4v1.6M2.8 3.4l1 1M11.2 3.4l-1 1" stroke="#E8A83A" stroke-width="1.2" stroke-linecap="round"/></svg>{{wakeT}} 起床</span><span class="tpill" style="background: #ECEEF8; color: #4A5288"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#7B84BC"/></svg>{{sleepT}} 睡觉</span><button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" style="border: 1px solid {{restChipBd}}; background: {{restChipBg}}; color: {{restChipFg}}; font-size: 11px; font-weight: 700; min-height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.5v3a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z"/><path d="M9.5 5.5h1a1.5 1.5 0 0 1 0 3h-1"/><path d="M4.5 1.2c-.4.5.4.9 0 1.6M7 1.2c-.4.5.4.9 0 1.6"/></svg>{{restChip}}</button></span>
+            
           </div>
           <button type="button" onClick="{{open.add}}" aria-label="加一件事" class="addbtn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" stroke="#4A3424" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
         </div>
@@ -485,8 +489,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           </div>
         </sc-if>
         <div style="display: {{tlHeadDisp}}; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px">
-          <button type="button" onClick="{{toggleTl}}" class="foldhead" style="width: auto" aria-expanded="{{tlOpenStr}}"><span style="font-size: 16px; font-weight: 700; color: #2B2622">今日安排</span><span aria-hidden="true" class="chev" style="transform: rotate({{tlRot}}deg)">⌄</span><span style="font-size: 12px; color: #A39684; display: {{tlSumDisp}}">{{tlSum}}</span></button><button type="button" onClick="{{toggleWhy}}" class="whylink" style="color: {{whyLinkFg}}; margin-right: auto; white-space: nowrap"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1.8a4.4 4.4 0 0 0-2.6 8c.5.4.8.9.8 1.5v.4h3.6v-.4c0-.6.3-1.1.8-1.5A4.4 4.4 0 0 0 8 1.8z"></path><path d="M6.4 14.2h3.2"></path></svg>{{whyShort}}</button>
-          <button type="button" onClick="{{openQuick}}" class="qchip" style="display: {{qChipDisp}}" aria-label="顺手做清单"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="12" rx="1.6"/><path d="M5.8 6h4.4M5.8 8.6h4.4M5.8 11.2h2.6"/></svg>顺手做<span class="qbadge" style="display: {{qBadgeDisp}}">{{qLeft}}</span></button>
+          <button type="button" onClick="{{toggleTl}}" class="foldhead" style="width: auto" aria-expanded="{{tlOpenStr}}"><span style="font-size: 16px; font-weight: 700; color: #2B2622">今日安排</span><span aria-hidden="true" class="chev" style="transform: rotate({{tlRot}}deg)">⌄</span><span style="font-size: 12px; color: #A39684; display: {{tlSumDisp}}">{{tlSum}}</span></button>
+          <button type="button" onClick="{{toggleWhy}}" class="whylink" style="flex: none; color: {{whyLinkFg}}; white-space: nowrap; margin-right: auto"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1.8a4.4 4.4 0 0 0-2.6 8c.5.4.8.9.8 1.5v.4h3.6v-.4c0-.6.3-1.1.8-1.5A4.4 4.4 0 0 0 8 1.8z"></path><path d="M6.4 14.2h3.2"></path></svg>{{whyShort}}</button>
         </div>
         <sc-if value="{{tlOpen}}" hint-placeholder-val="{{true}}">
         <button type="button" onClick="{{open.paper}}" class="ttentry" style="display: {{tlHeadDisp}}" aria-label="打开今日时间表">
@@ -504,9 +508,14 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <span aria-hidden="true" style="color: #B9AE9E; font-size: 18px">›</span>
         </button>
         </sc-if>
-        <sc-for list="{{dueToday}}" as="dq" hint-placeholder-count="0">
-          <button type="button" onClick="{{dq.go}}" class="duerow"><span class="duetag">今天到期</span><span style="flex: 1; min-width: 0; font-size: 14px; color: #2B2622; text-align: left">{{dq.name}}</span><span class="qcirc"></span></button>
-        </sc-for>
+        <div style="display: {{tlHeadDisp}}; align-items: center; gap: 10px">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
+            <sc-for list="{{dueToday}}" as="dq" hint-placeholder-count="0">
+              <button type="button" onClick="{{dq.go}}" class="duerow" style="max-width: 100%; box-sizing: border-box; padding: 7px 10px; gap: 8px"><span class="duetag">今天</span><span style="min-width: 0; font-size: 13px; color: #2B2622; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dq.name}}</span><span class="qcirc" style="width: 18px; height: 18px"></span></button>
+            </sc-for>
+          </div>
+          <button type="button" onClick="{{openQuick}}" class="qchip" style="display: {{qChipDisp}}; flex: none" aria-label="顺手做清单"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="12" rx="1.6"/><path d="M5.8 6h4.4M5.8 8.6h4.4M5.8 11.2h2.6"/></svg>顺手做<span class="qbadge" style="display: {{qBadgeDisp}}">{{qLeft}}</span></button>
+        </div>
                 <span style="display: {{whyDisp}}; font-size: 12px; line-height: 1.6; color: #8A5A1F; background: #FFF6E0; border-radius: 10px; padding: 8px 10px">今天按「{{methodName}}」排。想换方法，去「我的 → 规划方法」。</span>
         <span style="display: {{fixMsgDisp}}; font-size: 12px; line-height: 1.6; color: #2F6B2E; background: #EAF3E2; border-radius: 10px; padding: 8px 10px">{{fixMsg}}</span>
         <sc-if value="{{hasConflict}}" hint-placeholder-val="{{false}}">
@@ -2714,6 +2723,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           return 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">' + SV[k] + '</svg>'); })(),
         wxOn: !!S.wxOn, wxOnStr: S.wxOn ? 'true' : 'false', wxTrack: S.wxOn ? '#C9962E' : '#E3D9C9', wxKnob: S.wxOn ? 21 : 3, wxNote: S.wxOn ? (S.wx && S.wx.key === CAL.key ? '已开启 · 今天 ' + S.wx.min + '°～' + S.wx.max + '°' : S.wxErr === CAL.key ? '没拿到天气，可能没给位置权限' : '正在查今天的天气……') : '日期后面会显示今天的天气。会问一次你的位置，只用来查天气',
         toggleWx: function () { self._wxBusy = false; self.setState({ wxOn: !S.wxOn, wx: null, wxErr: '' }); },
+        habDoneTxt: (S.habs || []).filter(function (h) { return h.done.indexOf(CAL.d) >= 0; }).length + '/' + (S.habs || []).length,
         todayHabOn: false, hdotsDisp: OBS === 'done' && (S.habs || []).length ? 'inline-flex' : 'none',
         todayHabs: (S.habs || []).map(function (h) { var on = h.done.indexOf(CAL.d) >= 0, st = streakOf(h);
           return { ch: h.name.slice(0, 1), dotBg: on ? h.color : '#FFFFFF', dotFg: on ? '#3D2A18' : '#8A7A66', name: h.name, color: h.color, bg: on ? h.color : '#FFFFFF', chk: on ? 'block' : 'none', ring: on ? h.color : '#E3D6C0', anim: on ? 'dmHabFlip .42s cubic-bezier(.3,1.5,.5,1)' : 'none', streak: st.cur, stDisp: st.cur >= 2 ? 'inline-flex' : 'none', flame: on ? '#E8893C' : '#C9B79C', aria: h.name + (on ? '，今天已打卡' : '，点一下打卡'), pressed: on ? 'true' : 'false',
