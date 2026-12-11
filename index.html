@@ -255,6 +255,17 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     .qchip { border: none; background: #FFF1D0; color: #6E4A12; font-size: 12px; font-weight: 700; min-height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer; align-items: center; gap: 5px; }
     .qbadge { min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #E8893C; color: #FFFFFF; font-size: 10px; align-items: center; justify-content: center; }
     .whylink { border: none; background: transparent; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; padding: 4px 2px; }
+    .idcard { position: relative; border: none; cursor: pointer; border-radius: 16px; padding: 16px; background-color: #F8EBD3; box-shadow: 0 2px 8px rgba(110,74,18,.12); display: flex; gap: 14px; align-items: center; font-family: inherit; }
+    .idphoto { width: 64px; height: 76px; flex: none; border-radius: 8px; background: #FFF8EE; border: 2px dashed #D9C29A; display: flex; align-items: center; justify-content: center; }
+    .idstamp { position: absolute; right: 14px; top: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid #C9463D; color: #C9463D; font-size: 9px; font-weight: 700; line-height: 1.2; display: flex; align-items: center; justify-content: center; text-align: center; transform: rotate(-12deg); opacity: .7; }
+    .metile { border: none; cursor: pointer; background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; box-shadow: 0 1px 0 #EFE5D4; font-family: inherit; min-height: 92px; }
+    .metile .mtk { font-size: 13px; color: #8A7A66; }
+    .metile .mtv { font-size: 22px; color: #2B2622; margin-top: 4px; }
+    .metile .mts { font-size: 11px; color: #A39684; margin-top: 2px; }
+    .megrp { background: #FFFFFF; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .merow { border: none; background: transparent; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 14px; min-height: 52px; border-top: 1px solid #F4ECDF; font-size: 14px; color: #2B2622; cursor: pointer; text-align: left; font-family: inherit; }
+    .megrp > .merow:first-child { border-top: none; }
+    .merow .mer { font-size: 13px; color: #B3A796; }
     .daybar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
     .dbt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; }
     .dbline { flex: 1; position: relative; height: 3px; border-radius: 2px; background: #EADFCC; }
@@ -450,7 +461,6 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span class="daybar"><span class="dbt" style="color: #8A5A12"><svg width="14" height="13" viewBox="0 0 14 12" aria-hidden="true"><path d="M3.6 9a3.4 3.4 0 0 1 6.8 0z" fill="#E8A83A"/><path d="M1 9.6h12" stroke="#C98A1E" stroke-width="1.2" stroke-linecap="round"/><path d="M7 1.4v1.6M2.8 3.4l1 1M11.2 3.4l-1 1" stroke="#E8A83A" stroke-width="1.2" stroke-linecap="round"/></svg>{{wakeT}}</span><span class="dbline"><span class="dbfill" style="width: {{dayPct}}%"></span><span class="dbnow" style="left: {{dayPct}}%; display: {{dayNowDisp}}"></span></span><span class="dbt" style="color: #4A5288"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#7B84BC"/></svg>{{sleepT}}</span><button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" class="dbrest" style="color: {{restTxtFg}}"><svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.5v3a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z"/><path d="M9.5 5.5h1a1.5 1.5 0 0 1 0 3h-1"/><path d="M4.5 1.2c-.4.5.4.9 0 1.6M7 1.2c-.4.5.4.9 0 1.6"/></svg>{{restChip}}</button></span>
             
           </div>
-        </div>
         </div>
         <sc-if value="{{habMini}}" hint-placeholder-val="{{false}}">
           <button type="button" onClick="{{habExpand}}" style="border: none; background: #FFFFFF; border-radius: 14px; box-shadow: 0 1px 0 #EFE5D4; padding: 10px 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; text-align: left"><span style="display: flex"><sc-for list="{{todayHabs}}" as="tm" hint-placeholder-count="3"><span style="width: 14px; height: 14px; border-radius: 50%; background: {{tm.color}}; border: 2px solid #FFFFFF; margin-right: -5px"></span></sc-for></span><b style="flex: 1; font-size: 13px; color: #3D2A18; margin-left: 6px">今天的习惯都打完啦 {{habSum}}</b><span style="font-size: 12px; color: #8A7A66">展开</span></button>
@@ -958,91 +968,32 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
     <sc-if value="{{isMe}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 14px">
         <h1 style="margin: 0; font-size: 24px; font-weight: 700">我的</h1>
-        <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; flex-direction: column; gap: 12px">
-          <span style="font-size: 16px; font-weight: 700">报告</span>
-          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F4EDE2; padding: 4px; border-radius: 12px">
-            <sc-for list="{{repTabs}}" as="rt" hint-placeholder-count="3">
-              <button type="button" onClick="{{rt.go}}" style="border: none; cursor: pointer; border-radius: 9px; min-height: 36px; font-size: 13px; background: {{rt.bg}}; color: #2B2622; font-weight: {{rt.fw}}">{{rt.label}}</button>
-            </sc-for>
-          </div>
-          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
-            <sc-for list="{{rep.stats}}" as="st" hint-placeholder-count="3">
-              <div style="display: flex; flex-direction: column"><span style="font-size: 19px; font-weight: 700">{{st.v}}</span><span style="font-size: 11px; color: #6B625A">{{st.k}}</span></div>
-            </sc-for>
-          </div>
-          <span style="font-size: 12px; color: #6B625A">{{rep.chartTitle}}</span>
-          <div style="display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 0 2px; border-bottom: 1px solid #EDE5D8">
-            <sc-for list="{{rep.bars}}" as="b" hint-placeholder-count="7">
-              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 120px">
-                <div style="width: 100%; height: {{b.h}}; background: {{b.c}}; border-radius: 6px 6px 2px 2px"></div>
-              </div>
-            </sc-for>
-          </div>
-          <div style="display: flex; gap: 6px; padding: 0 2px">
-            <sc-for list="{{rep.bars}}" as="b" hint-placeholder-count="7">
-              <span style="flex: 1; text-align: center; font-size: 11px; color: #6B625A">{{b.l}}</span>
-            </sc-for>
-          </div>
-          <div style="background: #FDEBC4; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: #3D2A08">{{rep.note}}</div>
-          <span style="font-size: 11px; color: #6B625A">{{repFoot}}</span>
-        </div>
-        <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; flex-direction: column; gap: 10px">
-          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">分类</span><span style="font-size: 12px; color: #6B625A">每个分类有自己的颜色，也对应农场里的一块田或一种动物。点开可以改。</span></span>
-          <sc-for list="{{catRows}}" as="cr" hint-placeholder-count="5">
-            <button type="button" onClick="{{cr.go}}" style="border: none; background: transparent; padding: 6px 0; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left; border-bottom: 1px solid #F4EDE2">
-              <span style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: {{cr.color}}; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6)"></span>
-              <span style="flex: 1; font-size: 14px; font-weight: 500; color: #2B2622">{{cr.name}}</span>
-              <img src="{{cr.img}}" alt="" style="width: 30px; height: 30px; object-fit: contain">
-              <span style="font-size: 12px; color: #6B625A; width: 34px">{{cr.item}}</span>
-              <span aria-hidden="true" style="color: #B9AE9E; font-size: 16px">›</span>
-            </button>
-          </sc-for>
-          <span style="font-size: 12px; color: #8A8178">按时睡觉固定对应黑白睡眠奶牛（牛奶）。在农场里点一块田，也能直接换它对应的分类。</span>
-        </div>
-        <button type="button" onClick="{{open.method}}" style="border: none; text-align: left; background: #FFFFFF; border-radius: 16px; padding: 14px; cursor: pointer; display: flex; align-items: center; gap: 12px">
-          <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: {{methodIbg}}; display: flex; align-items: center; justify-content: center; font-size: 22px">{{methodIco}}</span>
-          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700; color: #2B2622">规划方法</span><span style="font-size: 12px; color: #6B625A">{{methodName}} · 小moo按它排每天的时间表</span></span>
-          <span style="font-size: 12px; color: #A0721A; flex: none">换一个 ›</span>
+        <button type="button" onClick="{{open.profile}}" class="idcard" aria-label="编辑小镇居民证" style="background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, no-repeat; background-size: 48px auto, cover; background-position: right 10px bottom 8px, center">
+          <span class="idphoto"><img src="{{mooAva}}" alt="" style="width: 44px; height: 44px"></span>
+          <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0; text-align: left">
+            <span style="font-size: 10px; letter-spacing: 3px; color: #A3865E">小镇居民证</span>
+            <b style="font-size: 19px; color: #4A3424">{{idName}}</b>
+            <span style="font-size: 12px; color: #8A6A44">{{townName}} · 第 {{idDays}} 天</span>
+            <span style="font-size: 12px; color: #8A6A44; display: {{idStreakDisp}}">连续打卡 {{idStreak}} 天</span>
+          </span>
+          <span class="idstamp" aria-hidden="true">DREA<br>MOO</span>
         </button>
-        <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; font-size: 14px; line-height: 2">作息目标 · 基础时间表 · 数据导出<br><span style="font-size: 12px; color: #6B625A">设置之后再做</span></div>
-        <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; flex-direction: column; gap: 10px">
-          <span style="font-size: 16px; font-weight: 700">设置</span>
-          <button type="button" onClick="{{toggleSleep}}" role="switch" aria-checked="{{sleepOnStr}}" style="border: none; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left">
-            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">按时睡觉 / 起床打卡</span><span style="font-size: 12px; color: #6B625A">关掉后黑白奶牛会离开牧场，棕色奶牛不受影响</span></span>
-            <span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{sleepTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{sleepKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span>
-          </button>
-          <button type="button" onClick="{{toggleAi}}" role="switch" aria-checked="{{aiOnStr}}" class="swrow" style="border-top: 1px solid #F4EDE2; padding-top: 10px">
-            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">AI 小moo</span><span style="font-size: 12px; color: #6B625A">打开后，寄信和聊天由 Claude 真的回复（会用一点额度）。关着时用示例回复。</span></span>
-            <span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{aiTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{aiKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span>
-          </button>
-          <button type="button" onClick="{{openMove}}" class="swrow" style="border-top: 1px solid #F4EDE2; padding-top: 10px">
-            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">搬家</span><span style="font-size: 12px; color: #6B625A">把农场、打卡和信件整个搬到手机 app 里，或者从别处搬回来</span></span>
-            <span style="flex: none; color: #8A7A66; font-size: 18px">›</span>
-          </button>
-          <button type="button" onClick="{{toggleWx}}" role="switch" aria-checked="{{wxOnStr}}" class="swrow" style="border-top: 1px solid #F4EDE2; padding-top: 10px">
-            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">小moo 说天气</span><span style="font-size: 12px; color: #6B625A">{{wxNote}}</span></span>
-            <span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{wxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{wxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span>
-          </button>
-          <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #F4EDE2; padding-top: 10px">
-            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">云端存档</span><span style="font-size: 12px; color: #6B625A">{{cloudSub}}</span></span>
-            <span style="flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; color: {{cloudFg}}; background: {{cloudBg}}">{{cloudLabel}}</span>
-          </div>
-          <div style="border-top: 1px solid #F4EDE2; padding-top: 10px; display: flex; flex-direction: column; gap: 8px">
-            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">一天在几点结束</span><span style="font-size: 12px; color: #6B625A; line-height: 1.5">{{dayEndSub}}</span></span>
-            <div style="display: flex; flex-wrap: wrap; gap: 6px">
-              <sc-for list="{{dayEndOpts}}" as="de" hint-placeholder-count="8"><button type="button" onClick="{{de.go}}" aria-pressed="{{de.on}}" style="border: 1px solid {{de.bd}}; background: {{de.bg}}; color: #3D2A08; font-size: 12px; min-height: 32px; padding: 0 10px; border-radius: 999px; cursor: pointer">{{de.l}}</button></sc-for>
-            </div>
-            <span style="font-size: 11px; color: #8A8178; line-height: 1.5">农场和杂货店的时间是固定的：清晨 6:00 收获，8:00 开门，18:00 打烊卖货。</span>
-          </div>
-          <div style="display: flex; gap: 8px; border-top: 1px solid #F4EDE2; padding-top: 10px">
-            <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B625A">小moo 怎么称呼你<input id="set-nick" value="{{nickVal}}" onChange="{{typeNick}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 40px; padding: 0 10px; font-size: 14px; background: #FFFDF8; color: #2B2622; width: 100%; box-sizing: border-box"></label>
-            <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B625A">小镇的名字<input id="set-town" value="{{townName}}" onChange="{{typeTown}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 40px; padding: 0 10px; font-size: 14px; background: #FFFDF8; color: #2B2622; width: 100%; box-sizing: border-box"></label>
-          </div>
-          <div style="border-top: 1px solid #F4EDE2; padding-top: 10px; display: flex; flex-direction: column; gap: 8px">
-            <button type="button" onClick="{{resetAll}}" style="border: none; min-height: 44px; border-radius: 12px; background: {{resetBg}}; color: {{resetFg}}; font-size: 14px; font-weight: 700; cursor: pointer">{{resetLabel}}</button>
-            <button type="button" onClick="{{resetDemo}}" style="border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 40px; border-radius: 12px; cursor: pointer">载入示例数据（演示用）</button>
-          </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px">
+          <button type="button" onClick="{{open.rep}}" class="metile"><span class="mtk">报告</span><b class="mtv">{{repTileV}}</b><span class="mts">{{repTileS}}</span></button>
+          <button type="button" onClick="{{open.cats}}" class="metile"><span class="mtk">分类和作物</span><span style="display: flex; gap: 4px; margin: 7px 0 3px"><sc-for list="{{catRows}}" as="cd" hint-placeholder-count="5"><i style="width: 10px; height: 10px; border-radius: 50%; background: {{cd.color}}"></i></sc-for></span><span class="mts">{{catCount}} 个分类</span></button>
+          <button type="button" onClick="{{open.method}}" class="metile"><span class="mtk">规划方法</span><b class="mtv" style="font-size: 16px">{{methodName}}</b><span class="mts">小moo 按它排时间表</span></button>
+          <button type="button" onClick="{{openMove}}" class="metile"><span class="mtk">搬家</span><b class="mtv" style="font-size: 16px">复制 / 粘贴</b><span class="mts">换手机时用</span></button>
         </div>
+        <span style="font-size: 12px; color: #A39684; font-weight: 600; letter-spacing: 1px; margin: 2px 4px -6px">设置</span>
+        <div class="megrp">
+            <button type="button" onClick="{{toggleAi}}" role="switch" aria-checked="{{aiOnStr}}" class="merow"><span>AI 小moo 回信</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{aiTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{aiKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
+            <button type="button" onClick="{{toggleWx}}" role="switch" aria-checked="{{wxOnStr}}" class="merow"><span>小moo 说天气</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{wxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{wxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
+            <button type="button" onClick="{{toggleSleep}}" role="switch" aria-checked="{{sleepOnStr}}" class="merow"><span>睡觉 / 起床打卡</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{sleepTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{sleepKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
+            <button type="button" onClick="{{open.dayend}}" class="merow"><span>一天在几点结束</span><span class="mer">{{dayEndShort}} ›</span></button>
+            <div class="merow"><span>云端存档</span><span class="mer" style="color: {{cloudFg}}">{{cloudLabel}}</span></div>
+        </div>
+        <button type="button" onClick="{{resetAll}}" style="border: none; background: transparent; color: {{resetFgSoft}}; font-size: 13px; min-height: 40px; cursor: pointer">{{resetLabel}}</button>
+        <button type="button" onClick="{{resetDemo}}" style="display: {{demoBtnDisp}}; border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 40px; border-radius: 12px; cursor: pointer">载入示例数据（演示用）</button>
       </div>
     </sc-if>
     <sc-if value="{{sendFxOn}}" hint-placeholder-val="{{false}}">
@@ -1578,6 +1529,64 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <button type="button" onClick="{{sendOb}}" style="border: none; background: {{obSendBg}}; color: {{obSendFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">寄给小moo</button>
         </sc-if>
 
+        <sc-if value="{{sh.rep}}" hint-placeholder-val="{{false}}">
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F4EDE2; padding: 4px; border-radius: 12px">
+            <sc-for list="{{repTabs}}" as="rt" hint-placeholder-count="3">
+              <button type="button" onClick="{{rt.go}}" style="border: none; cursor: pointer; border-radius: 9px; min-height: 36px; font-size: 13px; background: {{rt.bg}}; color: #2B2622; font-weight: {{rt.fw}}">{{rt.label}}</button>
+            </sc-for>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+            <sc-for list="{{rep.stats}}" as="st" hint-placeholder-count="3">
+              <div style="display: flex; flex-direction: column"><span style="font-size: 19px; font-weight: 700">{{st.v}}</span><span style="font-size: 11px; color: #6B625A">{{st.k}}</span></div>
+            </sc-for>
+          </div>
+          <span style="font-size: 12px; color: #6B625A">{{rep.chartTitle}}</span>
+          <div style="display: flex; align-items: flex-end; gap: 6px; height: 120px; padding: 0 2px; border-bottom: 1px solid #EDE5D8">
+            <sc-for list="{{rep.bars}}" as="b" hint-placeholder-count="7">
+              <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 120px">
+                <div style="width: 100%; height: {{b.h}}; background: {{b.c}}; border-radius: 6px 6px 2px 2px"></div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; gap: 6px; padding: 0 2px">
+            <sc-for list="{{rep.bars}}" as="b" hint-placeholder-count="7">
+              <span style="flex: 1; text-align: center; font-size: 11px; color: #6B625A">{{b.l}}</span>
+            </sc-for>
+          </div>
+          <div style="background: #FDEBC4; border-radius: 12px; padding: 10px 12px; font-size: 13px; line-height: 1.6; color: #3D2A08">{{rep.note}}</div>
+          <span style="font-size: 11px; color: #6B625A">{{repFoot}}</span>
+        </sc-if>
+        <sc-if value="{{sh.cats}}" hint-placeholder-val="{{false}}">
+          <span style="font-size: 12px; color: #6B625A; line-height: 1.6">每个分类有自己的颜色，也对应农场里的一块田或一种动物。点开可以改。</span>
+          <div style="background: #FFFFFF; border-radius: 16px; padding: 6px 14px; display: flex; flex-direction: column">
+          <sc-for list="{{catRows}}" as="cr" hint-placeholder-count="5">
+            <button type="button" onClick="{{cr.go}}" style="border: none; background: transparent; padding: 6px 0; cursor: pointer; display: flex; align-items: center; gap: 10px; text-align: left; border-bottom: 1px solid #F4EDE2">
+              <span style="width: 22px; height: 22px; flex: none; border-radius: 50%; background: {{cr.color}}; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.6)"></span>
+              <span style="flex: 1; font-size: 14px; font-weight: 500; color: #2B2622">{{cr.name}}</span>
+              <img src="{{cr.img}}" alt="" style="width: 30px; height: 30px; object-fit: contain">
+              <span style="font-size: 12px; color: #6B625A; width: 34px">{{cr.item}}</span>
+              <span aria-hidden="true" style="color: #B9AE9E; font-size: 16px">›</span>
+            </button>
+          </sc-for>
+          <span style="font-size: 12px; color: #8A8178">按时睡觉固定对应黑白睡眠奶牛（牛奶）。在农场里点一块田，也能直接换它对应的分类。</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{sh.dayend}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 12px; color: #6B625A; line-height: 1.5">{{dayEndSub}}</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px">
+              <sc-for list="{{dayEndOpts}}" as="de" hint-placeholder-count="8"><button type="button" onClick="{{de.go}}" aria-pressed="{{de.on}}" style="border: 1px solid {{de.bd}}; background: {{de.bg}}; color: #3D2A08; font-size: 12px; min-height: 32px; padding: 0 10px; border-radius: 999px; cursor: pointer">{{de.l}}</button></sc-for>
+            </div>
+            <span style="font-size: 11px; color: #8A8178; line-height: 1.5">农场和杂货店的时间是固定的：清晨 6:00 收获，8:00 开门，18:00 打烊卖货。</span>
+          </div>
+        </sc-if>
+        <sc-if value="{{sh.profile}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; gap: 8px; ">
+            <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B625A">小moo 怎么称呼你<input id="set-nick" value="{{nickVal}}" onChange="{{typeNick}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 40px; padding: 0 10px; font-size: 14px; background: #FFFDF8; color: #2B2622; width: 100%; box-sizing: border-box"></label>
+            <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B625A">小镇的名字<input id="set-town" value="{{townName}}" onChange="{{typeTown}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 40px; padding: 0 10px; font-size: 14px; background: #FFFDF8; color: #2B2622; width: 100%; box-sizing: border-box"></label>
+          </div>
+          <span style="font-size: 12px; color: #A39684">小moo 写信时会这样叫你，小镇名会出现在地图和信里。</span>
+        </sc-if>
         <sc-if value="{{sh.wl}}" hint-placeholder-val="{{false}}">
           <div class="letterpaper">
             <span aria-hidden="true" class="stampbox" style="position: absolute; right: 14px; top: 14px; font-size: 10px">moo</span>
@@ -2527,7 +2536,7 @@ class Component extends DCLogic {
     var URGL = [[0, '不急'], [1, '要紧'], [2, '今天必须']];
     var urgBtn = function (cur, l, go) { var on = cur === l[0]; return { label: l[1], bd: on ? (l[0] === 2 ? '#C2594B' : l[0] === 1 ? '#D99A55' : '#4A3424') : '#EADFCB', bg: on ? (l[0] === 2 ? '#FBE9E4' : l[0] === 1 ? '#FBEBDC' : '#F6F0E6') : '#FFFFFF', fg: on && l[0] === 2 ? '#B5543F' : '#2B2622', go: go }; };
     var coins = (S.gift ? 10 : 0) - S.spent + (S.earned || 0);
-    var titles = { letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', move: '搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo' };
+    var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', move: '搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo' };
     var sh = {}; Object.keys(titles).forEach(function (k) { sh[k] = S.sheet === k; });
     var open = {}; Object.keys(titles).forEach(function (k) { open[k] = function () { self.setState({ sheet: k, sowing: null, info: null, toast: '', fromMill: false, fromHome: k === 'hstore' && (S.sheet === 'hlog' || S.sheet === 'hfurn' || S.sheet === 'home') }); }; });
     open.chat = function () { self.setState({ tab: 'moo', sheet: null, farmOpen: false, info: null, toast: '', gift: true, giftNew: !S.gift }); };
@@ -2650,7 +2659,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           rowTitle: '这周的睡眠（小时）', row: reps.week.bars.map(function (b) { return [b[0], b[1] ? (b[1] / 10).toFixed(1) : '—', b[1] >= 78 ? '#E7F2DF' : '#F4EDE2', b[1] >= 78 ? '#2F6B2E' : '#6B625A']; }),
           desc: '火柴盒床和睡眠打卡连在一起。按时睡觉的晚上，房间会变成夜景，被子鼓起来；早上按时起床，就拉开窗帘。',
           rule: '每打卡一项，黑白睡眠奶牛今晚产 1 瓶牛奶；一周 7 天全做到，周日多一罐特浓牛奶。睡眠打卡可以在「我的 · 设置」里关闭。',
-          acts: [[night ? '拉开窗帘 · 早上好' : '关灯 · 晚安', toggleN], ['看睡眠记录', goTab('me', { rep: 'week' })]] };
+          acts: [[night ? '拉开窗帘 · 早上好' : '关灯 · 晚安', toggleN], ['看睡眠记录', goTab('me', { rep: 'week', sheet: 'rep' })]] };
         case 'stamp': return {
           stats: [['收藏', '1 / 12'], ['这张', '小奶牛'], ['下一张', '限时上架']],
           desc: '床头的邮票画可以换。邮票是小人能找到的最好看的「画」，一张一个主题。',
@@ -2678,7 +2687,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           rowTitle: '这周的日历页', row: DAYS.map(function (d, j) { return ['周' + d, stamps[j] ? '🐮' : '·', stamps[j] ? '#FBE6E3' : '#F4EDE2', stamps[j] ? '#B4413A' : '#B9AE9E']; }),
           desc: '一叠便利贴被巨大的长尾夹夹在墙上。每过一天，小人就撕掉一页。',
           rule: '当天任务完成一半以上，那一页会盖上一个小奶牛印章。月底撕下来的页收进信箱旁边，变成这个月的回顾。',
-          acts: [['看本周报告', goTab('me', { rep: 'week' })], ['看月度报告', goTab('me', { rep: 'month' })]] };
+          acts: [['看本周报告', goTab('me', { rep: 'week', sheet: 'rep' })], ['看月度报告', goTab('me', { rep: 'month', sheet: 'rep' })]] };
         case 'tv': return {
           stats: [['看过', logs.movie.n + ' 部'], ['最近', logs.movie.items[0][0]], ['下一个奖励', '影碟']],
           desc: '小人用旧手机屏幕、回形针和瓶盖拼出来的电视。记下一部看过的电影或剧，屏幕上就会放它。' + hsNow('movie'),
@@ -3115,6 +3124,15 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var u = logs[k].unit, n = arr.length; self.setState({ logs: all, sheet: S.logFrom === 'hlog' ? 'hlog' : null, toast: n % 10 === 0 ? '第 ' + n + ' ' + u + '！家具仓库多了一' + logs[k].reward + '。' : '记下了，再 ' + (10 - n % 10) + ' ' + u + '就能拿到下一件收藏。' }); },
       cloudLabel: { ok: '已同步', saving: '保存中', pulled: '已从云端恢复', off: '只存在本机' }[S.cloudSt] || '只存在本机', cloudFg: S.cloudSt === 'off' || !S.cloudSt ? '#8A8178' : '#2F6B2E', cloudBg: S.cloudSt === 'off' || !S.cloudSt ? '#F1EADF' : '#EAF3E2',
       cloudSub: S.cloudSt && S.cloudSt !== 'off' ? '进度存在你的 Claude 账号下，换手机或清缓存都不会丢。' : '在这里连不上云端，进度只存在这台设备的浏览器里。',
+      repTileV: (R.stats[0] || [''])[0], repTileS: (R.stats[0] || ['', ''])[1] + (R.stats[1] ? ' · ' + R.stats[1][1] + ' ' + R.stats[1][0] : ''),
+      catCount: Object.keys(C).length,
+      idName: S.nick || '小镇主人',
+      idDays: (function () { var ks = Object.keys(S.history || {}).sort(); if (!ks.length) return 1; var k = ks[0], d0 = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)); return Math.max(1, Math.round((new Date(CAL.y, CAL.m - 1, CAL.d) - d0) / 864e5) + 1); })(),
+      idStreak: (S.habs || []).reduce(function (m, h) { return Math.max(m, streakOf(h).cur); }, 0),
+      idStreakDisp: (S.habs || []).some(function (h) { return streakOf(h).cur >= 2; }) ? 'block' : 'none',
+      dayEndShort: typeof S.dayEnd === 'number' ? S.dayEnd + ':00' : '自动 · ' + ('0' + Math.floor(self.dayEndMin(S) / 60) % 24).slice(-2) + ':00',
+      resetFgSoft: S.resetAsk ? '#B5483D' : '#C9806F',
+      demoBtnDisp: CAL.real ? 'none' : 'block',
       repFoot: CAL.real ? '数字都来自你的打卡记录。' : '数字来自实际记录；「小moo的推测」是 AI 分析。（示例数据）',
       demoDisp: CAL.real ? 'none' : 'block', realDisp: CAL.real ? 'block' : 'none',
       nightCtaDisp: !CAL.real || CAL.nowMin >= 19 * 60 || CAL.nowMin < 5 * 60 ? 'block' : 'none', nightCtaLabel: CAL.real ? (S.sleptToday ? '已经说过晚安了 · 看今天的小结' : '准备睡了 · 看今天的小结') : '演示：到了建议入睡时间 00:15',
@@ -3495,9 +3513,9 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         };
       })(),
       furniture: [
-        { name: '信箱', note: '本周计划', bg: '#F5E6EA', go: open.mail }, { name: '日历墙', note: '历次报告', bg: '#FDEBC4', go: goTab('me', { rep: 'week' }) },
+        { name: '信箱', note: '本周计划', bg: '#F5E6EA', go: open.mail }, { name: '日历墙', note: '历次报告', bg: '#FDEBC4', go: goTab('me', { rep: 'week', sheet: 'rep' }) },
         { name: '书柜', note: '读过 6 本', bg: '#E3EAF7', go: goTab('plan', { planSeg: 'year', logTab: 'book' }) }, { name: '电视', note: '看过 14 部', bg: '#E3EAF7', go: goTab('plan', { planSeg: 'year', logTab: 'movie' }) },
-        { name: '游戏机', note: '玩过 3 个', bg: '#E3EAF7', go: goTab('plan', { planSeg: 'year', logTab: 'game' }) }, { name: '小床', note: '睡眠记录', bg: '#E7EAF8', go: goTab('me', { rep: 'week' }) }
+        { name: '游戏机', note: '玩过 3 个', bg: '#E3EAF7', go: goTab('plan', { planSeg: 'year', logTab: 'game' }) }, { name: '小床', note: '睡眠记录', bg: '#E7EAF8', go: goTab('me', { rep: 'week', sheet: 'rep' }) }
       ],
       produce: [
         { name: '小麦', n: 4, from: '求职任务', img: IMG.wheat }, { name: '番茄', n: '1 箱 + 2', from: '日语任务', img: IMG.tomato },
