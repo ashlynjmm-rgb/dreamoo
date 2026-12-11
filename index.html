@@ -206,6 +206,22 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     .thname { width: 100%; font-size: 11px; color: #4A3424; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .migb { border: 1px solid #E6DCCB; font-size: 12px; min-height: 36px; border-radius: 10px; cursor: pointer; }
     @keyframes dmHabFlip { 0% { transform: rotateY(90deg) scale(.8); } 60% { transform: rotateY(-12deg) scale(1.12); } 100% { transform: rotateY(0) scale(1); } }
+    .dline { flex: 1; min-width: 0; margin-right: 10px; font-size: 15px; font-weight: 700; line-height: 1.35; color: #3D2A18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .tpill { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; min-height: 24px; padding: 0 9px; border-radius: 999px; }
+    .qchip { border: none; background: #FFF1D0; color: #6E4A12; font-size: 12px; font-weight: 700; min-height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer; align-items: center; gap: 5px; }
+    .qbadge { min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #E8893C; color: #FFFFFF; font-size: 10px; align-items: center; justify-content: center; }
+    .whylink { border: none; background: transparent; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; padding: 4px 2px; }
+    .duerow { border: none; background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; box-shadow: 0 0 0 1.5px #F2C7B9; cursor: pointer; }
+    .duetag { flex: none; font-size: 11px; font-weight: 700; color: #B5483D; background: #FBE3DF; border-radius: 6px; padding: 2px 6px; }
+    .qcirc { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CDBEA6; box-sizing: border-box; }
+    .qpad { position: relative; background: #FFFDF6; border-radius: 6px 6px 16px 16px; padding: 26px 14px 14px; box-shadow: 0 1px 0 #EFE5D4, 0 10px 24px rgba(120,90,50,.10); background-image: linear-gradient(90deg, transparent 47px, #F2C7B9 47px, #F2C7B9 48.5px, transparent 48.5px); }
+    .qrings { position: absolute; left: 18px; right: 18px; top: -7px; height: 16px; background: radial-gradient(circle at 8px 8px, #FFF8EE 0 4px, #D9C7A6 4px 5.5px, transparent 5.5px) repeat-x; background-size: 26px 16px; }
+    .qline { display: flex; align-items: center; gap: 10px; min-height: 46px; border-bottom: 1px solid #F0E4CF; padding: 0 2px 0 6px; }
+    .qtick { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid #CDBEA6; box-sizing: border-box; background: transparent; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .qdue { flex: none; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; }
+    .qdel { flex: none; border: none; background: transparent; color: #C9BBA5; font-size: 16px; cursor: pointer; padding: 0 2px; }
+    .qopt { border: 1.5px solid; font-size: 12px; font-weight: 600; min-height: 28px; padding: 0 10px; border-radius: 999px; cursor: pointer; }
+    .qaddbtn { border: none; background: #F6D58A; color: #3D2A08; font-size: 13px; font-weight: 700; min-height: 32px; padding: 0 16px; border-radius: 10px; cursor: pointer; }
     @keyframes dmMileIn { from { opacity: 0; transform: translate(-50%, 24px) scale(.9); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
     @keyframes dmMileHop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-7px) rotate(-6deg); } 70% { transform: translateY(0) rotate(4deg); } }
     @keyframes dmCelebBg { from { opacity: 0; } to { opacity: 1; } }
@@ -281,7 +297,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
 <div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; background: #FFF8EE; color: #2B2622; font-family: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
   <header style="height: 60px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 18px; border-bottom: 1px solid #F0E6D6">
-    <span style="font-size: 20px; font-weight: 700; letter-spacing: 0.02em">DreaMoo</span>
+    <span class="dline">{{dailyLine}}</span>
     <div style="display: flex; align-items: center; gap: 8px">
       <div style="display: flex; align-items: center; gap: 6px; background: #FDEBC4; padding: 6px 12px; border-radius: 999px">
         <span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #F2B84B; border: 2px solid #C98A1E; box-sizing: border-box"></span>
@@ -301,11 +317,10 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
 
     <sc-if value="{{isToday}}" hint-placeholder-val="{{true}}">
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; align-items: flex-end; gap: 10px">
+        <div style="display: flex; align-items: center; gap: 10px">
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 13px; color: #6B625A; display: flex; align-items: center; gap: 8px">{{calDate}}{{demoTag}}<button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" style="border: 1px solid {{restChipBd}}; background: {{restChipBg}}; color: {{restChipFg}}; font-size: 11px; font-weight: 700; min-height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="currentColor"/></svg>{{restChip}}</button></span>
-            <h1 style="margin: 0; font-size: 24px; font-weight: 700">{{todayTitle}}</h1>
-            <span style="font-size: 12px; color: #8A7A66; display: flex; align-items: center; gap: 10px; margin-top: 2px"><span style="display: inline-flex; align-items: center; gap: 3px"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.6" fill="#E8B04A"/><path d="M6 .8v1.6M6 9.6v1.6M.8 6h1.6M9.6 6h1.6M2.3 2.3l1.1 1.1M8.6 8.6l1.1 1.1M2.3 9.7l1.1-1.1M8.6 3.4l1.1-1.1" stroke="#E8B04A" stroke-width="1.1" stroke-linecap="round"/></svg>建议 {{wakeT}} 起床</span><span style="display: inline-flex; align-items: center; gap: 3px"><svg width="11" height="11" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#8A93C4"/></svg>{{sleepT}} 睡</span></span>
+            <span style="font-size: 13px; color: #6B625A; font-weight: 600; display: flex; align-items: center; gap: 6px">{{calDate}}{{demoTag}}<span style="display: {{wxIcoDisp}}; align-items: center; gap: 3px; font-weight: 500"><img src="{{wxIco}}" alt="" style="width: 16px; height: 16px">{{wxTemp}}</span></span>
+            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px"><span class="tpill" style="background: #FFF1D6; color: #8A5A12"><svg width="14" height="13" viewBox="0 0 14 12" aria-hidden="true"><path d="M3.6 9a3.4 3.4 0 0 1 6.8 0z" fill="#E8A83A"/><path d="M1 9.6h12" stroke="#C98A1E" stroke-width="1.2" stroke-linecap="round"/><path d="M7 1.4v1.6M2.8 3.4l1 1M11.2 3.4l-1 1" stroke="#E8A83A" stroke-width="1.2" stroke-linecap="round"/></svg>{{wakeT}} 起床</span><span class="tpill" style="background: #ECEEF8; color: #4A5288"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#7B84BC"/></svg>{{sleepT}} 睡觉</span><button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" style="border: 1px solid {{restChipBd}}; background: {{restChipBg}}; color: {{restChipFg}}; font-size: 11px; font-weight: 700; min-height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.5v3a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z"/><path d="M9.5 5.5h1a1.5 1.5 0 0 1 0 3h-1"/><path d="M4.5 1.2c-.4.5.4.9 0 1.6M7 1.2c-.4.5.4.9 0 1.6"/></svg>{{restChip}}</button></span>
           </div>
           <button type="button" onClick="{{open.add}}" aria-label="加一件事" class="addbtn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" stroke="#4A3424" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
         </div>
@@ -369,7 +384,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <div class="memo">
             <button type="button" onClick="{{toggleMemo}}" class="foldhead" aria-expanded="{{memoOpenStr}}"><span style="font-size: 13px; font-weight: 800; color: #6E4A12; letter-spacing: 1px">便利贴</span><span style="flex: 1; font-size: 11px; color: #B09460; text-align: left">{{memoSum}}</span><span aria-hidden="true" class="chev" style="transform: rotate({{memoRot}}deg)">⌄</span></button>
             <sc-if value="{{memoOpen}}" hint-placeholder-val="{{true}}">
-            <sc-if value="{{hasPins}}" hint-placeholder-val="{{true}}">
+            <sc-if value="{{memoPins}}" hint-placeholder-val="{{false}}">
               <span style="font-size: 12px; font-weight: 700; color: #8A6A2A; letter-spacing: 0.5px">★ 今天别忘了</span>
               <sc-for list="{{pins}}" as="p" hint-placeholder-count="1">
                 <span style="font-size: 13px; line-height: 1.5; color: #4A3A1E">{{p.text}}</span>
@@ -405,7 +420,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
         <div style="display: {{tlHeadDisp}}; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px">
           <button type="button" onClick="{{toggleTl}}" class="foldhead" style="width: auto" aria-expanded="{{tlOpenStr}}"><span style="font-size: 16px; font-weight: 700; color: #2B2622">今日安排</span><span aria-hidden="true" class="chev" style="transform: rotate({{tlRot}}deg)">⌄</span><span style="font-size: 12px; color: #A39684; display: {{tlSumDisp}}">{{tlSum}}</span></button>
-          <button type="button" onClick="{{toggleWhy}}" class="whychip" style="display: {{whyBtnDisp}}; background: {{whyBg}}; color: {{whyFg}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1.8a4.4 4.4 0 0 0-2.6 8c.5.4.8.9.8 1.5v.4h3.6v-.4c0-.6.3-1.1.8-1.5A4.4 4.4 0 0 0 8 1.8z"></path><path d="M6.4 14.2h3.2"></path></svg>{{whyLabel}}</button>
+          <button type="button" onClick="{{openQuick}}" class="qchip" style="display: {{qChipDisp}}" aria-label="顺手做清单"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="12" rx="1.6"/><path d="M5.8 6h4.4M5.8 8.6h4.4M5.8 11.2h2.6"/></svg>顺手做<span class="qbadge" style="display: {{qBadgeDisp}}">{{qLeft}}</span></button>
         </div>
         <sc-if value="{{tlOpen}}" hint-placeholder-val="{{true}}">
         <button type="button" onClick="{{open.paper}}" class="ttentry" style="display: {{tlHeadDisp}}" aria-label="打开今日时间表">
@@ -422,6 +437,11 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           </span>
           <span aria-hidden="true" style="color: #B9AE9E; font-size: 18px">›</span>
         </button>
+        </sc-if>
+        <sc-for list="{{dueToday}}" as="dq" hint-placeholder-count="0">
+          <button type="button" onClick="{{dq.go}}" class="duerow"><span class="duetag">今天到期</span><span style="flex: 1; min-width: 0; font-size: 14px; color: #2B2622; text-align: left">{{dq.name}}</span><span class="qcirc"></span></button>
+        </sc-for>
+        <div style="display: {{tlHeadDisp}}; justify-content: flex-end; margin: -6px 0 -10px"><button type="button" onClick="{{toggleWhy}}" class="whylink" style="color: {{whyLinkFg}}"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1.8a4.4 4.4 0 0 0-2.6 8c.5.4.8.9.8 1.5v.4h3.6v-.4c0-.6.3-1.1.8-1.5A4.4 4.4 0 0 0 8 1.8z"></path><path d="M6.4 14.2h3.2"></path></svg>{{whyShort}}</button></div>
         <span style="display: {{whyDisp}}; font-size: 12px; line-height: 1.6; color: #8A5A1F; background: #FFF6E0; border-radius: 10px; padding: 8px 10px">今天按「{{methodName}}」排。想换方法，去「我的 → 规划方法」。</span>
         <span style="display: {{fixMsgDisp}}; font-size: 12px; line-height: 1.6; color: #2F6B2E; background: #EAF3E2; border-radius: 10px; padding: 8px 10px">{{fixMsg}}</span>
         <sc-if value="{{hasConflict}}" hint-placeholder-val="{{false}}">
@@ -447,9 +467,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
                   <sc-if value="{{it.isDone}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="11" height="11" viewBox="0 0 14 14"><path d="M3 7.5l2.6 2.6L11 4.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></sc-if>
                 </button>
                 <sc-if value="{{it.isTask}}" hint-placeholder-val="{{true}}">
-                  <button type="button" onPointerDown="{{it.down}}" onPointerUp="{{it.up}}" onPointerLeave="{{it.leave}}" onPointerCancel="{{it.leave}}" onPointerMove="{{it.move}}" onContextMenu="{{it.ctx}}" aria-label="{{it.aria}}" data-fx="t{{it.id}}" data-on="{{it.isDone}}" data-coin="{{it.fxCoin}}" class="tlcard" style="--hc: {{it.color}}; opacity: {{it.op}}; box-shadow: inset 4px 0 0 {{it.color}}">
+                  <button type="button" onPointerDown="{{it.down}}" onPointerUp="{{it.up}}" onPointerLeave="{{it.leave}}" onPointerCancel="{{it.leave}}" onPointerMove="{{it.move}}" onContextMenu="{{it.ctx}}" aria-label="{{it.aria}}" data-fx="t{{it.id}}" data-on="{{it.isDone}}" data-coin="{{it.fxCoin}}" class="tlcard" style="--hc: {{it.color}}; opacity: {{it.op}}; box-shadow: {{it.nowShadow}}; background: {{it.nowBg}}">
                     <span style="font-size: 15px; font-weight: 500; line-height: 1.45; color: #2B2622"><span style="text-decoration: {{it.deco}}">{{it.name}}</span><span class="hanko" style="display: {{it.u2}}">急</span><span class="tag" style="display: {{it.u1}}; color: #B5722E; background: #FBEBDC">要紧</span><span class="tag" style="display: {{it.mbDisp}}; color: {{it.mbFg}}; background: {{it.mbBg}}">{{it.mb}}</span><span class="tag" style="display: {{it.pinDisp}}; color: #A0721A; background: #FBF0D2">★</span><span class="ctag" style="display: {{it.cfDisp}}">撞时间</span></span>
-                    <span style="font-size: 12px; color: #8A8178">{{it.cat}} · {{it.mins}} 分钟 · {{it.label}}</span>
+                    <span style="font-size: 12px; color: #8A8178"><b style="display: {{it.nowDisp}}; color: #2F6B2E; font-weight: 700">进行中 · 还剩 {{it.nowLeft}} 分钟 · </b>{{it.cat}} · {{it.mins}} 分钟 · {{it.label}}</span>
                     <span style="display: {{it.whyDisp}}; font-size: 11px; line-height: 1.5; color: #8A5A1F; background: #FFF6E0; border-radius: 8px; padding: 4px 8px; margin-top: 2px">{{it.why}}</span>
                   </button>
                 </sc-if>
@@ -464,7 +484,6 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             </sc-for>
           </sc-for>
         </div>
-        </sc-if>
         <span style="display: {{tlHintDisp}}; font-size: 12px; color: #8A8178; text-align: center; justify-content: center">点圆圈 = 打卡 · 长按卡片 = 紧急度、别忘了、推迟、取消</span>
         <button type="button" onClick="{{open.night}}" style="display: {{nightCtaDisp}}; border: {{nightCtaBorder}}; background: {{nightCtaBg}}; color: {{nightCtaFg}}; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer">{{nightCtaLabel}}</button>
       </div>
@@ -875,6 +894,10 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <button type="button" onClick="{{openMove}}" class="swrow" style="border-top: 1px solid #F4EDE2; padding-top: 10px">
             <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">搬家</span><span style="font-size: 12px; color: #6B625A">把农场、打卡和信件整个搬到手机 app 里，或者从别处搬回来</span></span>
             <span style="flex: none; color: #8A7A66; font-size: 18px">›</span>
+          </button>
+          <button type="button" onClick="{{toggleWx}}" role="switch" aria-checked="{{wxOnStr}}" class="swrow" style="border-top: 1px solid #F4EDE2; padding-top: 10px">
+            <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">小moo 说天气</span><span style="font-size: 12px; color: #6B625A">{{wxNote}}</span></span>
+            <span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{wxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{wxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span>
           </button>
           <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid #F4EDE2; padding-top: 10px">
             <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">云端存档</span><span style="font-size: 12px; color: #6B625A">{{cloudSub}}</span></span>
@@ -1488,6 +1511,32 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span style="display: block; padding: 8px 0 0 40px; font-size: 11px; color: #A39684">{{paperHint}}</span>
           </div>
           <button type="button" onClick="{{openRoutine}}" style="display: {{paperEditDisp}}; justify-content: center; border: 1.5px dashed #D9C7A6; background: transparent; color: #6E4A12; font-size: 14px; min-height: 44px; border-radius: 12px; cursor: pointer; align-items: center">编辑我的时间表</button>
+        </sc-if>
+
+        <sc-if value="{{sh.quick}}" hint-placeholder-val="{{false}}">
+          <div class="qpad">
+            <div class="qrings" aria-hidden="true"></div>
+            <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 4px 4px 8px 44px"><b style="font-family: 'Kaiti SC','STKaiti','KaiTi',serif; font-size: 22px; color: #3D2A18">顺手做</b><span style="font-size: 11px; color: #A08A68">几分钟的小事，有空就做掉</span></div>
+            <sc-if value="{{qEmpty}}" hint-placeholder-val="{{false}}"><div class="qline" style="color: #B3A796; font-size: 13px">还没有小事。下面写一件吧</div></sc-if>
+            <sc-for list="{{qRows}}" as="qr" hint-placeholder-count="2">
+              <div class="qline">
+                <button type="button" onClick="{{qr.go}}" class="qtick" style="border-color: {{qr.ring}}; background: {{qr.fill}}" aria-label="{{qr.name}}"><svg style="display: {{qr.chk}}" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                <span style="flex: 1; min-width: 0; font-size: 15px; color: {{qr.fg}}; text-decoration: {{qr.deco}}">{{qr.name}}<span style="display: {{qr.starDisp}}; color: #C9962E; margin-left: 4px">★</span></span>
+                <span class="qdue" style="display: {{qr.dueDisp}}; color: {{qr.dueFg}}; background: {{qr.dueBg}}">{{qr.due}}</span>
+                <button type="button" onClick="{{qr.del}}" class="qdel" aria-label="删掉">×</button>
+              </div>
+            </sc-for>
+            <div class="qline qnew">
+              <span class="qtick" style="border-style: dashed"></span>
+              <input id="q-in" type="text" placeholder="记一件小事……" onChange="{{typeQIn}}" aria-label="记一件小事" style="flex: 1; min-width: 0; border: none; background: transparent; font-size: 15px; color: #2B2622; outline: none; font-family: inherit">
+            </div>
+            <div style="display: flex; align-items: center; gap: 6px; padding: 12px 4px 4px 44px">
+              <sc-for list="{{qDueOpts}}" as="qo" hint-placeholder-count="3"><button type="button" onClick="{{qo.go}}" class="qopt" style="background: {{qo.bg}}; color: {{qo.fg}}; border-color: {{qo.bd}}">{{qo.l}}</button></sc-for>
+              <span style="flex: 1"></span>
+              <button type="button" onClick="{{qAdd}}" class="qaddbtn">记下</button>
+            </div>
+          </div>
+          <button type="button" onClick="{{qClear}}" style="display: {{qClearDisp}}; align-self: center; border: none; background: transparent; color: #A39684; font-size: 12px; cursor: pointer; padding: 6px">清掉已完成的 {{qDoneN}} 件</button>
         </sc-if>
 
         <sc-if value="{{sh.move}}" hint-placeholder-val="{{false}}">
@@ -2225,6 +2274,12 @@ class Component extends DCLogic {
     var rtNow = hasRT ? rtAt(('0' + Math.floor(CAL.nowMin / 60)).slice(-2) + ':' + ('0' + CAL.nowMin % 60).slice(-2)) : null;
     var rtNext = hasRT ? (ROUT.filter(function (r) { return m2(r.start) > CAL.nowMin; })[0] || null) : null;
     var setSt = function (id, v) { var n = Object.assign({}, S.st); n[id] = v; self.setState({ st: n, sheet: null, menu: null }); };
+    var nowInfo = function (id, r, st, c) { var a = RT[id] || (META[id] || {}).at || '', p = -1;
+      if (a && CAL.real && st.s !== 'done' && st.s !== 'cancel') { var m0 = +a.slice(0, 2) * 60 + +a.slice(3, 5); p = (CAL.nowMin - m0) / r[3]; if (!(p > 0 && p < 1)) p = -1; else p = Math.max(0.04, p); }
+      var pc = Math.round(p * 100);
+      if (st.s === 'done') return { nowBg: c[2], nowShadow: 'inset 4px 0 0 ' + c[1], nowDisp: 'none', nowLeft: 0 };
+      return p < 0 ? { nowBg: '#FFFFFF', nowShadow: 'inset 4px 0 0 ' + c[1], nowDisp: 'none', nowLeft: 0 } : { nowBg: 'linear-gradient(90deg, ' + c[2] + ' 0 ' + pc + '%, #FFFFFF ' + pc + '%)', nowShadow: 'inset 4px 0 0 ' + c[1] + ', 0 0 0 2px ' + c[1] + ', 0 6px 16px rgba(120,90,50,.12)', nowDisp: 'inline', nowLeft: Math.max(1, Math.round(r[3] * (1 - p))) };
+    };
     var harvest = 0, done = 0, counted = 0, todaySales = 0;
     var tasks = list.map(function (r) {
       var id = r[0], c = C[r[1]], st = S.st[id] || { s: 'todo' };
@@ -2234,7 +2289,7 @@ class Component extends DCLogic {
       if (field && st.s === 'done') { harvest += 1; todaySales += 10; }
       if (field && st.s === 'part') { harvest += 1; todaySales += 5; }
       var label = st.s === 'done' ? '已完成' : st.s === 'part' ? '做了一半 · 剩下的明天继续' : st.s === 'later' ? '已推迟到' + st.when : st.s === 'cancel' ? (st.someday ? '放进「以后再说」了' : '已取消 · 不计入统计') : '待完成';
-      return Object.assign({
+      return Object.assign(nowInfo(id, r, st, c), {
         name: r[2], mins: r[3], cat: c[0], color: c[1], img: c[3], label: label, id: id, rb: (META[id] || {}).rb || '',
         at: RT[id] || (META[id] || {}).at || '', dur: r[3] >= 60 ? (r[3] / 60).toFixed(r[3] % 60 ? 1 : 0) + 'h' : r[3] + 'm', blk: RT[id] ? (+RT[id].slice(0, 2) < 12 ? 'am' : +RT[id].slice(0, 2) < 18 ? 'pm' : 'eve') : (META[id] || {}).blk || 'pm', size: (META[id] || {}).size || 'small', q: (META[id] || {}).q || 3,
         urg: URG[id] || 0, u2: URG[id] === 2 ? 'inline-flex' : 'none', u1: URG[id] === 1 ? 'inline-block' : 'none', pin: !!PIN[id], pinDisp: PIN[id] ? 'inline-block' : 'none', isTask: true, isEvent: false, nodeLine: 'solid',
@@ -2350,7 +2405,7 @@ class Component extends DCLogic {
     var URGL = [[0, '不急'], [1, '要紧'], [2, '今天必须']];
     var urgBtn = function (cur, l, go) { var on = cur === l[0]; return { label: l[1], bd: on ? (l[0] === 2 ? '#C2594B' : l[0] === 1 ? '#D99A55' : '#4A3424') : '#EADFCB', bg: on ? (l[0] === 2 ? '#FBE9E4' : l[0] === 1 ? '#FBEBDC' : '#F6F0E6') : '#FFFFFF', fg: on && l[0] === 2 ? '#B5543F' : '#2B2622', go: go }; };
     var coins = (S.gift ? 10 : 0) - S.spent + (S.earned || 0);
-    var titles = { letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', move: '搬家', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo' };
+    var titles = { letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', move: '搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo' };
     var sh = {}; Object.keys(titles).forEach(function (k) { sh[k] = S.sheet === k; });
     var open = {}; Object.keys(titles).forEach(function (k) { open[k] = function () { self.setState({ sheet: k, sowing: null, info: null, toast: '', fromMill: false, fromHome: k === 'hstore' && (S.sheet === 'hlog' || S.sheet === 'hfurn' || S.sheet === 'home') }); }; });
     open.chat = function () { self.setState({ tab: 'moo', sheet: null, farmOpen: false, info: null, toast: '', gift: true, giftNew: !S.gift }); };
@@ -2581,6 +2636,23 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         habMini: OBS === 'done' && (S.habs || []).length > 0 && !S.habOpen && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }),
         habFull: OBS === 'done' && (S.habs || []).length > 0 && (S.habOpen || !(S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; })),
         progTxt: counted ? (Math.round(done * 10) / 10) + ' / ' + counted + ' 件' : '还没排事情',
+        dailyLine: (function () {
+          if ((S.restDays || {})[CAL.key]) return '今天就好好休息吧';
+          var P = {"good": ["昨天很棒了，今天也继续加油吧", "昨天做得真好，今天也慢慢来", "你昨天很努力，今天对自己温柔一点"], "low": ["昨天没做完也没关系，今天重新开始", "新的一天，从一件小事开始就好"], "busy": ["也许今天可以休息一会？", "今天事情有点多，记得喘口气"], "sun": ["天气这么好，出去走走吧", "阳光不错，记得晒晒太阳"], "rain": ["下雨天，适合待在屋里慢慢来", "听着雨声，做一件喜欢的事吧"], "cold": ["天冷了，多穿一件再出门", "冷的日子，先给自己泡杯热的吧"], "wkend": ["周末了，给自己留点空白吧", "周末慢一点也没关系"], "mon": ["新的一周，慢慢来就好"], "gen": ["今天也要好好吃饭呀", "一步一步来，你已经在路上了", "今天也辛苦你了", "记得多喝水哦", "不用完美，开始就好", "今天也有我在"]}, wx = S.wxOn && S.wx && S.wx.key === CAL.key ? S.wx : null, c = [];
+          if (wx) { var wc = wx.code; if ((wc >= 51 && wc <= 67) || (wc >= 80 && wc <= 82) || wc >= 95 || wx.rain >= 60) c.push('rain'); else if (wx.max <= 6 || (wc >= 71 && wc <= 77)) c.push('cold'); else if (wc <= 2) c.push('sun'); }
+          var yd = new Date(CAL.y, CAL.m - 1, CAL.d - 1), yk = yd.getFullYear() + '-' + ('0' + (yd.getMonth() + 1)).slice(-2) + '-' + ('0' + yd.getDate()).slice(-2), yh = (S.history || {})[yk];
+          if (yh && yh.total) c.push(yh.done / yh.total >= 0.7 ? 'good' : yh.done / yh.total < 0.4 ? 'low' : 'gen');
+          if (counted >= 6) c.push('busy');
+          if (CAL.wd >= 5) c.push('wkend'); else if (CAL.wd === 0) c.push('mon');
+          c.push('gen');
+          var n = CAL.y * 400 + CAL.m * 31 + CAL.d, cat = c[0], L = P[cat]; return L[n % L.length]; })(),
+        wxIcoDisp: S.wxOn && S.wx && S.wx.key === CAL.key ? 'inline-flex' : 'none',
+        wxTemp: S.wx ? S.wx.min + '°～' + S.wx.max + '°' : '',
+        wxIco: (function () { var w = S.wx || {}, c = w.code || 0, k = (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95 ? 'rain' : c === 45 || c === 48 ? 'fog' : c <= 1 ? 'sun' : 'cloud';
+          var SV = { sun: '<circle cx="8" cy="8" r="3.2" fill="#E8A83A"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4" stroke="#E8A83A" stroke-width="1.3" stroke-linecap="round"/>', cloud: '<path d="M4.5 12.5h7a2.8 2.8 0 0 0 .3-5.6A3.8 3.8 0 0 0 4.4 7.6 2.5 2.5 0 0 0 4.5 12.5z" fill="#B9C3D6"/>', rain: '<path d="M4.5 10h7a2.6 2.6 0 0 0 .3-5.2A3.6 3.6 0 0 0 4.4 5.4 2.3 2.3 0 0 0 4.5 10z" fill="#9FB0CC"/><path d="M5.5 11.8l-.8 1.8M8.3 11.8l-.8 1.8M11.1 11.8l-.8 1.8" stroke="#6F8DC0" stroke-width="1.3" stroke-linecap="round"/>', snow: '<path d="M4.5 10h7a2.6 2.6 0 0 0 .3-5.2A3.6 3.6 0 0 0 4.4 5.4 2.3 2.3 0 0 0 4.5 10z" fill="#C3CDDF"/><circle cx="5.5" cy="12.8" r=".9" fill="#8FA3C8"/><circle cx="8.3" cy="13.6" r=".9" fill="#8FA3C8"/><circle cx="11.1" cy="12.8" r=".9" fill="#8FA3C8"/>', fog: '<path d="M2.5 6h11M3.5 9h9M2.5 12h11" stroke="#B5B0A6" stroke-width="1.4" stroke-linecap="round"/>' };
+          return 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">' + SV[k] + '</svg>'); })(),
+        wxOn: !!S.wxOn, wxOnStr: S.wxOn ? 'true' : 'false', wxTrack: S.wxOn ? '#C9962E' : '#E3D9C9', wxKnob: S.wxOn ? 21 : 3, wxNote: S.wxOn ? (S.wx && S.wx.key === CAL.key ? '已开启 · 今天 ' + S.wx.min + '°～' + S.wx.max + '°' : S.wxErr === CAL.key ? '没拿到天气，可能没给位置权限' : '正在查今天的天气……') : '日期后面会显示今天的天气。会问一次你的位置，只用来查天气',
+        toggleWx: function () { self._wxBusy = false; self.setState({ wxOn: !S.wxOn, wx: null, wxErr: '' }); },
         todayHabOn: OBS === 'done' && (S.habs || []).length > 0,
         todayHabs: (S.habs || []).map(function (h) { var on = h.done.indexOf(CAL.d) >= 0, st = streakOf(h);
           return { name: h.name, color: h.color, bg: on ? h.color : '#FFFFFF', chk: on ? 'block' : 'none', ring: on ? h.color : '#E3D6C0', anim: on ? 'dmHabFlip .42s cubic-bezier(.3,1.5,.5,1)' : 'none', streak: st.cur, stDisp: st.cur >= 2 ? 'inline-flex' : 'none', flame: on ? '#E8893C' : '#C9B79C', aria: h.name + (on ? '，今天已打卡' : '，点一下打卡'), pressed: on ? 'true' : 'false',
@@ -2600,6 +2672,10 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         somedayList: (S.someday || []).map(function (x) { return { name: x.name, from: '从 ' + x.from + ' 放进来的 · ' + x.mins + ' 分钟',
           pull: function () { var h = Math.floor(CAL.nowMin / 60); self.setState({ someday: (S.someday || []).filter(function (y) { return y.id !== x.id; }), extra: (S.extra || []).concat([{ id: 'x' + Date.now(), src: 'me', cat: x.cat, name: x.name, mins: x.mins, blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', why: '从「以后再说」里拿回来的。' }]), dayPlanned: true, toast: '' }); tick(true); },
           del: function () { self.setState({ someday: (S.someday || []).filter(function (y) { return y.id !== x.id; }) }); } }; }),
+        _wxFetch: (function () { if (!S.wxOn || (S.wx && S.wx.key === CAL.key) || S.wxErr === CAL.key || self._wxBusy) return 0; self._wxBusy = true; var key0 = CAL.key;
+          var fail = function () { self._wxBusy = false; self.setState({ wxErr: key0 }); };
+          var go = function (la, lo) { try { fetch('https://api.open-meteo.com/v1/forecast?latitude=' + la.toFixed(2) + '&longitude=' + lo.toFixed(2) + '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1').then(function (r) { return r.json(); }).then(function (j) { var d = j.daily; self._wxBusy = false; self.setState({ wxLoc: [la, lo], wx: { key: key0, code: d.weather_code[0], max: Math.round(d.temperature_2m_max[0]), min: Math.round(d.temperature_2m_min[0]), rain: d.precipitation_probability_max ? d.precipitation_probability_max[0] || 0 : 0 } }); }, fail); } catch (e) { fail(); } };
+          setTimeout(function () { if (S.wxLoc) { go(S.wxLoc[0], S.wxLoc[1]); return; } try { navigator.geolocation.getCurrentPosition(function (pos) { go(pos.coords.latitude, pos.coords.longitude); }, fail, { timeout: 10000, maximumAge: 6 * 3600000 }); } catch (e) { fail(); } }, 50); return 1; })(),
         mileOn: !!S.mile, mileN: S.mile ? S.mile.n : 0, mileName: S.mile ? S.mile.name : '', mileLine: S.mile ? S.mile.line : '', mileFace: mooFace('happy'), mileClose: function () { clearTimeout(self._mileT); self.setState({ mile: null }); },
         chickAnim: S.winter ? 'none' : 'dmPeck 3.2s ease-in-out infinite', signAnim: S.winter ? 'none' : 'dmBob 2.2s ease-in-out infinite',
         cowAnim: S.winter ? 'none' : 'dmSway 4s ease-in-out infinite', cowAnim2: S.winter ? 'none' : 'dmSway 5s ease-in-out -1.5s infinite',
@@ -2785,7 +2861,20 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       cfKeepLabel: live.some(function (t) { return cfMap[t.id]; }) ? '先不管' : '知道了', cfKeepFlex: live.some(function (t) { return cfMap[t.id]; }) ? 'none' : '1', fixConflict: fixConflict,
       keepConflict: function () { self.setState({ cfIgnore: JSON.stringify(Object.keys(cfMap).sort()) }); },
       fixMsg: S.fixMsg || '', fixMsgDisp: S.fixMsg && !live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none',
-      tl: tl, quick: quick, quickEmpty: QUICK.length === 0, pins: pins, hasPins: pins.length > 0, hasQuick: QUICK.length > 0, hasMemo: pins.length > 0 || QUICK.length > 0 || (S.futureEvents || []).length > 0, quickGap: pins.length ? 8 : 0, whyDisp: S.showWhy ? 'block' : 'none',
+      tl: tl, quick: quick, quickEmpty: QUICK.length === 0, pins: pins, hasPins: pins.length > 0, hasQuick: false,
+      qChipDisp: OBS === 'done' ? 'inline-flex' : 'none', qLeft: QUICK.filter(function (q) { return !q.done; }).length, qBadgeDisp: QUICK.filter(function (q) { return !q.done; }).length ? 'inline-flex' : 'none',
+      openQuick: function () { self._qIn = ''; self.setState({ sheet: 'quick', qDue: S.qDue || '', toast: '' }); },
+      whyShort: S.showWhy ? '收起' : '为什么？', whyLinkFg: S.showWhy ? '#A0721A' : '#A39684',
+      dueToday: QUICK.filter(function (q) { return !q.done && q.due === '今天'; }).map(function (q) { return { name: q.name, go: function () { self.setState({ quick: QUICK.map(function (x) { return x.id === q.id ? Object.assign({}, x, { done: true }) : x; }) }); } }; }),
+      qRows: QUICK.slice().sort(function (a, b) { return (a.done - b.done) || ((dueRank[a.due] || 3) - (dueRank[b.due] || 3)); }).map(function (q) { var hot = q.due === '今天';
+        return { name: q.name, due: q.due || '', dueDisp: q.due ? 'inline-flex' : 'none', dueFg: hot ? '#B5483D' : '#8A6A44', dueBg: hot ? '#FBE3DF' : '#F4EADA', deco: q.done ? 'line-through' : 'none', fg: q.done ? '#B3A796' : '#2B2622', chk: q.done ? 'block' : 'none', ring: q.done ? '#9DB58A' : '#CDBEA6', fill: q.done ? '#9DB58A' : 'transparent', starDisp: q.pin ? 'inline' : 'none',
+          go: function () { self.setState({ quick: QUICK.map(function (x) { return x.id === q.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); },
+          del: function () { self.setState({ quick: QUICK.filter(function (x) { return x.id !== q.id; }) }); } }; }),
+      qEmpty: QUICK.length === 0, qDoneN: QUICK.filter(function (q) { return q.done; }).length, qClearDisp: QUICK.some(function (q) { return q.done; }) ? 'inline-flex' : 'none',
+      qClear: function () { self.setState({ quick: QUICK.filter(function (x) { return !x.done; }) }); },
+      typeQIn: function (e) { self._qIn = e.target.value; },
+      qDueOpts: [['今天', '今天'], ['这周', '这周'], ['', '不急']].map(function (o) { var on = (S.qDue || '') === o[0]; return { l: o[1], bg: on ? '#4A3424' : 'transparent', fg: on ? '#FFF8EE' : '#8A6A44', bd: on ? '#4A3424' : '#E3D2B4', go: function () { self.setState({ qDue: o[0] }); } }; }),
+      qAdd: function () { var el = document.getElementById('q-in'), t = ((el && el.value) || self._qIn || '').trim(); if (!t) { if (el) el.focus(); return; } self._qIn = ''; if (el) el.value = ''; self.setState({ quick: QUICK.concat([{ id: 'q' + Date.now(), name: t.slice(0, 40), due: S.qDue || '', pin: false, done: false }]) }); }, hasMemo: false, memoPins: false, quickGap: 0, whyDisp: S.showWhy ? 'block' : 'none',
       evInfo: evSel ? evSel.at + ' · ' + evSel.name + ' · ' + (evSel.fuzzy ? '预计 ' : '') + durTxt(evSel.mins) : '',
       toggleEvPin: function () { self.setState({ events: EVENTS.map(function (e) { return e.id === S.evSel ? Object.assign({}, e, { pin: !e.pin }) : e; }) }); },
       evPinStr: evSel && evSel.pin ? 'true' : 'false', evPinTrack: sw(evSel && evSel.pin).t, evPinKnob: sw(evSel && evSel.pin).k,
@@ -3374,7 +3463,7 @@ function dmBurst(el){try{
 function dmFx(){try{var tb=comp.state.tab+'|'+(comp.state.planSeg||'');if(window._fxTab&&window._fxTab!==tb)document.querySelectorAll('.dm-fx-layer').forEach(function(l){l.remove();});window._fxTab=tb;}catch(e){}try{var first=!window._fxSeen;window._fxSeen=window._fxSeen||{};var P=window._fxPrev=window._fxPrev||{};root.querySelectorAll('[data-fx]').forEach(function(e){var k=e.getAttribute('data-fx'),on=e.getAttribute('data-on')==='true';if(on&&!P[k]&&!first&&window._fxSeen[k])dmBurst(e);P[k]=on;window._fxSeen[k]=1;});}catch(e){}}
 function saveLocal(){try{var js=serial();if(js!==window._lastLocal){window._lastLocal=js;localStorage.setItem(STORE_KEY,js);if(!window._fresh){localStorage.setItem(STORE_KEY+':at',String(Date.now()));cloudQueue(js);}}}catch(e){}}
 window.addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',function(){if(document.hidden)saveLocal();});
-var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1};
+var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1};
 function serial(){var o={};for(var k in comp.state){if(!SKIP[k])o[k]=comp.state[k];}if(o.chatLog&&o.chatLog.length>80)o.chatLog=o.chatLog.slice(-80);if(o.history){var ks=Object.keys(o.history).sort();if(ks.length>150){var h={};ks.slice(-150).forEach(function(k){h[k]=o.history[k];});o.history=h;}}return JSON.stringify(o);}
 var CLOUD={ref:null,last:'',timer:0,busy:false,want:''};
 function setCloud(v){if(comp.state.cloudSt!==v){comp.state.cloudSt=v;schedule();}}
