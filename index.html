@@ -406,6 +406,14 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .tspot:hover, .tspot:focus-visible { background: rgba(255,250,232,0.22); box-shadow: 0 0 0 2px rgba(255,250,232,0.9); }
 .tspot:active { background: rgba(255,250,232,0.35); }
 .tping { position: absolute; left: 50%; top: 4%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #FFE9A8; box-shadow: 0 0 6px 2px rgba(255,214,120,0.9); animation: hpulse 2.4s ease-in-out infinite; pointer-events: none; }
+.shbox:has(.obpaper) { max-height: none !important; height: 100%; border-radius: 0 !important; padding-top: 22px !important; }
+.rgreen { border-radius: 3px; background-color: #F3F6E8; background-image: linear-gradient(rgba(128,158,100,.16) 1px, transparent 1px), linear-gradient(rgba(238,243,224,.74), rgba(238,243,224,.74)), url('/_blob/8b0a769c04274e85a748dff90ececacb'); background-size: 100% 30px, 100% 100%, cover; background-position: 0 21px, 0 0, center; background-repeat: repeat, no-repeat, no-repeat; box-shadow: 0 2px 8px rgba(90,110,60,.10); color: #3A4530; }
+.rgreen::before { display: none; }
+.rgreen .blank, .rgreen .rtime { border-bottom-color: #BCCBA6; }
+.rgreen .blank::placeholder, .rgreen .rta::placeholder { color: #93A47C; }
+.rgreen .rday { border-color: #BCCBA6; color: #5A6B48; }
+.rgreen .rday[aria-pressed="true"] { border-color: #5E8A4A; color: #4F7A3E; }
+.rgreen .rsign { color: #5A6B48; }
 @keyframes hbob { 0%, 100% { margin-top: 0; } 50% { margin-top: -3px; } } @media (prefers-reduced-motion: reduce) { [style*="hbob"] { animation: none !important; } }
 </style><script>(function(){var no=function(e){e.preventDefault();};
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
@@ -1098,14 +1106,14 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <div class="eenv">
               <div class="elay einner"><img src="d426fbc4621f75be2629d458fa2989b4.webp" alt=""></div>
               <div class="elay eoflap"><img src="d426fbc4621f75be2629d458fa2989b4.webp" alt=""></div>
-              <div class="elet ela"><div class="esheet"><div class="epan ept" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -20px"></span></div><div class="epan epm" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"></div><div class="epan epb" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -88px"></span></div></div></div>
+              <div class="elet ela"><div class="esheet"><div class="epan ept" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -20px"></span></div><div class="epan epm" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"></div><div class="epan epb" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -88px"></span></div></div></div>
               <div class="elay epocket"><img src="d426fbc4621f75be2629d458fa2989b4.webp" alt=""></div>
               <div class="elay eclosed"><img src="5e1d56489e6f882533058d06b927fdc7.webp" alt=""></div>
               <div class="elay ecflap"><img src="5e1d56489e6f882533058d06b927fdc7.webp" alt=""></div>
               <div class="eseal"><span class="h l" style="background-image: url('3b8886d26c75758b2f07584c7cfebac5.webp')"></span><span class="h r" style="background-image: url('3b8886d26c75758b2f07584c7cfebac5.webp')"></span></div>
               <i class="ecrumb" style="--x: -30px; --y: -22px"></i><i class="ecrumb" style="--x: 26px; --y: -28px"></i><i class="ecrumb" style="--x: -16px; --y: 30px"></i><i class="ecrumb" style="--x: 34px; --y: 18px"></i><i class="ecrumb" style="--x: 3px; --y: -36px"></i>
             </div>
-            <div class="elbw" style="position: absolute; inset: 0"><div class="elet elb"><div class="esheet"><div class="epan ept" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -20px"></span></div><div class="epan epm" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"></div><div class="epan epb" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -88px"></span></div></div></div>
+            <div class="elbw" style="position: absolute; inset: 0"><div class="elet elb"><div class="esheet"><div class="epan ept" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -20px"></span></div><div class="epan epm" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"></div><div class="epan epb" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -88px"></span></div></div></div>
           </div></div></div></div></div>
           <div class="ihint"><i></i>点一下蜡封，拆开看看</div>
         </div>
@@ -1150,7 +1158,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
 
   <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
     <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(43,38,34,0.4); background-image: {{ovImg}}; background-repeat: no-repeat; background-size: 100% 100%, 92% auto, 100% 100%; background-position: 0 0, center 72px, 0 0; display: flex; flex-direction: column; justify-content: flex-end">
-      <div style="background: #FFF8EE; border-radius: 24px 24px 0 0; max-height: 680px; overflow-y: auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 12px">
+      <div class="shbox" style="background: #FFF8EE; border-radius: 24px 24px 0 0; max-height: 680px; overflow-y: auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; justify-content: space-between; align-items: center">
           <h2 style="margin: 0; font-size: 19px; font-weight: 700">{{sheetTitle}}</h2>
           <button type="button" onClick="{{close}}" aria-label="关闭" style="width: 40px; height: 40px; border-radius: 50%; border: none; background: #F0E6D6; color: #2B2622; font-size: 18px; cursor: pointer">×</button>
@@ -1543,7 +1551,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
 
         <sc-if value="{{sh.ob}}" hint-placeholder-val="{{false}}">
-          <div class="letterpaper obpaper {{lpInCls}}" style="border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: right 8px bottom 6px, 0 10px, center; padding-bottom: 30px">
+          <div class="letterpaper obpaper {{lpInCls}}" style="border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 10px, center; padding-bottom: 30px">
             <img src="{{mooAva}}" alt="" aria-hidden="true" style="position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; transform: rotate(6deg)">
             <span class="lptext" style="padding-right: 52px">嗨，我是小moo，一台帮你更合理地规划时间的智能小牛机器人。我会用数据库里最科学的方法，为你排出最适合你的一天。</span>
             <span class="lptext">同时，我也会和你一起经营我们的农场：每打卡完成一件事，就能收获专属的农作物，放到杂货店里出售哦～</span>
@@ -1551,7 +1559,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo</span>
           </div>
           <span style="font-size: 12px; color: #8A7A66; margin: 2px 0 -4px 2px">在信纸上填空就好，空着的地方小moo会自己补</span>
-          <div class="rpaper ink">
+          <div class="rpaper rgreen ink">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
             <span class="rline" style="display: block">我们的小镇就叫 <input id="ob-town" value="{{obTownVal}}" placeholder="{{townPh}}" onChange="{{typeObTown}}" class="blank" style="width: 7.5em"> 吧。</span>
@@ -1578,7 +1586,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span class="lptext">回我几句吧，我们一起把下周定下来。</span>
             <span style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo 🐮</span>
           </div>
-          <div class="rpaper ink">
+          <div class="rpaper rgreen ink">
             <span>小moo：</span>
             <span style="text-indent: 2em">这周过得：</span>
             <textarea id="wl-how" value="{{wlHowVal}}" rows="3" placeholder="比如：前半周很顺，周四开始加班，日语断了三天" onChange="{{typeWlHow}}" class="rta" aria-label="这周过得怎么样"></textarea>
