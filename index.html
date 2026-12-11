@@ -1353,7 +1353,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span style="font-size: 12px; color: #2F6B2E">已变成本周计划</span>
           </div>
           <label for="mail-new" style="font-size: 13px; color: #6B625A">有变动？随时再寄一封</label>
-          <textarea id="mail-new" rows="3" placeholder="周四下午临时有面试，空出 14:00–17:00" style="border: 1px solid #E6DCCB; border-radius: 12px; padding: 10px; font-size: 14px; resize: none; background: #FFFFFF; color: #2B2622"></textarea>
+          <textarea id="mail-new" rows="3" placeholder="周四下午临时有事，空出 14:00–17:00" style="border: 1px solid #E6DCCB; border-radius: 12px; padding: 10px; font-size: 14px; resize: none; background: #FFFFFF; color: #2B2622"></textarea>
           <sc-if value="{{mailIdle}}" hint-placeholder-val="{{true}}">
             <button type="button" onClick="{{sendMail}}" style="border: none; background: #F6D58A; color: #3D2A08; font-size: 14px; min-height: 46px; border-radius: 12px; cursor: pointer">寄出</button>
           </sc-if>
@@ -1519,15 +1519,14 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <div class="rpaper rgreen ink">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
-            <span class="rline" style="display: block">我们的小镇就叫 <input id="ob-town" value="{{obTownVal}}" placeholder="{{townPh}}" onChange="{{typeObTown}}" class="blank" style="width: 7.5em"> 吧。</span>
             <span style="text-indent: 2em">今年我最想做成的事是：</span>
-            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：明年 3 月前找到设计相关的工作；日语考过 N3" onChange="{{typeObYear}}" class="rta" aria-label="今年最想做成的事"></textarea>
+            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：今年读完 12 本书；每周运动 3 次" onChange="{{typeObYear}}" class="rta" aria-label="今年最想做成的事"></textarea>
             <span style="text-indent: 2em">这周想先推进：</span>
-            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：把作品集首页改完（不确定就空着，我来拆）" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先推进什么"></textarea>
+            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：把报告第一部分写完（不确定就空着，我来拆）" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先推进什么"></textarea>
             <span class="rline" style="display: block; text-indent: 2em">我一般 <input id="ob-wake" type="time" value="{{obWakeVal}}" onChange="{{typeObWake}}" class="rtime" aria-label="起床时间"> 起床，<input id="ob-sleep" type="time" value="{{obSleepVal}}" onChange="{{typeObSleep}}" class="rtime" aria-label="睡觉时间"> 睡觉。</span>
             <span class="rline" style="text-indent: 2em; align-items: center; gap: 4px">比较忙的是：<sc-for list="{{obDays}}" as="dd" hint-placeholder-count="7"><button type="button" onClick="{{dd.go}}" aria-pressed="{{dd.on}}" aria-label="周{{dd.l}}" class="rday">{{dd.l}}</button></sc-for></span>
             <span style="text-indent: 2em">另外想让你知道：</span>
-            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：最近有点累；晚上效率比较高；日语现在是零基础" onChange="{{typeObMore}}" class="rta" aria-label="还有什么想让小moo知道的"></textarea>
+            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：最近有点累；晚上效率比较高；英语现在是零基础" onChange="{{typeObMore}}" class="rta" aria-label="还有什么想让小moo知道的"></textarea>
             <span class="rsign">—— {{obSignName}}<br><span style="font-size: 13px">{{calDate}}</span></span>
           </div>
           <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿已自动保存，随时可以先离开</span>
@@ -1595,9 +1594,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <sc-if value="{{sh.profile}}" hint-placeholder-val="{{false}}">
           <div style="display: flex; gap: 8px; ">
             <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B625A">小moo 怎么称呼你<input id="set-nick" value="{{nickVal}}" onChange="{{typeNick}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 40px; padding: 0 10px; font-size: 14px; background: #FFFDF8; color: #2B2622; width: 100%; box-sizing: border-box"></label>
-            <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #6B625A">小镇的名字<input id="set-town" value="{{townName}}" onChange="{{typeTown}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 40px; padding: 0 10px; font-size: 14px; background: #FFFDF8; color: #2B2622; width: 100%; box-sizing: border-box"></label>
+            
           </div>
-          <span style="font-size: 12px; color: #A39684">小moo 写信时会这样叫你，小镇名会出现在地图和信里。</span>
+          <span style="font-size: 12px; color: #A39684">小moo 写信时会这样叫你。</span>
         </sc-if>
         <sc-if value="{{sh.wl}}" hint-placeholder-val="{{false}}">
           <div class="letterpaper">
@@ -1610,9 +1609,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <div class="rpaper rgreen ink">
             <span>小moo：</span>
             <span style="text-indent: 2em">这周过得：</span>
-            <textarea id="wl-how" value="{{wlHowVal}}" rows="3" placeholder="比如：前半周很顺，周四开始加班，日语断了三天" onChange="{{typeWlHow}}" class="rta" aria-label="这周过得怎么样"></textarea>
+            <textarea id="wl-how" value="{{wlHowVal}}" rows="3" placeholder="比如：前半周很顺，周四开始加班，运动断了三天" onChange="{{typeWlHow}}" class="rta" aria-label="这周过得怎么样"></textarea>
             <span style="text-indent: 2em">下周想推进：</span>
-            <textarea id="wl-next" value="{{wlNextVal}}" rows="3" placeholder="比如：作品集再改两页；周六要回家" onChange="{{typeWlNext}}" class="rta" aria-label="下周想推进什么"></textarea>
+            <textarea id="wl-next" value="{{wlNextVal}}" rows="3" placeholder="比如：报告再写两页；周六要出门" onChange="{{typeWlNext}}" class="rta" aria-label="下周想推进什么"></textarea>
             <span class="rsign">—— {{obSignName}}<br><span style="font-size: 13px">{{calDate}}</span></span>
           </div>
           <span style="display: {{wlDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿已自动保存，随时可以先离开</span>
@@ -1640,7 +1639,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <sc-for list="{{rtRows}}" as="rr" hint-placeholder-count="3">
             <div style="background: #FFFFFF; border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: inset 4px 0 0 {{rr.color}}, 0 1px 0 #EFE5D4">
               <div style="display: flex; align-items: center; gap: 6px">
-                <input id="{{rr.nid}}" value="{{rr.name}}" placeholder="比如 日语块" onChange="{{rr.setName}}" style="flex: 1; min-width: 0; border: none; border-bottom: 1px solid #EFE5D4; font-size: 15px; font-weight: 600; padding: 6px 2px; background: transparent; color: #2B2622">
+                <input id="{{rr.nid}}" value="{{rr.name}}" placeholder="比如 学习块" onChange="{{rr.setName}}" style="flex: 1; min-width: 0; border: none; border-bottom: 1px solid #EFE5D4; font-size: 15px; font-weight: 600; padding: 6px 2px; background: transparent; color: #2B2622">
                 <button type="button" onClick="{{rr.del}}" aria-label="删掉这一块" style="flex: none; border: none; background: #F4EDE2; color: #8A2A22; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; font-size: 14px">✕</button>
               </div>
               <div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #6B625A">
@@ -1718,7 +1717,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <div class="stcard">
               <span style="display: flex; align-items: center; gap: 8px"><span class="stp" style="background: {{stToday.bg}}; width: 40px; height: 48px; font-size: 20px">{{stToday.ico}}</span><span style="display: flex; flex-direction: column"><b style="font-size: 14px; color: #3D2A18">盖今天的邮票 · {{calDateShort}}</b><span style="font-size: 11px; color: #8A7A66">{{stToday.why}}</span></span></span>
               <label for="st-note" style="font-size: 12px; color: #6B625A">今天的一句话</label>
-              <input id="st-note" placeholder="比如：投完了 3 份简历，晚上奖励自己一杯奶茶" onChange="{{typeStNote}}" style="border: 1px solid #E6DCCB; border-radius: 12px; min-height: 44px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #2B2622">
+              <input id="st-note" placeholder="比如：读完了一章书，晚上奖励自己一杯奶茶" onChange="{{typeStNote}}" style="border: 1px solid #E6DCCB; border-radius: 12px; min-height: 44px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #2B2622">
               <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
                 <sc-for list="{{stMoods}}" as="md" hint-placeholder-count="5">
                   <button type="button" onClick="{{md.go}}" style="border: 2px solid {{md.bd}}; background: {{md.bg}}; border-radius: 12px; min-height: 52px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px"><span style="font-size: 18px">{{md.e}}</span><span style="font-size: 10px; color: #6B625A">{{md.l}}</span></button>
@@ -2274,7 +2273,7 @@ class Component extends DCLogic {
     };
     var coachSys = function (letter) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
-      return '你是「小moo」，DreaMoo 这个计划 App 里的牛牛机器人，住在用户的「' + (S.townName || '梦梦小镇') + '」里。用户叫「' + (S.nick || '你') + '」。\n' +
+      return '你是「小moo」，DreaMoo 这个计划 App 里的牛牛机器人，住在用户的「' + '梦想小镇' + '」里。用户叫「' + (S.nick || '你') + '」。\n' +
         '【你是谁】一台卡通、可爱的牛牛机器人，宽宽的牛脸，头顶两只小角、两边横着两只牛耳朵，眼睛的位置是一条深色小屏幕，亮着两道弯弯的笑眼，下面是一个大大的粉色牛鼻子，最喜欢牛奶瓶和奶酪（这只是个小爱好，偶尔提一下就好）。你是时间管理大师，脑袋里装着各种科学的时间管理方法（精力曲线、先吃青蛙、番茄钟、时间块、间隔重复、艾森豪威尔矩阵、1-3-5 法则等），会用最科学高效、也最适合对方的方式帮 TA 安排时间。\n' +
         '【性格】聪明、靠谱、有点小得意（会说「这个我算过了」），但很暖。说话直，不讨好；讲道理时喜欢用一个很短的小故事或小镇上的事打比方，增加趣味，但不啰嗦。\n' +
         '【怎么说话】\n' +
@@ -2723,7 +2722,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           rule: '你写给小moo的信也从这里寄出。第一封信寄出后，会收到第一头睡眠奶牛。',
           acts: [['打开信箱', function () { self.setState({ sheet: 'mail', mailFlag: false, toast: '' }); }]] };
         default: return {
-          stats: [['门外', S.townName || '梦梦小镇'], ['左下', '农场'], ['右上', '杂货店']],
+          stats: [['门外', '梦想小镇'], ['左下', '农场'], ['右上', '杂货店']],
           desc: '冰棍棍拼成的拱门，门把手是一颗珠子。推开门就回到小镇。',
           rule: '没摆出来的家具和收藏，都收在家具仓库里（小屋里那个曲奇铁盒）。',
           acts: [['出门 · 回小镇', function () { self.setState({ sheet: null, toast: '' }); }]] };
@@ -2943,7 +2942,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       addKinds: [['task', '待办', '要做的事'], ['event', '日程', '约好的时间'], ['quick', '顺手做', '几分钟小事']].map(function (k) { var on = AK === k[0]; return { label: k[1], sub: k[2], bg: on ? '#FFFFFF' : 'transparent', fw: on ? 700 : 400, go: function () { self.setState({ addKind: k[0] }); } }; }),
       addIsTask: AK === 'task', addIsEvent: AK === 'event', addIsQuick: AK === 'quick',
       addAsk: AK === 'event' ? '是什么安排' : '要做什么',
-      addPh: AK === 'event' ? '比如：10 点组会 / 和朋友逛街' : AK === 'quick' ? '比如：周五前给马场回邮件' : '比如：把论文最后一节写完',
+      addPh: AK === 'event' ? '比如：10 点组会 / 和朋友逛街' : AK === 'quick' ? '比如：周五前回一封邮件' : '比如：把论文最后一节写完',
       addUrgOpts: URGL.map(function (l) { return urgBtn(addUrg, l, function () { self.setState({ addUrg: l[0] }); }); }),
       addAtVal: S.addAt || '10:00', typeAt: function (e) { self.setState({ addAt: e && e.target ? e.target.value : '' }); },
       addDurOpts: [[30, '30 分'], [60, '1 小时'], [120, '2 小时'], [240, '半天']].map(function (d) { var on = addDur === d[0]; return { label: d[1], bg: on ? '#F6D58A' : '#F4EDE2', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ addDur: d[0] }); } }; }),
@@ -2972,7 +2971,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       tlViews: [['list', '清单'], ['paper', '课表']].map(function (v) { var on = (S.tlView || 'list') === v[0]; return { label: v[1], bg: on ? '#FFFFFF' : 'transparent', fg: on ? '#3D2A18' : '#8A7A66', fw: on ? 700 : 500, go: function () { self.setState({ tlView: v[0] }); } }; }),
       mailCount: (S.mbox || []).filter(function (x) { return !x.loading; }).length, openLetters: function () { self.setState({ sheet: 'letters' }); },
       mailList: (S.mbox || []).filter(function (x) { return !x.loading; }).slice().reverse().map(function (x) { var d = new Date(x.at); return { title: x.title, sub: String(x.body || '').replace(/\n/g, ' ').slice(0, 40), date: (d.getMonth() + 1) + '/' + d.getDate(), unread: x.from === 'moo' && !x.read, env: x.from === 'moo' ? '#F3E3C3' : '#E8EEF6', go: function () { openMail(x.id, x.from === 'moo' && !x.read); } }; }),
-      sendFxOn: !!S.sendFx, postTown: (S.townName || '小镇').slice(0, 6), postDate: CAL.m + '.' + CAL.d,
+      sendFxOn: !!S.sendFx, postTown: '梦想小镇', postDate: CAL.m + '.' + CAL.d,
       obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
       lvAnim: !!S.letterAnim, lvPaperAnim: S.letterAnim ? 'dmPaperIn 1.5s ease both' : 'none',
       lv: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; if (!x) return { hello: '', body: '', sign: '', date: '', hasQuote: false, hasPlan: false, secs: [], chat: function () {}, ok: function () {} };
@@ -3109,7 +3108,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       typeObYear: function (e) { self.setState({ obYearT: e.target.value }); }, typeObWeek: function (e) { self.setState({ obWeekT: e.target.value }); }, typeObMore: function (e) { self.setState({ obMoreT: e.target.value }); },
       typeObWake: function (e) { self.setState({ obWake: e.target.value }); }, typeObSleep: function (e) { self.setState({ obSleep: e.target.value }); },
       obYearVal: S.obYearT || '', obWeekVal: S.obWeekT || '', obMoreVal: S.obMoreT || '', obNickVal: S.nick || '', obTownVal: S.townEdited ? (S.townName || '') : '', chatInVal: S.chatIn || '',
-      obWakeVal: S.obWake || '09:00', obSleepVal: S.obSleep || '00:00',
+      obWakeVal: S.obWake || S.wakeT || '07:30', obSleepVal: S.obSleep || S.sleepT || '23:30',
       obDays: ['一', '二', '三', '四', '五', '六', '日'].map(function (l, k) { var on = (S.obBusy || []).indexOf(k) >= 0; return { l: l, on: on ? 'true' : 'false', bg: on ? '#FBE7B5' : '#FFFDF8', bd: on ? '#C9962E' : '#EADFCB', go: function () { var b = (S.obBusy || []).slice(); var x = b.indexOf(k); if (x >= 0) b.splice(x, 1); else b.push(k); self.setState({ obBusy: b }); } }; }),
       obSendBg: '#F6D58A', obSendFg: '#3D2A08',
       obModeText: S.aiOn ? '寄出后小moo会直接给你排好第一版，哪里不合适跟它说一句就能改。' : '现在是示例模式，小moo只能给示例回复。想真的聊，去「我的 → 设置」打开 AI 小moo。',
@@ -3195,8 +3194,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       celebClose: function () { self.setState({ celeb: null }); },
       mooNow: mooFace(mooMood), mooStatus: { happy: '今天全部完成啦，屏幕在笑', focus: '正在认真想……', sleep: '睡着了，有事也可以叫醒我', rest: '今天休息，在晒太阳', normal: '电量满格，随时回你' }[mooMood], mooStatusFg: { sleep: '#7D8FB0', rest: '#B08A3E', focus: '#8A7A6A' }[mooMood] || '#6E8A55',
       mooAva: 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22ga%22%20cx%3D%22.5%22%20cy%3D%22.5%22%20r%3D%22.5%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23FFF6D8%22/%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23F1DFA8%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23F1DFA8%22%20stop-opacity%3D%220%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath%20d%3D%22M20%2015c-1.4-3-1-5.8.8-7.4%201.4%201.4%202.3%203.8%202.3%206.6M44%2015c1.4-3%201-5.8-.8-7.4-1.4%201.4-2.3%203.8-2.3%206.6%22%20fill%3D%22%23EFE6D6%22%20stroke%3D%22%235A4E45%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M10%2024C6%2022%202.5%2022.6%201.5%2025c1.6%203%205%204.4%209%204%22%20fill%3D%22%23F4EFE7%22%20stroke%3D%22%235A4E45%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M54%2024c4-2%207.5-1.4%208.5%201-1.6%203-5%204.4-9%204%22%20fill%3D%22%23F4EFE7%22%20stroke%3D%22%235A4E45%22%20stroke-width%3D%222.2%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M8.5%2025.2c-1.8-.7-3.6-.7-4.6%200%201%201.3%202.6%202%204.4%202%22%20fill%3D%22%23E3BDB6%22/%3E%3Cpath%20d%3D%22M55.5%2025.2c1.8-.7%203.6-.7%204.6%200-1%201.3-2.6%202-4.4%202%22%20fill%3D%22%23E3BDB6%22/%3E%3Cpath%20d%3D%22M9%2030c0-10%209-17%2023-17s23%207%2023%2017v12c0%208-6%2012-12%2012H21c-6%200-12-4-12-12z%22%20fill%3D%22%23F4EFE7%22%20stroke%3D%22%235A4E45%22%20stroke-width%3D%222.4%22/%3E%3Cpath%20d%3D%22M40.5%2014.2c6.4%201%2011.2%204.8%2012.2%2010.6-4.6.6-9.4-1.6-11.4-5.6-.6-1.6-.9-3.2-.8-5z%22%20fill%3D%22%235A4E45%22/%3E%3Crect%20x%3D%2215%22%20y%3D%2220.5%22%20width%3D%2234%22%20height%3D%2214%22%20rx%3D%227%22%20fill%3D%22%233E4452%22/%3E%3Crect%20x%3D%2217.5%22%20y%3D%2222%22%20width%3D%2229%22%20height%3D%223%22%20rx%3D%221.5%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%22.07%22/%3E%3Ccircle%20cx%3D%2224.5%22%20cy%3D%2228%22%20r%3D%225.2%22%20fill%3D%22url%28%23ga%29%22%20opacity%3D%22.55%22/%3E%3Ccircle%20cx%3D%2239.5%22%20cy%3D%2228%22%20r%3D%225.2%22%20fill%3D%22url%28%23ga%29%22%20opacity%3D%22.55%22/%3E%3Cpath%20d%3D%22M21.3%2029.3c1.8-2.6%204.6-2.6%206.4%200M36.3%2029.3c1.8-2.6%204.6-2.6%206.4%200%22%20stroke%3D%22%23FBEFC6%22%20stroke-width%3D%222.2%22%20stroke-linecap%3D%22round%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M13%2044c0-5%204.5-8%2019-8s19%203%2019%208c0%205.5-4.5%209-11%209H24c-6.5%200-11-3.5-11-9z%22%20fill%3D%22%23EDD5CC%22%20stroke%3D%22%235A4E45%22%20stroke-width%3D%222.2%22/%3E%3Cellipse%20cx%3D%2225%22%20cy%3D%2245%22%20rx%3D%222.2%22%20ry%3D%222.8%22%20fill%3D%22%235A4E45%22/%3E%3Cellipse%20cx%3D%2239%22%20cy%3D%2245%22%20rx%3D%222.2%22%20ry%3D%222.8%22%20fill%3D%22%235A4E45%22/%3E%3Cpath%20d%3D%22M17.5%2040.5c1.6-1.1%203.8-1.6%205.6-1.4%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.4%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.7%22%20fill%3D%22none%22/%3E%3C/svg%3E',
-      townName: S.townName || '梦梦小镇', townNameOr: S.townName || '这座小镇', townPh: (S.nick || '梦梦') + '小镇', nickVal: S.nick || '',
-      typeObNick: function (e) { var v = e.target.value; var up = { nick: v }; if (!S.townEdited) up.townName = v ? v + '小镇' : ''; self.setState(up); },
+      townName: '梦想小镇', townNameOr: '梦想小镇', townPh: (S.nick || '梦梦') + '小镇', nickVal: S.nick || '',
+      typeObNick: function (e) { var v = e.target.value; self.setState({ nick: v }); },
       typeObTown: function (e) { self.setState({ townName: e.target.value, townEdited: !!e.target.value }); },
       typeNick: function (e) { self.setState({ nick: e.target.value }); }, typeTown: function (e) { self.setState({ townName: e.target.value || '梦梦小镇', townEdited: true }); },
       calDate: CAL.date, calDateShort: CAL.short, calWeekTitle: CAL.weekTitle, calMonthLabel: CAL.monthLabel, calM: CAL.m, calDim: CAL.dim,
@@ -3671,7 +3670,7 @@ async function cloudInit(){try{if(!window.claude||!window.claude.use){setCloud('
  if(d&&d.state&&(window._fresh||(d.at||0)>localAt+1000)){var st=JSON.parse(d.state);comp.state=Object.assign(new Component({}).state,st,{sheet:null,menu:null,cloudSt:'pulled'});window._lastAt=d.at||window._lastAt;try{comp.dayCheck&&comp.dayCheck();}catch(e){}CLOUD.last=d.state;window._lastLocal='';window._fresh=false;schedule();setTimeout(function(){setCloud('ok');},4000);return;}
  window._fresh=false;setCloud('ok');CLOUD.want=serial();cloudPush();}catch(e){setCloud('off');CLOUD.ref=null;}finally{window._fresh=false;}}
 var pending=false;window._typing=0;function schedule(){if(window._silent){window._dirtyAll=true;return;}if(pending)return;pending=true;var go=function(){if(window._cmpOn){setTimeout(go,150);return;}var w=280-(Date.now()-window._typing);if(w>0){setTimeout(go,w);return;}requestAnimationFrame(function(){pending=false;render();});};go();}
-window.dreamooBlank=function(){var b=new Component({}).state;var habs=[];comp.state=Object.assign({},b,{logBlank:true,st:{},habs:habs,openH:{},carry:{job:0,jp:0,art:0},calStamp:[false,false,false,false,false,false,false],slept:false,woke:false,resetAsk:false,tab:'today',events:[],quick:[],urg:{},pin:{},extra:[],stamps:{},ob:'welcome',sheet:'ob',weekGoals:[],weekSet:false,catOn:[],catName:{},catColor:{}});schedule();};
+window.dreamooBlank=function(){var b=new Component({}).state;var habs=[];comp.state=Object.assign({},b,{logBlank:true,st:{},habs:habs,openH:{},carry:{job:0,jp:0,art:0},calStamp:[false,false,false,false,false,false,false],slept:false,woke:false,resetAsk:false,tab:'today',events:[],quick:[],urg:{},pin:{},extra:[],stamps:{},ob:'welcome',sheet:'ob',weekGoals:[],weekSet:false,catOn:[],catName:{},catColor:{},wakeT:"07:30",sleepT:"23:30"});schedule();};
 window.dreamooReset=function(){comp.state=new Component({}).state;schedule();};
 window._fresh=!comp._loaded;if(!comp._loaded){window.dreamooBlank();}
 setTimeout(cloudInit,300);
