@@ -211,7 +211,13 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     .qchip { border: none; background: #FFF1D0; color: #6E4A12; font-size: 12px; font-weight: 700; min-height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer; align-items: center; gap: 5px; }
     .qbadge { min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #E8893C; color: #FFFFFF; font-size: 10px; align-items: center; justify-content: center; }
     .whylink { border: none; background: transparent; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; padding: 4px 2px; }
-    .duerow { border: none; background: #FBF1DF; border-radius: 12px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .daybar { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .dbt { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; }
+    .dbline { flex: 1; position: relative; height: 3px; border-radius: 2px; background: #EADFCC; }
+    .dbfill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; background: linear-gradient(90deg, #F3D49A, #E8B96A); }
+    .dbnow { position: absolute; top: -3px; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #FFF8EE; border: 2px solid #D4553F; box-sizing: border-box; }
+    .dbrest { flex: none; border: none; background: none; padding: 4px 0 4px 4px; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 3px; }
+    .duerow { border: none; background: none; border-radius: 0; padding: 6px 0; display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .duetag { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: #B5483D; background: transparent; padding: 0; }
     .duetag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #C4553F; }
     .qcirc { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 2px solid #CDBEA6; box-sizing: border-box; }
@@ -372,9 +378,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <span aria-hidden="true" style="width: 14px; height: 14px; border-radius: 50%; background: #F2B84B; border: 2px solid #C98A1E; box-sizing: border-box"></span>
         <span style="font-size: 14px; font-weight: 700; color: #5C3D0E">{{coins}}</span>
       </div>
-      <button type="button" onClick="{{open.hstore}}" aria-label="家具仓库" style="position: relative; width: 40px; height: 40px; border-radius: 12px; border: 1px solid #E6DCCB; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
-        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"></path><path d="M7 20v-7h10v7"></path><path d="M7 16.5h10"></path></svg>
-        <span aria-hidden="true" style="display: {{hsDot}}; position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: #C9463D; border: 2px solid #FFF8EE"></span>
+      <button type="button" onClick="{{openHabs}}" aria-label="今日打卡 {{habDoneTxt}}" style="position: relative; width: 40px; height: 40px; border-radius: 12px; border: 1px solid {{habBtnBd}}; background: {{habBtnBg}}; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; color: {{habBtnFg}}">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="3" width="11.6" height="11" rx="2.4"/><path d="M5.2 1.6v2.6M10.8 1.6v2.6M5.4 9l1.8 1.8L10.8 7.2"/></svg>
+        <span aria-hidden="true" style="display: {{hdotsDisp}}; position: absolute; top: -6px; right: -8px; background: {{habBadgeBg}}; color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 14px; border-radius: 999px; padding: 0 5px; border: 2px solid #FFF8EE">{{habDoneTxt}}</span>
       </button>
       <button type="button" onClick="{{open.shop}}" aria-label="商店" style="width: 40px; height: 40px; border-radius: 12px; border: 1px solid #E6DCCB; background: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0">
         <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2B2622" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 10.5a1 1 0 0 1-1 .5h-11a1 1 0 0 1-1-.5L4 9z"></path><path d="M8 9a4 4 0 0 1 8 0"></path></svg>
@@ -388,11 +394,10 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
       <div style="display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; align-items: center; gap: 10px">
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
-            <span style="font-size: 13px; color: #6B625A; font-weight: 600; display: flex; align-items: center; gap: 6px">{{calDate}}{{demoTag}}<span style="display: {{wxIcoDisp}}; align-items: center; gap: 3px; font-weight: 500"><img src="{{wxIco}}" alt="" style="width: 16px; height: 16px">{{wxTemp}}</span><button type="button" onClick="{{openHabs}}" class="habchip" style="display: {{hdotsDisp}}; margin-left: auto" aria-label="打开今日打卡"><svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.2" y="3" width="11.6" height="11" rx="2.4"/><path d="M5.2 1.6v2.6M10.8 1.6v2.6M5.4 9l1.8 1.8L10.8 7.2"/></svg>打卡 <b>{{habDoneTxt}}</b></button></span>
-            <span style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px"><span class="tpill" style="background: #FFF1D6; color: #8A5A12"><svg width="14" height="13" viewBox="0 0 14 12" aria-hidden="true"><path d="M3.6 9a3.4 3.4 0 0 1 6.8 0z" fill="#E8A83A"/><path d="M1 9.6h12" stroke="#C98A1E" stroke-width="1.2" stroke-linecap="round"/><path d="M7 1.4v1.6M2.8 3.4l1 1M11.2 3.4l-1 1" stroke="#E8A83A" stroke-width="1.2" stroke-linecap="round"/></svg>{{wakeT}} 起床</span><span class="tpill" style="background: #ECEEF8; color: #4A5288"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#7B84BC"/></svg>{{sleepT}} 睡觉</span><button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" style="border: 1px solid {{restChipBd}}; background: {{restChipBg}}; color: {{restChipFg}}; font-size: 11px; font-weight: 700; min-height: 24px; padding: 0 9px; border-radius: 999px; cursor: pointer; display: inline-flex; align-items: center; gap: 4px"><svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.5v3a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z"/><path d="M9.5 5.5h1a1.5 1.5 0 0 1 0 3h-1"/><path d="M4.5 1.2c-.4.5.4.9 0 1.6M7 1.2c-.4.5.4.9 0 1.6"/></svg>{{restChip}}</button></span>
+            <span style="font-size: 13px; color: #6B625A; font-weight: 600; display: flex; align-items: center; gap: 6px">{{calDate}}{{demoTag}}<span style="display: {{wxIcoDisp}}; align-items: center; gap: 3px; font-weight: 500"><img src="{{wxIco}}" alt="" style="width: 16px; height: 16px">{{wxTemp}}</span></span>
+            <span class="daybar"><span class="dbt" style="color: #8A5A12"><svg width="14" height="13" viewBox="0 0 14 12" aria-hidden="true"><path d="M3.6 9a3.4 3.4 0 0 1 6.8 0z" fill="#E8A83A"/><path d="M1 9.6h12" stroke="#C98A1E" stroke-width="1.2" stroke-linecap="round"/><path d="M7 1.4v1.6M2.8 3.4l1 1M11.2 3.4l-1 1" stroke="#E8A83A" stroke-width="1.2" stroke-linecap="round"/></svg>{{wakeT}}</span><span class="dbline"><span class="dbfill" style="width: {{dayPct}}%"></span><span class="dbnow" style="left: {{dayPct}}%; display: {{dayNowDisp}}"></span></span><span class="dbt" style="color: #4A5288"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#7B84BC"/></svg>{{sleepT}}</span><button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" class="dbrest" style="color: {{restTxtFg}}"><svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.5v3a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z"/><path d="M9.5 5.5h1a1.5 1.5 0 0 1 0 3h-1"/><path d="M4.5 1.2c-.4.5.4.9 0 1.6M7 1.2c-.4.5.4.9 0 1.6"/></svg>{{restChip}}</button></span>
             
           </div>
-          <button type="button" onClick="{{open.add}}" aria-label="加一件事" class="addbtn"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" stroke="#4A3424" stroke-width="2.2" stroke-linecap="round"></path></svg></button>
         </div>
         </div>
         <sc-if value="{{habMini}}" hint-placeholder-val="{{false}}">
@@ -485,7 +490,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <b style="font-size: 16px; color: #3D2A18">今天还是空白的</b>
             <span style="font-size: 13px; line-height: 1.7; color: #6B5A48">先给小moo写第一封信：说说你最近想做成的事、每天大概几点起床。小moo会帮你排好第一天的时间表。</span>
             <button type="button" onClick="{{guideMail}}" style="border: none; background: #F6D58A; color: #3D2A08; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 22px; border-radius: 12px; cursor: pointer">给小moo写第一封信</button>
-            <span style="font-size: 11px; color: #A39684">也可以点右上角的「+」先自己加一件事</span>
+            <button type="button" onClick="{{open.add}}" style="border: none; background: transparent; color: #8A6A44; font-size: 12px; min-height: 32px; padding: 0 8px; cursor: pointer; text-decoration: underline">或者先自己加一件事</button>
           </div>
         </sc-if>
         <div style="display: {{tlHeadDisp}}; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px">
@@ -533,7 +538,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
         <div style="display: flex; flex-direction: column">
           <sc-for list="{{tl}}" as="sec" hint-placeholder-count="3">
-            <div class="tlsec"><b>{{sec.title}}</b><i>{{sec.sub}}</i></div>
+            <div class="tlsec"><b>{{sec.title}}</b><i>{{sec.sub}}</i><button type="button" onClick="{{open.add}}" aria-label="加一件事" style="display: {{sec.addDisp}}; margin-left: auto; align-self: center; width: 28px; height: 28px; flex: none; border-radius: 50%; border: 1px solid #E6DCCB; background: #FFFFFF; cursor: pointer; align-items: center; justify-content: center; padding: 0"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 18 18"><path d="M9 3.5v11M3.5 9h11" stroke="#6B5A48" stroke-width="2" stroke-linecap="round"></path></svg></button></div>
             <sc-for list="{{sec.items}}" as="it" hint-placeholder-count="2">
               <div class="tlrow">
                 <span class="tltime">{{it.at}}<small>{{it.dur}}</small></span>
@@ -2447,6 +2452,7 @@ class Component extends DCLogic {
       if (evOut.length) tl.unshift({ title: '日程', sub: '不在时间块里的', items: evOut });
       if (loose.length) tl.push({ title: '随时', sub: '没放进时间块的待办', items: loose });
     }
+    tl.forEach(function (s, i) { s.addDisp = i === 0 ? 'inline-flex' : 'none'; });
     var dueRank = { '今天': 0.1, '明天': 1, '周五前': 2, '这周': 2.5, '本周内': 3, '不急': 4, '': 5 };
     var quick = QUICK.slice().sort(function (a, b) { return (a.done - b.done) || ((dueRank[a.due] || 3) - (dueRank[b.due] || 3)); }).map(function (q) {
       var hot = q.due === '今天';
@@ -2645,7 +2651,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         default: return {
           stats: [['门外', S.townName || '梦梦小镇'], ['左下', '农场'], ['右上', '杂货店']],
           desc: '冰棍棍拼成的拱门，门把手是一颗珠子。推开门就回到小镇。',
-          rule: '没摆出来的家具和收藏，都收在家具仓库里（右上角的小仓库按钮）。',
+          rule: '没摆出来的家具和收藏，都收在家具仓库里（小屋里那个曲奇铁盒）。',
           acts: [['出门 · 回小镇', function () { self.setState({ sheet: null, toast: '' }); }]] };
       }
     };
@@ -2723,6 +2729,13 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           return 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">' + SV[k] + '</svg>'); })(),
         wxOn: !!S.wxOn, wxOnStr: S.wxOn ? 'true' : 'false', wxTrack: S.wxOn ? '#C9962E' : '#E3D9C9', wxKnob: S.wxOn ? 21 : 3, wxNote: S.wxOn ? (S.wx && S.wx.key === CAL.key ? '已开启 · 今天 ' + S.wx.min + '°～' + S.wx.max + '°' : S.wxErr === CAL.key ? '没拿到天气，可能没给位置权限' : '正在查今天的天气……') : '日期后面会显示今天的天气。会问一次你的位置，只用来查天气',
         toggleWx: function () { self._wxBusy = false; self.setState({ wxOn: !S.wxOn, wx: null, wxErr: '' }); },
+        dayPct: (function () { var m2_ = function (t) { return +t.slice(0, 2) * 60 + +t.slice(3, 5); }, w = m2_(S.wakeT || '09:00'), z = m2_(S.sleepT || '00:15'); if (z <= w) z += 1440; var n = CAL.nowMin; if (n < w && n + 1440 <= z) n += 1440; return Math.max(0, Math.min(100, (n - w) / (z - w) * 100)).toFixed(1); })(),
+        dayNowDisp: CAL.real ? 'block' : 'none',
+        restTxtFg: (S.restDays || {})[CAL.key] ? '#4A5D73' : '#A39684',
+        habBtnBg: (S.habs || []).length && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }) ? '#FFF3D0' : '#FFFFFF',
+        habBtnBd: (S.habs || []).length && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }) ? '#F2C76A' : '#E6DCCB',
+        habBtnFg: '#4F7A45',
+        habBadgeBg: (S.habs || []).length && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }) ? '#E3A82E' : '#6FA35F',
         habDoneTxt: (S.habs || []).filter(function (h) { return h.done.indexOf(CAL.d) >= 0; }).length + '/' + (S.habs || []).length,
         todayHabOn: false, hdotsDisp: OBS === 'done' && (S.habs || []).length ? 'inline-flex' : 'none',
         todayHabs: (S.habs || []).map(function (h) { var on = h.done.indexOf(CAL.d) >= 0, st = streakOf(h);
@@ -2834,7 +2847,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       addLog: CAL.real ? function () { self.setState({ sheet: 'logadd', logFrom: S.sheet, logName: '', logStar: 4, toast: '' }); } : function () {
         var k = S.logTab, a = Object.assign({}, S.logAdd || {}); a[k] = (a[k] || 0) + 1;
         var n = logs[k].n + 1, u = logs[k].unit;
-        self.setState({ logAdd: a, toast: n % 10 === 0 ? '第 ' + n + ' ' + u + '！家具仓库多了一' + logs[k].reward + '，点右上角的仓库看看。' : '记下了，再 ' + (10 - n % 10) + ' ' + u + '就能拿到下一件收藏。' });
+        self.setState({ logAdd: a, toast: n % 10 === 0 ? '第 ' + n + ' ' + u + '！家具仓库多了一' + logs[k].reward + '，回牛奶盒小屋点曲奇铁盒看看。' : '记下了，再 ' + (10 - n % 10) + ' ' + u + '就能拿到下一件收藏。' });
       }
     };
     open.hstore = function () { self.setState({ sheet: 'hstore', hsSeen: hsEarned, info: null, toast: '' }); };
