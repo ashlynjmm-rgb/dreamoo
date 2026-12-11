@@ -496,6 +496,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <div style="display: {{tlHeadDisp}}; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px">
           <button type="button" onClick="{{toggleTl}}" class="foldhead" style="width: auto" aria-expanded="{{tlOpenStr}}"><span style="font-size: 16px; font-weight: 700; color: #2B2622">今日安排</span><span aria-hidden="true" class="chev" style="transform: rotate({{tlRot}}deg)">⌄</span><span style="font-size: 12px; color: #A39684; display: {{tlSumDisp}}">{{tlSum}}</span></button>
           <button type="button" onClick="{{toggleWhy}}" class="whylink" style="flex: none; color: {{whyLinkFg}}; white-space: nowrap; margin-right: auto"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 1.8a4.4 4.4 0 0 0-2.6 8c.5.4.8.9.8 1.5v.4h3.6v-.4c0-.6.3-1.1.8-1.5A4.4 4.4 0 0 0 8 1.8z"></path><path d="M6.4 14.2h3.2"></path></svg>{{whyShort}}</button>
+          <button type="button" onClick="{{openQuick}}" class="qchip" style="display: {{qChipDisp}}; flex: none" aria-label="顺手做清单"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="12" rx="1.6"/><path d="M5.8 6h4.4M5.8 8.6h4.4M5.8 11.2h2.6"/></svg>顺手做<span class="qbadge" style="display: {{qBadgeDisp}}; background: {{qBadgeBg}}">{{qLeft}}</span></button>
         </div>
         <sc-if value="{{tlOpen}}" hint-placeholder-val="{{true}}">
         <button type="button" onClick="{{open.paper}}" class="ttentry" style="display: {{tlHeadDisp}}" aria-label="打开今日时间表">
@@ -513,14 +514,6 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <span aria-hidden="true" style="color: #B9AE9E; font-size: 18px">›</span>
         </button>
         </sc-if>
-        <div style="display: {{tlHeadDisp}}; align-items: center; gap: 10px">
-          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px">
-            <sc-for list="{{dueToday}}" as="dq" hint-placeholder-count="0">
-              <button type="button" onClick="{{dq.go}}" class="duerow" style="max-width: 100%; box-sizing: border-box; padding: 7px 10px; gap: 8px"><span class="duetag">今天</span><span style="min-width: 0; font-size: 13px; color: #2B2622; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{dq.name}}</span><span class="qcirc" style="width: 18px; height: 18px"></span></button>
-            </sc-for>
-          </div>
-          <button type="button" onClick="{{openQuick}}" class="qchip" style="display: {{qChipDisp}}; flex: none" aria-label="顺手做清单"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="2.2" width="10" height="12" rx="1.6"/><path d="M5.8 6h4.4M5.8 8.6h4.4M5.8 11.2h2.6"/></svg>顺手做<span class="qbadge" style="display: {{qBadgeDisp}}">{{qLeft}}</span></button>
-        </div>
                 <span style="display: {{whyDisp}}; font-size: 12px; line-height: 1.6; color: #8A5A1F; background: #FFF6E0; border-radius: 10px; padding: 8px 10px">今天按「{{methodName}}」排。想换方法，去「我的 → 规划方法」。</span>
         <span style="display: {{fixMsgDisp}}; font-size: 12px; line-height: 1.6; color: #2F6B2E; background: #EAF3E2; border-radius: 10px; padding: 8px 10px">{{fixMsg}}</span>
         <sc-if value="{{hasConflict}}" hint-placeholder-val="{{false}}">
@@ -2946,7 +2939,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       keepConflict: function () { self.setState({ cfIgnore: JSON.stringify(Object.keys(cfMap).sort()) }); },
       fixMsg: S.fixMsg || '', fixMsgDisp: S.fixMsg && !live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none',
       tl: tl, quick: quick, quickEmpty: QUICK.length === 0, pins: pins, hasPins: pins.length > 0, hasQuick: false,
-      qChipDisp: OBS === 'done' ? 'inline-flex' : 'none', qLeft: QUICK.filter(function (q) { return !q.done; }).length, qBadgeDisp: QUICK.filter(function (q) { return !q.done; }).length ? 'inline-flex' : 'none',
+      qChipDisp: OBS === 'done' ? 'inline-flex' : 'none', qLeft: QUICK.filter(function (q) { return !q.done; }).length, qBadgeBg: QUICK.some(function (q) { return !q.done && q.due === '今天'; }) ? '#D4553F' : '', qBadgeDisp: QUICK.filter(function (q) { return !q.done; }).length ? 'inline-flex' : 'none',
       openQuick: function () { self._qIn = ''; self.setState({ qOpen: true, toast: '' }); setTimeout(function () { var el = document.getElementById('q-in'); if (el && !(S.quick || []).length) el.focus(); }, 300); },
       closeQuick: function () { self.setState({ qOpen: false }); }, qOn: !!S.qOpen,
       whyShort: S.showWhy ? '收起' : '为什么？', whyLinkFg: S.showWhy ? '#A0721A' : '#A39684',
