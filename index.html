@@ -154,7 +154,16 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     @keyframes dmSwayC { 0% { transform: translateX(-16px) rotateY(0deg) rotateZ(-25deg); } 100% { transform: translateX(16px) rotateY(180deg) rotateZ(30deg); } }
     @keyframes dmConf { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(105vh) rotate(540deg); opacity: 0.9; } }
 
-    .intro { position: fixed; inset: 0; z-index: 130; overflow: hidden; cursor: pointer; -webkit-user-select: none; user-select: none; background: radial-gradient(120% 80% at 50% 42%, #FFFBF3 0%, #FBEFD9 62%, #F4E4C6 100%); }
+    .intro { position: fixed; inset: 0; z-index: 130; overflow: hidden; cursor: pointer; -webkit-user-select: none; user-select: none; }
+    .intro .ibgl { position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 42%, #FFFBF3 0%, #FBEFD9 62%, #F4E4C6 100%); }
+    .intro.land .ibgl { animation: dmEGone .55s ease both; }
+    .intro.land .eenv, .intro.land .eshadow, .intro.land .ela, .intro.land .ihead, .intro.land .ihint { display: none; }
+    .intro.land .elb { animation: none !important; opacity: 1; transform: translateY(-36px) scale(1.25); }
+    .intro.land .elb .esheet, .intro.land .elb .epb, .intro.land .elb .ept { animation: none !important; transform: none; }
+    .intro.land .elb .ebk { animation: none !important; opacity: 0; }
+    .lpHide > * { opacity: 0; }
+    .lpIn > * { animation: dmEFade .55s ease both; }
+    .lpIn > *:nth-child(2) { animation-delay: .35s; } .lpIn > *:nth-child(3) { animation-delay: .75s; } .lpIn > *:nth-child(4) { animation-delay: 1.15s; } .lpIn > *:nth-child(5) { animation-delay: 1.45s; } .lpIn > *:nth-child(1) { animation-delay: .9s; }
     .intro .ihead { position: absolute; left: 0; right: 0; top: 15%; display: flex; flex-direction: column; align-items: center; gap: 6px; animation: dmEFade .7s ease .55s both; }
     .intro .ihead small { font-size: 11px; letter-spacing: 4px; color: #A3865E; }
     .intro .ihead b { font-size: 20px; color: #4A3424; letter-spacing: 1px; }
@@ -187,7 +196,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     .intro .ept { top: -80px; background-position: 0 0; transform-origin: 50% 100%; transform: scaleY(-1); z-index: 2; }
     .intro .epb { top: 80px; background-position: 0 -160px; transform-origin: 50% 0; transform: scaleY(-1); z-index: 3; }
     .intro .ebk { position: absolute; inset: 0; background-size: 100% 100%, 180px 240px; }
-    .intro.op { pointer-events: none; animation: dmEGone .45s ease 4s both; }
+    .intro.op { pointer-events: none; }
     .intro.op .ebob, .intro.op .eseal { animation: none; }
     .intro.op .ihint, .intro.op .ihead { animation: dmEGone .3s ease both; }
     .intro.op .eseal { animation: dmESealPress .3s cubic-bezier(.3,0,.4,1) both; }
@@ -1082,7 +1091,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
       </sc-if>
       <sc-if value="{{introOn}}" hint-placeholder-val="{{false}}">
         <div class="intro {{introCls}}" onClick="{{introTap}}" role="button" aria-label="拆开小moo的信">
-          <div class="ihead"><small>DREAMOO</small><b>你有一封来自小moo的信</b></div>
+          <div class="ibgl"></div>
+          <div class="ihead" style="top: 190px; position: absolute; font-size: 18px; line-height: 2; text-align: center; width: 100%; height: 122px"><small>DREAMOO</small><b>咦？你收到了一封信<br>快打开看看吧！</b></div>
           <div class="estage"><div class="edrop"><div class="eland"><div class="ebob">
             <div class="eshadow"></div>
             <div class="eenv">
@@ -1095,8 +1105,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               <div class="eseal"><span class="h l" style="background-image: url('3b8886d26c75758b2f07584c7cfebac5.webp')"></span><span class="h r" style="background-image: url('3b8886d26c75758b2f07584c7cfebac5.webp')"></span></div>
               <i class="ecrumb" style="--x: -30px; --y: -22px"></i><i class="ecrumb" style="--x: 26px; --y: -28px"></i><i class="ecrumb" style="--x: -16px; --y: 30px"></i><i class="ecrumb" style="--x: 34px; --y: 18px"></i><i class="ecrumb" style="--x: 3px; --y: -36px"></i>
             </div>
-            <div class="elet elb"><div class="esheet"><div class="epan ept" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -20px"></span></div><div class="epan epm" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"></div><div class="epan epb" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -88px"></span></div></div></div>
-          </div></div></div></div>
+            <div class="elbw" style="position: absolute; inset: 0"><div class="elet elb"><div class="esheet"><div class="epan ept" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -20px"></span></div><div class="epan epm" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"></div><div class="epan epb" style="background-image: url('f9b87e45a3a7ff1e4c58bdf90d0d5671.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -88px"></span></div></div></div>
+          </div></div></div></div></div>
           <div class="ihint"><i></i>点一下蜡封，拆开看看</div>
         </div>
       </sc-if>
@@ -1533,7 +1543,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
 
         <sc-if value="{{sh.ob}}" hint-placeholder-val="{{false}}">
-          <div class="letterpaper">
+          <div class="letterpaper obpaper {{lpInCls}}" style="border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: right 8px bottom 6px, 0 10px, center; padding-bottom: 30px">
             <img src="{{mooAva}}" alt="" aria-hidden="true" style="position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; transform: rotate(6deg)">
             <span class="lptext" style="padding-right: 52px">嗨，我是小moo，一台帮你更合理地规划时间的智能小牛机器人。我会用数据库里最科学的方法，为你排出最适合你的一天。</span>
             <span class="lptext">同时，我也会和你一起经营我们的农场：每打卡完成一件事，就能收获专属的农作物，放到杂货店里出售哦～</span>
@@ -2732,8 +2742,12 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         eggTonight: lifeDone + duckDone, eggTonightOn: lifeDone + duckDone > 0 && !S.winter, milkTonight: milkTonight, milkTonightOn: milkTonight > 0 && !S.winter,
         infoOn: !!S.info, infoTitle: S.info ? S.info.t : '', infoText: S.info ? S.info.x : '',
         toastOn: !!S.toast, toast: S.toast,
-        introOn: S.ob !== 'done' && !S.introSeen && !S.demo, introCls: S.introOp ? 'op' : '', introDate: CAL.m + '.' + CAL.d,
-        introTap: function () { if (S.introOp) return; try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {} self.setState({ introOp: true }); setTimeout(function () { self.setState({ introOp: false, introSeen: true, sheet: 'ob', ob: (S.ob && S.ob !== 'done') ? S.ob : 'welcome', toast: '' }); }, 4400); },
+        introOn: (S.ob !== 'done' && !S.introSeen && !S.demo) || !!S.introLand, introCls: (S.introOp ? 'op' : '') + (S.introLand ? ' land' : ''), lpInCls: S.introLand ? 'lpHide' : S.lpAnim ? 'lpIn' : '', introDate: CAL.m + '.' + CAL.d,
+        introTap: function () { if (S.introOp) return; try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {} self.setState({ introOp: true });
+          setTimeout(function () { self.setState({ introLand: true, introSeen: true, sheet: 'ob', ob: (S.ob && S.ob !== 'done') ? S.ob : 'welcome', toast: '' }); }, 3950);
+          setTimeout(function () { try { var w = document.querySelector('.intro .elbw'), st = document.querySelector('.intro .elb .esheet'), card = document.querySelector('.obpaper'); if (!w || !st || !card) return; var pr = st.getBoundingClientRect(), R = { left: pr.left, top: pr.top - pr.height, width: pr.width, height: pr.height * 3 }, W = w.getBoundingClientRect(), C = card.getBoundingClientRect(); w.style.transformOrigin = (R.left - W.left) + 'px ' + (R.top - W.top) + 'px'; w.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: 0.62 }, { transform: 'translate(' + (C.left - R.left) + 'px,' + (C.top - R.top) + 'px) scale(' + (C.width / R.width) + ',' + (C.height / R.height) + ')', opacity: 0 }], { duration: 720, easing: 'cubic-bezier(.45,0,.2,1)', fill: 'forwards' }); } catch (e) {} }, 4000);
+          setTimeout(function () { self.setState({ introOp: false, introLand: false, lpAnim: true }); }, 4730);
+          setTimeout(function () { self.setState({ lpAnim: false }); }, 7300); },
         habAllDone: (S.habs || []).length > 0 && (S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; }),
         habSum: (S.habs || []).filter(function (h) { return h.done.indexOf(CAL.d) >= 0; }).length + ' / ' + (S.habs || []).length,
         habExpand: function () { self.setState({ habOpen: true }); },
@@ -3591,7 +3605,7 @@ function dmBurst(el){try{
 function dmFx(){try{var tb=comp.state.tab+'|'+(comp.state.planSeg||'');if(window._fxTab&&window._fxTab!==tb)document.querySelectorAll('.dm-fx-layer').forEach(function(l){l.remove();});window._fxTab=tb;}catch(e){}try{var first=!window._fxSeen;window._fxSeen=window._fxSeen||{};var P=window._fxPrev=window._fxPrev||{};root.querySelectorAll('[data-fx]').forEach(function(e){var k=e.getAttribute('data-fx'),on=e.getAttribute('data-on')==='true';if(on&&!P[k]&&!first&&window._fxSeen[k])dmBurst(e);P[k]=on;window._fxSeen[k]=1;});}catch(e){}}
 function saveLocal(){try{var js=serial();if(js!==window._lastLocal){window._lastLocal=js;localStorage.setItem(STORE_KEY,js);if(!window._fresh){localStorage.setItem(STORE_KEY+':at',String(Date.now()));cloudQueue(js);}}}catch(e){}}
 window.addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',function(){if(document.hidden)saveLocal();});
-var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1};
+var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1};
 function serial(){var o={};for(var k in comp.state){if(!SKIP[k])o[k]=comp.state[k];}if(o.chatLog&&o.chatLog.length>80)o.chatLog=o.chatLog.slice(-80);if(o.history){var ks=Object.keys(o.history).sort();if(ks.length>150){var h={};ks.slice(-150).forEach(function(k){h[k]=o.history[k];});o.history=h;}}return JSON.stringify(o);}
 var CLOUD={ref:null,last:'',timer:0,busy:false,want:''};
 function setCloud(v){if(comp.state.cloudSt!==v){comp.state.cloudSt=v;schedule();}}
