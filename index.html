@@ -222,6 +222,68 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     .qdel { flex: none; border: none; background: transparent; color: #C9BBA5; font-size: 16px; cursor: pointer; padding: 0 2px; }
     .qopt { border: 1.5px solid; font-size: 12px; font-weight: 600; min-height: 28px; padding: 0 10px; border-radius: 999px; cursor: pointer; }
     .qaddbtn { border: none; background: #F6D58A; color: #3D2A08; font-size: 13px; font-weight: 700; min-height: 32px; padding: 0 16px; border-radius: 10px; cursor: pointer; }
+    .nb { border-radius: 14px; overflow: hidden; box-shadow: 0 14px 30px rgba(90,60,30,.18), 0 1px 0 rgba(90,60,30,.08); }
+    .nbcover { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 13px 18px; background: #B98A5A; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(180deg, rgba(255,255,255,.06), rgba(0,0,0,.05)); background-size: 5px 5px, 100% 100%; }
+    .nbbrand { font-family: 'Songti SC','STSong','Noto Serif CJK SC',serif; font-size: 12px; letter-spacing: 5px; color: #F6E7CF; }
+    .nbno { font-size: 11px; color: #F6E7CF; opacity: .85; margin-right: 22px; }
+    .nbband { position: absolute; right: 26px; top: 0; bottom: 0; width: 7px; background: #3B2E22; box-shadow: 1px 0 0 rgba(255,255,255,.12); }
+    .nbpage { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 14px; background: #FBF6EA; background-image: radial-gradient(#DCD0B9 1px, transparent 1.3px); background-size: 14px 14px; }
+    .nbpage::after { content: ""; position: absolute; right: 26px; top: 0; height: 22px; width: 7px; background: #3B2E22; border-radius: 0 0 2px 2px; }
+    .nbtitle { font-family: 'Songti SC','STSong','Noto Serif CJK SC',serif; font-size: 22px; color: #3B2E22; letter-spacing: 1px; }
+    .nbgrp { display: flex; align-items: center; gap: 8px; margin: 8px 2px 0; }
+    .nbstamp { font-family: 'Songti SC','STSong','Noto Serif CJK SC',serif; font-size: 11px; letter-spacing: 2px; border: 1px solid; border-radius: 3px; padding: 1px 6px; transform: rotate(-2deg); background: rgba(255,255,255,.6); }
+    .nbslip { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 10px 0 14px; background: #FFFEFA; border-radius: 10px; box-shadow: 0 1px 0 #EBDFC9, 0 3px 10px rgba(90,60,30,.06); }
+    .nbbox { flex: none; width: 18px; height: 18px; border: 1.5px solid #6B5A48; border-radius: 3px; background: transparent; padding: 0; position: relative; cursor: pointer; }
+    .nbtick { position: absolute; left: -1px; top: -9px; font-size: 21px; line-height: 1; color: #B5483D; font-family: 'Songti SC','Noto Serif CJK SC',serif; }
+    .nbtext { flex: 1; min-width: 0; font-size: 15px; font-family: 'Songti SC','STSong','Noto Serif CJK SC',serif; }
+    .nbdue { flex: none; font-size: 10px; letter-spacing: 1px; color: #8A7A66; border: 1px solid #D4C6AE; border-radius: 3px; padding: 1px 5px; transform: rotate(-3deg); }
+    .nbdel { flex: none; border: none; background: transparent; color: #CBBDA6; font-size: 16px; cursor: pointer; padding: 0 2px; }
+    .nbinput { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 5px 5px 5px 14px; background: #FFFEFA; border-radius: 14px; box-shadow: 0 0 0 1.5px #E3D5BC; }
+    .nbfield { flex: 1; min-width: 0; border: none; background: transparent; font-size: 15px; color: #3B2E22; outline: none; font-family: 'Songti SC','STSong','Noto Serif CJK SC',serif; }
+    .nbduebtn { flex: none; border: none; background: #F2E9D8; color: #6B5A48; font-size: 12px; min-height: 30px; padding: 0 10px; border-radius: 999px; cursor: pointer; }
+    .nbsend { flex: none; width: 36px; height: 36px; border: none; border-radius: 11px; background: #B98A5A; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .rn { position: relative; border-radius: 16px 16px 14px 14px; overflow: hidden; box-shadow: 0 16px 32px rgba(80,55,25,.22), 0 2px 0 rgba(80,55,25,.10); }
+    .rncover { position: relative; height: 74px; background-color: #9C7347; background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22f%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.9%200.05%22%20numOctaves%3D%222%22%20seed%3D%223%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.35%20%200%200%200%200%200.22%20%200%200%200%200%200.1%20%200%200%200%20.22%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url%28%23f%29%22/%3E%3Cfilter%20id%3D%22g%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.05%200.9%22%20numOctaves%3D%222%22%20seed%3D%227%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%200.95%20%200%200%200%200%200.85%20%200%200%200%20.10%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url%28%23g%29%22/%3E%3C/svg%3E"), linear-gradient(180deg, #A57B4D, #8E6840); display: flex; align-items: center; padding: 0 18px; }
+    .rnstitch { position: absolute; inset: 7px; border: 1.5px dashed rgba(246,231,207,.55); border-radius: 10px; pointer-events: none; }
+    .rnlabel { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 10px; background: #F6EBD3; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.18), inset 0 0 0 3px #F6EBD3, inset 0 0 0 4.2px rgba(107,74,46,.35); }
+    .rnlabel b { font-family: 'Songti SC','STSong','Noto Serif CJK SC',serif; font-size: 17px; color: #4A3424; letter-spacing: 2px; }
+    .rnlabel small { font-size: 8.5px; letter-spacing: 1.6px; color: #8A6A44; }
+    .rnstrap { position: absolute; right: 30px; top: 0; bottom: 0; width: 10px; background: linear-gradient(90deg, #5A3D24, #6E4B2E 50%, #5A3D24); box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+    .rnstrap::after { content: ""; position: absolute; left: -3px; right: -3px; top: 30px; height: 12px; border-radius: 2px; background: #C9A15E; box-shadow: inset 0 0 0 2px #A9823F; }
+    .rnpage { position: relative; display: flex; flex-direction: column; padding: 14px 16px 16px; background-color: #FAF4E6; background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cfilter%20id%3D%22p%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.75%22%20numOctaves%3D%223%22%20seed%3D%2211%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.55%20%200%200%200%200%200.45%20%200%200%200%200%200.3%20%200%200%200%20.07%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20filter%3D%22url%28%23p%29%22/%3E%3C/svg%3E"), radial-gradient(rgba(176,150,110,.35) 1px, transparent 1.3px); background-size: 220px 220px, 16px 16px; }
+    .rnribbon { position: absolute; right: 52px; top: -2px; width: 14px; height: 46px; background: repeating-linear-gradient(0deg, #C96A5A 0 4px, #F3E3D2 4px 8px), repeating-linear-gradient(90deg, rgba(201,106,90,.55) 0 4px, transparent 4px 8px); background-blend-mode: multiply; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); opacity: .9; }
+    .rnrow { display: flex; align-items: center; gap: 14px; min-height: 50px; border-bottom: 0.5px solid #E3D6BF; padding: 0 2px; }
+    .rnbox { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 1.6px solid; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .rntext { flex: 1; min-width: 0; font-size: 15px; }
+    .rndue { flex: none; align-items: center; gap: 4px; font-size: 12px; }
+    .rndue i { width: 6px; height: 6px; border-radius: 50%; background: #C4553F; }
+    .rndel { flex: none; border: none; background: transparent; color: #CDBFA8; font-size: 15px; cursor: pointer; padding: 0 2px; }
+    .rnnew { border-bottom: none; }
+    .rnplus { flex: none; width: 22px; height: 22px; border-radius: 7px; border: none; background: #F2CE7E; color: #4A3424; font-weight: 700; font-size: 15px; line-height: 1; padding: 0; cursor: pointer; }
+    .rnfield { flex: 1; min-width: 0; border: none; background: transparent; font-size: 15px; color: #3B2E22; outline: none; font-family: inherit; }
+    .rnopt { border: none; font-size: 12px; min-height: 28px; padding: 0 12px; border-radius: 999px; cursor: pointer; box-shadow: 0 0 0 1px #E3D2B4; }
+    .rnsave { border: none; background: #8E6840; color: #FAF4E6; font-size: 13px; font-weight: 700; min-height: 32px; padding: 0 16px; border-radius: 10px; cursor: pointer; }
+    .rnwheat { align-self: flex-end; width: 120px; height: 60px; margin: 6px -6px -10px 0; background: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2060%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23B08A55%22%20stroke-width%3D%221.2%22%20stroke-linecap%3D%22round%22%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M8%2058V30M8%2034c-4-2-5-6-5-6s4%200%205%204M8%2034c4-2%205-6%205-6s-4%200-5%204M8%2042c-4-2-5-6-5-6s4%200%205%204M8%2042c4-2%205-6%205-6s-4%200-5%204M8%2050c-4-2-5-6-5-6s4%200%205%204M8%2050c4-2%205-6%205-6s-4%200-5%204M8%2030c0-4%200-6%200-6%22/%3E%3Cpath%20d%3D%22M20%2058V36M20%2040c-3-2-4-5-4-5s3%200%204%203M20%2040c3-2%204-5%204-5s-3%200-4%203M20%2047c-3-2-4-5-4-5s3%200%204%203M20%2047c3-2%204-5%204-5s-3%200-4%203%22/%3E%3Cpath%20d%3D%22M40%2058h78M44%2058V44M64%2058V44M84%2058V44M104%2058V44M40%2048h78M40%2053h78%22/%3E%3C/g%3E%3C/svg%3E") no-repeat right bottom / contain; pointer-events: none; }
+    .qpop-bg { position: fixed; inset: 0; z-index: 95; background: rgba(43,38,34,.18); animation: dmIFade .2s ease both; }
+    .qpop { position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 96; width: 100%; max-width: 480px; height: 36vh; min-height: 270px; max-height: 340px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 20px 20px 0 0; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); background-color: #FAF4E6; background-image: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%3E%3Cfilter%20id%3D%22p%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.75%22%20numOctaves%3D%223%22%20seed%3D%2211%22/%3E%3CfeColorMatrix%20values%3D%220%200%200%200%200.55%20%200%200%200%200%200.45%20%200%200%200%200%200.3%20%200%200%200%20.07%200%22/%3E%3C/filter%3E%3Crect%20width%3D%22220%22%20height%3D%22220%22%20filter%3D%22url%28%23p%29%22/%3E%3C/svg%3E"), radial-gradient(rgba(176,150,110,.32) 1px, transparent 1.3px); background-size: 220px 220px, 16px 16px; box-shadow: 0 -10px 30px rgba(80,55,25,.16); animation: dmQpop .28s cubic-bezier(.2,.9,.3,1) both; }
+    @keyframes dmQpop { from { transform: translate(-50%, 40%); opacity: .4; } to { transform: translate(-50%, 0); opacity: 1; } }
+    .qpop-hd { position: relative; display: flex; align-items: center; gap: 8px; padding: 14px 0 8px; }
+    .qpop-grab { position: absolute; left: 50%; top: 2px; width: 36px; height: 4px; margin-left: -18px; border-radius: 9px; background: #DCCFB8; }
+    .qpop-hd b { font-size: 16px; color: #3B2E22; }
+    .qpop-n { font-size: 12px; color: #A08A68; }
+    .qpop-clear { border: none; background: transparent; color: #A39684; font-size: 12px; cursor: pointer; padding: 4px 2px; }
+    .qpop-x { border: none; background: rgba(255,255,255,.7); width: 28px; height: 28px; border-radius: 50%; color: #8A7A66; font-size: 16px; cursor: pointer; }
+    .qpop-in { flex: none; display: flex; align-items: center; gap: 6px; padding: 4px 4px 4px 12px; background: rgba(255,255,255,.85); border-radius: 12px; box-shadow: 0 0 0 1px #E6D9C2; }
+    .qpop-field { flex: 1; min-width: 0; border: none; background: transparent; font-size: 15px; color: #3B2E22; outline: none; font-family: inherit; min-height: 36px; }
+    .qpop-due { flex: none; border: none; background: #F2E9D8; color: #6B5A48; font-size: 12px; min-height: 28px; padding: 0 10px; border-radius: 999px; cursor: pointer; }
+    .qpop-add { flex: none; width: 32px; height: 32px; border: none; border-radius: 9px; background: #4A3424; color: #FAF4E6; font-size: 18px; line-height: 1; cursor: pointer; }
+    .qpop-list { flex: 1; min-height: 0; overflow-y: auto; margin-top: 4px; -webkit-overflow-scrolling: touch; }
+    .qpop-row { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 0.5px solid #E6D9C2; padding: 0 2px; }
+    .qpop-box { flex: none; width: 20px; height: 20px; border-radius: 6px; border: 1.6px solid; padding: 0; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .qpop-text { flex: 1; min-width: 0; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .qpop-dl { flex: none; display: inline-flex; align-items: center; gap: 4px; font-size: 12px; }
+    .qpop-dl i { width: 6px; height: 6px; border-radius: 50%; background: #C4553F; }
+    .qpop-del { flex: none; border: none; background: transparent; color: #CDBFA8; font-size: 15px; cursor: pointer; padding: 0 2px; }
     @keyframes dmMileIn { from { opacity: 0; transform: translate(-50%, 24px) scale(.9); } to { opacity: 1; transform: translate(-50%, 0) scale(1); } }
     @keyframes dmMileHop { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-7px) rotate(-6deg); } 70% { transform: translateY(0) rotate(4deg); } }
     @keyframes dmCelebBg { from { opacity: 0; } to { opacity: 1; } }
@@ -993,6 +1055,28 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <div class="ihint"><i></i>轻点蜡封，拆开它</div>
         </div>
       </sc-if>
+      <sc-if value="{{qOn}}" hint-placeholder-val="{{false}}">
+        <div class="qpop-bg" onClick="{{closeQuick}}"></div>
+        <div class="qpop" role="dialog" aria-label="顺手做">
+          <div class="qpop-hd"><span class="qpop-grab" aria-hidden="true"></span><b>顺手做</b><span class="qpop-n">{{qLeftTxt}}</span><span style="flex: 1"></span><button type="button" onClick="{{qClear}}" class="qpop-clear" style="display: {{qClearDisp}}">清掉已完成</button><button type="button" onClick="{{closeQuick}}" class="qpop-x" aria-label="关闭">×</button></div>
+          <div class="qpop-in">
+            <input id="q-in" type="text" placeholder="记一件小事，回车就记下" onChange="{{typeQIn}}" onKeyDown="{{qKey}}" aria-label="记一件小事" class="qpop-field">
+            <button type="button" onClick="{{qDueCycle}}" class="qpop-due" aria-label="什么时候做">{{qDueLabel}}</button>
+            <button type="button" onClick="{{qAdd}}" class="qpop-add" aria-label="记下">+</button>
+          </div>
+          <div class="qpop-list">
+            <sc-if value="{{qEmpty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #B3A796; padding: 14px 4px">还没有小事。不用定时间的事都可以放这里</span></sc-if>
+            <sc-for list="{{qList}}" as="qr" hint-placeholder-count="3">
+              <div class="qpop-row">
+                <button type="button" onClick="{{qr.go}}" class="qpop-box" style="background: {{qr.boxBg}}; border-color: {{qr.boxBd}}" aria-label="{{qr.name}}"><svg style="display: {{qr.chk}}" width="11" height="11" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+                <span class="qpop-text" style="color: {{qr.fg}}; text-decoration: {{qr.deco}}">{{qr.name}}<span style="display: {{qr.starDisp}}; color: #D9A441; margin-left: 4px; font-size: 11px">★</span></span>
+                <span class="qpop-dl" style="display: {{qr.dueDisp}}; color: {{qr.dueFg}}; font-weight: {{qr.dueW}}"><i style="display: {{qr.dotDisp}}"></i>{{qr.due}}</span>
+                <button type="button" onClick="{{qr.del}}" class="qpop-del" aria-label="删掉">×</button>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-if>
 </main>
 
 
@@ -1511,32 +1595,6 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span style="display: block; padding: 8px 0 0 40px; font-size: 11px; color: #A39684">{{paperHint}}</span>
           </div>
           <button type="button" onClick="{{openRoutine}}" style="display: {{paperEditDisp}}; justify-content: center; border: 1.5px dashed #D9C7A6; background: transparent; color: #6E4A12; font-size: 14px; min-height: 44px; border-radius: 12px; cursor: pointer; align-items: center">编辑我的时间表</button>
-        </sc-if>
-
-        <sc-if value="{{sh.quick}}" hint-placeholder-val="{{false}}">
-          <div class="qpad">
-            <div class="qrings" aria-hidden="true"></div>
-            <div style="display: flex; align-items: baseline; justify-content: space-between; padding: 4px 4px 8px 44px"><b style="font-family: 'Kaiti SC','STKaiti','KaiTi',serif; font-size: 22px; color: #3D2A18">顺手做</b><span style="font-size: 11px; color: #A08A68">几分钟的小事，有空就做掉</span></div>
-            <sc-if value="{{qEmpty}}" hint-placeholder-val="{{false}}"><div class="qline" style="color: #B3A796; font-size: 13px">还没有小事。下面写一件吧</div></sc-if>
-            <sc-for list="{{qRows}}" as="qr" hint-placeholder-count="2">
-              <div class="qline">
-                <button type="button" onClick="{{qr.go}}" class="qtick" style="border-color: {{qr.ring}}; background: {{qr.fill}}" aria-label="{{qr.name}}"><svg style="display: {{qr.chk}}" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.5l2.6 2.6L11 4.5" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
-                <span style="flex: 1; min-width: 0; font-size: 15px; color: {{qr.fg}}; text-decoration: {{qr.deco}}">{{qr.name}}<span style="display: {{qr.starDisp}}; color: #C9962E; margin-left: 4px">★</span></span>
-                <span class="qdue" style="display: {{qr.dueDisp}}; color: {{qr.dueFg}}; background: {{qr.dueBg}}">{{qr.due}}</span>
-                <button type="button" onClick="{{qr.del}}" class="qdel" aria-label="删掉">×</button>
-              </div>
-            </sc-for>
-            <div class="qline qnew">
-              <span class="qtick" style="border-style: dashed"></span>
-              <input id="q-in" type="text" placeholder="记一件小事……" onChange="{{typeQIn}}" aria-label="记一件小事" style="flex: 1; min-width: 0; border: none; background: transparent; font-size: 15px; color: #2B2622; outline: none; font-family: inherit">
-            </div>
-            <div style="display: flex; align-items: center; gap: 6px; padding: 12px 4px 4px 44px">
-              <sc-for list="{{qDueOpts}}" as="qo" hint-placeholder-count="3"><button type="button" onClick="{{qo.go}}" class="qopt" style="background: {{qo.bg}}; color: {{qo.fg}}; border-color: {{qo.bd}}">{{qo.l}}</button></sc-for>
-              <span style="flex: 1"></span>
-              <button type="button" onClick="{{qAdd}}" class="qaddbtn">记下</button>
-            </div>
-          </div>
-          <button type="button" onClick="{{qClear}}" style="display: {{qClearDisp}}; align-self: center; border: none; background: transparent; color: #A39684; font-size: 12px; cursor: pointer; padding: 6px">清掉已完成的 {{qDoneN}} 件</button>
         </sc-if>
 
         <sc-if value="{{sh.move}}" hint-placeholder-val="{{false}}">
@@ -2377,7 +2435,7 @@ class Component extends DCLogic {
       if (evOut.length) tl.unshift({ title: '日程', sub: '不在时间块里的', items: evOut });
       if (loose.length) tl.push({ title: '随时', sub: '没放进时间块的待办', items: loose });
     }
-    var dueRank = { '今天': 0, '明天': 1, '周五前': 2, '本周内': 3, '不急': 4 };
+    var dueRank = { '今天': 0.1, '明天': 1, '周五前': 2, '这周': 2.5, '本周内': 3, '不急': 4, '': 5 };
     var quick = QUICK.slice().sort(function (a, b) { return (a.done - b.done) || ((dueRank[a.due] || 3) - (dueRank[b.due] || 3)); }).map(function (q) {
       var hot = q.due === '今天';
       return { name: q.name, due: q.due, done: q.done, op: q.done ? '0.5' : '1', deco: q.done ? 'line-through' : 'none', pinDisp: q.pin ? 'inline' : 'none',
@@ -2863,17 +2921,33 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       fixMsg: S.fixMsg || '', fixMsgDisp: S.fixMsg && !live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none',
       tl: tl, quick: quick, quickEmpty: QUICK.length === 0, pins: pins, hasPins: pins.length > 0, hasQuick: false,
       qChipDisp: OBS === 'done' ? 'inline-flex' : 'none', qLeft: QUICK.filter(function (q) { return !q.done; }).length, qBadgeDisp: QUICK.filter(function (q) { return !q.done; }).length ? 'inline-flex' : 'none',
-      openQuick: function () { self._qIn = ''; self.setState({ sheet: 'quick', qDue: S.qDue || '', toast: '' }); },
+      openQuick: function () { self._qIn = ''; self.setState({ qOpen: true, toast: '' }); setTimeout(function () { var el = document.getElementById('q-in'); if (el && !(S.quick || []).length) el.focus(); }, 300); },
+      closeQuick: function () { self.setState({ qOpen: false }); }, qOn: !!S.qOpen,
       whyShort: S.showWhy ? '收起' : '为什么？', whyLinkFg: S.showWhy ? '#A0721A' : '#A39684',
       dueToday: QUICK.filter(function (q) { return !q.done && q.due === '今天'; }).map(function (q) { return { name: q.name, go: function () { self.setState({ quick: QUICK.map(function (x) { return x.id === q.id ? Object.assign({}, x, { done: true }) : x; }) }); } }; }),
       qRows: QUICK.slice().sort(function (a, b) { return (a.done - b.done) || ((dueRank[a.due] || 3) - (dueRank[b.due] || 3)); }).map(function (q) { var hot = q.due === '今天';
         return { name: q.name, due: q.due || '', dueDisp: q.due ? 'inline-flex' : 'none', dueFg: hot ? '#B5483D' : '#8A6A44', dueBg: hot ? '#FBE3DF' : '#F4EADA', deco: q.done ? 'line-through' : 'none', fg: q.done ? '#B3A796' : '#2B2622', chk: q.done ? 'block' : 'none', ring: q.done ? '#9DB58A' : '#CDBEA6', fill: q.done ? '#9DB58A' : 'transparent', starDisp: q.pin ? 'inline' : 'none',
           go: function () { self.setState({ quick: QUICK.map(function (x) { return x.id === q.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); },
           del: function () { self.setState({ quick: QUICK.filter(function (x) { return x.id !== q.id; }) }); } }; }),
+      qGroups: (function () { var G = [['today', '今天', '#C4553F'], ['week', '这周', '#7E9A6A'], ['later', '不急', '#9A8A72'], ['done', '做完了', '#B9AE9E']], by = { today: [], week: [], later: [], done: [] };
+        QUICK.forEach(function (q) { var k = q.done ? 'done' : q.due === '今天' ? 'today' : q.due ? 'week' : 'later'; by[k].push(q); });
+        return G.filter(function (g) { return by[g[0]].length; }).map(function (g) { return { label: g[1], color: g[2], n: by[g[0]].length, rows: by[g[0]].map(function (q) {
+          return { name: q.name, due: q.due && q.due !== '今天' && q.due !== '这周' ? q.due : '', dueDisp: q.due && q.due !== '今天' && q.due !== '这周' ? 'inline-block' : 'none', done: q.done, chk: q.done ? 'block' : 'none', fg: q.done ? '#B3A796' : '#3B2E22', deco: q.done ? 'line-through' : 'none', starDisp: q.pin ? 'inline' : 'none', op: q.done ? '0.75' : '1',
+            go: function () { self.setState({ quick: QUICK.map(function (x) { return x.id === q.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); },
+            del: function () { self.setState({ quick: QUICK.filter(function (x) { return x.id !== q.id; }) }); } }; }) }; }); })(),
+      qList: QUICK.slice().sort(function (a, b) { return (a.done - b.done) || ((dueRank[a.due] || 3) - (dueRank[b.due] || 3)); }).map(function (q) { var hot = q.due === '今天';
+        return { name: q.name, due: q.due || '', dueDisp: q.due ? 'inline-flex' : 'none', dueFg: hot ? '#B5483D' : '#A08A68', dotDisp: hot ? 'inline-block' : 'none', dueW: hot ? 700 : 400,
+          fg: q.done ? '#BCAF9C' : '#3B2E22', deco: q.done ? 'line-through' : 'none', boxBg: q.done ? '#9DB58A' : 'rgba(255,255,255,.55)', boxBd: q.done ? '#9DB58A' : '#C9B89C', chk: q.done ? 'block' : 'none', starDisp: q.pin ? 'inline' : 'none',
+          go: function () { self.setState({ quick: QUICK.map(function (x) { return x.id === q.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); },
+          del: function () { self.setState({ quick: QUICK.filter(function (x) { return x.id !== q.id; }) }); } }; }),
+      qLeftTxt: QUICK.filter(function (q) { return !q.done; }).length + ' 件待做',
+      qDueLabel: S.qDue === '今天' ? '今天' : S.qDue === '这周' ? '这周' : '不急',
+      qKey: function (e) { if (e && e.key === 'Enter') { e.preventDefault && e.preventDefault(); self._qIn = e.target.value; var el = document.getElementById('q-in'); var t = (e.target.value || '').trim(); if (!t) return; e.target.value = ''; self._qIn = ''; self.setState({ quick: QUICK.concat([{ id: 'q' + Date.now(), name: t.slice(0, 40), due: S.qDue || '', pin: false, done: false }]) }); } },
+      qDueCycle: function () { var o = ['', '今天', '这周'], i = o.indexOf(S.qDue || ''); self.setState({ qDue: o[(i + 1) % 3] }); },
       qEmpty: QUICK.length === 0, qDoneN: QUICK.filter(function (q) { return q.done; }).length, qClearDisp: QUICK.some(function (q) { return q.done; }) ? 'inline-flex' : 'none',
       qClear: function () { self.setState({ quick: QUICK.filter(function (x) { return !x.done; }) }); },
       typeQIn: function (e) { self._qIn = e.target.value; },
-      qDueOpts: [['今天', '今天'], ['这周', '这周'], ['', '不急']].map(function (o) { var on = (S.qDue || '') === o[0]; return { l: o[1], bg: on ? '#4A3424' : 'transparent', fg: on ? '#FFF8EE' : '#8A6A44', bd: on ? '#4A3424' : '#E3D2B4', go: function () { self.setState({ qDue: o[0] }); } }; }),
+      qDueOpts: [['今天', '今天'], ['这周', '这周'], ['', '不急']].map(function (o) { var on = (S.qDue || '') === o[0]; return { l: o[1], bg: on ? '#4A3424' : 'rgba(255,255,255,.6)', fg: on ? '#FFF8EE' : '#8A6A44', bd: on ? '#4A3424' : '#E3D2B4', go: function () { self.setState({ qDue: o[0] }); } }; }),
       qAdd: function () { var el = document.getElementById('q-in'), t = ((el && el.value) || self._qIn || '').trim(); if (!t) { if (el) el.focus(); return; } self._qIn = ''; if (el) el.value = ''; self.setState({ quick: QUICK.concat([{ id: 'q' + Date.now(), name: t.slice(0, 40), due: S.qDue || '', pin: false, done: false }]) }); }, hasMemo: false, memoPins: false, quickGap: 0, whyDisp: S.showWhy ? 'block' : 'none',
       evInfo: evSel ? evSel.at + ' · ' + evSel.name + ' · ' + (evSel.fuzzy ? '预计 ' : '') + durTxt(evSel.mins) : '',
       toggleEvPin: function () { self.setState({ events: EVENTS.map(function (e) { return e.id === S.evSel ? Object.assign({}, e, { pin: !e.pin }) : e; }) }); },
@@ -3463,7 +3537,7 @@ function dmBurst(el){try{
 function dmFx(){try{var tb=comp.state.tab+'|'+(comp.state.planSeg||'');if(window._fxTab&&window._fxTab!==tb)document.querySelectorAll('.dm-fx-layer').forEach(function(l){l.remove();});window._fxTab=tb;}catch(e){}try{var first=!window._fxSeen;window._fxSeen=window._fxSeen||{};var P=window._fxPrev=window._fxPrev||{};root.querySelectorAll('[data-fx]').forEach(function(e){var k=e.getAttribute('data-fx'),on=e.getAttribute('data-on')==='true';if(on&&!P[k]&&!first&&window._fxSeen[k])dmBurst(e);P[k]=on;window._fxSeen[k]=1;});}catch(e){}}
 function saveLocal(){try{var js=serial();if(js!==window._lastLocal){window._lastLocal=js;localStorage.setItem(STORE_KEY,js);if(!window._fresh){localStorage.setItem(STORE_KEY+':at',String(Date.now()));cloudQueue(js);}}}catch(e){}}
 window.addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',function(){if(document.hidden)saveLocal();});
-var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1};
+var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1};
 function serial(){var o={};for(var k in comp.state){if(!SKIP[k])o[k]=comp.state[k];}if(o.chatLog&&o.chatLog.length>80)o.chatLog=o.chatLog.slice(-80);if(o.history){var ks=Object.keys(o.history).sort();if(ks.length>150){var h={};ks.slice(-150).forEach(function(k){h[k]=o.history[k];});o.history=h;}}return JSON.stringify(o);}
 var CLOUD={ref:null,last:'',timer:0,busy:false,want:''};
 function setCloud(v){if(comp.state.cloudSt!==v){comp.state.cloudSt=v;schedule();}}
