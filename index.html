@@ -580,7 +580,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .obpaper{gap:0 !important}
 .obpaper .lptext{text-indent:2em}
 .obpaper .lptext[style*="flex-end"]{text-indent:0}
-.giftnote{display:flex;align-items:center;gap:10px;margin-top:2px;padding:0 0 0 70px;background:none;border:0;font-size:12.5px;line-height:26px;color:#9A8466}
+.giftnote{display:flex;align-items:center;gap:8px;margin-top:2px;padding:0 0 0 46px;background:none;border:0;font-size:12.5px;line-height:26px;color:#9A8466}
 .giftnote .hl{color:#B98A4E}
 .giftbtn{all:unset;flex:none;box-sizing:border-box;width:92px;justify-content:center;display:inline-flex;align-items:center;gap:4px;background:rgba(246,213,138,.75);color:#6E4A12;font-weight:700;font-size:12.5px;padding:3px 10px 3px 6px;border-radius:12px;cursor:pointer;white-space:nowrap}
 .giftbtn.got{background:rgba(239,232,220,.8);color:#9A8A74;cursor:default}
@@ -1736,7 +1736,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <sc-if value="{{sh.ob}}" hint-placeholder-val="{{false}}">
           <sc-if value="{{obEnvOn}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{toggleObFold}}" class="obenv {{obEnvCls}}" aria-expanded="false" aria-label="小moo 的来信，点一下再读"><span aria-hidden="true" class="envl"></span></button></sc-if>
           <sc-if value="{{obLetterOpen}}" hint-placeholder-val="{{true}}">
-          <div class="letterpaper obpaper {{lpInCls}} {{obCloseCls}} {{obFoldingCls}}" onClick="{{tapObLetter}}" style="{{obFoldVars}} border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 16px, center; padding: 20px 16px 30px; min-height: 452px">
+          <div class="letterpaper obpaper {{lpInCls}} {{obCloseCls}} {{obFoldingCls}}" onClick="{{tapObLetter}}" style="{{obFoldVars}} border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 16px, center; padding: 20px 16px 30px; width: 84%; max-width: 330px; align-self: center; box-sizing: border-box">
             <img src="{{mooAva}}" alt="" aria-hidden="true" style="position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; transform: rotate(6deg)">
             <span class="lptext" style="padding-right: 52px">嗨，欢迎来到<b class="hl">梦哞小镇</b>！我是你的智能助手小moo。在这里，我会用数据库里最科学、高效的方法，帮你<b class="hl">合理安排每一天</b>。</span>
             <span class="lptext">不仅如此，完成计划里的事还能<b class="hl">拿到奖励</b>，用来经营属于你的牧场；收获的作物，还可以放到杂货店出售哦～</span>
