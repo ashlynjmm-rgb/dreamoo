@@ -634,6 +634,10 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .lpcorner{position:absolute;left:6px;bottom:0;width:70px;height:70px;pointer-events:none}
 .lpcorner svg{display:block}
 .rgreen .rta::placeholder{font-size:12px}
+.chatfree{flex-wrap:wrap;gap:6px}
+.chatfreehint{flex-basis:100%;font-size:11px;color:#A39684;padding:0 2px}
+.fchip{all:unset;cursor:pointer;font-size:13px;padding:7px 12px;border-radius:999px;background:#FFFFFF;border:1.5px solid #E6D8C0;color:#6E4A12;font-weight:600}
+.fchip:active{transform:scale(.95)}
 </style><script>(function(){var no=function(e){e.preventDefault();};
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
 document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
@@ -1189,11 +1193,19 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               </sc-if>
             </sc-for>
           </div>
+          <sc-if value="{{isFreeTier}}" hint-placeholder-val="{{false}}">
+          <div class="chatin chatfree">
+            <span class="chatfreehint">想直接跟我说话？订阅后就能<b class="hl">随时聊天</b>啦</span>
+            <sc-for list="{{freeChips}}" as="fc" hint-placeholder-count="4"><button type="button" onClick="{{fc.go}}" class="fchip">{{fc.t}}</button></sc-for>
+          </div>
+          </sc-if>
+          <sc-if value="{{isProTier}}" hint-placeholder-val="{{true}}">
           <div class="chatin">
             <label for="coach-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">对小moo说</label>
             <input id="coach-input" value="{{chatInVal}}" placeholder="对小moo说点什么…" onChange="{{typeChat}}" onKeyDown="{{chatKey}}" onFocus="{{chatFocus}}" enterkeyhint="send" style="flex: 1; min-width: 0; border: 1.5px solid #E6D8C0; border-radius: 999px; min-height: 40px; padding: 0 14px; font-size: 14px; background: #FFFFFF; color: #2B2622">
             <button type="button" onClick="{{sendChat}}" aria-label="发送" class="chatsend"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="#4A3424" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10l14-6.5-5 14-2.5-5.5z"></path><path d="M9.5 12L17 3.5"></path></svg></button>
           </div>
+          </sc-if>
         </div>
       </div>
     </sc-if>
@@ -1219,6 +1231,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </div>
         <span style="font-size: 12px; color: #A39684; font-weight: 600; letter-spacing: 1px; margin: 2px 4px -6px">设置</span>
         <div class="megrp">
+            <button type="button" onClick="{{toggleTier}}" role="switch" aria-checked="{{tierProStr}}" class="merow"><span style="display: flex; flex-direction: column; align-items: flex-start"><span>订阅版</span><small style="font-size: 11px; color: #A39684; font-weight: 400">{{tierSub}}</small></span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{tierTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{tierKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             <button type="button" onClick="{{toggleAi}}" role="switch" aria-checked="{{aiOnStr}}" class="merow"><span>AI 小moo 回信</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{aiTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{aiKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             <button type="button" onClick="{{toggleWx}}" role="switch" aria-checked="{{wxOnStr}}" class="merow"><span>小moo 说天气</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{wxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{wxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             <button type="button" onClick="{{toggleSleep}}" role="switch" aria-checked="{{sleepOnStr}}" class="merow"><span>睡觉 / 起床打卡</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{sleepTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{sleepKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
@@ -3419,7 +3432,16 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       moveCopy: function () { var c = (function () { var o = {}, skip = { sheet: 1, menu: 1, toast: 1, info: 1, mile: 1, celeb: 1, moveShow: 1, sendFx: 1, letterAnim: 1, restFx: 1, mailOpen: 1, hPop: 1, cowSay: 1, dayDraft: 1, cloudSt: 1 }; Object.keys(S).forEach(function (k) { if (!skip[k] && typeof S[k] !== 'function') o[k] = S[k]; }); return 'DREAMOO1:' + JSON.stringify(o); })(); self._moveOut = c; var ok = function () { self.setState({ moveShow: true, toast: '搬家码已复制。去 app 里点「粘贴搬家码」就行。' }); }, fail = function () { self.setState({ moveShow: true, toast: '没能自动复制，长按下面的框全选复制。' }); }; try { navigator.clipboard.writeText(c).then(ok, fail); } catch (e) { fail(); } },
       moveOutVal: self._moveOut || '', moveOutDisp: S.moveShow && self._moveOut ? 'block' : 'none',
       typeMoveIn: function (e) { self._moveIn = e.target.value; },
-      moveImport: function () { var t = (self._moveIn || '').trim(); var go = function (t) { t = (t || '').trim(); var i = t.indexOf('DREAMOO1:'); if (i < 0) { self.setState({ toast: '这不像是搬家码，确认整段都复制了吗？' }); return; } var o; try { o = JSON.parse(t.slice(i + 9)); } catch (e) { self.setState({ toast: '搬家码不完整，可能没复制全。' }); return; } if (!o || !o.habs) { self.setState({ toast: '搬家码里没找到数据。' }); return; } self._moveIn = ''; self.setState(Object.assign(o, { sheet: null, moveShow: false, toast: '搬家完成，欢迎回家！' })); }; if (t) go(t); else { try { navigator.clipboard.readText().then(go, function () { self.setState({ toast: '读不到剪贴板，把搬家码粘贴到框里再点导入。' }); }); } catch (e) { self.setState({ toast: '把搬家码粘贴到框里再点导入。' }); } } }, aiOnStr: S.aiOn ? 'true' : 'false', aiTrack: S.aiOn ? '#C9962E' : '#E3D9C9', aiKnob: S.aiOn ? 21 : 3,
+      moveImport: function () { var t = (self._moveIn || '').trim(); var go = function (t) { t = (t || '').trim(); var i = t.indexOf('DREAMOO1:'); if (i < 0) { self.setState({ toast: '这不像是搬家码，确认整段都复制了吗？' }); return; } var o; try { o = JSON.parse(t.slice(i + 9)); } catch (e) { self.setState({ toast: '搬家码不完整，可能没复制全。' }); return; } if (!o || !o.habs) { self.setState({ toast: '搬家码里没找到数据。' }); return; } self._moveIn = ''; self.setState(Object.assign(o, { sheet: null, moveShow: false, toast: '搬家完成，欢迎回家！' })); }; if (t) go(t); else { try { navigator.clipboard.readText().then(go, function () { self.setState({ toast: '读不到剪贴板，把搬家码粘贴到框里再点导入。' }); }); } catch (e) { self.setState({ toast: '把搬家码粘贴到框里再点导入。' }); } } }, aiOnStr: S.aiOn ? 'true' : 'false', aiTrack: S.aiOn ? '#C9962E' : '#E3D9C9', aiKnob: S.aiOn ? 21 : 3, tierProStr: S.tier === 'free' ? 'false' : 'true', tierTrack: S.tier === 'free' ? '#E3D9C9' : '#C9962E', tierKnob: S.tier === 'free' ? 3 : 21, tierSub: S.tier === 'free' ? '现在是免费版：每周一封信，聊天用快捷按钮' : '可以随时和小moo 打字聊天', isFreeTier: S.tier === 'free', isProTier: S.tier !== 'free',
+      toggleTier: function () { self.setState({ tier: S.tier === 'free' ? 'pro' : 'free', toast: S.tier === 'free' ? '已切到订阅版' : '已切到免费版' }); },
+      freeChips: [['今天好累', 'tired'], ['挪到明天', 'move'], ['今天休息', 'rest'], ['看看这周', 'week']].map(function (c) { return { t: c[0], go: function () {
+        var log = (S.chatLog || []).map(function (m) { return Array.isArray(m) ? { r: m[0], t: m[1] } : m; }).filter(function (m) { return m.t !== '……'; }).concat([{ r: 'u', t: c[0] }]);
+        var up = { chatLog: log }, reply = '';
+        if (c[1] === 'tired') reply = '辛苦啦！今天就**轻松一点**吧，没做完的事明天会自动接上。想的话，点「今天休息」把今天设成**休息日**。';
+        else if (c[1] === 'move') reply = '好～今天没做完的事，**明天会自动接上**，不用担心。';
+        else if (c[1] === 'rest') { var r = Object.assign({}, S.restDays || {}); if (r[CAL.key]) reply = '今天已经是**休息日**啦，好好放松～'; else { r[CAL.key] = true; up.restDays = r; reply = '今天就好好**休息**吧，农场我帮你看着！'; } }
+        else { up.tab = 'plan'; up.planSeg = 'week'; reply = '这是这一周的安排，看看哪里想调整～'; }
+        self.setState(up); setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: reply }]) }); }, 450); } }; }),
       hcalRows: S.habs.map(function (h) { var WD = ['一', '二', '三', '四', '五', '六', '日'];
         return Object.assign(streakView(h), { name: h.name, color: h.color, goal: h.goal, count: h.done.length, week: WD.map(function (w, j) { var day = CAL.d - CAL.wd + j, out = day < 1 || day > CAL.dim, on = h.done.indexOf(day) >= 0, fut = day > CAL.d || out, isT = day === CAL.d;
           return { l: '周' + w, d: out ? '' : day, bg: on ? h.color : fut ? '#FBF6EE' : '#F1EADF', fg: on ? '#2B2622' : fut ? '#B9AE9E' : '#6B625A', border: isT ? '2px solid #4A3424' : '2px solid transparent', cur: fut ? 'default' : 'pointer', aria: h.name + ' 11月' + day + '日' + (on ? '已打卡' : ''),
