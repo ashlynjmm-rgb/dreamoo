@@ -3434,14 +3434,40 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       typeMoveIn: function (e) { self._moveIn = e.target.value; },
       moveImport: function () { var t = (self._moveIn || '').trim(); var go = function (t) { t = (t || '').trim(); var i = t.indexOf('DREAMOO1:'); if (i < 0) { self.setState({ toast: '这不像是搬家码，确认整段都复制了吗？' }); return; } var o; try { o = JSON.parse(t.slice(i + 9)); } catch (e) { self.setState({ toast: '搬家码不完整，可能没复制全。' }); return; } if (!o || !o.habs) { self.setState({ toast: '搬家码里没找到数据。' }); return; } self._moveIn = ''; self.setState(Object.assign(o, { sheet: null, moveShow: false, toast: '搬家完成，欢迎回家！' })); }; if (t) go(t); else { try { navigator.clipboard.readText().then(go, function () { self.setState({ toast: '读不到剪贴板，把搬家码粘贴到框里再点导入。' }); }); } catch (e) { self.setState({ toast: '把搬家码粘贴到框里再点导入。' }); } } }, aiOnStr: S.aiOn ? 'true' : 'false', aiTrack: S.aiOn ? '#C9962E' : '#E3D9C9', aiKnob: S.aiOn ? 21 : 3, tierProStr: S.tier === 'free' ? 'false' : 'true', tierTrack: S.tier === 'free' ? '#E3D9C9' : '#C9962E', tierKnob: S.tier === 'free' ? 3 : 21, tierSub: S.tier === 'free' ? '现在是免费版：每周一封信，聊天用快捷按钮' : '可以随时和小moo 打字聊天', isFreeTier: S.tier === 'free', isProTier: S.tier !== 'free',
       toggleTier: function () { self.setState({ tier: S.tier === 'free' ? 'pro' : 'free', toast: S.tier === 'free' ? '已切到订阅版' : '已切到免费版' }); },
-      freeChips: [['今天好累', 'tired'], ['挪到明天', 'move'], ['今天休息', 'rest'], ['看看这周', 'week']].map(function (c) { return { t: c[0], go: function () {
-        var log = (S.chatLog || []).map(function (m) { return Array.isArray(m) ? { r: m[0], t: m[1] } : m; }).filter(function (m) { return m.t !== '……'; }).concat([{ r: 'u', t: c[0] }]);
-        var up = { chatLog: log }, reply = '';
-        if (c[1] === 'tired') reply = '辛苦啦！今天就**轻松一点**吧，没做完的事明天会自动接上。想的话，点「今天休息」把今天设成**休息日**。';
-        else if (c[1] === 'move') reply = '好～今天没做完的事，**明天会自动接上**，不用担心。';
-        else if (c[1] === 'rest') { var r = Object.assign({}, S.restDays || {}); if (r[CAL.key]) reply = '今天已经是**休息日**啦，好好放松～'; else { r[CAL.key] = true; up.restDays = r; reply = '今天就好好**休息**吧，农场我帮你看着！'; } }
-        else { up.tab = 'plan'; up.planSeg = 'week'; reply = '这是这一周的安排，看看哪里想调整～'; }
-        self.setState(up); setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: reply }]) }); }, 450); } }; }),
+      freeChips: (function () {
+        var pk = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+        var tt = (tasks || []).filter(function (t) { return t.isTask; });
+        var left = tt.filter(function (t) { return t.label === '待完成'; });
+        var nDone = tt.filter(function (t) { return t.label === '已完成'; }).length;
+        var rank = function (t) { return (t.pin ? 0 : 10) + (t.urg === 2 ? 0 : t.urg === 1 ? 3 : 6) + (t.at ? 0 : 1); };
+        var top = left.slice().sort(function (a, b) { return rank(a) - rank(b) || ((a.at || '99') < (b.at || '99') ? -1 : 1); });
+        var nm = function (t) { return '「' + t.name + '」'; };
+        var say = function (userTxt, reply, up) {
+          var log = (S.chatLog || []).map(function (m) { return Array.isArray(m) ? { r: m[0], t: m[1] } : m; }).filter(function (m) { return m.t !== '……'; }).concat([{ r: 'u', t: userTxt }]);
+          var u = Object.assign({ chatLog: log, chipSub: '' }, up || {}); self.setState(u);
+          setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: reply }]) }); }, 450); };
+        var later = function (list) { var st = Object.assign({}, S.st); list.forEach(function (t) { st[t.id] = { s: 'later', when: '明天' }; }); return st; };
+        var A = {
+          first: function () { if (!top.length) return say('先做哪件？', pk(['今天的事都做完啦！去小镇逛逛吧～', '已经没有待完成的事了，今天很棒！'])); var t = top[0]; say('先做哪件？', pk(['先做' + nm(t) + '吧，它是今天**最重要**的。做完它，后面都会轻松很多。', '从' + nm(t) + '开始？趁现在精神好，**先把它拿下**。', '我建议先做' + nm(t) + '，它做完了，今天就算**稳了一半**。'])); },
+          low: function () { if (left.length <= 2) return say('今天状态不太好', pk(['今天本来就不多，只剩 ' + left.length + ' 件。**慢慢来**，做不完也没关系。', '那就慢一点。剩下的不多，**做到一件也算数**。'])); var keep = top.slice(0, left.length > 4 ? 2 : 1), rest = left.filter(function (t) { return keep.indexOf(t) < 0; }); say('今天状态不太好', pk(['那今天只做' + keep.map(nm).join('和') + '就好，其他 ' + rest.length + ' 件我先**放到明天**了。做到一件也算数。', '收到。今天进入**轻松模式**：只留' + keep.map(nm).join('、') + '，剩下的明天再说。']), { st: later(rest) }); },
+          busy: function () { say('临时有事', '好，要怎么调整？', { chipSub: 'busy' }); },
+          rest: function () { var r = Object.assign({}, S.restDays || {}); if (r[CAL.key]) return say('今天休息', '今天已经是**休息日**啦，好好放松～'); r[CAL.key] = true; say('今天休息', pk(['今天就好好**休息**吧，农场我帮你看着！明天见～', '休息也是计划的一部分。今天的事都**不算数**，放心歇着吧。']), { restDays: r }); },
+          push1: function () { var rt = Object.assign({}, S.retime || {}), mv = [], last = ''; left.forEach(function (t) { if (!/^\d\d:\d\d$/.test(t.at)) return; var m = +t.at.slice(0, 2) * 60 + +t.at.slice(3, 5); if (m + 60 < CAL.nowMin) return; var n = Math.min(m + 60, 23 * 60 + 30); var hh = ('0' + Math.floor(n / 60)).slice(-2) + ':' + ('0' + n % 60).slice(-2); rt[t.id] = hh; mv.push(t); last = hh; }); if (!mv.length) return say('后面的往后推 1 小时', '后面没有定了时间的事，不用推哦～按你的节奏来就好。'); say('后面的往后推 1 小时', '好，后面 ' + mv.length + ' 件都往后挪了 **1 小时**，最晚的一件到 ' + last + '。', { retime: rt }); },
+          allTmr: function () { if (!left.length) return say('今天剩下的改到明天', '今天已经没有待完成的事啦～'); say('今天剩下的改到明天', pk(['好，剩下的 ' + left.length + ' 件都**放进明天**了。先去忙吧，不用惦记。', '收到，今天剩下的 ' + left.length + ' 件改到明天。**事情办完最重要**。']), { st: later(left) }); },
+          late: function () { say('只是晚点开始，不用改', pk(['好，那计划不动，你**忙完再回来**就好～', '没问题，晚点开始也一样，**我等你**。'])); },
+          nomo: function () { if (!top.length) return say('有点没动力', '今天的事都做完了，没动力就对了，**该休息啦**～'); var t = top[0]; say('有点没动力', pk(['那就**先做 5 分钟**' + nm(t) + '，5 分钟后想停就停，我不会说你的。', '没动力很正常。先打开' + nm(t) + '，**只做 5 分钟**，开始了就成功一半。', '要不先做' + nm(t) + '里**最简单的一小步**？做完就去喝口水。'])); },
+          tmr: function () { if (!left.length) return say('剩下的推到明天', '今天的事都做完啦，没有要推的～真棒！'); say('剩下的推到明天', pk(['好，剩下 ' + left.length + ' 件已经**放进明天**了。今天辛苦啦。', '收到，' + left.length + ' 件挪到明天。今天做了 ' + nDone + ' 件，**已经很好了**。']), { st: later(left) }); },
+          end: function () { var msg = nDone ? '今天完成了 **' + nDone + ' 件**' + (harvest ? '，收获了 ' + harvest + ' 份作物🌾' : '') + '。' : '今天没打卡也没关系，**明天重新开始**。'; say('今天就到这吧', msg + (left.length ? '没做完的 ' + left.length + ' 件明天接着来，' : '') + pk(['早点休息～', '晚安，明天见！', '好好睡一觉吧。']), left.length ? { st: later(left) } : {}); },
+          extra: function () { say('做了计划外的事', pk(['哇，计划外的也算！写进「顺手做」清单，**打个勾就记上啦**，奖励你 5 个金币～', '多做的都是赚到的！记进「顺手做」，**再奖励 5 个金币**～']), { earned: (S.earned || 0) + 5 }); setTimeout(function () { self.setState({ qOpen: true }); }, 900); },
+          week: function () { say('看看这周', '这是这一周的安排，看看哪里想调整～', { tab: 'plan', planSeg: 'week' }); },
+          back: function () { self.setState({ chipSub: '' }); }
+        };
+        var L;
+        if (S.chipSub === 'busy') { L = [['剩下的改到明天', 'allTmr'], ['只是晚点开始', 'late'], ['返回', 'back']]; if (left.some(function (t) { return /^\d\d:\d\d$/.test(t.at); })) L.unshift(['后面的往后推 1 小时', 'push1']); }
+        else if (CAL.nowMin < 12 * 60) L = [['先做哪件？', 'first'], ['今天状态不太好', 'low'], ['临时有事', 'busy'], ['今天休息', 'rest'], ['看看这周', 'week']];
+        else L = [['有点没动力', 'nomo'], ['剩下的推到明天', 'tmr'], ['今天就到这吧', 'end'], ['做了计划外的事', 'extra'], ['看看这周', 'week']];
+        return L.map(function (c) { return { t: c[0], go: A[c[1]] }; });
+      })(),
       hcalRows: S.habs.map(function (h) { var WD = ['一', '二', '三', '四', '五', '六', '日'];
         return Object.assign(streakView(h), { name: h.name, color: h.color, goal: h.goal, count: h.done.length, week: WD.map(function (w, j) { var day = CAL.d - CAL.wd + j, out = day < 1 || day > CAL.dim, on = h.done.indexOf(day) >= 0, fut = day > CAL.d || out, isT = day === CAL.d;
           return { l: '周' + w, d: out ? '' : day, bg: on ? h.color : fut ? '#FBF6EE' : '#F1EADF', fg: on ? '#2B2622' : fut ? '#B9AE9E' : '#6B625A', border: isT ? '2px solid #4A3424' : '2px solid transparent', cur: fut ? 'default' : 'pointer', aria: h.name + ' 11月' + day + '日' + (on ? '已打卡' : ''),
@@ -4047,7 +4073,7 @@ function saveWarn(on){try{var b=document.getElementById('dm-savewarn');if(on&&!b
 function saveLocal(){var js;try{js=serial();}catch(e){return;}if(js===window._lastLocal)return;try{localStorage.setItem(STORE_KEY,js);window._lastLocal=js;if(window._saveBad){window._saveBad=false;saveWarn(false);}var tn=Date.now();if(!window._bakAt||tn-window._bakAt>600000){window._bakAt=tn;try{localStorage.setItem(STORE_KEY+':bak',js);}catch(e){}}if(!window._fresh){localStorage.setItem(STORE_KEY+':at',String(tn));cloudQueue(js);}}catch(e){window._saveBad=true;saveWarn(true);}}
 window.addEventListener('storage',function(e){try{if(e.key!==STORE_KEY||!e.newValue||e.newValue===window._lastLocal)return;var keep={sheet:comp.state.sheet,menu:comp.state.menu,tab:comp.state.tab};comp.state=Object.assign({},comp.state,JSON.parse(e.newValue),keep);window._lastLocal=e.newValue;schedule();}catch(x){}});
 window.addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',function(){if(document.hidden)saveLocal();});
-var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1,catNew:1,catDelAsk:1,scAnim:1,scMarkAnim:1,scTalk:1,scCoin:1,scWig:1,obFoldAnim:1,obFolding:1,obWarnTxt:1,obWarnAnim:1,obFx:1,obFy:1};
+var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1,catNew:1,catDelAsk:1,scAnim:1,scMarkAnim:1,scTalk:1,scCoin:1,scWig:1,obFoldAnim:1,obFolding:1,obWarnTxt:1,obWarnAnim:1,obFx:1,obFy:1,chipSub:1};
 function serial(){var o={};for(var k in comp.state){if(!SKIP[k])o[k]=comp.state[k];}if(o.chatLog&&o.chatLog.length>400)o.chatLog=o.chatLog.slice(-400);if(o.history){var ks=Object.keys(o.history).sort();if(ks.length>1500){var h={};ks.slice(-1500).forEach(function(k){h[k]=o.history[k];});o.history=h;}}return JSON.stringify(o);}
 var CLOUD={ref:null,last:'',timer:0,busy:false,want:''};
 function setCloud(v){if(comp.state.cloudSt!==v){comp.state.cloudSt=v;schedule();}}
