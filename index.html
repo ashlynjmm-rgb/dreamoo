@@ -633,6 +633,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .obpaper.folding{opacity:0 !important;animation:none !important}
 .lpcorner{position:absolute;left:6px;bottom:0;width:70px;height:70px;pointer-events:none}
 .lpcorner svg{display:block}
+.rgreen .rta::placeholder{font-size:12px}
 </style><script>(function(){var no=function(e){e.preventDefault();};
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
 document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
@@ -1755,25 +1756,22 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <span class="obclosehint {{obCloseHintCls}}" aria-hidden="{{obCloseHintHid}}" onClick="{{tapObLetter}}">点一下，合上信吧</span>
           </sc-if>
           <sc-if value="{{obLetterFolded}}" hint-placeholder-val="{{false}}">
-          <div class="obtip obtop {{obReplyCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span>这封回信是写给我的。照着信纸上的 4 个空填一填，我会帮你<b class="hl">确认今年的计划</b>，再<b class="hl">排好这一周</b>。写几个字就行，不用很完整。</span></div>
+          <div class="obtip obtop {{obReplyCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span>现在来写给我的回信吧，我会根据内容帮你<b class="hl">确认年计划</b>，再<b class="hl">安排好这一周的行程</b>。你可以按照自己的思路，随便一点也没关系的。</span></div>
           <div class="rpaper rgreen ink {{obReplyCls}}">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
-            <span class="oblab"><i class="obn">1</i>今年我有几个心愿：</span>
-            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：今年读完 12 本书；日语考过 N3" onChange="{{typeObYear}}" class="rta" aria-label="今年的心愿"></textarea>
-            <span class="obhint">↳ 小moo 会把它整理成你的<b class="hl">年计划</b></span>
+            <span class="oblab"><i class="obn">1</i>今年我有几个目标：</span>
+            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：今年读完 12 本书；日语考过 N3；学会某种乐器" onChange="{{typeObYear}}" class="rta" aria-label="今年的目标"></textarea>
+            <span class="obhint" style="text-align: right">↳ 制定<b class="hl">年计划</b></span>
             <span class="oblab"><i class="obn">2</i>至于这周，我想先：</span>
-            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：把报告第一部分写完" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先做的事"></textarea>
-            <span class="obhint">↳ 会排成<b class="hl">这周的目标</b>；没想好就空着，小moo 来拆</span>
-            <span class="rline oblab" style="align-items: center; gap: 4px"><i class="obn">3</i>在一周里，我比较忙的是：<sc-for list="{{obDays}}" as="dd" hint-placeholder-count="7"><button type="button" onClick="{{dd.go}}" aria-pressed="{{dd.on}}" aria-label="周{{dd.l}}" class="rday">{{dd.l}}</button></sc-for></span>
-            <span class="obhint">↳ 点选星期几，那几天小moo 会<b class="hl">少排一点</b></span>
-            <span class="oblab"><i class="obn">4</i>补充一下：</span>
-            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：最近有点累；晚上效率比较高" onChange="{{typeObMore}}" class="rta" aria-label="还想让小moo知道的事"></textarea>
-            <span class="obhint">↳ 任何想让小moo 知道的都可以写，<b class="hl">可以不填</b></span>
-            <span class="rsign">—— {{obSignName}}<br><span style="font-size: 13px">{{calDate}}</span></span>
+            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：我这周想学完4个单元的课程，还想做3-4次锻炼，周四要上钢琴课。对了，周五前要回客户的邮件。" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先做的事"></textarea>
+            <span class="obhint">↳ <b class="hl">周目标和每日安排</b>；告诉我任何关于学习，工作，兴趣，重要事件的信息，我会帮你整理好。</span>
+            <span class="oblab"><i class="obn">3</i>补充一下：</span>
+            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：我起床晚，晚上效率比较高；白天9-5点要上班，一般每天晚上7点后才能开始做其他事情。" onChange="{{typeObMore}}" class="rta" aria-label="还想让小moo知道的事"></textarea>
+            <span class="obhint">↳ 写下任何想让小moo 了解的，关于你的习惯</span>
           </div>
           <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿会自动保存</span>
-          <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！寄出后我会陪你<b class="hl">聊天</b>，一起把<b class="hl">计划</b>定下来；哪里不合适，<b class="hl">直接跟我说</b>就能改。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给示例回复；想和我<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开 AI 小moo。</sc-if></span></div>
+          <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！如果有哪里不合适或者要补充的，可以随时在<b class="hl">聊天</b>中告诉我。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给基础示例回复；想通过<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开 AI 小moo。</sc-if></span></div>
           <button type="button" onClick="{{sendOb}}" style="border: none; background: {{obSendBg}}; color: {{obSendFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">寄给小moo</button>
           </sc-if>
         </sc-if>
@@ -3401,7 +3399,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       obModeText: S.aiOn ? '寄出后小moo会直接给你排好第一版，哪里不合适跟它说一句就能改。' : '现在是示例模式，小moo只能给示例回复。想真的聊，去「我的 → 设置」打开 AI 小moo。',
       sendOb: function () {
         var obEmpty = !((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() && !(S.obBusy || []).length;
-        if (!(S.obYearT || '').trim() && !self._obWarn) { self._obWarn = true; self.setState({ obWarnTxt: obEmpty ? '信还是空的哦。直接寄出的话，我**先不帮你排计划**，等你想好了再找我也行。确定的话，**再点一次「寄给小moo」**。' : '先写下**今年的心愿**再寄出吧，我才能帮你定年计划。还没想好的话，**再点一次「寄给小moo」**也可以。', obWarnAnim: true }); clearTimeout(self._owT); self._owT = setTimeout(function () { self.setState({ obWarnAnim: false }); }, 600); try { if (navigator.vibrate) navigator.vibrate([8, 40, 8]); } catch (e) {} return; }
+        if (!(S.obYearT || '').trim() && !self._obWarn) { self._obWarn = true; self.setState({ obWarnTxt: obEmpty ? '信还是空的哦。直接寄出的话，我**先不帮你排计划**，等你想好了随时找我。确定的话，**再点一次「寄给小moo」**。' : '先写下**今年的目标**再寄出吧。如果还没想好的话，**再点一次「寄给小moo」**直接寄出，后面你可以随时自己添加年计划。', obWarnAnim: true }); clearTimeout(self._owT); self._owT = setTimeout(function () { self.setState({ obWarnAnim: false }); }, 600); try { if (navigator.vibrate) navigator.vibrate([8, 40, 8]); } catch (e) {} return; }
         if (obEmpty) { var now0 = Date.now(), e0 = 'm' + now0, e1 = 'm' + (now0 + 1);
           self.setState({ w1: Object.assign({}, S.w1, { letter: true }), cowbw: true, ob: 'done', sheet: null, tab: 'today', obFold: false, mbox: (S.mbox || []).concat([{ id: e0, from: 'me', kind: 'first', title: '我的第一封信', body: '（一封空信）', at: now0, read: true }, { id: e1, from: 'moo', kind: 'first', title: '小moo的回信', body: '收到你的信啦！虽然是一封空信，不过没关系～\n还没想好要做什么也很正常，这次我先不帮你排计划。\n等你有了想法，随时在这里跟我说，我们再一起把**计划**定下来。', at: now0 + 1, read: false }]),
             chatLog: (S.chatLog || []).concat([{ r: 'letter', t: '（一封空信）', mid: e0 }, { r: 'mletter', t: '', mid: e1 }]) });
