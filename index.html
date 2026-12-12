@@ -553,6 +553,10 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .stc-opt.lock img{opacity:.45;filter:grayscale(.6)}
 .stc-opt em{position:absolute;left:0;right:0;top:34px;font-style:normal;font-size:10px;color:#fff;background:rgba(90,62,38,.75);padding:3px 0}
 .stc-opt.soon{color:#B9A182;justify-content:center;border:2px dashed #E5D7BE;background:transparent;cursor:default}
+.giftnote{display:flex;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border-radius:12px;background:#FFF7E3;border:1.5px dashed #E9C46A;font-size:13px;line-height:1.5;color:#5A4A38}
+.giftnote svg{flex:none}
+.giftbtn{all:unset;flex:none;background:#F6D58A;color:#6E4A12;font-weight:700;font-size:13px;padding:7px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.giftbtn.got{background:#EFE8DC;color:#8A7A66;cursor:default}
 </style><script>(function(){var no=function(e){e.preventDefault();};
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
 document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
@@ -1061,7 +1065,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <div class="chatbody">
             <span class="chatday">今天 · {{calDate}}</span>
             <sc-if value="{{giftNew}}" hint-placeholder-val="{{false}}">
-              <div class="bubm" style="border-color: #F2B84B; background: #FFF7E3">第一次见面！这是我送你的 10 金币，可以去商店买第一包种子。</div>
+              <div class="bubm" style="border-color: #F2B84B; background: #FFF7E3">对了，第一次见面，这是我送你的见面礼～拿去商店挑第一包种子吧。</div>
             </sc-if>
             <sc-if value="{{demoChat}}" hint-placeholder-val="{{true}}">
             <div class="bubu">这周五我要出门 5 小时，有点担心做不完</div>
@@ -1078,7 +1082,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             </sc-if>
             </div>
             </sc-if>
-            <sc-if value="{{chatHello}}" hint-placeholder-val="{{false}}"><div class="bubm">我在呢。计划有变、状态不好、想加点什么，直接跟我说。</div></sc-if>
+            <sc-if value="{{chatHello}}" hint-placeholder-val="{{false}}"><div class="bubm">嗨，有什么新想法吗？和我说说吧。</div></sc-if>
             <sc-for list="{{chatLog}}" as="cm" hint-placeholder-count="0">
               <sc-if value="{{cm.isText}}" hint-placeholder-val="{{true}}"><div class="{{cm.cls}}">{{cm.t}}</div></sc-if>
               <sc-if value="{{cm.isLetter}}" hint-placeholder-val="{{false}}">
@@ -1662,22 +1666,23 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <sc-if value="{{sh.ob}}" hint-placeholder-val="{{false}}">
           <div class="letterpaper obpaper {{lpInCls}}" style="border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 10px, center; padding-bottom: 30px">
             <img src="{{mooAva}}" alt="" aria-hidden="true" style="position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; transform: rotate(6deg)">
-            <span class="lptext" style="padding-right: 52px">嗨，我是小moo，一台帮你更合理地规划时间的智能小牛机器人。我会用数据库里最科学的方法，为你排出最适合你的一天。</span>
-            <span class="lptext">同时，我也会和你一起经营我们的农场：每打卡完成一件事，就能收获专属的农作物，放到杂货店里出售哦～</span>
-            <span class="lptext">在正式开始之前，先让我简单了解一下你吧。</span>
+            <span class="lptext" style="padding-right: 52px">嗨，欢迎来到梦哞小镇！我是你的智能助手小moo。在这里，我会用数据库里最科学、高效的方法，帮你合理安排每一天。</span>
+            <span class="lptext">不仅如此，完成计划里的事还能拿到奖励，用来经营属于你的牧场；收获的作物，还可以放到杂货店出售哦～</span>
+            <span class="lptext">那么，正式开始之前，先让我简单了解一下你吧！</span>
             <span style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo</span>
+            <div class="giftnote"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M11 9c1.5-3 10.5-3 12 0l-2 3h-8z" fill="#C99A4E"/><path d="M8 17c0-4 4-6 9-6s9 2 9 6v7c0 4-4 6-9 6s-9-2-9-6z" fill="#E2B866" stroke="#A8783A" stroke-width="1.4"/><path d="M13 12h8" stroke="#8A5E2A" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="21" r="4.2" fill="#F6D58A" stroke="#B98A2E" stroke-width="1.3"/><text x="17" y="23.4" text-anchor="middle" font-size="6" font-weight="700" fill="#8A5E12">10</text></svg><span>对了，第一次见面，这是我送你的见面礼～拿去商店挑第一包种子吧。</span><button type="button" class="giftbtn {{giftCls}}" onClick="{{takeGift}}" aria-label="{{giftLbl}}">{{giftLbl}}</button></div>
           </div>
           <span style="font-size: 12px; color: #8A7A66; margin: 2px 0 -4px 2px">在信纸上填空就好，空着的地方小moo会自己补</span>
           <div class="rpaper rgreen ink">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
-            <span style="text-indent: 2em">今年我最想做成的事是：</span>
+            <span style="text-indent: 2em">今年我有几个心愿：</span>
             <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：今年读完 12 本书；每周运动 3 次" onChange="{{typeObYear}}" class="rta" aria-label="今年最想做成的事"></textarea>
-            <span style="text-indent: 2em">这周想先推进：</span>
+            <span style="text-indent: 2em">至于这周，我想先：</span>
             <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：把报告第一部分写完（不确定就空着，我来拆）" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先推进什么"></textarea>
-            <span class="rline" style="display: block; text-indent: 2em">我一般 <input id="ob-wake" type="time" value="{{obWakeVal}}" onChange="{{typeObWake}}" class="rtime" aria-label="起床时间"> 起床，<input id="ob-sleep" type="time" value="{{obSleepVal}}" onChange="{{typeObSleep}}" class="rtime" aria-label="睡觉时间"> 睡觉。</span>
-            <span class="rline" style="text-indent: 2em; align-items: center; gap: 4px">比较忙的是：<sc-for list="{{obDays}}" as="dd" hint-placeholder-count="7"><button type="button" onClick="{{dd.go}}" aria-pressed="{{dd.on}}" aria-label="周{{dd.l}}" class="rday">{{dd.l}}</button></sc-for></span>
-            <span style="text-indent: 2em">另外想让你知道：</span>
+            
+            <span class="rline" style="text-indent: 2em; align-items: center; gap: 4px">在一周里，我比较忙的是：<sc-for list="{{obDays}}" as="dd" hint-placeholder-count="7"><button type="button" onClick="{{dd.go}}" aria-pressed="{{dd.on}}" aria-label="周{{dd.l}}" class="rday">{{dd.l}}</button></sc-for></span>
+            <span style="text-indent: 2em">补充一下：</span>
             <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：最近有点累；晚上效率比较高；英语现在是零基础" onChange="{{typeObMore}}" class="rta" aria-label="还有什么想让小moo知道的"></textarea>
             <span class="rsign">—— {{obSignName}}<br><span style="font-size: 13px">{{calDate}}</span></span>
           </div>
@@ -1755,14 +1760,14 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <span aria-hidden="true" class="stampbox" style="position: absolute; right: 14px; top: 14px; font-size: 10px">moo</span>
             <span class="lptext">{{wlHello}}</span>
             <span class="lptext">{{wlSummary}}</span>
-            <span class="lptext">回我几句吧，我们一起把下周定下来。</span>
+            <span class="lptext">我们一起定一下下周要做些什么吧！</span>
             <span style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo 🐮</span>
           </div>
           <div class="rpaper rgreen ink">
             <span>小moo：</span>
-            <span style="text-indent: 2em">这周过得：</span>
+            <span style="text-indent: 2em">这周感觉怎么样：</span>
             <textarea id="wl-how" value="{{wlHowVal}}" rows="3" placeholder="比如：前半周很顺，周四开始加班，运动断了三天" onChange="{{typeWlHow}}" class="rta" aria-label="这周过得怎么样"></textarea>
-            <span style="text-indent: 2em">下周想推进：</span>
+            <span style="text-indent: 2em">下周想做：</span>
             <textarea id="wl-next" value="{{wlNextVal}}" rows="3" placeholder="比如：报告再写两页；周六要出门" onChange="{{typeWlNext}}" class="rta" aria-label="下周想推进什么"></textarea>
             <span class="rsign">—— {{obSignName}}<br><span style="font-size: 13px">{{calDate}}</span></span>
           </div>
@@ -2250,7 +2255,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
 
         <sc-if value="{{sh.chat}}" hint-placeholder-val="{{false}}">
           <sc-if value="{{giftNew}}" hint-placeholder-val="{{false}}">
-            <div style="align-self: flex-start; max-width: 88%; background: #FFF7E3; border: 2px solid #F2B84B; border-radius: 16px 16px 16px 4px; padding: 12px; font-size: 14px; line-height: 1.55">第一次见面！这是我送你的 10 金币，可以去商店买第一包种子。</div>
+            <div style="align-self: flex-start; max-width: 88%; background: #FFF7E3; border: 2px solid #F2B84B; border-radius: 16px 16px 16px 4px; padding: 12px; font-size: 14px; line-height: 1.55">对了，第一次见面，这是我送你的见面礼～拿去商店挑第一包种子吧。</div>
           </sc-if>
           <div style="align-self: flex-end; max-width: 80%; background: #F6D58A; color: #3D2A08; border-radius: 16px 16px 4px 16px; padding: 10px 12px; font-size: 14px">这周五我要出门 5 小时，有点担心做不完</div>
           <div style="align-self: flex-start; max-width: 88%; background: #FFFFFF; border-radius: 16px 16px 16px 4px; padding: 12px; font-size: 14px; line-height: 1.55; display: flex; flex-direction: column; gap: 8px">
@@ -2427,7 +2432,7 @@ class Component extends DCLogic {
       var wk = yg.map(function (g) { return { name: { job: '投出 5 份简历', jp: '学完一个单元', art: '完成一件小作品', sport: '运动 3 次', life: '把作息调到 12 点前' }[g.cat] || '迈出第一步', from: g.name, cat: g.cat, total: { job: 5, jp: 1, art: 1, sport: 3, life: 1 }[g.cat] || 1 }; });
       var day = [{ name: '整理今天要做的事', cat: 'life', at: '10:00', mins: 15, why: '先花 15 分钟热身，看看这一周的安排。' }];
       yg.forEach(function (g, i) { day.push({ name: { job: '投一份简历', jp: '学 30 分钟语言', art: '动手做 45 分钟作品', sport: '出门走 30 分钟', life: '读书 30 分钟' }[g.cat], cat: g.cat, at: ['10:30', '14:30', '19:30'][i], mins: { job: 60, jp: 30, art: 45, sport: 30, life: 30 }[g.cat], why: i === 0 ? '最重要的一件放在上午精力最好的时候。' : '和上一件之间留了休息，不会太满。' }); });
-      return { letter: '谢谢你的信！我读了好几遍。第一周我们不求多，每天做一点点就好。我先帮你起草了下面这些，不喜欢的直接划掉，我们慢慢调。', wake: (txt.match(/(\d{1,2})\s*[点:：]\s*起/) || [])[1] ? ('0' + txt.match(/(\d{1,2})\s*[点:：]\s*起/)[1]).slice(-2) + ':00' : '09:00', sleep: '00:00', yearGoals: yg, weekGoals: wk, day: day };
+      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: (txt.match(/(\d{1,2})\s*[点:：]\s*起/) || [])[1] ? ('0' + txt.match(/(\d{1,2})\s*[点:：]\s*起/)[1]).slice(-2) + ':00' : '09:00', sleep: '00:00', yearGoals: yg, weekGoals: wk, day: day };
     };
     var obPrompt = function (txt) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
@@ -2483,7 +2488,7 @@ class Component extends DCLogic {
       var put = function (extra) { self.setState({ chatLog: log.concat(extra) }); };
       if (!S.aiOn) {
         var d = obFallback(letter); if (!(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; }));
-        var q = /日语|英语|N\d|语言/.test(letter) ? '收到。先问一句：日语你现在大概什么水平？每天真能拿出多少时间？我先按每天 30 分钟给你排了一版，不合适就说。' : '收到。我先按「每天不超过 3 件主要的事」给你排了一版，第一周宁可少一点。哪里不合适直接说。';
+        var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的日语大概是什么水平？每天准备花多少时间学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，第一周宁可少一点。哪里不合适直接说。';
         setTimeout(function () { put([{ r: 'm', t: q + '（示例模式：打开 AI 小moo后我才能真的跟你聊）' }, { r: 'plan', plan: obClean(d), state: 'pending' }]); }, 900);
         put([{ r: 'm', t: '……' }]); return;
       }
@@ -2513,8 +2518,8 @@ class Component extends DCLogic {
         var d = obFallback(letterTxt); if (!(S.routine || []).length) d.routine = genRoutine(S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
         if (kind === 'week') { d.yearGoals = []; d.routine = []; }
         var body = kind === 'week'
-          ? '这周辛苦了。\n' + (how ? '你说的这些我都记下了。' : '这周你没多写，没关系。') + '下周我不加量，先把节奏稳住，按你说的方向排了几件能做到的事。\n具体的周目标都夹在后面的附页里，不合适的地方点「我想改改」跟我说一句就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）'
-          : '你的信我读了好几遍。\n这件事值得认真对待，所以第一周我们不求多，先把节奏搭起来：每天固定的时间块比临时挤出来的时间更容易坚持。\n我按你的作息定了一套每天的时间表，又从目标里拆了几件这周能做到的事，都夹在后面的附页里。\n今天先完成第一件吧，地里会冒出你的第一棵小麦苗。\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）';
+          ? '这周辛苦啦。\n' + (how ? '原来如此，小moo记下了！' : '没什么想法也没关系，从小moo定的计划里找找灵感吧。') + '\n那下周我们还按这个节奏来。根据你的想法，我草拟了几个可以挑战一下的周目标，有不喜欢的，点「我想改改」告诉我就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）'
+          : '小moo认真读信中…\n第一周我们不用着急，先找到适合自己的节奏。每天在固定的时间做同一件事，会比有空再挤时间更容易坚持。\n根据你的来信，我排了一套适合你的时间表；如果用不上，可以在「我的」里关掉。这周你可以先试试附页里这几个目标。\n今天先完成第一件吧，地里会冒出你的第一棵小麦苗。\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）';
         setTimeout(function () { done(body, d); }, 1800); return;
       }
       (async function () {
@@ -2525,7 +2530,7 @@ class Component extends DCLogic {
         var msgs = [{ role: 'user', content: coachSys(ctx || letterTxt) }, { role: 'assistant', content: '明白，我是小moo。' }, { role: 'user', content: ask }];
         try {
           var r = await sm(msgs, { modelTier: 'default', cache: false, tools: [{ name: 'propose_plan', description: '把计划作为附页夹在信里，给对方确认。', inputSchema: planSchema, execute: function (input) { proposed = input; return '附页已经夹进信里。'; } }] });
-          done((r && r.text ? r.text.trim() : '') || '信收到了，我先把计划夹在附页里，你看看。', proposed);
+          done((r && r.text ? r.text.trim() : '') || '信收到啦！我先把计划夹在附页里，你看看。', proposed);
         } catch (e) { done(e && e.code === 'rate_limited' ? '我这会儿收到的信有点多，过一下再给你认真回。' : '刚才写到一半断了，等一下我重新写给你。', null); }
       })();
     };
@@ -2545,7 +2550,7 @@ class Component extends DCLogic {
       var have = {}; kept.forEach(function (x) { have[norm(x.name)] = 1; }); try { (tasks || []).forEach(function (t) { if (t.isDone) have[norm(t.name)] = 1; }); } catch (e) {}
       var newRT = (d.routine || []).length ? d.routine.map(function (b, i) { return Object.assign({ id: 'r' + now + i }, b); }) : null, RTU = newRT || (S.routine || []);
       var extra = d.day.filter(function (t) { var k = norm(t.name); if (have[k]) return false; have[k] = 1; return true; }).map(function (t, i) { var rb1 = t.block ? (RTU.filter(function (b) { return b.name === t.block; })[0] || {}).id || '' : ''; var h = +(t.at || '15:00').slice(0, 2); return { id: 'x' + now + i, src: 'moo', rb: rb1, cat: t.cat, name: t.name, mins: t.mins, at: t.at || '', blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', why: t.why || '小moo和你一起定的。', frog: i === 0 && d.day.length > 1 }; });
-      var log = (S.chatLog || []).map(function (m, i) { return (i === idx && !mid) || (m.r === 'plan' && m.state === 'pending' && mid) ? Object.assign({}, m, { state: i === idx && !mid ? 'applied' : 'old' }) : m; }).concat([{ r: 'm', t: '好，那就这么定了。今天先把第一件做完，做完回来告诉我。' }]);
+      var log = (S.chatLog || []).map(function (m, i) { return (i === idx && !mid) || (m.r === 'plan' && m.state === 'pending' && mid) ? Object.assign({}, m, { state: i === idx && !mid ? 'applied' : 'old' }) : m; }).concat([{ r: 'm', t: '好，那就这么定了！今天先把第一件做完，做完回来告诉我。' }]);
       var up = { mbox: (S.mbox || []).map(function (x) { return x.plan && x.planState === 'pending' ? Object.assign({}, x, { planState: x.id === mid ? 'applied' : 'old' }) : x; }), ob: 'done', chatLog: log, extra: kept.concat(extra), dayPlanned: kept.length + extra.length > 0, mailFlag: false, carryover: [], wakeT: d.wake || S.wakeT, sleepT: d.sleep || S.sleepT, w1: { letter: true, week: true, year: true }, cowbw: true, chick: true, storeOn: true, gift: true };
       if (newRT) up.routine = newRT;
       if (d.year.length) { up.yearGoals = d.year; var cn = {}; d.year.forEach(function (g) { if (g.label && !cn[g.cat]) cn[g.cat] = g.label; }); if (Object.keys(cn).length) { up.catName = Object.assign({}, S.catName || {}, cn); if (CATMODE) up.catOn = SLOTS.filter(function (k) { return ACT.indexOf(k) >= 0 || cn[k]; }); } }
@@ -3279,7 +3284,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       obSendBg: '#F6D58A', obSendFg: '#3D2A08',
       obModeText: S.aiOn ? '寄出后小moo会直接给你排好第一版，哪里不合适跟它说一句就能改。' : '现在是示例模式，小moo只能给示例回复。想真的聊，去「我的 → 设置」打开 AI 小moo。',
       sendOb: function () {
-        if (!(S.obYearT || '').trim()) { var ey = document.getElementById('ob-year'); if (ey) { ey.focus(); ey.placeholder = '先写一件今年最想做成的事，再寄出哦'; } return; }
+        if (!(S.obYearT || '').trim() && !self._obWarn) { self._obWarn = true; var ey = document.getElementById('ob-year'); if (ey) { ey.focus(); ey.placeholder = '先写下今年的心愿再寄出吧！还没想好的话，再点一次「寄出」也可以。'; } return; }
         var busy = (S.obBusy || []).slice().sort().map(function (k) { return '周' + '一二三四五六日'[k]; }).join('、');
         var letter = (S.nick ? '叫我' + S.nick + '就好。\n' : '') + '今年想做成：' + S.obYearT.trim() + '\n这周想推进：' + ((S.obWeekT || '').trim() || '还没想好，你帮我拆') + '\n作息：' + (S.obWake || '09:00') + ' 起床，' + (S.obSleep || '00:00') + ' 睡觉\n比较忙的日子：' + (busy || '没有特别忙的') + ((S.obMoreT || '').trim() ? '\n另外：' + S.obMoreT.trim() : '');
         self.setState({ ob: 'chat', wakeT: S.obWake || '09:00', sleepT: S.obSleep || '00:00', obLetterTxt: letter });
@@ -3398,12 +3403,18 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         self.setState({ extra: (S.extra || []).concat(ex), dayDraft: null, dayPlanned: true, carryover: [] }); },
       rejectDay: function () { self.setState({ dayDraft: null, tab: 'moo' }); },
       wlHello: '这周辛苦啦。', wlSummary: (function () { var last = (S.weekHistory || []).slice(-1)[0], hs = S.history || {}, days = Object.keys(hs).filter(function (k) { return last && k >= last.week; });
-        var dn = 0, tt = 0; days.forEach(function (k) { dn += hs[k].done; tt += hs[k].total; }); var gs = last ? last.goals.filter(function (g) { return !g.cancel; }) : [], gd = gs.filter(function (g) { return g.done >= g.total; }).length;
-        return tt ? '这周你一共完成了 ' + dn + ' / ' + tt + ' 件事' + (gs.length ? '，周目标做到了 ' + gd + ' / ' + gs.length + ' 个' : '') + '。' + (tt && dn / tt >= 0.7 ? '节奏很稳。' : dn / tt >= 0.4 ? '有几天断了，不过也没关系。' : '这周好像挺难的，下周我们排轻一点。') : '这周的记录不多，没关系，我们从下周开始。'; })(),
+        var dn = 0, tt = 0, best = null; days.forEach(function (k) { dn += hs[k].done; tt += hs[k].total; if (!best || hs[k].done > hs[best].done) best = k; }); var gs = last ? last.goals.filter(function (g) { return !g.cancel; }) : [], gd = gs.filter(function (g) { return g.done >= g.total; }).length;
+        if (!tt) return '这周记录不多，没关系，我们从下周重新开始。';
+        var c1 = '这周你一共完成了 ' + dn + ' / ' + tt + ' 件事' + (gs.length ? '，周目标达成了 ' + gd + ' / ' + gs.length + ' 个' : '') + '。', H = [];
+        if (best && hs[best].done >= 2) { var bd = new Date(+best.slice(0, 4), +best.slice(5, 7) - 1, +best.slice(8, 10)); H.push('周' + '日一二三四五六'[bd.getDay()] + '是你这周状态最好的一天，一口气做完了 ' + hs[best].done + ' 件。'); }
+        (S.habs || []).forEach(function (h) { var st = streakOf(h); if (st.cur >= 3) H.push('「' + h.name + '」已经连续 ' + st.cur + ' 天了，继续保持。'); var g = +h.goal || 1, c = h.done.length; if (c > 0 && c < g) H.push('「' + h.name + '」这张集点卡已经盖了 ' + c + ' 个章，离集满还差 ' + (g - c) + ' 个。'); });
+        if (S.earned) H.push('这周地里收了不少，杂货店的货架又满了一点。');
+        var r = dn / tt, c3 = r >= 0.7 ? '太厉害了！下周继续保持这个节奏。' : r >= 0.4 ? '加油，就差一点点了。下周我们把最重要的那件排在上午。' : '这周好像有点难，没关系，下周我们排轻一点，先找回节奏。';
+        return c1 + (H.length ? H[(+(last && last.week || '').replace(/\D/g, '') || 0) % H.length] : '') + c3; })(),
       typeWlHow: function (e) { self.setState({ wlHow: e.target.value }); }, typeWlNext: function (e) { self.setState({ wlNext: e.target.value }); },
       wlSendBg: '#F6D58A', wlSendFg: '#3D2A08',
-      sendWl: function () { var a = (S.wlHow || '').trim(), b = (S.wlNext || '').trim(); if (!(a + b)) { var eh = document.getElementById('wl-how'); if (eh) { eh.focus(); eh.placeholder = '随便写一两句就好，再寄出'; } return; }
-        var letter = '这周过得：' + (a || '没写') + '\n下周想推进：' + (b || '没写');
+      sendWl: function () { var a = (S.wlHow || '').trim(), b = (S.wlNext || '').trim(); if (!(a + b) && !self._wlWarn) { self._wlWarn = true; var eh = document.getElementById('wl-how'); if (eh) { eh.focus(); eh.placeholder = '写一两句再寄出吧，不想写的话，再点一次「寄出」也可以。'; } return; } self._wlWarn = false;
+        var letter = '这周感觉怎么样：' + (a || '没写') + '\n下周想做：' + (b || '没写');
         var last = (S.weekHistory || []).slice(-1)[0];
         var ctx = '这是每周日的周信。上周的目标：' + (last ? last.goals.map(function (g) { return g.name + '（' + g.done + '/' + g.total + (g.cancel ? '，已取消' : '') + '）'; }).join('；') : '无') + '\n年度目标：' + ((S.yearGoals || []).map(function (g) { return g.name; }).join('；') || '无') + '\n用户的周信：\n' + letter + '\n任务：先简短回应这周（一两句，真诚，不空夸），然后和用户商量下周 2-4 个周目标；对方同意后调用 propose_plan（yearGoals 传现有的年度目标，day 可以传空数组）。';
         self.setState({ obLetterTxt: ctx, mailFlag: false });
@@ -3452,7 +3463,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           go: function () { if (done) return; var w = Object.assign({}, S.w1); w[t[0]] = true; var up = { w1: w, toast: '完成「' + t[1] + '」：' + t[5] + '！' }; up[t[4]] = true; self.setState(up); } };
       }),
       storeTileLabel: S.storeOn ? '杂货店' : '杂货店 · 定好年计划后开张',
-      giftNew: !!S.giftNew,
+      giftNew: !!S.giftNew, giftLbl: S.gift ? '已收下' : '收下 +10', giftCls: S.gift ? 'got' : '',
+      takeGift: function () { if (S.gift) return; try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} self.setState({ gift: true, toast: '收下了 10 金币，去商店挑第一包种子吧' }); },
       goShopAnimals: function () { self.setState({ sheet: 'shop', shopTab: 'animal', toast: '' }); },
       shopTabs: [['seed', '种子'], ['animal', '动物'], ['furn', '家具'], ['limited', '限时']].map(function (t) { var on = S.shopTab === t[0]; return { label: t[1], bg: on ? '#F6D58A' : '#FFFFFF', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ shopTab: t[0], toast: '' }); } }; }),
       shopHint: { seed: '买了种子，选一类工作 / 学习任务，完成任务它就会长。', animal: '买了动物，选一个生活习惯，打卡它就产出。小鸡和睡眠奶牛是第一周任务的奖励。', furn: '小屋系统做好后开放，买回来的家具会放进小屋。', limited: '节日和季节限定的家具，以后会在这里限时出现。' }[S.shopTab] || '',
