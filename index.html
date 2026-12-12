@@ -427,6 +427,8 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .tping { position: absolute; left: 50%; top: 4%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #FFE9A8; box-shadow: 0 0 6px 2px rgba(255,214,120,0.9); animation: hpulse 2.4s ease-in-out infinite; pointer-events: none; }
 .shbox:has(.obpaper) { max-height: none !important; height: 100%; border-radius: 0 !important; padding-top: 22px !important; position: relative; justify-content: safe center; }
 .shbox:has(.obpaper) > div:first-child { justify-content: center !important; }
+.shbox:not(:has(#add-name)):not(:has(#later-date)) { max-height: none !important; height: 100%; border-radius: 0 !important; padding-top: 22px !important; box-sizing: border-box; }
+
 .shbox:has(.rgreen) { max-height: none !important; height: 100%; border-radius: 0 !important; padding-top: 22px !important; }
 .shbox:has(.obpaper) > div:first-child > button { position: absolute; top: 14px; right: 14px; }
 .rgreen { border-radius: 3px; background-color: #FCF8EE; background-image: linear-gradient(rgba(176,136,80,.15) 1px, transparent 1px), linear-gradient(rgba(253,250,243,.78), rgba(253,250,243,.78)), url('8b0a769c04274e85a748dff90ececacb.webp'); background-size: 100% 30px, 100% 100%, cover; background-position: 0 21px, 0 0, center; background-repeat: repeat, no-repeat, no-repeat; box-shadow: 0 2px 8px rgba(110,74,18,.10); color: #3D2A18; }
@@ -598,6 +600,15 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .shbox:has(.obenv){position:relative}
 .shbox .obenv{position:absolute;top:16px;right:12px;padding:6px;z-index:3}
 .shbox .obenv .envl{width:44px;height:31px}
+.obtop{margin-bottom:2px}
+.obtop > span{border-radius:14px 14px 14px 4px}
+.oblab{display:flex;align-items:center;gap:6px;text-indent:0;padding-left:.6em}
+.obn{flex:none;width:18px;height:18px;border-radius:50%;background:#E8893C;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-family:-apple-system,"PingFang SC",sans-serif;text-indent:0}
+.obhint{font-size:12px;line-height:30px;color:#9A8466;padding-left:2.4em;margin-top:-2px;font-family:-apple-system,"PingFang SC",sans-serif}
+.obhint .hl{color:#B2561C}
+.obtip.warn > span{background:#FFF1E2;box-shadow:0 0 0 1.5px #E8893C,0 4px 12px rgba(232,137,60,.18);color:#5A3E26}
+.obtip.warn.shake > span{animation:dmTipShake .45s ease both}
+@keyframes dmTipShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 </style><script>(function(){var no=function(e){e.preventDefault();};
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
 document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
@@ -721,9 +732,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <sc-if value="{{isEmptyDay}}" hint-placeholder-val="{{false}}">
           <div class="guide">
             <span aria-hidden="true" class="envl" style="width: 44px; height: 32px"></span>
-            <b style="font-size: 16px; color: #3D2A18">今天还是空白的</b>
-            <span style="font-size: 13px; line-height: 1.7; color: #6B5A48">先给小moo写第一封信：说说你最近想做成的事、每天大概几点起床。小moo会帮你排好第一天的时间表。</span>
-            <button type="button" onClick="{{guideMail}}" style="border: none; background: #F6D58A; color: #3D2A08; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 22px; border-radius: 12px; cursor: pointer">给小moo写第一封信</button>
+            <b style="font-size: 16px; color: #3D2A18">{{guideTitle}}</b>
+            <span style="font-size: 13px; line-height: 1.7; color: #6B5A48">{{guideBody}}</span>
+            <button type="button" onClick="{{guideMail}}" style="border: none; background: #F6D58A; color: #3D2A08; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 22px; border-radius: 12px; cursor: pointer">{{guideBtn}}</button>
             <button type="button" onClick="{{open.add}}" style="border: none; background: transparent; color: #8A6A44; font-size: 12px; min-height: 32px; padding: 0 8px; cursor: pointer; text-decoration: underline">或者先自己加一件事</button>
           </div>
         </sc-if>
@@ -1248,7 +1259,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
       <sc-if value="{{introOn}}" hint-placeholder-val="{{false}}">
         <div class="intro {{introCls}}" onClick="{{introTap}}" role="button" aria-label="拆开小moo的信">
           <div class="ibgl"></div>
-          <div class="ihead" style="top: 190px; position: absolute; font-size: 18px; line-height: 2; text-align: center; width: 100%; height: 122px"><small>DREAMOO</small><b>咦？你收到了一封信<br>快打开看看吧！</b></div>
+          <div class="ihead" style="top: 190px; position: absolute; font-size: 18px; line-height: 2; text-align: center; width: 100%; height: 122px"><small>寄件人 · 小moo</small><b>咦？小moo给你写了一封信<br>快打开看看吧！</b></div>
           <div class="estage"><div class="edrop"><div class="eland"><div class="ebob">
             <div class="eshadow"></div>
             <div class="eenv">
@@ -1263,7 +1274,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             </div>
             <div class="elbw" style="position: absolute; inset: 0"><div class="elet elb"><div class="esheet"><div class="epan ept" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -20px"></span></div><div class="epan epm" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"></div><div class="epan epb" style="background-image: url('bc54115ae93550105e8c281a50ff69b1.webp')"><span class="ebk" style="background-image: linear-gradient(to bottom, rgba(140,95,40,.16), rgba(140,95,40,0) 22%), url('8b0a769c04274e85a748dff90ececacb.webp'); background-position: 0 0, 0 -88px"></span></div></div></div>
           </div></div></div></div></div>
-          <div class="ihint"><i></i>点一下蜡封，拆开看看</div>
+          <div class="ihint"><i></i>点一下蜡封，拆开小moo的信</div>
         </div>
       </sc-if>
       <sc-if value="{{qOn}}" hint-placeholder-val="{{false}}">
@@ -1718,22 +1729,25 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           </div>
           </sc-if>
           <sc-if value="{{obLetterFolded}}" hint-placeholder-val="{{false}}">
-                    <div class="rpaper rgreen ink {{obReplyCls}}">
+          <div class="obtip obtop {{obReplyCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span>这封回信是写给我的。照着信纸上的 4 个空填一填，我会帮你<b class="hl">确认今年的计划</b>，再<b class="hl">排好这一周</b>。写几个字就行，不用很完整。</span></div>
+          <div class="rpaper rgreen ink {{obReplyCls}}">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
-            <span style="text-indent: 2em">今年我有几个心愿：</span>
-            <span style="font-size: 13px; line-height: 30px; color: #8A7A66; padding-left: 2em">写下你的<b class="hl">年计划</b>吧</span>
-            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="{{obYearPh}}" onChange="{{typeObYear}}" class="rta" aria-label="今年最想做成的事"></textarea>
-            <span style="text-indent: 2em">至于这周，我想先：</span>
-            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：把报告第一部分写完（不确定就空着，我来拆）" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先推进什么"></textarea>
-            
-            <span class="rline" style="text-indent: 2em; align-items: center; gap: 4px">在一周里，我比较忙的是：<sc-for list="{{obDays}}" as="dd" hint-placeholder-count="7"><button type="button" onClick="{{dd.go}}" aria-pressed="{{dd.on}}" aria-label="周{{dd.l}}" class="rday">{{dd.l}}</button></sc-for></span>
-            <span style="text-indent: 2em">补充一下：</span>
-            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：最近有点累；晚上效率比较高；英语现在是零基础" onChange="{{typeObMore}}" class="rta" aria-label="还有什么想让小moo知道的"></textarea>
+            <span class="oblab"><i class="obn">1</i>今年我有几个心愿：</span>
+            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：今年读完 12 本书；日语考过 N3" onChange="{{typeObYear}}" class="rta" aria-label="今年的心愿"></textarea>
+            <span class="obhint">↳ 小moo 会把它整理成你的<b class="hl">年计划</b></span>
+            <span class="oblab"><i class="obn">2</i>至于这周，我想先：</span>
+            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：把报告第一部分写完" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先做的事"></textarea>
+            <span class="obhint">↳ 会排成<b class="hl">这周的目标</b>；没想好就空着，小moo 来拆</span>
+            <span class="rline oblab" style="align-items: center; gap: 4px"><i class="obn">3</i>在一周里，我比较忙的是：<sc-for list="{{obDays}}" as="dd" hint-placeholder-count="7"><button type="button" onClick="{{dd.go}}" aria-pressed="{{dd.on}}" aria-label="周{{dd.l}}" class="rday">{{dd.l}}</button></sc-for></span>
+            <span class="obhint">↳ 点选星期几，那几天小moo 会<b class="hl">少排一点</b></span>
+            <span class="oblab"><i class="obn">4</i>补充一下：</span>
+            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：最近有点累；晚上效率比较高" onChange="{{typeObMore}}" class="rta" aria-label="还想让小moo知道的事"></textarea>
+            <span class="obhint">↳ 任何想让小moo 知道的都可以写，<b class="hl">可以不填</b></span>
             <span class="rsign">—— {{obSignName}}<br><span style="font-size: 13px">{{calDate}}</span></span>
           </div>
-          <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿已自动保存，随时可以先离开</span>
-          <div class="obtip"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obAiOn}}" hint-placeholder-val="{{true}}">不用想得很周全，想到什么写什么就好。寄出后，小moo会陪你<b class="hl">聊天</b>，一起把<b class="hl">计划</b>定下来；哪里不合适，<b class="hl">直接跟它说</b>就能改。</sc-if><sc-if value="{{obAiOff}}" hint-placeholder-val="{{false}}">不用想得很周全，想到什么写什么就好。现在是示例模式，小moo只能给示例回复；想和它<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开 AI 小moo。</sc-if></span></div>
+          <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿会自动保存</span>
+          <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！寄出后我会陪你<b class="hl">聊天</b>，一起把<b class="hl">计划</b>定下来；哪里不合适，<b class="hl">直接跟我说</b>就能改。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给示例回复；想和我<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开 AI 小moo。</sc-if></span></div>
           <button type="button" onClick="{{sendOb}}" style="border: none; background: {{obSendBg}}; color: {{obSendFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">寄给小moo</button>
           </sc-if>
         </sc-if>
@@ -2479,7 +2493,7 @@ class Component extends DCLogic {
       var wk = yg.map(function (g) { return { name: { job: '投出 5 份简历', jp: '学完一个单元', art: '完成一件小作品', sport: '运动 3 次', life: '把作息调到 12 点前' }[g.cat] || '迈出第一步', from: g.name, cat: g.cat, total: { job: 5, jp: 1, art: 1, sport: 3, life: 1 }[g.cat] || 1 }; });
       var day = [{ name: '整理今天要做的事', cat: 'life', at: '10:00', mins: 15, why: '先花 15 分钟热身，看看这一周的安排。' }];
       yg.forEach(function (g, i) { day.push({ name: { job: '投一份简历', jp: '学 30 分钟语言', art: '动手做 45 分钟作品', sport: '出门走 30 分钟', life: '读书 30 分钟' }[g.cat], cat: g.cat, at: ['10:30', '14:30', '19:30'][i], mins: { job: 60, jp: 30, art: 45, sport: 30, life: 30 }[g.cat], why: i === 0 ? '最重要的一件放在上午精力最好的时候。' : '和上一件之间留了休息，不会太满。' }); });
-      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: (txt.match(/(\d{1,2})\s*[点:：]\s*起/) || [])[1] ? ('0' + txt.match(/(\d{1,2})\s*[点:：]\s*起/)[1]).slice(-2) + ':00' : '09:00', sleep: '00:00', yearGoals: yg, weekGoals: wk, day: day };
+      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: (txt.match(/(\d{1,2})\s*[点:：]\s*起/) || [])[1] ? ('0' + txt.match(/(\d{1,2})\s*[点:：]\s*起/)[1]).slice(-2) + ':00' : (S.wakeT || '07:30'), sleep: (S.sleepT || '23:30'), yearGoals: yg, weekGoals: wk, day: day };
     };
     var obPrompt = function (txt) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
@@ -2586,7 +2600,7 @@ class Component extends DCLogic {
     var postLetter = function (txt, quote, ctx, kind) {
       var now = Date.now(), mid0 = 'm' + now, mid1 = 'm' + (now + 1), M = (S.mbox || []).concat([{ id: mid0, from: 'me', kind: kind, title: kind === 'week' ? '我的周信' : '我的第一封信', body: txt, at: now, read: true }, { id: mid1, from: 'moo', kind: kind, title: kind === 'week' ? '小moo的周信回信' : '小moo的回信', quote: quote, loading: true, at: now, read: false }]);
       var log = (S.chatLog || []).filter(function (m) { return m.t !== '……'; }).concat([{ r: 'letter', t: txt, mid: mid0 }]);
-      self.setState({ mbox: M, chatLog: log, sheet: null, tab: 'moo', sendFx: now });
+      self.setState({ mbox: M, chatLog: log, sheet: null, tab: kind === 'first' ? 'today' : 'moo', sendFx: now });
       clearTimeout(self._sfx); self._sfx = setTimeout(function () { self.setState({ sendFx: null }); }, 2050);
       mooLetter(mid1, txt, ctx, kind);
     };
@@ -3196,7 +3210,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       tapObLetter: function () { if (!S.gift || S.obFold || S.obFolding || Date.now() - (self._giftAt || 0) < 600) return; clearTimeout(self._obFT); try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {} self.setState({ obFolding: true });
         self._obFT = setTimeout(function () { self.setState({ obFolding: false, obFold: true, obFoldAnim: true }); self._obFT = setTimeout(function () { self.setState({ obFoldAnim: false }); }, 1300); }, 650); },
       toggleObFold: function () { self.setState({ obFold: !S.obFold, obFoldAnim: false }); },
-      obYearPh: S.obWarnTxt || '比如：今年读完 12 本书；每周运动 3 次', obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
+      obWarnOn: !!S.obWarnTxt, obWarnSegs: HL(S.obWarnTxt || ''), obTipAi: !S.obWarnTxt && !!S.aiOn, obTipDemo: !S.obWarnTxt && !S.aiOn, obTipCls: S.obWarnTxt ? 'warn' + (S.obWarnAnim ? ' shake' : '') : '', obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
       lvAnim: !!S.letterAnim, lvPaperAnim: S.letterAnim ? 'dmPaperIn 1.5s ease both' : 'none',
       lv: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; if (!x) return { hello: '', body: '', bodySegs: [], sign: '', date: '', hasQuote: false, hasPlan: false, secs: [], chat: function () {}, ok: function () {} };
         var d = new Date(x.at), mine = x.from === 'me', chat = function () { self.setState({ sheet: null, tab: 'moo' }); setTimeout(function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：日语每天只能 20 分钟'; } }, 350); };
@@ -3241,6 +3255,9 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       rtEmpty: !hasRT, rtNone: !hasRT, rtGen: function () { self.setState({ routine: genRoutine(S.wakeT || '09:00', (S.yearGoals || []).map(function (g) { return g.cat; })) }); },
       addRtDisp: hasRT && (S.addKind || 'task') === 'task' ? 'flex' : 'none',
       addRtOpts: ROUT.map(function (r) { return [r.id, r.name || '未命名', r.start]; }).concat([['', '随时', '']]).map(function (o) { var on = (S.addRb === undefined ? (rtNow ? rtNow.id : '') : S.addRb) === o[0]; return { l: o[1], sub: o[2], bg: on ? '#F6D58A' : '#FFFFFF', bd: on ? '#D9B25E' : '#E6DCCB', go: function () { self.setState({ addRb: o[0] }); } }; }),
+      guideTitle: OBS === 'chat' ? ((S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }) ? '小moo正在读你的信' : '小moo回信啦') : '今天还是空白的',
+      guideBody: OBS === 'chat' ? ((S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }) ? '它在认真给你回信，一会儿就好。回信里会夹着第一周的计划。' : '第一周的计划夹在回信的附页里，去看看，觉得合适就定下来。') : '先给小moo写第一封信：说说你最近想做成的事。小moo会帮你排好第一天的时间表。',
+      guideBtn: OBS === 'chat' ? '去看小moo的回信' : '给小moo写第一封信',
       guideMail: function () { if (OBS === 'chat') { self.setState({ tab: 'moo', toast: '' }); return; } self.setState({ sheet: 'ob', toast: '' }); },
       conflicts: conflicts, hasConflict: conflicts.length > 0,
       cfFixDisp: live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none', cfEvHintDisp: live.some(function (t) { return cfMap[t.id]; }) ? 'none' : 'block',
@@ -3329,7 +3346,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         if (!S.aiOn) { setTimeout(function () { self.setState({ chatLog: log.concat([{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：打开 AI 小moo后我才能真的回你）' }]) }); }, 500); return; }
         coachReply(log, S.obLetterTxt || ('用户今天的安排：' + tasks.map(function (x) { return x.at + ' ' + x.name; }).join('；')));
       },
-      typeObYear: function (e) { self.setState({ obYearT: e.target.value }); }, typeObWeek: function (e) { self.setState({ obWeekT: e.target.value }); }, typeObMore: function (e) { self.setState({ obMoreT: e.target.value }); },
+      typeObYear: function (e) { self.setState({ obYearT: e.target.value, obWarnTxt: '' }); }, typeObWeek: function (e) { self.setState({ obWeekT: e.target.value, obWarnTxt: '' }); }, typeObMore: function (e) { self.setState({ obMoreT: e.target.value }); },
       typeObWake: function (e) { self.setState({ obWake: e.target.value }); }, typeObSleep: function (e) { self.setState({ obSleep: e.target.value }); },
       obYearVal: S.obYearT || '', obWeekVal: S.obWeekT || '', obMoreVal: S.obMoreT || '', obNickVal: S.nick || '', obTownVal: S.townEdited ? (S.townName || '') : '', chatInVal: S.chatIn || '',
       obWakeVal: S.obWake || S.wakeT || '07:30', obSleepVal: S.obSleep || S.sleepT || '23:30',
@@ -3338,14 +3355,14 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       obModeText: S.aiOn ? '寄出后小moo会直接给你排好第一版，哪里不合适跟它说一句就能改。' : '现在是示例模式，小moo只能给示例回复。想真的聊，去「我的 → 设置」打开 AI 小moo。',
       sendOb: function () {
         var obEmpty = !((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() && !(S.obBusy || []).length;
-        if (!(S.obYearT || '').trim() && !self._obWarn) { self._obWarn = true; self.setState({ obWarnTxt: obEmpty ? '信还是空的哦。直接寄出的话，小moo会先不排计划；再点一次「寄出」就寄出。' : '先写下今年的心愿再寄出吧！还没想好的话，再点一次「寄出」也可以。' }); setTimeout(function () { var ey = document.getElementById('ob-year'); if (ey) ey.focus(); }, 30); return; }
+        if (!(S.obYearT || '').trim() && !self._obWarn) { self._obWarn = true; self.setState({ obWarnTxt: obEmpty ? '信还是空的哦。直接寄出的话，我**先不帮你排计划**，等你想好了再找我也行。确定的话，**再点一次「寄给小moo」**。' : '先写下**今年的心愿**再寄出吧，我才能帮你定年计划。还没想好的话，**再点一次「寄给小moo」**也可以。', obWarnAnim: true }); clearTimeout(self._owT); self._owT = setTimeout(function () { self.setState({ obWarnAnim: false }); }, 600); try { if (navigator.vibrate) navigator.vibrate([8, 40, 8]); } catch (e) {} return; }
         if (obEmpty) { var now0 = Date.now(), e0 = 'm' + now0, e1 = 'm' + (now0 + 1);
-          self.setState({ ob: 'done', sheet: null, tab: 'moo', obFold: false, mbox: (S.mbox || []).concat([{ id: e0, from: 'me', kind: 'first', title: '我的第一封信', body: '（一封空信）', at: now0, read: true }, { id: e1, from: 'moo', kind: 'first', title: '小moo的回信', body: '收到你的信啦！虽然是一封空信，不过没关系～\n还没想好要做什么也很正常，这次我先不帮你排计划。\n等你有了想法，随时在这里跟我说，我们再一起把**计划**定下来。', at: now0 + 1, read: false }]),
+          self.setState({ ob: 'done', sheet: null, tab: 'today', obFold: false, mbox: (S.mbox || []).concat([{ id: e0, from: 'me', kind: 'first', title: '我的第一封信', body: '（一封空信）', at: now0, read: true }, { id: e1, from: 'moo', kind: 'first', title: '小moo的回信', body: '收到你的信啦！虽然是一封空信，不过没关系～\n还没想好要做什么也很正常，这次我先不帮你排计划。\n等你有了想法，随时在这里跟我说，我们再一起把**计划**定下来。', at: now0 + 1, read: false }]),
             chatLog: (S.chatLog || []).concat([{ r: 'letter', t: '（一封空信）', mid: e0 }, { r: 'mletter', t: '', mid: e1 }]) });
           return; }
         var busy = (S.obBusy || []).slice().sort().map(function (k) { return '周' + '一二三四五六日'[k]; }).join('、');
-        var letter = (S.nick ? '叫我' + S.nick + '就好。\n' : '') + '今年想做成：' + S.obYearT.trim() + '\n这周想推进：' + ((S.obWeekT || '').trim() || '还没想好，你帮我拆') + '\n作息：' + (S.obWake || '09:00') + ' 起床，' + (S.obSleep || '00:00') + ' 睡觉\n比较忙的日子：' + (busy || '没有特别忙的') + ((S.obMoreT || '').trim() ? '\n另外：' + S.obMoreT.trim() : '');
-        self.setState({ ob: 'chat', wakeT: S.obWake || '09:00', sleepT: S.obSleep || '00:00', obLetterTxt: letter });
+        var letter = (S.nick ? '叫我' + S.nick + '就好。\n' : '') + '今年想做成：' + S.obYearT.trim() + '\n这周想推进：' + ((S.obWeekT || '').trim() || '还没想好，你帮我拆') + '\n作息：' + (S.obWake || S.wakeT || '07:30') + ' 起床，' + (S.obSleep || S.sleepT || '23:30') + ' 睡觉\n比较忙的日子：' + (busy || '没有特别忙的') + ((S.obMoreT || '').trim() ? '\n另外：' + S.obMoreT.trim() : '');
+        self.setState({ ob: 'chat', wakeT: S.obWake || S.wakeT || '07:30', sleepT: S.obSleep || S.sleepT || '23:30', obLetterTxt: letter });
         postLetter(letter, S.obYearT.trim().slice(0, 60), letter, 'first');
       },
       redoOb: function () { self.setState({ ob: 'welcome', sheet: 'ob' }); },
@@ -3962,7 +3979,7 @@ function dmBurst(el){try{
 function dmFx(){try{var tb=comp.state.tab+'|'+(comp.state.planSeg||'');if(window._fxTab&&window._fxTab!==tb)document.querySelectorAll('.dm-fx-layer').forEach(function(l){l.remove();});window._fxTab=tb;}catch(e){}try{var first=!window._fxSeen;window._fxSeen=window._fxSeen||{};var P=window._fxPrev=window._fxPrev||{};root.querySelectorAll('[data-fx]').forEach(function(e){var k=e.getAttribute('data-fx'),on=e.getAttribute('data-on')==='true';if(on&&!P[k]&&!first&&window._fxSeen[k])dmBurst(e);P[k]=on;window._fxSeen[k]=1;});}catch(e){}}
 function saveLocal(){try{var js=serial();if(js!==window._lastLocal){window._lastLocal=js;localStorage.setItem(STORE_KEY,js);if(!window._fresh){localStorage.setItem(STORE_KEY+':at',String(Date.now()));cloudQueue(js);}}}catch(e){}}
 window.addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',function(){if(document.hidden)saveLocal();});
-var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1,catNew:1,catDelAsk:1,scAnim:1,scMarkAnim:1,scTalk:1,scCoin:1,scWig:1,obFoldAnim:1,obFolding:1,obWarnTxt:1};
+var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1,catNew:1,catDelAsk:1,scAnim:1,scMarkAnim:1,scTalk:1,scCoin:1,scWig:1,obFoldAnim:1,obFolding:1,obWarnTxt:1,obWarnAnim:1};
 function serial(){var o={};for(var k in comp.state){if(!SKIP[k])o[k]=comp.state[k];}if(o.chatLog&&o.chatLog.length>80)o.chatLog=o.chatLog.slice(-80);if(o.history){var ks=Object.keys(o.history).sort();if(ks.length>150){var h={};ks.slice(-150).forEach(function(k){h[k]=o.history[k];});o.history=h;}}return JSON.stringify(o);}
 var CLOUD={ref:null,last:'',timer:0,busy:false,want:''};
 function setCloud(v){if(comp.state.cloudSt!==v){comp.state.cloudSt=v;schedule();}}
