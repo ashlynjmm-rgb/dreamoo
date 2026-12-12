@@ -418,19 +418,40 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .tspot:active { background: rgba(255,250,232,0.35); }
 .tping { position: absolute; left: 50%; top: 4%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #FFE9A8; box-shadow: 0 0 6px 2px rgba(255,214,120,0.9); animation: hpulse 2.4s ease-in-out infinite; pointer-events: none; }
 .shbox:has(.obpaper) { max-height: none !important; height: 100%; border-radius: 0 !important; padding-top: 22px !important; }
-.rgreen { border-radius: 3px; background-color: #F3F6E8; background-image: linear-gradient(rgba(128,158,100,.16) 1px, transparent 1px), linear-gradient(rgba(238,243,224,.74), rgba(238,243,224,.74)), url('/_blob/8b0a769c04274e85a748dff90ececacb'); background-size: 100% 30px, 100% 100%, cover; background-position: 0 21px, 0 0, center; background-repeat: repeat, no-repeat, no-repeat; box-shadow: 0 2px 8px rgba(90,110,60,.10); color: #3A4530; }
+.rgreen { border-radius: 3px; background-color: #FCF8EE; background-image: linear-gradient(rgba(176,136,80,.15) 1px, transparent 1px), linear-gradient(rgba(253,250,243,.78), rgba(253,250,243,.78)), url('8b0a769c04274e85a748dff90ececacb.webp'); background-size: 100% 30px, 100% 100%, cover; background-position: 0 21px, 0 0, center; background-repeat: repeat, no-repeat, no-repeat; box-shadow: 0 2px 8px rgba(110,74,18,.10); color: #3D2A18; }
+.obpaper.lpHide ~ * { opacity: 0; }
+.obpaper.lpIn ~ * { animation: dmReplyIn .65s cubic-bezier(.2,.8,.3,1) 2s both; }
+.obpaper.lpIn ~ .rpaper ~ * { animation-delay: 2.35s; }
+@keyframes dmReplyIn { from { opacity: 0; transform: translateY(18px) rotate(-.5deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .obpaper.lpIn ~ * { animation: none; } }
 .rgreen::before { display: none; }
-.rgreen .blank, .rgreen .rtime { border-bottom-color: #BCCBA6; }
-.rgreen .blank::placeholder, .rgreen .rta::placeholder { color: #93A47C; }
-.rgreen .rday { border-color: #BCCBA6; color: #5A6B48; }
-.rgreen .rday[aria-pressed="true"] { border-color: #5E8A4A; color: #4F7A3E; }
-.rgreen .rsign { color: #5A6B48; }
+.rgreen .blank, .rgreen .rtime { border-bottom-color: #D6C3A0; }
+.rgreen .blank::placeholder, .rgreen .rta::placeholder { color: #BBA889; }
+.rgreen .rday { border-color: #D6C3A0; color: #7A6650; }
+.rgreen .rday[aria-pressed="true"] { border-color: #C2594B; color: #C2594B; }
+.rgreen .rsign { color: #7A6650; }
 @keyframes hbob { 0%, 100% { margin-top: 0; } 50% { margin-top: -3px; } } @media (prefers-reduced-motion: reduce) { [style*="hbob"] { animation: none !important; } }
 
 .stc-card{position:relative;z-index:0;isolation:isolate;background:#F7F1E6;border-radius:18px;padding:14px 14px 10px;display:flex;flex-direction:column;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(110,80,40,.12),0 1px 3px rgba(110,80,40,.1);background-image:radial-gradient(rgba(150,120,80,.05) 1px,transparent 1px);background-size:3px 3px}
+.stc-swipe{touch-action:pan-y;position:relative}
+.stc-card.sl-l{animation:stcSlL .34s cubic-bezier(.25,.8,.3,1) both}
+.stc-card.sl-r{animation:stcSlR .34s cubic-bezier(.25,.8,.3,1) both}
+@keyframes stcSlL{from{opacity:.2;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes stcSlR{from{opacity:.2;transform:translateX(-60px)}to{opacity:1;transform:none}}
+.stc-chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 4px;margin:0 -2px;scrollbar-width:none}
+.stc-chips::-webkit-scrollbar{display:none}
+.stc-chip{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:999px;background:#FFFFFF;box-shadow:0 1px 0 #EFE5D4;font-size:13px;color:#5A4E45;cursor:pointer;border:1.5px solid transparent}
+.stc-chip.on{background:#FBF3E4;border-color:#D9B98A;color:#3D2A18;font-weight:700}
+.stc-chip b{font-size:11px;color:#A8937A;font-weight:600}
+.stc-chip.add{color:#6E4A12;background:#F6D58A;font-weight:700;padding:0 14px;min-width:36px;justify-content:center}
+.stc-chip img{width:18px;height:18px;object-fit:contain;margin-right:-4px}
+.stc-cn{max-width:6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stc-dots{display:flex;justify-content:center;gap:6px;margin-top:-4px}
+.stc-dots i{width:6px;height:6px;border-radius:50%;background:#E2D5BF}
+.stc-dots i.on{background:#B98A4A;width:16px;border-radius:3px}
 .stc-card.shake{animation:stcShk .2s .12s}
 @keyframes stcShk{30%{transform:translateY(1.5px)}60%{transform:translateY(-.5px)}}
-.stc-hd{all:unset;box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;cursor:pointer;min-height:44px}
+.stc-hd{box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-height:44px}
 .stc-cnt{font-size:10px;letter-spacing:.14em;color:#C7A56B;font-weight:700}
 .stc-nm{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:800;color:#4A3424;min-width:0}
 .stc-dot{width:9px;height:9px;border-radius:50%;flex:none}
@@ -441,10 +462,10 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .stc-fill{height:8px;border-radius:99px;min-width:8px}
 .stc-run{position:absolute;bottom:3px;width:38px;transform:translateX(-50%);pointer-events:none}
 .stc-mini{position:absolute;right:-42px;top:50%;width:34px;transform:translateY(-55%) rotate(6deg);filter:drop-shadow(0 2px 2px rgba(80,50,20,.25))}
-.stc-ill{margin-top:10px;border-radius:10px;overflow:hidden;aspect-ratio:2.7/1;background:#EADFCB}
+.stc-ill{margin-top:8px;border-radius:10px;overflow:hidden;aspect-ratio:3.1/1;background:#EADFCB}
 .stc-ill img{width:100%;height:100%;object-fit:cover;display:block}
-.stc-wk,.stc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px 8px;padding:0 2px}
-.stc-wk{margin:10px 0 6px;font-size:9px;color:#B9A182;text-align:center}
+.stc-wk,.stc-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px 9px;padding:0 4px}
+.stc-wk{margin:8px 0 4px;font-size:9px;color:#B9A182;text-align:center}
 .stc-sl{all:unset;box-sizing:border-box;position:relative;aspect-ratio:1;border-radius:50%;background:#F1E9DB;box-shadow:inset 1px 1.5px 2px rgba(110,85,50,.24),inset -1px -1px 1px rgba(255,255,255,.9);display:flex;align-items:center;justify-content:center;font-size:11px;color:#C2AC8A;cursor:pointer}
 .stc-sl.fut{cursor:default;opacity:.5}
 .stc-sl.tdy{box-shadow:inset 1px 1.5px 2px rgba(110,85,50,.24),0 0 0 1.5px #D9B98A}
@@ -452,7 +473,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .stc-ink{position:absolute;inset:-2%;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;opacity:.9;pointer-events:none}
 .stc-ink.anim{animation:stcStamp .42s cubic-bezier(.2,.7,.3,1) both}
 @keyframes stcStamp{0%{opacity:0;transform:translateY(-22px) scale(1.7) rotate(var(--r))}34%{opacity:1;transform:translateY(0) scale(.9) rotate(var(--r))}52%{transform:scale(1.05) rotate(var(--r))}100%{opacity:.9;transform:scale(1) rotate(var(--r))}}
-.stc-cf{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:8px;border-top:1px dashed #E5D7BE;font-size:9px;letter-spacing:.16em;color:#C7A56B;font-weight:700}
+.stc-cf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;padding-top:6px;border-top:1px dashed #E5D7BE;font-size:9px;letter-spacing:.16em;color:#C7A56B;font-weight:700}
 .stc-cf button{all:unset;letter-spacing:0;font-size:12px;color:#7A5E44;background:#EFE5D3;padding:7px 11px;border-radius:12px;cursor:pointer;font-weight:600}
 .stc-mark{all:unset;position:absolute;z-index:3;right:-12px;cursor:pointer;transform:rotate(6deg);filter:drop-shadow(0 4px 5px rgba(80,50,20,.3))}
 .stc-mark img{width:100%;display:block}
@@ -460,7 +481,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 @keyframes stcStick{0%{opacity:0;transform:translate(-16px,-22px) scale(1.22) rotate(-10deg)}55%{opacity:1;transform:translate(0,0) scale(1.03) rotate(7deg)}72%{transform:scale(.96) rotate(6deg)}100%{transform:scale(1) rotate(6deg)}}
 .stc-mark.wig{animation:stcWig .6s}
 @keyframes stcWig{0%,100%{transform:rotate(6deg)}20%{transform:rotate(-8deg) scale(1.08)}40%{transform:rotate(14deg) scale(1.08)}60%{transform:rotate(-2deg)}80%{transform:rotate(9deg)}}
-.stc-hint{position:absolute;z-index:4;right:4px;top:196px;font-size:11px;color:#fff;background:#B98A4A;padding:3px 8px;border-radius:9px;pointer-events:none;animation:stcBob 1.2s infinite}
+.stc-hint{position:absolute;z-index:4;right:4px;top:170px;font-size:11px;color:#fff;background:#B98A4A;padding:3px 8px;border-radius:9px;pointer-events:none;animation:stcBob 1.2s infinite}
 @keyframes stcBob{50%{transform:translateY(-3px)}}
 .stc-coin{position:absolute;z-index:5;right:18px;top:70px;font-size:13px;font-weight:800;color:#B97A12;background:#FFF4D6;border:1.5px solid #E9C46A;border-radius:12px;padding:2px 9px;pointer-events:none;animation:stcCoin 1.6s ease-out both}
 @keyframes stcCoin{0%{transform:translateY(10px) scale(.6);opacity:0}20%{transform:translateY(0) scale(1.1);opacity:1}70%{opacity:1}100%{transform:translateY(-34px);opacity:0}}
@@ -756,10 +777,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
     <sc-if value="{{isMonth}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 14px">
         <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6B625A">{{calMonthLabel}}</span><h1 style="margin: 0; font-size: 24px; font-weight: 700">这个月想养成的</h1></div>
-        <div style="display: flex; justify-content: space-between; align-items: center">
-          <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; font-weight: 700">集点卡 · {{calM}}月</span><span style="font-size: 12px; color: #6B625A">盖满这个月的目标次数，就能贴上完成章</span></span>
-          <button type="button" onClick="{{toggleAdd}}" aria-label="添加新的习惯" style="width: 40px; height: 40px; border-radius: 12px; border: none; background: #F6D58A; color: #3D2A08; font-size: 22px; line-height: 1; cursor: pointer">+</button>
-        </div>
+        
         <sc-if value="{{adding}}" hint-placeholder-val="{{false}}">
             <div style="background: #FFF8EE; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
               <label for="new-habit" style="font-size: 12px; color: #6B625A">新的习惯</label>
@@ -772,14 +790,18 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               </div>
             </div>
           </sc-if>
-        <sc-if value="{{stcEmpty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #8A7A66; line-height: 1.6; padding: 4px 2px">还没有集点卡。点右上角的 + 加一个想养成的习惯，每个习惯会有一张自己的卡。</span></sc-if>
-        <sc-for list="{{habits}}" as="h" hint-placeholder-count="2">
-          <div class="stc-card {{h.cardCls}}">
+        <sc-if value="{{stcEmpty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #8A7A66; line-height: 1.6; padding: 4px 2px">还没有集点卡。点「＋ 加一张集点卡」写下一个想养成的习惯，每个习惯会有一张自己的卡，左右滑动切换。</span></sc-if>
+        <sc-if value="{{stcChipsOn}}" hint-placeholder-val="{{true}}">
+          <div class="stc-chips"><button type="button" class="stc-chip add" onClick="{{toggleAdd}}" aria-label="加一张集点卡">＋ {{stcAddTxt}}</button><sc-for list="{{stcChips}}" as="k" hint-placeholder-count="3"><button type="button" class="stc-chip {{k.cls}}" onClick="{{k.tap}}" aria-pressed="{{k.on}}"><span class="stc-dot" style="background: {{k.color}}"></span><span class="stc-cn">{{k.name}}</span><b>{{k.cnt}}</b><img src="{{k.markSrc}}" style="display: {{k.markDisp}}" alt="已集满"></button></sc-for></div>
+        </sc-if>
+        <div class="stc-swipe" onPointerDown="{{stcDown}}" onPointerUp="{{stcUp}}" onPointerCancel="{{stcCancel}}">
+        <sc-for list="{{stcCards}}" as="h" hint-placeholder-count="1">
+          <div class="stc-card {{h.cardCls}} {{stcSlide}}">
             <sc-if value="{{h.markOn}}" hint-placeholder-val="{{false}}"><button type="button" class="stc-mark {{h.markCls}}" onClick="{{h.markTap}}" aria-label="{{h.markAria}}" style="width: {{h.markW}}px; top: {{h.markTop}}px"><img src="{{h.markSrc}}" alt=""></button><span class="stc-hint" style="display: {{h.hintDisp}}">点我</span><span class="stc-coin" style="display: {{h.coinDisp}}">+10 金币</span></sc-if>
-            <button type="button" class="stc-hd" onClick="{{h.toggle}}" aria-expanded="{{h.expanded}}">
+            <div class="stc-hd">
               <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><small class="stc-cnt">{{h.count}} / {{h.goal}} · 本月</small><span class="stc-nm"><span class="stc-dot" style="background: {{h.color}}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{h.name}}</span></span></span>
               <span class="stc-mo"><b>{{calMM}}</b><span>{{calMoName}} · {{calY}}</span></span>
-            </button>
+            </div>
             <sc-if value="{{h.folded}}" hint-placeholder-val="{{true}}">
               <div class="stc-bar"><div class="stc-fill" style="width: {{h.w}}; background: {{h.color}}"></div><img class="stc-run" src="e7e6c32c5ac1717ef98bf71f5aeacfaf.webp" style="left: {{h.w}}; display: {{h.runDisp}}" alt=""><img class="stc-mini" src="{{h.markSrc}}" style="display: {{h.miniDisp}}" alt="已完成"></div>
               <span style="display: {{h.stDisp}}; align-self: flex-start; align-items: center; gap: 3px; margin-top: 6px; padding: 2px 8px 2px 6px; border-radius: 999px; background: {{h.stBg}}; color: {{h.stFg}}; font-size: 11px; font-weight: 600">{{h.stTxt}}</span>
@@ -797,6 +819,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             </sc-if>
           </div>
         </sc-for>
+        </div>
+        <sc-if value="{{stcMulti}}" hint-placeholder-val="{{true}}"><div class="stc-dots" aria-hidden="true"><sc-for list="{{stcChips}}" as="k" hint-placeholder-count="3"><i class="{{k.cls}}"></i></sc-for></div></sc-if>
         <sc-if value="{{stcUnlock}}" hint-placeholder-val="{{false}}">
           <div class="stc-mask"><div class="stc-unl"><small>NEW · 获得新徽章</small><b>小羊牧场 · 纪念章</b><img src="e407ae31af4ddf737f03e1117afb8cca.webp" alt="小羊牧场纪念章"><span>第一次用「小羊牧场」集满一张卡！<br>以后每次集满，都会贴上这只小羊，并 +10 金币</span><button type="button" onClick="{{stcTake}}">收下</button></div></div>
         </sc-if>
@@ -3544,7 +3568,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         return [['flower', '小红花小牛', '1ab5e3872a69cbea943c82ed08174ef9.webp'], ['sheep', '小羊奖章', 'e407ae31af4ddf737f03e1117afb8cca.webp']].map(function (o) { var lock = o[0] === 'sheep' && !own, on = !lock && cur === o[0];
           return { img: o[2], name: o[1], cls: (on ? 'sel' : '') + (lock ? ' lock' : ''), on: on ? 'true' : 'false', lockDisp: lock ? 'block' : 'none',
             tap: function () { if (lock) return; var p = Object.assign({}, S.scPick || {}); p[hid] = o[0]; var up = { scPick: p }, key = hid + '|' + CAL.mk; if ((S.scDone || {})[key]) { var dn = Object.assign({}, S.scDone); dn[key] = Object.assign({}, dn[key], { m: o[0] }); up.scDone = dn; } self.setState(up); } }; }); })(),
-      habits: S.habs.map(function (h) {
+      habits: (self._stcAll = S.habs.map(function (h) {
         var TODAY = CAL.d, DAYS = CAL.dim, OFFSET = CAL.off, cells = [], ex = !!S.openH[h.id], an = S.scAnim || {}, key = h.id + '|' + CAL.mk, rec = (S.scDone || {})[key];
         var FX = self._stcFx || (self._stcFx = (function () {
           var ac = function () { try { var A = window.AudioContext || window.webkitAudioContext; if (!A) return null; var c = self._ac || (self._ac = new A()); if (c.state === 'suspended') c.resume(); return c; } catch (e) { return null; } };
@@ -3562,7 +3586,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           var r = seed < 55 ? (seed % 12) - 6 : seed < 78 ? -(10 + seed % 14) : 10 + seed % 14;
           cells.push({ d: day, vis: 'visible', cls: (on ? 'on' : '') + (future ? ' fut' : '') + (isT ? ' tdy' : ''), inkDisp: on ? 'block' : 'none', inkCls: on && an.id === h.id && an.day === day ? 'anim' : '', r: r + 'deg',
             aria: CAL.m + '月' + day + '日 ' + (on ? '已盖章，再点取消' : future ? '还没到' : '点一下盖章'),
-            tap: function () { if (future) return; self._mile = ''; var nx = null, hs = S.habs.map(function (x) { if (x.id !== h.id) return x; nx = togHab(x, day); return nx; });
+            tap: function () { if (future || Date.now() - (self._swiped || 0) < 450) return; self._mile = ''; var nx = null, hs = S.habs.map(function (x) { if (x.id !== h.id) return x; nx = togHab(x, day); return nx; });
               var up = { habs: hs }; if (self._mile) up.mile = self._mile;
               if (!on) { FX.buzz(1); FX.tock(); up.scAnim = { id: h.id, day: day }; clearTimeout(self._scAnT); self._scAnT = setTimeout(function () { self.setState({ scAnim: null }); }, 700); }
               if (!on && nx && nx.done.length >= (+h.goal || 1) && !(S.scDone || {})[key]) {
@@ -3580,23 +3604,34 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var SL = ['咩～！这个月「' + h.name + '」' + cnt + ' 次，目标达成！', '这枚奖章，是你一天一天自己盖出来的哦', '能坚持一整个月的人其实很少，你就是其中一个 ✨', '我替你骄傲！下个月也一起加油吧', '摸摸头～今天可以好好奖励一下自己'];
         var FLL = ['小哞给你竖大拇指！整整一张卡都盖满啦', '第一张集满的卡，值得一朵小红花 🌼', '这只是开始哦，下个月我们继续！'];
         return Object.assign(streakView(h), { name: h.name, color: h.color, goal: goal, count: cnt, w: Math.min(100, Math.round(cnt / goal * 100)) + '%',
-          expanded: ex, folded: !ex, rot: ex ? '90deg' : '0deg', cells: cells, cardCls: an.id === h.id ? 'shake' : '',
-          markOn: done_ && ex, markSrc: done_ ? (flw ? '1ab5e3872a69cbea943c82ed08174ef9.webp' : 'e407ae31af4ddf737f03e1117afb8cca.webp') : '', markW: flw ? 82 : 98, markTop: flw ? 100 : 84, miniDisp: done_ ? 'block' : 'none', runDisp: done_ ? 'none' : 'block',
+          expanded: true, folded: false, rot: ex ? '90deg' : '0deg', cells: cells, cardCls: an.id === h.id ? 'shake' : '',
+          markOn: done_, markSrc: done_ ? (flw ? '1ab5e3872a69cbea943c82ed08174ef9.webp' : 'e407ae31af4ddf737f03e1117afb8cca.webp') : '', markW: flw ? 78 : 92, markTop: flw ? 84 : 70, miniDisp: done_ ? 'block' : 'none', runDisp: done_ ? 'none' : 'block',
           markCls: S.scMarkAnim === h.id ? 'show' : S.scWig === h.id ? 'wig' : '', markAria: flw ? '小红花完成章' : '小羊奖章',
           hintDisp: S.scHintId === h.id && !S.scUnlock ? 'block' : 'none', coinDisp: S.scCoin === h.id ? 'block' : 'none', talkOn: !!talk, talkTxt: talk,
           markTap: function () { FX.buzz(1); FX.pat(); var L = flw ? FLL : SL, n = (self._stcN = (self._stcN || 0) + 1); clearTimeout(self._scTk); clearTimeout(self._scWg);
             self.setState({ scHintId: '', scWig: h.id, scTalk: { id: h.id, txt: L[n % L.length] } });
             self._scWg = setTimeout(function () { self.setState({ scWig: '' }); }, 650); self._scTk = setTimeout(function () { self.setState({ scTalk: null }); }, 3600); },
           edit: function () { clearTimeout(self._scTk); self.setState({ sheet: 'scedit', scEditId: h.id, scTalk: null }); },
-          toggle: function () { var o = Object.assign({}, S.openH); o[h.id] = !o[h.id]; self.setState({ openH: o }); } });
-      }),
+          toggle: function () {} });
+      })),
+      stcChipsOn: true, stcMulti: (S.habs || []).length > 1, stcAddTxt: (S.habs || []).length ? '' : '加一张集点卡',
+      stcCards: (function () { var A = self._stcAll || [], i = Math.max(0, Math.min(A.length - 1, +S.scIdx || 0)); return A.length ? [A[i]] : []; })(),
+      stcSlide: S.scDir === 'l' ? 'sl-l' : S.scDir === 'r' ? 'sl-r' : '',
+      stcChips: (S.habs || []).map(function (h, i) { var cur = Math.max(0, Math.min((S.habs || []).length - 1, +S.scIdx || 0)), rec = (S.scDone || {})[h.id + '|' + CAL.mk], dn = !!rec && h.done.length >= (+h.goal || 1);
+        return { name: h.name, color: h.color, cnt: h.done.length + '/' + (+h.goal || 1), cls: i === cur ? 'on' : '', on: i === cur ? 'true' : 'false', markDisp: dn ? 'block' : 'none', markSrc: dn && rec.m === 'flower' ? '1ab5e3872a69cbea943c82ed08174ef9.webp' : 'e407ae31af4ddf737f03e1117afb8cca.webp',
+          tap: function () { if (i === cur) return; self._stcGo(i, i > cur ? 'l' : 'r'); } }; }),
+      stcDown: function (e) { self._swx = e.clientX; self._swy = e.clientY; },
+      stcCancel: function () { self._swx = null; },
+      stcUp: function (e) { if (self._swx == null) return; var dx = e.clientX - self._swx, dy = e.clientY - self._swy, n = (S.habs || []).length, cur = Math.max(0, Math.min(n - 1, +S.scIdx || 0)); self._swx = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3 && n > 1) { self._swiped = Date.now(); var nx = dx < 0 ? Math.min(n - 1, cur + 1) : Math.max(0, cur - 1); if (nx !== cur) self._stcGo(nx, dx < 0 ? 'l' : 'r'); } },
+      _stcGoInit: (self._stcGo = function (i, dir) { clearTimeout(self._scTk); clearTimeout(self._scDirT); self.setState({ scIdx: i, scDir: dir, scTalk: null, scHintId: '' }); self._scDirT = setTimeout(function () { self.setState({ scDir: '' }); }, 380); }) && 0,
       adding: S.adding,
       toggleAdd: function () { self.setState({ adding: !S.adding }); },
       typeHabit: function (e) { self.setState({ newName: e && e.target ? e.target.value : '' }); },
       typeGoal: function (e) { var v = parseInt(e && e.target ? e.target.value : '20', 10); self.setState({ newGoal: isNaN(v) ? 20 : v }); },
       addBg: S.newName ? '#F6D58A' : '#F0E6D6', addFg: S.newName ? '#3D2A08' : '#8A8178',
       addHabit: function () { if (!S.newName) return; var id = 'h' + Date.now(); var colors = ['#93B3A6', '#CDA77E', '#8FA6C1', '#9B7BC4']; var o = Object.assign({}, S.openH); o[id] = true;
-        self.setState({ habs: S.habs.concat([{ id: id, name: S.newName, color: colors[S.habs.length % 4], goal: S.newGoal, done: [] }]), openH: o, adding: false, newName: '', newGoal: 20 }); },
+        self.setState({ habs: S.habs.concat([{ id: id, name: S.newName, color: colors[S.habs.length % 4], goal: S.newGoal, done: [] }]), openH: o, adding: false, newName: '', newGoal: 20, scIdx: S.habs.length }); },
       timeline: [
         { time: '09:00', label: '起床 · 晒太阳 10 分钟', color: '#A3A0C4' }, { time: '09:30', label: '早餐', color: '#D9C7A8' },
         { time: '10:00–11:30', label: '求职投递', color: '#8FA6C1' }, { time: '11:45–12:35', label: '日语 · 上午块', color: '#93B3A6' },
