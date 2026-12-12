@@ -580,7 +580,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .obpaper{gap:0 !important}
 .obpaper .lptext{text-indent:2em}
 .obpaper .lptext[style*="flex-end"]{text-indent:0}
-.giftnote{display:flex;align-items:center;gap:8px;margin-top:2px;padding:0 0 0 46px;background:none;border:0;font-size:12.5px;line-height:26px;color:#9A8466}
+.giftnote{display:flex;align-items:center;gap:8px;margin-top:13px;padding:0 11px 0 22px;background:none;border:0;font-size:12.5px;line-height:24px;color:#9A8466}
 .giftnote .hl{color:#B98A4E}
 .giftbtn{all:unset;flex:none;box-sizing:border-box;width:92px;justify-content:center;display:inline-flex;align-items:center;gap:4px;background:rgba(246,213,138,.75);color:#6E4A12;font-weight:700;font-size:12.5px;padding:3px 10px 3px 6px;border-radius:12px;cursor:pointer;white-space:nowrap}
 .giftbtn.got{background:rgba(239,232,220,.8);color:#9A8A74;cursor:default}
@@ -622,11 +622,14 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .obtip.warn > span{background:#FFF1E2;box-shadow:0 0 0 1.5px #E8893C,0 4px 12px rgba(232,137,60,.18);color:#5A3E26}
 .obtip.warn.shake > span{animation:dmTipShake .45s ease both}
 @keyframes dmTipShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
-.obclosehint{display:block;visibility:hidden;opacity:0;text-align:center;margin-top:10px;cursor:pointer}
+.obclosehint{display:block;visibility:hidden;opacity:0;text-align:center;margin-top:14px;cursor:pointer}
 .obclosehint.on{visibility:visible;opacity:1;animation:dmEFade .5s ease .2s both,dmHintBob 1.6s ease-in-out .7s infinite}
 .letterpaper{font-family:'ZCOOL XiaoWei','Songti SC','STSong',serif;font-size:16.5px}
 .letterpaper .giftnote,.letterpaper .giftbtn,.letterpaper .obclosehint,.letterpaper button{font-family:-apple-system,'PingFang SC','Noto Sans SC',sans-serif}
 .obpaper.folding ~ .obclosehint{animation:dmEGone .2s ease both !important}
+.obpaper .giftnote{display:block}
+.obpaper .giftnote > span{display:inline}
+.obpaper .giftbtn{vertical-align:middle;margin-left:6px;width:auto;padding:1px 9px 1px 5px}
 </style><script>(function(){var no=function(e){e.preventDefault();};
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
 document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
@@ -1736,12 +1739,12 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <sc-if value="{{sh.ob}}" hint-placeholder-val="{{false}}">
           <sc-if value="{{obEnvOn}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{toggleObFold}}" class="obenv {{obEnvCls}}" aria-expanded="false" aria-label="小moo 的来信，点一下再读"><span aria-hidden="true" class="envl"></span></button></sc-if>
           <sc-if value="{{obLetterOpen}}" hint-placeholder-val="{{true}}">
-          <div class="letterpaper obpaper {{lpInCls}} {{obCloseCls}} {{obFoldingCls}}" onClick="{{tapObLetter}}" style="{{obFoldVars}} border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 16px, center; padding: 20px 16px 30px; width: 84%; max-width: 330px; align-self: center; box-sizing: border-box">
+          <div class="letterpaper obpaper {{lpInCls}} {{obCloseCls}} {{obFoldingCls}}" onClick="{{tapObLetter}}" style="{{obFoldVars}} border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 9px, center; padding: 13px 14px 30px 18px; width: 300px; max-width: calc(100% - 16px); min-height: 470px; align-self: center; box-sizing: border-box">
             <img src="{{mooAva}}" alt="" aria-hidden="true" style="position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; transform: rotate(6deg)">
             <span class="lptext" style="padding-right: 52px">嗨，欢迎来到<b class="hl">梦哞小镇</b>！我是你的智能助手小moo。在这里，我会用数据库里最科学、高效的方法，帮你<b class="hl">合理安排每一天</b>。</span>
             <span class="lptext">不仅如此，完成计划里的事还能<b class="hl">拿到奖励</b>，用来经营属于你的牧场；收获的作物，还可以放到杂货店出售哦～</span>
             <span class="lptext">那么，正式开始之前，先让我<b class="hl">简单了解一下你</b>吧！</span>
-            <span class="lptext" style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo</span>
+            <span class="lptext" style="align-self: flex-end; font-size: 16.5px; color: #8A6A44; margin-right: 8px">—— 小moo</span>
             <div class="giftnote"><span>对了，第一次见面，这是我送你的<b class="hl">见面礼</b>～拿去商店挑第一包种子吧。</span><button type="button" class="giftbtn {{giftCls}}" onClick="{{takeGift}}" aria-label="{{giftLbl}}"><svg width="20" height="20" viewBox="0 0 34 34" aria-hidden="true"><path d="M11 9c1.5-3 10.5-3 12 0l-2 3h-8z" fill="#C99A4E"/><path d="M8 17c0-4 4-6 9-6s9 2 9 6v7c0 4-4 6-9 6s-9-2-9-6z" fill="#E2B866" stroke="#A8783A" stroke-width="1.6"/><circle cx="17" cy="21" r="4.2" fill="#F6D58A" stroke="#B98A2E" stroke-width="1.4"/></svg>{{giftLbl}}</button></div>
             
           </div>
