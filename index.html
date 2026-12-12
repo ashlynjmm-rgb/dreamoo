@@ -449,6 +449,19 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .stc-dots{display:flex;justify-content:center;gap:6px;margin-top:-4px}
 .stc-dots i{width:6px;height:6px;border-radius:50%;background:#E2D5BF}
 .stc-dots i.on{background:#B98A4A;width:16px;border-radius:3px}
+.stc-tabrow{display:flex;align-items:flex-end;gap:8px;margin-bottom:-14px;position:relative;z-index:1}
+.stc-tabs{flex:1;min-width:0;display:flex;align-items:flex-end;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0 0}
+.stc-tabs::-webkit-scrollbar{display:none}
+.stc-tab{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 12px;border-radius:12px 12px 0 0;background:#EADFCB;color:#8A7358;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:14px;box-shadow:inset 0 -6px 8px -6px rgba(110,80,40,.18)}
+.stc-tab.on{height:46px;padding-bottom:12px;margin-bottom:0;background:#F7F1E6;color:#3D2A18;font-size:16px;font-weight:800;box-shadow:0 -3px 8px rgba(110,80,40,.08);background-image:radial-gradient(rgba(150,120,80,.05) 1px,transparent 1px);background-size:3px 3px}
+.stc-tab img{width:18px;height:18px;object-fit:contain;margin-right:-4px}
+.stc-tadd{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 12px;margin-bottom:14px;border-radius:999px;background:#F6D58A;color:#6E4A12;font-size:14px;font-weight:700;cursor:pointer}
+.stc-card.first{border-top-left-radius:4px}
+.stc-prog{display:flex;flex-direction:column;gap:12px;flex:1;min-width:0;padding-right:18px}
+.stc-cnt b{font-size:14px;color:#8A6A2E}
+.stc-bar2{position:relative;display:block;height:7px;border-radius:99px;background:#EADFCB;margin:0 18px 0 2px}
+.stc-fill2{display:block;height:7px;border-radius:99px;min-width:7px}
+.stc-run2{position:absolute;bottom:2px;width:30px;transform:translateX(-50%);pointer-events:none}
 .stc-card.shake{animation:stcShk .2s .12s}
 @keyframes stcShk{30%{transform:translateY(1.5px)}60%{transform:translateY(-.5px)}}
 .stc-hd{box-sizing:border-box;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;min-height:44px}
@@ -457,7 +470,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .stc-dot{width:9px;height:9px;border-radius:50%;flex:none}
 .stc-mo{text-align:right;line-height:1;flex:none}
 .stc-mo b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:28px;color:#5A3E26}
-.stc-mo span{display:block;font-size:9px;letter-spacing:.16em;color:#B9A182;margin-top:4px}
+.stc-mo span{display:block;font-size:10px;letter-spacing:.18em;color:#B9A182;margin-top:4px}
 .stc-bar{position:relative;height:8px;border-radius:99px;background:#EADFCB;margin:34px 44px 6px 4px}
 .stc-fill{height:8px;border-radius:99px;min-width:8px}
 .stc-run{position:absolute;bottom:3px;width:38px;transform:translateX(-50%);pointer-events:none}
@@ -776,8 +789,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
 
     <sc-if value="{{isMonth}}" hint-placeholder-val="{{false}}">
       <div style="display: flex; flex-direction: column; gap: 14px">
-        <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 13px; color: #6B625A">{{calMonthLabel}}</span><h1 style="margin: 0; font-size: 24px; font-weight: 700">这个月想养成的</h1></div>
-        
+                
         <sc-if value="{{adding}}" hint-placeholder-val="{{false}}">
             <div style="background: #FFF8EE; border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px">
               <label for="new-habit" style="font-size: 12px; color: #6B625A">新的习惯</label>
@@ -792,15 +804,15 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           </sc-if>
         <sc-if value="{{stcEmpty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #8A7A66; line-height: 1.6; padding: 4px 2px">还没有集点卡。点「＋ 加一张集点卡」写下一个想养成的习惯，每个习惯会有一张自己的卡，左右滑动切换。</span></sc-if>
         <sc-if value="{{stcChipsOn}}" hint-placeholder-val="{{true}}">
-          <div class="stc-chips"><button type="button" class="stc-chip add" onClick="{{toggleAdd}}" aria-label="加一张集点卡">＋ {{stcAddTxt}}</button><sc-for list="{{stcChips}}" as="k" hint-placeholder-count="3"><button type="button" class="stc-chip {{k.cls}}" onClick="{{k.tap}}" aria-pressed="{{k.on}}"><span class="stc-dot" style="background: {{k.color}}"></span><span class="stc-cn">{{k.name}}</span><b>{{k.cnt}}</b><img src="{{k.markSrc}}" style="display: {{k.markDisp}}" alt="已集满"></button></sc-for></div>
+          <div class="stc-tabrow"><div class="stc-tabs"><sc-for list="{{stcChips}}" as="k" hint-placeholder-count="3"><button type="button" class="stc-tab {{k.cls}}" onClick="{{k.tap}}" aria-pressed="{{k.on}}"><span class="stc-dot" style="background: {{k.color}}"></span><span class="stc-cn">{{k.name}}</span><img src="{{k.markSrc}}" style="display: {{k.markDisp}}" alt="已集满"></button></sc-for></div><button type="button" class="stc-tadd" onClick="{{toggleAdd}}" aria-label="加一张集点卡">＋ {{stcAddTxt}}</button></div>
         </sc-if>
         <div class="stc-swipe" onPointerDown="{{stcDown}}" onPointerUp="{{stcUp}}" onPointerCancel="{{stcCancel}}">
         <sc-for list="{{stcCards}}" as="h" hint-placeholder-count="1">
-          <div class="stc-card {{h.cardCls}} {{stcSlide}}">
+          <div class="stc-card {{h.cardCls}} {{stcSlide}} {{stcFirst}}">
             <sc-if value="{{h.markOn}}" hint-placeholder-val="{{false}}"><button type="button" class="stc-mark {{h.markCls}}" onClick="{{h.markTap}}" aria-label="{{h.markAria}}" style="width: {{h.markW}}px; top: {{h.markTop}}px"><img src="{{h.markSrc}}" alt=""></button><span class="stc-hint" style="display: {{h.hintDisp}}">点我</span><span class="stc-coin" style="display: {{h.coinDisp}}">+10 金币</span></sc-if>
             <div class="stc-hd">
-              <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><small class="stc-cnt">{{h.count}} / {{h.goal}} · 本月</small><span class="stc-nm"><span class="stc-dot" style="background: {{h.color}}"></span><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{h.name}}</span></span></span>
-              <span class="stc-mo"><b>{{calMM}}</b><span>{{calMoName}} · {{calY}}</span></span>
+              <span class="stc-prog"><small class="stc-cnt">本月 <b>{{h.count}}</b> / {{h.goal}}</small><span class="stc-bar2"><span class="stc-fill2" style="width: {{h.w}}; background: {{h.color}}"></span><img class="stc-run2" src="e7e6c32c5ac1717ef98bf71f5aeacfaf.webp" style="left: {{h.w}}" alt=""></span></span>
+              <span class="stc-mo"><b>{{calMM}}</b><span>{{calY}}</span></span>
             </div>
             <sc-if value="{{h.folded}}" hint-placeholder-val="{{true}}">
               <div class="stc-bar"><div class="stc-fill" style="width: {{h.w}}; background: {{h.color}}"></div><img class="stc-run" src="e7e6c32c5ac1717ef98bf71f5aeacfaf.webp" style="left: {{h.w}}; display: {{h.runDisp}}" alt=""><img class="stc-mini" src="{{h.markSrc}}" style="display: {{h.miniDisp}}" alt="已完成"></div>
@@ -3614,7 +3626,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           edit: function () { clearTimeout(self._scTk); self.setState({ sheet: 'scedit', scEditId: h.id, scTalk: null }); },
           toggle: function () {} });
       })),
-      stcChipsOn: true, stcMulti: (S.habs || []).length > 1, stcAddTxt: (S.habs || []).length ? '' : '加一张集点卡',
+      stcChipsOn: true, stcFirst: (+S.scIdx || 0) === 0 ? 'first' : '', stcMulti: (S.habs || []).length > 1, stcAddTxt: (S.habs || []).length ? '' : '加一张集点卡',
       stcCards: (function () { var A = self._stcAll || [], i = Math.max(0, Math.min(A.length - 1, +S.scIdx || 0)); return A.length ? [A[i]] : []; })(),
       stcSlide: S.scDir === 'l' ? 'sl-l' : S.scDir === 'r' ? 'sl-r' : '',
       stcChips: (S.habs || []).map(function (h, i) { var cur = Math.max(0, Math.min((S.habs || []).length - 1, +S.scIdx || 0)), rec = (S.scDone || {})[h.id + '|' + CAL.mk], dn = !!rec && h.done.length >= (+h.goal || 1);
