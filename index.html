@@ -557,6 +557,26 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .giftnote svg{flex:none}
 .giftbtn{all:unset;flex:none;background:#F6D58A;color:#6E4A12;font-weight:700;font-size:13px;padding:7px 12px;border-radius:12px;cursor:pointer;white-space:nowrap}
 .giftbtn.got{background:#EFE8DC;color:#8A7A66;cursor:default}
+.hl{color:#B2561C;font-weight:600}
+.lptext{line-height:26px}
+.obpaper{gap:0 !important}
+.obpaper .lptext{text-indent:2em}
+.obpaper .lptext[style*="flex-end"]{text-indent:0}
+.giftnote{display:flex;align-items:center;gap:10px;margin-top:2px;padding:0 0 0 70px;background:none;border:0;font-size:12.5px;line-height:26px;color:#9A8466}
+.giftnote .hl{color:#B98A4E}
+.giftbtn{all:unset;flex:none;display:inline-flex;align-items:center;gap:4px;background:rgba(246,213,138,.75);color:#6E4A12;font-weight:700;font-size:12.5px;padding:3px 10px 3px 6px;border-radius:12px;cursor:pointer;white-space:nowrap}
+.giftbtn.got{background:rgba(239,232,220,.8);color:#9A8A74;cursor:default}
+.obclosehint{align-self:center;font-size:11.5px;color:#A89275;margin-top:6px;animation:dmHintBob 1.6s ease-in-out infinite}
+@keyframes dmHintBob{50%{transform:translateY(-2px);opacity:.7}}
+.obpaper.tapclose{cursor:pointer}
+.obpaper.lpHide .giftnote,.obpaper.lpHide .obclosehint{opacity:0}
+.obpaper.lpIn .giftnote{animation:dmNoteIn .6s ease-out 2.4s both}
+@keyframes dmNoteIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.replyin{animation:dmReplyIn .65s cubic-bezier(.2,.8,.3,1) .15s both}
+.rgreen{background-color:#F8EBD3 !important;background-image:linear-gradient(rgba(176,136,80,.16) 1px,transparent 1px),linear-gradient(rgba(250,240,222,.38),rgba(250,240,222,.38)),url('8b0a769c04274e85a748dff90ececacb.webp') !important;background-size:100% 30px,100% 100%,cover !important;background-position:0 21px,0 0,center !important;background-repeat:repeat,no-repeat,no-repeat !important}
+.rgreen .rsign{padding-right:34px}
+.rpaper .rta:focus,.rpaper .blank:focus{background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'><path d='M4 18l1.2-4.4L15.6 3.2a1.6 1.6 0 0 1 2.3 0l.9.9a1.6 1.6 0 0 1 0 2.3L8.4 16.8z' fill='%23F6D58A' stroke='%238A6A44' stroke-width='1.3' stroke-linejoin='round'/><path d='M4 18l1.2-4.4 3.2 3.2z' fill='%238A6A44'/></svg>");background-repeat:no-repeat;background-size:18px 18px;background-position:right 4px top 6px;animation:dmPenWig 1s ease-in-out infinite}
+@keyframes dmPenWig{0%,100%{background-position:right 4px top 6px}50%{background-position:right 7px top 3px}}
 </style><script>(function(){var no=function(e){e.preventDefault();};
 ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
 document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
@@ -1084,7 +1104,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             </sc-if>
             <sc-if value="{{chatHello}}" hint-placeholder-val="{{false}}"><div class="bubm">嗨，有什么新想法吗？和我说说吧。</div></sc-if>
             <sc-for list="{{chatLog}}" as="cm" hint-placeholder-count="0">
-              <sc-if value="{{cm.isText}}" hint-placeholder-val="{{true}}"><div class="{{cm.cls}}">{{cm.t}}</div></sc-if>
+              <sc-if value="{{cm.isText}}" hint-placeholder-val="{{true}}"><div class="{{cm.cls}}"><sc-for list="{{cm.segs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></div></sc-if>
               <sc-if value="{{cm.isLetter}}" hint-placeholder-val="{{false}}">
                 <div class="bubletter"><span style="font-size: 11px; color: #8A6A44">✉ 你寄给小moo的信</span><span style="white-space: pre-wrap">{{cm.t}}</span></div>
               </sc-if>
@@ -1632,7 +1652,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <div class="rpaper ink" style="animation: {{lvPaperAnim}}">
               <span>{{lv.hello}}</span>
               <sc-if value="{{lv.hasQuote}}" hint-placeholder-val="{{true}}"><span class="quote">❝ {{lv.quote}}</span></sc-if>
-              <span style="white-space: pre-wrap; text-indent: 0">{{lv.body}}</span>
+              <span style="white-space: pre-wrap; text-indent: 0"><sc-for list="{{lv.bodySegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></span>
               <span class="rsign" style="display: flex; align-items: center; gap: 8px; justify-content: flex-end"><img src="{{mooAva}}" alt="" style="width: 34px; height: 34px; transform: rotate(-6deg)"><span>—— {{lv.sign}}<br><span style="font-size: 13px">{{lv.date}}</span></span></span>
               <sc-if value="{{lv.hasPlan}}" hint-placeholder-val="{{false}}">
                 <div class="annex">
@@ -1664,16 +1684,21 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
 
         <sc-if value="{{sh.ob}}" hint-placeholder-val="{{false}}">
-          <div class="letterpaper obpaper {{lpInCls}}" style="border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 10px, center; padding-bottom: 30px">
+          <sc-if value="{{obLetterFolded}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{toggleObFold}}" class="mailrow" aria-expanded="false"><span aria-hidden="true" class="envl"></span><span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><b style="font-size: 14px; color: #3D2A18">小moo 的来信</b><span style="font-size: 12px; color: #8A7A66">信已经合上了，点一下再读</span></span><span aria-hidden="true" style="color: #A08A66; font-size: 13px">展开 ▾</span></button></sc-if>
+          <sc-if value="{{obLetterOpen}}" hint-placeholder-val="{{true}}">
+          <div class="letterpaper obpaper {{lpInCls}} {{obCloseCls}}" onClick="{{tapObLetter}}" style="border: none; border-radius: 3px; box-shadow: 0 2px 8px rgba(110,74,18,.13); background-color: #F8EBD3; background-image: url('e4bc92340b5ef963676723dade9a68bb.webp'), linear-gradient(rgba(176,136,80,.16) 1px, transparent 1px), url('8b0a769c04274e85a748dff90ececacb.webp'); background-repeat: no-repeat, repeat, no-repeat; background-size: 62px auto, 100% 26px, cover; background-position: left 10px bottom 6px, 0 19px, center; padding: 20px 16px 30px">
             <img src="{{mooAva}}" alt="" aria-hidden="true" style="position: absolute; right: 12px; top: 12px; width: 46px; height: 46px; transform: rotate(6deg)">
-            <span class="lptext" style="padding-right: 52px">嗨，欢迎来到梦哞小镇！我是你的智能助手小moo。在这里，我会用数据库里最科学、高效的方法，帮你合理安排每一天。</span>
-            <span class="lptext">不仅如此，完成计划里的事还能拿到奖励，用来经营属于你的牧场；收获的作物，还可以放到杂货店出售哦～</span>
-            <span class="lptext">那么，正式开始之前，先让我简单了解一下你吧！</span>
-            <span style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo</span>
-            <div class="giftnote"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M11 9c1.5-3 10.5-3 12 0l-2 3h-8z" fill="#C99A4E"/><path d="M8 17c0-4 4-6 9-6s9 2 9 6v7c0 4-4 6-9 6s-9-2-9-6z" fill="#E2B866" stroke="#A8783A" stroke-width="1.4"/><path d="M13 12h8" stroke="#8A5E2A" stroke-width="2" stroke-linecap="round"/><circle cx="17" cy="21" r="4.2" fill="#F6D58A" stroke="#B98A2E" stroke-width="1.3"/><text x="17" y="23.4" text-anchor="middle" font-size="6" font-weight="700" fill="#8A5E12">10</text></svg><span>对了，第一次见面，这是我送你的见面礼～拿去商店挑第一包种子吧。</span><button type="button" class="giftbtn {{giftCls}}" onClick="{{takeGift}}" aria-label="{{giftLbl}}">{{giftLbl}}</button></div>
+            <span class="lptext" style="padding-right: 52px">嗨，欢迎来到<b class="hl">梦哞小镇</b>！我是你的智能助手小moo。在这里，我会用数据库里最科学、高效的方法，帮你<b class="hl">合理安排每一天</b>。</span>
+            <span class="lptext">不仅如此，完成计划里的事还能<b class="hl">拿到奖励</b>，用来经营属于你的牧场；收获的作物，还可以放到杂货店出售哦～</span>
+            <span class="lptext">那么，正式开始之前，先让我<b class="hl">简单了解一下你</b>吧！</span>
+            <span class="lptext" style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo</span>
+            <div class="giftnote"><span>对了，第一次见面，这是我送你的<b class="hl">见面礼</b>～拿去商店挑第一包种子吧。</span><button type="button" class="giftbtn {{giftCls}}" onClick="{{takeGift}}" aria-label="{{giftLbl}}"><svg width="20" height="20" viewBox="0 0 34 34" aria-hidden="true"><path d="M11 9c1.5-3 10.5-3 12 0l-2 3h-8z" fill="#C99A4E"/><path d="M8 17c0-4 4-6 9-6s9 2 9 6v7c0 4-4 6-9 6s-9-2-9-6z" fill="#E2B866" stroke="#A8783A" stroke-width="1.6"/><circle cx="17" cy="21" r="4.2" fill="#F6D58A" stroke="#B98A2E" stroke-width="1.4"/></svg>{{giftLbl}}</button></div>
+            <span class="obclosehint" style="display: {{obCloseHintDisp}}">点一下信，把它合上</span>
           </div>
-          <span style="font-size: 12px; color: #8A7A66; margin: 2px 0 -4px 2px">在信纸上填空就好，空着的地方小moo会自己补</span>
-          <div class="rpaper rgreen ink">
+          </sc-if>
+          <sc-if value="{{obLetterFolded}}" hint-placeholder-val="{{false}}">
+          <span class="{{obReplyCls}}" style="font-size: 12px; color: #8A7A66; margin: 2px 0 -4px 2px">在信纸上填空就好，空着的地方小moo会自己补</span>
+          <div class="rpaper rgreen ink {{obReplyCls}}">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
             <span style="text-indent: 2em">今年我有几个心愿：</span>
@@ -1689,6 +1714,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿已自动保存，随时可以先离开</span>
           <span style="font-size: 11px; color: #A39684">{{obModeText}}</span>
           <button type="button" onClick="{{sendOb}}" style="border: none; background: {{obSendBg}}; color: {{obSendFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">寄给小moo</button>
+          </sc-if>
         </sc-if>
 
         <sc-if value="{{sh.rep}}" hint-placeholder-val="{{false}}">
@@ -1759,8 +1785,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <div class="letterpaper">
             <span aria-hidden="true" class="stampbox" style="position: absolute; right: 14px; top: 14px; font-size: 10px">moo</span>
             <span class="lptext">{{wlHello}}</span>
-            <span class="lptext">{{wlSummary}}</span>
-            <span class="lptext">我们一起定一下下周要做些什么吧！</span>
+            <span class="lptext"><sc-for list="{{wlSummarySegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></span>
+            <span class="lptext">我们一起定一下<b class="hl">下周要做些什么</b>吧！</span>
             <span style="align-self: flex-end; font-size: 13px; color: #8A6A44">—— 小moo 🐮</span>
           </div>
           <div class="rpaper rgreen ink">
@@ -2453,6 +2479,7 @@ class Component extends DCLogic {
         '- 口语：「嗯」「欸」「说实话」「我算了一下」「要不」「行不行」都可以；少用「建议您」「可以考虑」「以下是」「首先其次」。\n' +
         '- 禁止：「当然」「很高兴」「好的！」「希望对你有帮助」「总之」「作为AI」、感叹号连用、列表和标题、emoji 超过一个。\n' +
         '- 有判断就直接说判断，再给依据（最好带一个具体数字）；不确定就问。\n' +
+        '- 每条消息里最重要的 1–3 个词或数字，用两个星号包起来，比如 **每天 30 分钟**，app 会把它们变色加粗；别的地方不要用星号。\n' +
         '【怎么帮忙】\n' +
         '- 先给方案，再问。对方的信里信息已经够你排第一版了：缺的地方按常见情况自己假设，在回复里用半句话说出你的假设（比如「我先按每天 1 小时排的」），最多再问 1 个最关键的问题。不要连着几轮只提问不出方案。\n' +
         '- 目标不现实就直说并给依据（大概要多少小时、摊到每天多少），再给一个能做到的版本让对方选。对方坚持也可以，但要说清代价。\n' +
@@ -2488,7 +2515,7 @@ class Component extends DCLogic {
       var put = function (extra) { self.setState({ chatLog: log.concat(extra) }); };
       if (!S.aiOn) {
         var d = obFallback(letter); if (!(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; }));
-        var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的日语大概是什么水平？每天准备花多少时间学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，第一周宁可少一点。哪里不合适直接说。';
+        var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的**日语大概是什么水平**？**每天准备花多少时间**学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，**第一周宁可少一点**。哪里不合适直接说。';
         setTimeout(function () { put([{ r: 'm', t: q + '（示例模式：打开 AI 小moo后我才能真的跟你聊）' }, { r: 'plan', plan: obClean(d), state: 'pending' }]); }, 900);
         put([{ r: 'm', t: '……' }]); return;
       }
@@ -2518,8 +2545,8 @@ class Component extends DCLogic {
         var d = obFallback(letterTxt); if (!(S.routine || []).length) d.routine = genRoutine(S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
         if (kind === 'week') { d.yearGoals = []; d.routine = []; }
         var body = kind === 'week'
-          ? '这周辛苦啦。\n' + (how ? '原来如此，小moo记下了！' : '没什么想法也没关系，从小moo定的计划里找找灵感吧。') + '\n那下周我们还按这个节奏来。根据你的想法，我草拟了几个可以挑战一下的周目标，有不喜欢的，点「我想改改」告诉我就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）'
-          : '小moo认真读信中…\n第一周我们不用着急，先找到适合自己的节奏。每天在固定的时间做同一件事，会比有空再挤时间更容易坚持。\n根据你的来信，我排了一套适合你的时间表；如果用不上，可以在「我的」里关掉。这周你可以先试试附页里这几个目标。\n今天先完成第一件吧，地里会冒出你的第一棵小麦苗。\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）';
+          ? '这周辛苦啦。\n' + (how ? '原来如此，小moo记下了！' : '没什么想法也没关系，从小moo定的计划里找找灵感吧。') + '\n那下周我们还按这个节奏来。根据你的想法，我草拟了几个**可以挑战一下的周目标**，有不喜欢的，点「我想改改」告诉我就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）'
+          : '小moo认真读信中…\n第一周我们不用着急，先找到适合自己的节奏。**每天在固定的时间做同一件事**，会比有空再挤时间更容易坚持。\n根据你的来信，我排了一套适合你的时间表；如果用不上，可以在「我的」里关掉。这周你可以先试试附页里这几个目标。\n今天先完成第一件吧，地里会冒出你的第一棵小麦苗。\n（示例模式：打开 AI 小moo后，我才能真的读懂你的信）';
         setTimeout(function () { done(body, d); }, 1800); return;
       }
       (async function () {
@@ -2550,7 +2577,7 @@ class Component extends DCLogic {
       var have = {}; kept.forEach(function (x) { have[norm(x.name)] = 1; }); try { (tasks || []).forEach(function (t) { if (t.isDone) have[norm(t.name)] = 1; }); } catch (e) {}
       var newRT = (d.routine || []).length ? d.routine.map(function (b, i) { return Object.assign({ id: 'r' + now + i }, b); }) : null, RTU = newRT || (S.routine || []);
       var extra = d.day.filter(function (t) { var k = norm(t.name); if (have[k]) return false; have[k] = 1; return true; }).map(function (t, i) { var rb1 = t.block ? (RTU.filter(function (b) { return b.name === t.block; })[0] || {}).id || '' : ''; var h = +(t.at || '15:00').slice(0, 2); return { id: 'x' + now + i, src: 'moo', rb: rb1, cat: t.cat, name: t.name, mins: t.mins, at: t.at || '', blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', why: t.why || '小moo和你一起定的。', frog: i === 0 && d.day.length > 1 }; });
-      var log = (S.chatLog || []).map(function (m, i) { return (i === idx && !mid) || (m.r === 'plan' && m.state === 'pending' && mid) ? Object.assign({}, m, { state: i === idx && !mid ? 'applied' : 'old' }) : m; }).concat([{ r: 'm', t: '好，那就这么定了！今天先把第一件做完，做完回来告诉我。' }]);
+      var log = (S.chatLog || []).map(function (m, i) { return (i === idx && !mid) || (m.r === 'plan' && m.state === 'pending' && mid) ? Object.assign({}, m, { state: i === idx && !mid ? 'applied' : 'old' }) : m; }).concat([{ r: 'm', t: '好，那就这么定了！今天**先把第一件做完**，做完回来告诉我。' }]);
       var up = { mbox: (S.mbox || []).map(function (x) { return x.plan && x.planState === 'pending' ? Object.assign({}, x, { planState: x.id === mid ? 'applied' : 'old' }) : x; }), ob: 'done', chatLog: log, extra: kept.concat(extra), dayPlanned: kept.length + extra.length > 0, mailFlag: false, carryover: [], wakeT: d.wake || S.wakeT, sleepT: d.sleep || S.sleepT, w1: { letter: true, week: true, year: true }, cowbw: true, chick: true, storeOn: true, gift: true };
       if (newRT) up.routine = newRT;
       if (d.year.length) { up.yearGoals = d.year; var cn = {}; d.year.forEach(function (g) { if (g.label && !cn[g.cat]) cn[g.cat] = g.label; }); if (Object.keys(cn).length) { up.catName = Object.assign({}, S.catName || {}, cn); if (CATMODE) up.catOn = SLOTS.filter(function (k) { return ACT.indexOf(k) >= 0 || cn[k]; }); } }
@@ -2724,6 +2751,7 @@ class Component extends DCLogic {
     var sw = function (on) { return { t: on ? '#C9962E' : '#E3D9C9', k: on ? 21 : 3 }; };
     var URGL = [[0, '不急'], [1, '要紧'], [2, '今天必须']];
     var urgBtn = function (cur, l, go) { var on = cur === l[0]; return { label: l[1], bd: on ? (l[0] === 2 ? '#C2594B' : l[0] === 1 ? '#D99A55' : '#4A3424') : '#EADFCB', bg: on ? (l[0] === 2 ? '#FBE9E4' : l[0] === 1 ? '#FBEBDC' : '#F6F0E6') : '#FFFFFF', fg: on && l[0] === 2 ? '#B5543F' : '#2B2622', go: go }; };
+    var HL = function (t) { return String(t == null ? '' : t).split('**').map(function (p, i) { return { t: p, c: i % 2 ? 'hl' : '' }; }).filter(function (x) { return x.t; }); };
     var coins = (S.gift ? 10 : 0) - S.spent + (S.earned || 0);
     var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', scedit: '编辑集点卡', move: '搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo' };
     var sh = {}; Object.keys(titles).forEach(function (k) { sh[k] = S.sheet === k; });
@@ -3143,11 +3171,14 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       mailCount: (S.mbox || []).filter(function (x) { return !x.loading; }).length, openLetters: function () { self.setState({ sheet: 'letters' }); },
       mailList: (S.mbox || []).filter(function (x) { return !x.loading; }).slice().reverse().map(function (x) { var d = new Date(x.at); return { title: x.title, sub: String(x.body || '').replace(/\n/g, ' ').slice(0, 40), date: (d.getMonth() + 1) + '/' + d.getDate(), unread: x.from === 'moo' && !x.read, env: x.from === 'moo' ? '#F3E3C3' : '#E8EEF6', go: function () { openMail(x.id, x.from === 'moo' && !x.read); } }; }),
       sendFxOn: !!S.sendFx, postTown: '梦哞小镇', postDate: CAL.m + '.' + CAL.d,
+      obLetterOpen: !S.obFold, obLetterFolded: !!S.obFold, obCloseCls: S.gift ? 'tapclose' : '', obCloseHintDisp: S.gift && !S.obFold ? 'block' : 'none', obReplyCls: S.obFoldAnim ? 'replyin' : '',
+      tapObLetter: function () { if (!S.gift || S.obFold || Date.now() - (self._giftAt || 0) < 600) return; clearTimeout(self._obFT); self.setState({ obFold: true, obFoldAnim: true }); self._obFT = setTimeout(function () { self.setState({ obFoldAnim: false }); }, 1200); },
+      toggleObFold: function () { self.setState({ obFold: !S.obFold, obFoldAnim: false }); },
       obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
       lvAnim: !!S.letterAnim, lvPaperAnim: S.letterAnim ? 'dmPaperIn 1.5s ease both' : 'none',
-      lv: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; if (!x) return { hello: '', body: '', sign: '', date: '', hasQuote: false, hasPlan: false, secs: [], chat: function () {}, ok: function () {} };
+      lv: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; if (!x) return { hello: '', body: '', bodySegs: [], sign: '', date: '', hasQuote: false, hasPlan: false, secs: [], chat: function () {}, ok: function () {} };
         var d = new Date(x.at), mine = x.from === 'me', chat = function () { self.setState({ sheet: null, tab: 'moo' }); setTimeout(function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：日语每天只能 20 分钟'; } }, 350); };
-        return { hello: mine ? '小moo：' : (S.nick || '你') + '：', body: x.loading ? '……' : x.body, quote: x.quote || '', hasQuote: !mine && !!x.quote, sign: mine ? (S.nick || '我') : '小moo', date: (d.getMonth() + 1) + '月' + d.getDate() + '日',
+        return { hello: mine ? '小moo：' : (S.nick || '你') + '：', body: x.loading ? '……' : x.body, bodySegs: HL(x.loading ? '……' : x.body), quote: x.quote || '', hasQuote: !mine && !!x.quote, sign: mine ? (S.nick || '我') : '小moo', date: (d.getMonth() + 1) + '月' + d.getDate() + '日',
           hasPlan: !!x.plan, secs: x.plan ? planSecs(x.plan) : [], pending: x.planState === 'pending', applied: x.planState === 'applied', old: x.planState === 'old',
           ok: function () { applyPlan(x.plan, -1, x.id); self.setState({ sheet: null, tab: 'today', toast: '' }); }, chat: chat }; })(),
       mbWriting: (S.mbox || []).some(function (x) { return x.loading; }),
@@ -3260,7 +3291,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       coins: coins, harvest: harvest, todaySales: todaySales, pct: (counted ? Math.round(done / counted * 100) : 0) + '%', tasks: tasks,
       isToday: S.tab === 'today', isPlan: S.tab === 'plan', isWeek: S.tab === 'plan' && S.planSeg === 'week', isMonth: S.tab === 'plan' && S.planSeg === 'month', isTown: S.tab === 'town', isYear: S.tab === 'plan' && S.planSeg === 'year', isMoo: S.tab === 'moo', isMe: S.tab === 'me',
       chatLog: (S.chatLog || []).map(function (m, idx) { if (Array.isArray(m)) m = { r: m[0], t: m[1] };
-        var base = { isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
+        var base = { segs: HL(m.t), isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
         if (base.isChip) base.open = function () { openMail(m.mid, false); };
         if (m.r === 'plan') { var P = m.plan, col = function (c) { return (C[c] || C.life)[1]; };
           base.secs = planSecs(P);
@@ -3402,15 +3433,15 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var ex = d.day.map(function (t, i) { var h = +t.at.slice(0, 2); return { id: 'x' + now + i, src: 'moo', gid: t.gid, cat: t.cat, name: t.name, mins: t.mins, at: t.at, blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', why: t.why || '小moo排的。', frog: i === 0 && d.day.length > 1 }; });
         self.setState({ extra: (S.extra || []).concat(ex), dayDraft: null, dayPlanned: true, carryover: [] }); },
       rejectDay: function () { self.setState({ dayDraft: null, tab: 'moo' }); },
-      wlHello: '这周辛苦啦。', wlSummary: (function () { var last = (S.weekHistory || []).slice(-1)[0], hs = S.history || {}, days = Object.keys(hs).filter(function (k) { return last && k >= last.week; });
+      wlHello: '这周辛苦啦。', wlSummarySegs: HL((function () { var last = (S.weekHistory || []).slice(-1)[0], hs = S.history || {}, days = Object.keys(hs).filter(function (k) { return last && k >= last.week; });
         var dn = 0, tt = 0, best = null; days.forEach(function (k) { dn += hs[k].done; tt += hs[k].total; if (!best || hs[k].done > hs[best].done) best = k; }); var gs = last ? last.goals.filter(function (g) { return !g.cancel; }) : [], gd = gs.filter(function (g) { return g.done >= g.total; }).length;
         if (!tt) return '这周记录不多，没关系，我们从下周重新开始。';
-        var c1 = '这周你一共完成了 ' + dn + ' / ' + tt + ' 件事' + (gs.length ? '，周目标达成了 ' + gd + ' / ' + gs.length + ' 个' : '') + '。', H = [];
+        var c1 = '这周你一共完成了 **' + dn + ' / ' + tt + '** 件事' + (gs.length ? '，周目标达成了 **' + gd + ' / ' + gs.length + '** 个' : '') + '。', H = [];
         if (best && hs[best].done >= 2) { var bd = new Date(+best.slice(0, 4), +best.slice(5, 7) - 1, +best.slice(8, 10)); H.push('周' + '日一二三四五六'[bd.getDay()] + '是你这周状态最好的一天，一口气做完了 ' + hs[best].done + ' 件。'); }
         (S.habs || []).forEach(function (h) { var st = streakOf(h); if (st.cur >= 3) H.push('「' + h.name + '」已经连续 ' + st.cur + ' 天了，继续保持。'); var g = +h.goal || 1, c = h.done.length; if (c > 0 && c < g) H.push('「' + h.name + '」这张集点卡已经盖了 ' + c + ' 个章，离集满还差 ' + (g - c) + ' 个。'); });
         if (S.earned) H.push('这周地里收了不少，杂货店的货架又满了一点。');
         var r = dn / tt, c3 = r >= 0.7 ? '太厉害了！下周继续保持这个节奏。' : r >= 0.4 ? '加油，就差一点点了。下周我们把最重要的那件排在上午。' : '这周好像有点难，没关系，下周我们排轻一点，先找回节奏。';
-        return c1 + (H.length ? H[(+(last && last.week || '').replace(/\D/g, '') || 0) % H.length] : '') + c3; })(),
+        return c1 + (H.length ? H[(+(last && last.week || '').replace(/\D/g, '') || 0) % H.length] : '') + c3; })()),
       typeWlHow: function (e) { self.setState({ wlHow: e.target.value }); }, typeWlNext: function (e) { self.setState({ wlNext: e.target.value }); },
       wlSendBg: '#F6D58A', wlSendFg: '#3D2A08',
       sendWl: function () { var a = (S.wlHow || '').trim(), b = (S.wlNext || '').trim(); if (!(a + b) && !self._wlWarn) { self._wlWarn = true; var eh = document.getElementById('wl-how'); if (eh) { eh.focus(); eh.placeholder = '写一两句再寄出吧，不想写的话，再点一次「寄出」也可以。'; } return; } self._wlWarn = false;
@@ -3422,7 +3453,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       },
       openMill: function () { self.setState({ sheet: 'recipe', fromMill: true, info: null, toast: '' }); },
       ovImg: (['hfurn', 'hlog', 'stamps', 'hcal'].indexOf(S.sheet) >= 0 || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) ? 'linear-gradient(rgba(43,38,34,0.42), rgba(43,38,34,0.42)), url(' + '46f6cd913b6ce44b19d37ee8048dda31.jpg' + '), linear-gradient(#FFF8EE, #FFF8EE)' : 'none',
-      menuIsWork: menuIsWork, sheetOpen: !!S.sheet, sheetTitle: S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
+      menuIsWork: menuIsWork, sheetOpen: !!S.sheet, sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
       close: function () { if (S.sheet === 'hfurn' || S.sheet === 'hlog' || S.sheet === 'stamps' || S.sheet === 'hcal' || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) { self.setState({ sheet: 'home', toast: '' }); return; } if ((S.sheet === 'furn' || S.sheet === 'ware' || S.sheet === 'recipe') && !S.fromMill) { self.setState({ sheet: 'store', toast: '' }); return; } self.setState({ sheet: null, menu: null, sowing: null, info: null, toast: '' }); },
       tabs: [['today', '今日'], ['moo', '小moo'], ['town', '小镇'], ['plan', '目标'], ['me', '我的']].map(function (t) { var on = S.tab === t[0]; return { label: t[1], center: t[0] === 'town', side: t[0] !== 'town', ico: NAVICO(t[0], on), cbg: on ? '#F6D58A' : '#FFF3D6', fg: on ? '#4A3424' : '#9A8C7C', fw: on ? 700 : 500, lift: on ? '-2px' : '0', dot: t[0] === 'moo' && S.mailFlag && !on ? 'block' : t[0] === 'town' ? 'none' : 'none', go: goTab(t[0]) }; }),
       partDone: function () { setSt(S.menu, { s: 'part', when: '明天' }); },
@@ -3464,7 +3495,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       }),
       storeTileLabel: S.storeOn ? '杂货店' : '杂货店 · 定好年计划后开张',
       giftNew: !!S.giftNew, giftLbl: S.gift ? '已收下' : '收下 +10', giftCls: S.gift ? 'got' : '',
-      takeGift: function () { if (S.gift) return; try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} self.setState({ gift: true, toast: '收下了 10 金币，去商店挑第一包种子吧' }); },
+      takeGift: function (e) { try { if (e && e.stopPropagation) e.stopPropagation(); } catch (x) {} self._giftAt = Date.now(); if (S.gift) return; try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {} self.setState({ gift: true }); },
       goShopAnimals: function () { self.setState({ sheet: 'shop', shopTab: 'animal', toast: '' }); },
       shopTabs: [['seed', '种子'], ['animal', '动物'], ['furn', '家具'], ['limited', '限时']].map(function (t) { var on = S.shopTab === t[0]; return { label: t[1], bg: on ? '#F6D58A' : '#FFFFFF', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ shopTab: t[0], toast: '' }); } }; }),
       shopHint: { seed: '买了种子，选一类工作 / 学习任务，完成任务它就会长。', animal: '买了动物，选一个生活习惯，打卡它就产出。小鸡和睡眠奶牛是第一周任务的奖励。', furn: '小屋系统做好后开放，买回来的家具会放进小屋。', limited: '节日和季节限定的家具，以后会在这里限时出现。' }[S.shopTab] || '',
@@ -3904,7 +3935,7 @@ function dmBurst(el){try{
 function dmFx(){try{var tb=comp.state.tab+'|'+(comp.state.planSeg||'');if(window._fxTab&&window._fxTab!==tb)document.querySelectorAll('.dm-fx-layer').forEach(function(l){l.remove();});window._fxTab=tb;}catch(e){}try{var first=!window._fxSeen;window._fxSeen=window._fxSeen||{};var P=window._fxPrev=window._fxPrev||{};root.querySelectorAll('[data-fx]').forEach(function(e){var k=e.getAttribute('data-fx'),on=e.getAttribute('data-on')==='true';if(on&&!P[k]&&!first&&window._fxSeen[k])dmBurst(e);P[k]=on;window._fxSeen[k]=1;});}catch(e){}}
 function saveLocal(){try{var js=serial();if(js!==window._lastLocal){window._lastLocal=js;localStorage.setItem(STORE_KEY,js);if(!window._fresh){localStorage.setItem(STORE_KEY+':at',String(Date.now()));cloudQueue(js);}}}catch(e){}}
 window.addEventListener('pagehide',saveLocal);document.addEventListener('visibilitychange',function(){if(document.hidden)saveLocal();});
-var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1,catNew:1,catDelAsk:1,scAnim:1,scMarkAnim:1,scTalk:1,scCoin:1,scWig:1};
+var SKIP={sheet:1,menu:1,toast:1,cloudSt:1,obText:1,dayDraft:1,hPop:1,info:1,cowSay:1,sendFx:1,letterAnim:1,restFx:1,mailOpen:1,celeb:1,mile:1,moveShow:1,habOpen:1,_wxFetch:1,qOpen:1,introOp:1,introLand:1,lpAnim:1,catNew:1,catDelAsk:1,scAnim:1,scMarkAnim:1,scTalk:1,scCoin:1,scWig:1,obFoldAnim:1};
 function serial(){var o={};for(var k in comp.state){if(!SKIP[k])o[k]=comp.state[k];}if(o.chatLog&&o.chatLog.length>80)o.chatLog=o.chatLog.slice(-80);if(o.history){var ks=Object.keys(o.history).sort();if(ks.length>150){var h={};ks.slice(-150).forEach(function(k){h[k]=o.history[k];});o.history=h;}}return JSON.stringify(o);}
 var CLOUD={ref:null,last:'',timer:0,busy:false,want:''};
 function setCloud(v){if(comp.state.cloudSt!==v){comp.state.cloudSt=v;schedule();}}
