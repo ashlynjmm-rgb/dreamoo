@@ -450,13 +450,48 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .stc-dots i{width:6px;height:6px;border-radius:50%;background:#E2D5BF}
 .stc-dots i.on{background:#B98A4A;width:16px;border-radius:3px}
 .stc-tabrow{display:flex;align-items:flex-end;gap:8px;margin-bottom:-14px;position:relative;z-index:1}
-.stc-tabs{flex:1;min-width:0;display:flex;align-items:flex-end;gap:4px;overflow-x:auto;scrollbar-width:none;padding:6px 0 0}
+.stc-tabs{flex:1;min-width:0;display:flex;align-items:flex-end;overflow-x:auto;scrollbar-width:none;padding:8px 2px 0 10px}
 .stc-tabs::-webkit-scrollbar{display:none}
-.stc-tab{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 12px;border-radius:12px 12px 0 0;background:#EADFCB;color:#8A7358;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:14px;box-shadow:inset 0 -6px 8px -6px rgba(110,80,40,.18)}
-.stc-tab.on{height:46px;padding-bottom:12px;margin-bottom:0;background:#F7F1E6;color:#3D2A18;font-size:16px;font-weight:800;box-shadow:0 -3px 8px rgba(110,80,40,.08);background-image:radial-gradient(rgba(150,120,80,.05) 1px,transparent 1px);background-size:3px 3px}
-.stc-tab img{width:18px;height:18px;object-fit:contain;margin-right:-4px}
-.stc-tadd{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;min-width:36px;height:34px;padding:0 12px;margin-bottom:14px;border-radius:999px;background:#F6D58A;color:#6E4A12;font-size:14px;font-weight:700;cursor:pointer}
-.stc-card.first{border-top-left-radius:4px}
+.stc-tab{all:unset;box-sizing:border-box;position:relative;flex:none;display:flex;align-items:center;margin:0 -3px -6px 0;padding:0 17px 6px;border-radius:7px 9px 0 0;font-size:13px;font-weight:600;cursor:pointer;transform-origin:bottom center;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='60'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.02 .9' numOctaves='2'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .18 0'/></filter><rect width='160' height='60' filter='url(%23f)'/></svg>"),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .22 0'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>");box-shadow:inset 0 1px 0 rgba(255,255,255,.35),1px -1px 3px rgba(90,60,20,.12)}
+.stc-tab::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:5px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.10));pointer-events:none}
+.stc-tab.on{z-index:2;font-size:14px;font-weight:800}
+.stc-tab.on::before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:10px;border:1.3px dashed rgba(255,255,255,.78);border-bottom:0;border-radius:5px 6px 0 0;pointer-events:none}
+.stc-tab.on.sw::before{animation:stcSew .32s ease-out both}
+@keyframes stcSew{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.stc-tadd{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 12px;margin-bottom:18px;border-radius:999px;background:#F6D58A;color:#6E4A12;font-size:14px;font-weight:700;cursor:pointer}
+.stc-card.cmp .stc-ill{aspect-ratio:5.2/1;margin-top:6px}
+.stc-card.cmp .stc-wk,.stc-card.cmp .stc-g{grid-template-columns:repeat(7,30px);justify-content:space-between;gap:4px 0;padding:0 8px}
+.stc-card.cmp .stc-wk{margin:6px 0 2px}
+.stc-card.cmp .stc-sl{font-size:10px}
+.stc-card.cmp .stc-hint{top:104px}
+.stc-card.cmp{padding:12px 14px 8px}
+.stc-card.cmp .stc-cf{margin-top:6px;padding-top:4px}
+.stc-card.cmp .stc-hd{min-height:40px}
+.mg-card{background:#FFFFFF;border-radius:16px;padding:2px 14px 6px;box-shadow:0 1px 0 #EFE5D4,0 3px 10px rgba(120,90,50,.05);display:flex;flex-direction:column}
+.mg-hd{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.mg-hd b{font-size:15px;color:#2B2622}
+.mg-hd span{margin-left:auto;font-size:12px;color:#8A7A66}
+.mg-car{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #8A7A66;transition:transform .2s}
+.mg-empty{font-size:13px;color:#8A7A66;line-height:1.6;padding:0 0 6px}
+.mg-row{display:flex;align-items:center;gap:10px;min-height:34px}
+.mg-chk{all:unset;box-sizing:border-box;flex:none;width:22px;height:22px;border-radius:7px;border:2px solid #D9C9AE;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.mg-chk svg{opacity:0}
+.mg-chk.ok{background:#8FB07A;border-color:#8FB07A}
+.mg-chk.ok svg{opacity:1}
+.mg-nm{flex:1;min-width:0;font-size:14px;color:#2B2622;line-height:1.4}
+.mg-nm.ok{color:#9A8D7C;text-decoration:line-through;text-decoration-color:rgba(154,141,124,.6)}
+.mg-ct{flex:none;font-size:12px;color:#8A7A66}
+.mg-mi,.mg-x{all:unset;flex:none;width:30px;height:30px;border-radius:9px;background:#F4EDE2;color:#8A6A4A;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
+.mg-pb{height:4px;border-radius:9px;background:#F1E8D8;overflow:hidden;margin:-5px 0 3px 32px}
+.mg-pb s{display:block;height:5px;background:#D6B46A;text-decoration:none}
+.mg-form{display:flex;gap:6px;align-items:center;padding:6px 0}
+.mg-form input#mg-new{flex:1;min-width:0;border:1px solid #E6DCCB;border-radius:10px;min-height:40px;padding:0 10px;font-size:14px;background:#FFFDF8;color:#2B2622}
+.mg-n{display:flex;align-items:center;gap:4px;font-size:12px;color:#6B625A}
+.mg-n input{width:44px;border:1px solid #E6DCCB;border-radius:10px;min-height:40px;padding:0 6px;font-size:14px;background:#FFFDF8;color:#2B2622}
+.mg-ok{all:unset;background:#F6D58A;color:#3D2A08;font-size:13px;font-weight:600;padding:0 12px;min-height:40px;display:flex;align-items:center;border-radius:10px;cursor:pointer}
+.mg-ft{display:flex;gap:8px;padding-top:0}
+.mg-ft button{all:unset;font-size:13px;color:#8A6A2E;font-weight:600;padding:5px 2px;min-height:24px;align-items:center;cursor:pointer;display:inline-flex}
+.mg-ft button + button{margin-left:auto;color:#8A7A66;font-weight:500}
 .stc-prog{display:flex;flex-direction:column;gap:12px;flex:1;min-width:0;padding-right:18px}
 .stc-cnt b{font-size:14px;color:#8A6A2E}
 .stc-bar2{position:relative;display:block;height:7px;border-radius:99px;background:#EADFCB;margin:0 18px 0 2px}
@@ -803,12 +838,29 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             </div>
           </sc-if>
         <sc-if value="{{stcEmpty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #8A7A66; line-height: 1.6; padding: 4px 2px">还没有集点卡。点「＋ 加一张集点卡」写下一个想养成的习惯，每个习惯会有一张自己的卡，左右滑动切换。</span></sc-if>
+        <div class="mg-card">
+          <button type="button" class="mg-hd" onClick="{{mgToggle}}" aria-expanded="{{mgOpenS}}"><b>本月目标 · {{calM}}月</b><span>{{mgSum}}</span><i class="mg-car" style="transform: rotate({{mgRot}})"></i></button>
+          <sc-if value="{{mgOpen}}" hint-placeholder-val="{{true}}">
+                        <sc-for list="{{mgRows}}" as="g" hint-placeholder-count="2">
+              <div class="mg-row">
+                <button type="button" class="mg-chk {{g.cls}}" onClick="{{g.tap}}" aria-label="{{g.aria}}"><svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5.2 4.6 8.2 10.5 1.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                <span class="mg-nm {{g.cls}}">{{g.name}}</span><span class="mg-ct">{{g.prog}}</span>
+                <button type="button" class="mg-mi" onClick="{{g.minus}}" aria-label="减一次" style="display: {{g.edDisp}}">−</button><button type="button" class="mg-x" onClick="{{g.del}}" aria-label="删掉这个目标" style="display: {{g.edDisp}}">×</button>
+              </div>
+              <div class="mg-pb" style="display: {{g.barDisp}}"><s style="width: {{g.w}}"></s></div>
+            </sc-for>
+            <sc-if value="{{mgAdding}}" hint-placeholder-val="{{false}}">
+              <div class="mg-form"><input id="mg-new" placeholder="比如：学完教材第 5–8 课" aria-label="本月目标"><span class="mg-n"><input id="mg-num" type="number" min="1" max="99" value="1" aria-label="要做到的次数">次</span><button type="button" class="mg-ok" onClick="{{mgSave}}">添加</button></div>
+            </sc-if>
+            <div class="mg-ft"><button type="button" onClick="{{mgAdd}}">{{mgAddTxt}}</button><button type="button" onClick="{{mgEdit}}" style="display: {{mgEditDisp}}">{{mgEditTxt}}</button></div>
+          </sc-if>
+        </div>
         <sc-if value="{{stcChipsOn}}" hint-placeholder-val="{{true}}">
-          <div class="stc-tabrow"><div class="stc-tabs"><sc-for list="{{stcChips}}" as="k" hint-placeholder-count="3"><button type="button" class="stc-tab {{k.cls}}" onClick="{{k.tap}}" aria-pressed="{{k.on}}"><span class="stc-dot" style="background: {{k.color}}"></span><span class="stc-cn">{{k.name}}</span><img src="{{k.markSrc}}" style="display: {{k.markDisp}}" alt="已集满"></button></sc-for></div><button type="button" class="stc-tadd" onClick="{{toggleAdd}}" aria-label="加一张集点卡">＋ {{stcAddTxt}}</button></div>
+          <div class="stc-tabrow"><div class="stc-tabs"><sc-for list="{{stcChips}}" as="k" hint-placeholder-count="3"><button type="button" class="stc-tab {{k.cls}}" onClick="{{k.tap}}" aria-pressed="{{k.on}}" style="background-color: {{k.bg}}; color: {{k.fg}}; height: {{k.h}}px; transform: rotate({{k.rot}}deg)"><span class="stc-cn">{{k.name}}</span></button></sc-for></div><button type="button" class="stc-tadd" onClick="{{toggleAdd}}" aria-label="加一张集点卡">＋ {{stcAddTxt}}</button></div>
         </sc-if>
         <div class="stc-swipe" onPointerDown="{{stcDown}}" onPointerUp="{{stcUp}}" onPointerCancel="{{stcCancel}}">
         <sc-for list="{{stcCards}}" as="h" hint-placeholder-count="1">
-          <div class="stc-card {{h.cardCls}} {{stcSlide}} {{stcFirst}}">
+          <div class="stc-card {{h.cardCls}} {{stcSlide}} {{stcCmp}}">
             <sc-if value="{{h.markOn}}" hint-placeholder-val="{{false}}"><button type="button" class="stc-mark {{h.markCls}}" onClick="{{h.markTap}}" aria-label="{{h.markAria}}" style="width: {{h.markW}}px; top: {{h.markTop}}px"><img src="{{h.markSrc}}" alt=""></button><span class="stc-hint" style="display: {{h.hintDisp}}">点我</span><span class="stc-coin" style="display: {{h.coinDisp}}">+10 金币</span></sc-if>
             <div class="stc-hd">
               <span class="stc-prog"><small class="stc-cnt">本月 <b>{{h.count}}</b> / {{h.goal}}</small><span class="stc-bar2"><span class="stc-fill2" style="width: {{h.w}}; background: {{h.color}}"></span><img class="stc-run2" src="e7e6c32c5ac1717ef98bf71f5aeacfaf.webp" style="left: {{h.w}}" alt=""></span></span>
@@ -2274,7 +2326,7 @@ class Component extends DCLogic {
       var wh = (S.weekHistory || []).concat([{ week: S.weekKey, goals: S.weekGoals || [] }]).slice(-12);
       Object.assign(up, { weekHistory: wh, weekKey: wk, weekSet: false, wgEdit: false, mailFlag: true, wlHow: '', wlNext: '' });
     }
-    if (S.monthKey !== mk) { up.monthKey = mk; var pmk = S.monthKey || ''; up.habs = (S.habs || []).map(function (h) { var hs = (h.hist || []).slice(); if (pmk) (h.done || []).forEach(function (d) { var kk = pmk + '-' + ('0' + d).slice(-2); if (hs.indexOf(kk) < 0) hs.push(kk); }); return Object.assign({}, h, { done: [], hist: hs.sort().slice(-400) }); }); }
+    if (S.monthKey !== mk) { up.monthKey = mk; var pmk = S.monthKey || ''; if (pmk && (S.mGoals || []).length) { var mh = Object.assign({}, S.mGoalsHist || {}); mh[pmk] = S.mGoals; up.mGoalsHist = mh; up.mGoals = []; } up.habs = (S.habs || []).map(function (h) { var hs = (h.hist || []).slice(); if (pmk) (h.done || []).forEach(function (d) { var kk = pmk + '-' + ('0' + d).slice(-2); if (hs.indexOf(kk) < 0) hs.push(kk); }); return Object.assign({}, h, { done: [], hist: hs.sort().slice(-400) }); }); }
     this.setState(up);
   }
   renderVals() {
@@ -3617,7 +3669,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var FLL = ['小哞给你竖大拇指！整整一张卡都盖满啦', '第一张集满的卡，值得一朵小红花 🌼', '这只是开始哦，下个月我们继续！'];
         return Object.assign(streakView(h), { name: h.name, color: h.color, goal: goal, count: cnt, w: Math.min(100, Math.round(cnt / goal * 100)) + '%',
           expanded: true, folded: false, rot: ex ? '90deg' : '0deg', cells: cells, cardCls: an.id === h.id ? 'shake' : '',
-          markOn: done_, markSrc: done_ ? (flw ? '1ab5e3872a69cbea943c82ed08174ef9.webp' : 'e407ae31af4ddf737f03e1117afb8cca.webp') : '', markW: flw ? 78 : 92, markTop: flw ? 84 : 70, miniDisp: done_ ? 'block' : 'none', runDisp: done_ ? 'none' : 'block',
+          markOn: done_, markSrc: done_ ? (flw ? '1ab5e3872a69cbea943c82ed08174ef9.webp' : 'e407ae31af4ddf737f03e1117afb8cca.webp') : '', markW: flw ? 54 : 60, markTop: flw ? 66 : 60, miniDisp: done_ ? 'block' : 'none', runDisp: done_ ? 'none' : 'block',
           markCls: S.scMarkAnim === h.id ? 'show' : S.scWig === h.id ? 'wig' : '', markAria: flw ? '小红花完成章' : '小羊奖章',
           hintDisp: S.scHintId === h.id && !S.scUnlock ? 'block' : 'none', coinDisp: S.scCoin === h.id ? 'block' : 'none', talkOn: !!talk, talkTxt: talk,
           markTap: function () { FX.buzz(1); FX.pat(); var L = flw ? FLL : SL, n = (self._stcN = (self._stcN || 0) + 1); clearTimeout(self._scTk); clearTimeout(self._scWg);
@@ -3626,11 +3678,27 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           edit: function () { clearTimeout(self._scTk); self.setState({ sheet: 'scedit', scEditId: h.id, scTalk: null }); },
           toggle: function () {} });
       })),
-      stcChipsOn: true, stcFirst: (+S.scIdx || 0) === 0 ? 'first' : '', stcMulti: (S.habs || []).length > 1, stcAddTxt: (S.habs || []).length ? '' : '加一张集点卡',
+      stcChipsOn: true, stcCmp: 'cmp',
+      mgOpen: S.mgOpen !== false, mgOpenS: S.mgOpen !== false ? 'true' : 'false', mgRot: S.mgOpen !== false ? '0deg' : '-90deg', mgEmpty: !(S.mGoals || []).length && !S.mgAdding,
+      mgSum: (function () { var G = S.mGoals || []; if (!G.length) return '还没写'; return G.filter(function (g) { return (g.done || 0) >= (g.total || 1); }).length + ' / ' + G.length + ' 完成'; })(),
+      mgAdding: !!S.mgAdding, mgAddTxt: S.mgAdding ? '取消' : '＋ 加一个本月目标', mgEditDisp: (S.mGoals || []).length && !S.mgAdding ? 'inline-flex' : 'none', mgEditTxt: S.mgEd ? '完成' : '编辑',
+      mgToggle: function () { self.setState({ mgOpen: S.mgOpen === false }); },
+      mgAdd: function () { self.setState({ mgAdding: !S.mgAdding, mgEd: false }); setTimeout(function () { var x = document.getElementById('mg-new'); if (x) x.focus(); }, 60); },
+      mgEdit: function () { self.setState({ mgEd: !S.mgEd }); },
+      mgSave: function () { var x = document.getElementById('mg-new'), n = document.getElementById('mg-num'), nm = x ? String(x.value || '').trim().slice(0, 30) : ''; if (!nm) { if (x) x.focus(); return; }
+        var tot = Math.max(1, Math.min(99, parseInt(n && n.value, 10) || 1)); self.setState({ mGoals: (S.mGoals || []).concat([{ id: 'mg' + Date.now(), name: nm, total: tot, done: 0 }]), mgAdding: false }); },
+      mgRows: (S.mGoals || []).map(function (g) { var tot = g.total || 1, dn = Math.min(tot, g.done || 0), full = dn >= tot;
+        var upd = function (v) { self.setState({ mGoals: (S.mGoals || []).map(function (y) { return y.id === g.id ? Object.assign({}, y, { done: Math.max(0, Math.min(tot, v)) }) : y; }) }); };
+        return { name: g.name, prog: tot > 1 ? dn + ' / ' + tot : (full ? '完成' : ''), cls: full ? 'ok' : '', barDisp: tot > 1 ? 'block' : 'none', w: Math.round(dn / tot * 100) + '%', edDisp: S.mgEd ? 'inline-flex' : 'none',
+          aria: g.name + (tot > 1 ? '，已完成 ' + dn + ' / ' + tot + '，点一下加一次' : full ? '，已完成，点一下取消' : '，点一下标记完成'),
+          tap: function () { if (tot === 1) { tick(!full); upd(full ? 0 : 1); } else if (!full) { tick(true); upd(dn + 1); } },
+          minus: function () { upd(dn - 1); }, del: function () { self.setState({ mGoals: (S.mGoals || []).filter(function (y) { return y.id !== g.id; }) }); } }; }), stcMulti: (S.habs || []).length > 1, stcAddTxt: (S.habs || []).length ? '' : '加一张集点卡',
       stcCards: (function () { var A = self._stcAll || [], i = Math.max(0, Math.min(A.length - 1, +S.scIdx || 0)); return A.length ? [A[i]] : []; })(),
       stcSlide: S.scDir === 'l' ? 'sl-l' : S.scDir === 'r' ? 'sl-r' : '',
       stcChips: (S.habs || []).map(function (h, i) { var cur = Math.max(0, Math.min((S.habs || []).length - 1, +S.scIdx || 0)), rec = (S.scDone || {})[h.id + '|' + CAL.mk], dn = !!rec && h.done.length >= (+h.goal || 1);
-        return { name: h.name, color: h.color, cnt: h.done.length + '/' + (+h.goal || 1), cls: i === cur ? 'on' : '', on: i === cur ? 'true' : 'false', markDisp: dn ? 'block' : 'none', markSrc: dn && rec.m === 'flower' ? '1ab5e3872a69cbea943c82ed08174ef9.webp' : 'e407ae31af4ddf737f03e1117afb8cca.webp',
+        var hx = String(h.color || '#C9B999').replace('#', ''); if (hx.length === 3) hx = hx.replace(/(.)/g, '$1$1'); var rgb = [0, 2, 4].map(function (k) { return parseInt(hx.slice(k, k + 2), 16) || 0; }), act = i === cur;
+        var bgc = act ? rgb : rgb.map(function (v, k) { return Math.round(v * 0.55 + [247, 241, 230][k] * 0.45); }), lin = bgc.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }), L = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+        return { name: h.name, color: h.color, bg: 'rgb(' + bgc.join(',') + ')', fg: L < 0.32 ? '#FFFDF8' : '#3D2A18', h: act ? 36 : [30, 28, 31, 29, 30][i % 5], rot: [-1.2, 0.8, -0.5, 1, -0.9][i % 5], cnt: h.done.length + '/' + (+h.goal || 1), cls: (act ? 'on' : '') + (act && S.scDir ? ' sw' : ''), on: i === cur ? 'true' : 'false', markDisp: dn ? 'block' : 'none', markSrc: dn && rec.m === 'flower' ? '1ab5e3872a69cbea943c82ed08174ef9.webp' : 'e407ae31af4ddf737f03e1117afb8cca.webp',
           tap: function () { if (i === cur) return; self._stcGo(i, i > cur ? 'l' : 'r'); } }; }),
       stcDown: function (e) { self._swx = e.clientX; self._swy = e.clientY; },
       stcCancel: function () { self._swx = null; },
