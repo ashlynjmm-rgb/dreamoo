@@ -404,7 +404,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .navb { border: none; background: transparent; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 6px; min-width: 56px; }
 .navl { font-size: 11px; }
 .navc { width: 56px; height: 56px; margin-top: -30px; border-radius: 50%; border: 3px solid #FFFDF8; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(160,110,40,0.28); }
-.chatwin { scroll-margin-bottom: 96px; border: 2px solid #5A4232; border-radius: 22px; background: #FFFCF5; overflow: hidden; box-shadow: 0 4px 0 #E6D6BC; display: flex; flex-direction: column; height: clamp(360px, calc(100dvh - 258px), 640px); }
+.chatwin { scroll-margin-bottom: 96px; border: 2px solid #5A4232; border-radius: 22px; background: #FFFCF5; overflow: hidden; box-shadow: 0 4px 0 #E6D6BC; display: flex; flex-direction: column; flex: 1; min-height: 200px; }
 .lettercard { position: relative; background: #FFFDF7; border: 1.5px solid #E6D8C0; border-radius: 18px; overflow: hidden; box-shadow: 0 3px 0 #EFE4D2; }
 .stampbox { width: 34px; height: 40px; flex: none; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 800; color: #C2594B; background: #FBEDE6; border: 2px dashed #E3B4A4; border-radius: 3px; transform: rotate(4deg); }
 .tmail { position: absolute; left: 50%; top: -6px; width: 26px; height: 19px; margin-left: -13px; border-radius: 4px; background: #FFF9EC; border: 2px solid #8A5A2E; box-sizing: border-box; overflow: hidden; animation: hbob 2.2s ease-in-out infinite; pointer-events: none; box-shadow: 0 3px 6px rgba(60,40,20,0.3); }
@@ -664,6 +664,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .rpava{flex:none;width:34px;height:34px;border-radius:50%;background:#F6E7C9;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px #EAD9BB}
 .rptxt{margin:2px 0 8px;font-size:13.5px;line-height:1.55;color:#3D2A18}
 .rpbtns{display:flex;gap:8px;flex-wrap:wrap}
+.rpbtns.inchat{align-self:flex-start;margin:-2px 0 4px 2px}
 .rpb{border:none;border-radius:999px;font-size:12.5px;padding:6px 14px;min-height:32px;cursor:pointer;background:#F2E6CF;color:#5A3420;font-family:inherit}
 .rpb.main{background:#3D2A18;color:#FFF3DC}
 .rpb.ghost{background:transparent;color:#9A8466;padding:6px 8px}
@@ -824,18 +825,6 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </button>
         </sc-if>
                 <span style="display: {{whyDisp}}; font-size: 12px; line-height: 1.6; color: #8A5A1F; background: #FFF6E0; border-radius: 10px; padding: 8px 10px">今天按「{{methodName}}」排。想换方法，去「我的 → 规划方法」。</span>
-        <sc-if value="{{rpOn}}" hint-placeholder-val="{{false}}">
-          <div class="rpcard" role="status">
-            <img src="{{mooNow}}" alt="" class="rpava">
-            <div style="flex: 1; min-width: 0">
-              <p class="rptxt">{{rpText}}</p>
-              <div class="rpbtns">
-                <sc-if value="{{rpAsk}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{rpOk}}" class="rpb main">好</button><sc-if value="{{rpAlt}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{rpNext}}" class="rpb">换一个</button></sc-if><button type="button" onClick="{{rpNo}}" class="rpb ghost">不用</button></sc-if>
-                <sc-if value="{{rpMove}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{rpOk}}" class="rpb main">好</button><button type="button" onClick="{{rpUndo}}" class="rpb ghost">挪回去</button></sc-if>
-              </div>
-            </div>
-          </div>
-        </sc-if>
         <span style="display: {{fixMsgDisp}}; font-size: 12px; line-height: 1.6; color: #2F6B2E; background: #EAF3E2; border-radius: 10px; padding: 8px 10px">{{fixMsg}}</span>
         <sc-if value="{{hasConflict}}" hint-placeholder-val="{{false}}">
           <div class="conflict">
@@ -1160,7 +1149,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
     </sc-if>
 
     <sc-if value="{{isMoo}}" hint-placeholder-val="{{false}}">
-      <div style="display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0">
         <div class="mbcard">
           <div class="mbrow2">
             <div class="mbtxt">
@@ -1207,6 +1196,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <sc-if value="{{chatHello}}" hint-placeholder-val="{{false}}"><div class="bubm">嗨，有什么新想法吗？和我说说吧。</div></sc-if>
             <sc-for list="{{chatLog}}" as="cm" hint-placeholder-count="0">
               <sc-if value="{{cm.isText}}" hint-placeholder-val="{{true}}"><div class="{{cm.cls}}"><sc-for list="{{cm.segs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></div></sc-if>
+              <sc-if value="{{cm.rpAsk}}" hint-placeholder-val="{{false}}"><div class="rpbtns inchat"><button type="button" onClick="{{rpOk}}" class="rpb main">好</button><sc-if value="{{cm.rpAlt}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{rpNext}}" class="rpb">换一个</button></sc-if><button type="button" onClick="{{rpNo}}" class="rpb ghost">不用</button></div></sc-if>
+              <sc-if value="{{cm.rpMove}}" hint-placeholder-val="{{false}}"><div class="rpbtns inchat"><button type="button" onClick="{{rpOk}}" class="rpb main">好</button><button type="button" onClick="{{rpUndo}}" class="rpb ghost">挪回去</button></div></sc-if>
               <sc-if value="{{cm.isLetter}}" hint-placeholder-val="{{false}}">
                 <div class="bubletter"><span style="font-size: 11px; color: #8A6A44">✉ 你寄给小moo的信</span><span style="white-space: pre-wrap">{{cm.t}}</span></div>
               </sc-if>
@@ -1274,7 +1265,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <div class="megrp">
             <button type="button" onClick="{{toggleTier}}" role="switch" aria-checked="{{tierProStr}}" class="merow"><span style="display: flex; flex-direction: column; align-items: flex-start"><span>订阅版</span><small style="font-size: 11px; color: #A39684; font-weight: 400">{{tierSub}}</small></span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{tierTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{tierKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             <button type="button" onClick="{{toggleFx}}" role="switch" aria-checked="{{fxOnStr}}" class="merow"><span>声音和震动</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{fxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{fxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
-            <button type="button" onClick="{{toggleAi}}" role="switch" aria-checked="{{aiOnStr}}" class="merow"><span>AI 小moo 回信</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{aiTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{aiKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
+            
             <button type="button" onClick="{{toggleWx}}" role="switch" aria-checked="{{wxOnStr}}" class="merow"><span>小moo 说天气</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{wxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{wxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             <button type="button" onClick="{{toggleSleep}}" role="switch" aria-checked="{{sleepOnStr}}" class="merow"><span>睡觉 / 起床打卡</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{sleepTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{sleepKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             <button type="button" onClick="{{open.dayend}}" class="merow"><span>一天在几点结束</span><span class="mer">{{dayEndShort}} ›</span></button>
@@ -2446,6 +2437,12 @@ class Component extends DCLogic {
     ], openH: { h1: true }, adding: false, newName: '', newGoal: 20, spent: 0, bought: {}, unl: {}, mail: 'idle', coach: 'pending', night: 'ask', logTab: 'book', rep: 'week', carry: { job: 0, jp: 0.5, art: 0 }, stock: { wheat: 0, tomato: 0, potato: 0, egg: 0, milk: 0, bigmilk: 0, duckegg: 0, flour: 0, pudding: 0, tpudding: 0, saltegg: 0, goatmilk: 0, wool: 0, cheese: 0, gcheese: 0, butter: 0 }, duck: false, duckPick: false, duckHabit: '', goat: false, goatHabit: '', sheep: false, sheepHabit: '', sheepWool: 0, sleepOn: true, slept: true, woke: false, farmOpen: false, info: null, toast: '', winter: false, w1: { letter: false, week: false, year: false }, gift: false, giftNew: false, seeds: { wheat: false, tomato: false, potato: false }, chick: false, cowbw: false, cowbrown: false, storeOn: false, shopTab: 'seed', shelf: { tomato: 0, potato: 0, wheat: 0, egg: 0, duckegg: 0, milk: 0, bigmilk: 0, pudding: 0, tpudding: 0, saltegg: 0, goatmilk: 0, wool: 0, cheese: 0, gcheese: 0, butter: 0 }, furn: 'produce', furnSel: '', earned: 0, wTab: 'all', wSort: 'kind', wSel: '', rIdx: 0, hsel: 'bed', hNight: false, planSeg: 'week', catColor: {}, catSel: 'job', hexIn: '', method: 'energy', showWhy: false, extra: [], addName: '', addCat: 'job', addMins: 30, wgNew: '', weekSet: false, wgEdit: true, weekGoals: [{ id: 'g1', cat: 'job', name: '投递 12 个职位', from: '来自年度目标「找到工作」· 小moo根据你的信起草', done: 3, total: 12 }, { id: 'g2', cat: 'jp', name: '背完 N3 词汇第 4 章', from: '来自年度目标「日语 N3」· 小moo起草', done: 1, total: 5 }, { id: 'g3', cat: 'art', name: '完成一张海报并保存 PSD', from: '来自年度目标「作品集」· 小moo起草', done: 0, total: 1 }], mailFlag: true, calStamp: [true, true, false, true, true, false, false] };
   }
   dayEndMin(S) { S = S || this.state; if (typeof S.dayEnd === 'number') return S.dayEnd * 60; var p = String(S.sleepT || '00:00').split(':'), m = (+p[0] || 0) * 60 + (+p[1] || 0); if (m > 6 * 60) return 0; return Math.min(6 * 60, Math.ceil((m + 60) / 60) * 60); }
+  rpTxt(c) {
+    var q = function (n) { n = String(n || ''); return '「' + (n.length > 10 ? n.slice(0, 10) + '…' : n) + '」'; };
+    if (c.kind === 'move') return c.text;
+    var ids = c.opts[c.idx % c.opts.length];
+    return ids.length === 1 ? '今天时间有点紧，把' + q(c.names[ids[0]]) + '挪到明天吧？剩下的照常做' : '今天排不下了，把' + ids.map(function (i) { return q(c.names[i]); }).join('和') + '挪到明天吧？其他的照常';
+  }
   replanCheck() {
     var S = this.state, rp = this._rp; if (!rp || S.rpCard || S.sheet) return;
     var k = S.dayKey, log = S.rpLog && S.rpLog.k === k ? S.rpLog : { k: k, n: 0, sigs: [] };
@@ -2459,9 +2456,11 @@ class Component extends DCLogic {
       rp.mv.forEach(function (m) { if (m.at) rt[m.id] = m.at; why[m.id] = '刚才没来得及，小moo 把它挪到' + m.to + '了。'; });
       var tos = rp.mv.map(function (m) { return m.to; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
       var txt = rp.mv.length === 1 ? q(rp.mv[0].name) + '刚才没来得及，我挪到' + rp.mv[0].to + '了' : rp.mv.slice(0, 2).map(function (m) { return q(m.name); }).join('和') + (rp.mv.length > 2 ? '这几件' : '') + '刚才没来得及，' + (tos.length === 1 ? '我挪到' + tos[0] + '了' : '我往后挪了挪');
-      this.setState({ extra: ex, retime: rt, retimeWhy: why, rpCard: { kind: 'move', text: txt, undo: undo }, rpLog: log2 });
+      var mid = 'rp' + Date.now(), card = { kind: 'move', text: txt, undo: undo, mid: mid };
+      this.setState({ extra: ex, retime: rt, retimeWhy: why, rpCard: card, rpLog: log2, mooUnread: S.tab !== 'moo', chatLog: (S.chatLog || []).concat([{ r: 'm', t: txt, mid: mid, rp: 1 }]) });
     } else {
-      this.setState({ rpCard: { kind: 'ask', opts: rp.opts, names: rp.names, idx: 0 }, rpLog: log2 });
+      var mid2 = 'rp' + Date.now(), card2 = { kind: 'ask', opts: rp.opts, names: rp.names, idx: 0, mid: mid2 };
+      this.setState({ rpCard: card2, rpLog: log2, mooUnread: S.tab !== 'moo', chatLog: (S.chatLog || []).concat([{ r: 'm', t: this.rpTxt(card2), mid: mid2, rp: 1 }]) });
     }
   }
   dayCheck() {
@@ -2661,7 +2660,7 @@ class Component extends DCLogic {
       wake: { type: 'string' }, sleep: { type: 'string' } }, required: ['yearGoals', 'weekGoals', 'day'] };
     var coachReply = function (log, letter) {
       var put = function (extra) { self.setState({ chatLog: log.concat(extra) }); };
-      if (!S.aiOn) {
+      if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
         var d = obFallback(letter); if (!(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; }));
         var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的**日语大概是什么水平**？**每天准备花多少时间**学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，**第一周宁可少一点**。哪里不合适直接说。';
         setTimeout(function () { put([{ r: 'm', t: q + '（示例模式：打开 AI 小moo后我才能真的跟你聊）' }, { r: 'plan', plan: obClean(d), state: 'pending' }]); }, 900);
@@ -2689,7 +2688,7 @@ class Component extends DCLogic {
         var M = (self.state.mbox || []).map(function (x) { return x.id === mid ? Object.assign({}, x, { loading: false, body: body, plan: c, planState: c ? 'pending' : '', at: Date.now() }) : x; });
         var log = (self.state.chatLog || []).filter(function (m) { return m.t !== '……'; }).map(function (m) { return m.r === 'plan' && m.state === 'pending' && c ? Object.assign({}, m, { state: 'old' }) : m; }).concat([{ r: 'mletter', t: body, mid: mid }]);
         self.setState({ mbox: M, chatLog: log }); };
-      if (!S.aiOn) {
+      if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
         var d = obFallback(letterTxt); if (!(S.routine || []).length) d.routine = genRoutine(S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
         if (kind === 'week') { d.yearGoals = []; d.routine = []; }
         var body = kind === 'week'
@@ -2994,7 +2993,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       }[k];
       return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="' + st + '" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>');
     };
-    var goTab = function (t, extra) { return function () { self.setState(Object.assign({ tab: t, sheet: null, farmOpen: false }, extra || {})); }; };
+    var goTab = function (t, extra) { return function () { self.setState(Object.assign({ tab: t, sheet: null, farmOpen: false }, t === 'moo' ? { mooUnread: false } : {}, extra || {})); }; };
     var menuTask = '', menuIsWork = true, menuWhy = (META[S.menu] || {}).why || '';
     list.forEach(function (r) { if (r[0] === S.menu) { menuTask = r[2]; menuIsWork = r[1] !== 'life' && r[1] !== 'sport'; } });
     var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 求职任务'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 日语任务'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 创作任务'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周按时睡觉的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作']];
@@ -3381,7 +3380,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 1500); } catch (e) {}
         self._obFT = setTimeout(function () { self.setState({ obFolding: false, obFold: true, obFoldAnim: true }); self._obFT = setTimeout(function () { self.setState({ obFoldAnim: false }); }, 1300); }, 1330); },
       toggleObFold: function () { self.setState({ obFold: !S.obFold, obFoldAnim: false }); },
-      obWarnOn: !!S.obWarnTxt, obWarnSegs: HL(S.obWarnTxt || ''), obTipAi: !S.obWarnTxt && !!S.aiOn, obTipDemo: !S.obWarnTxt && !S.aiOn, obTipCls: S.obWarnTxt ? 'warn' + (S.obWarnAnim ? ' shake' : '') : '', obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
+      obWarnOn: !!S.obWarnTxt, obWarnSegs: HL(S.obWarnTxt || ''), obTipAi: !S.obWarnTxt && !!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipDemo: !S.obWarnTxt && !(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipCls: S.obWarnTxt ? 'warn' + (S.obWarnAnim ? ' shake' : '') : '', obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
       lvFontCls: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; return x && x.from === 'moo' ? 'moofont' : ''; })(), lvAnim: !!S.letterAnim, lvPaperAnim: S.letterAnim ? 'dmPaperIn 1.5s ease both' : 'none',
       lv: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; if (!x) return { hello: '', body: '', bodySegs: [], sign: '', date: '', hasQuote: false, hasPlan: false, secs: [], chat: function () {}, ok: function () {} };
         var d = new Date(x.at), mine = x.from === 'me', chat = function () { self.setState({ sheet: null, tab: 'moo' }); setTimeout(function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：日语每天只能 20 分钟'; } }, 350); };
@@ -3441,15 +3440,11 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       cfFixDisp: live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none', cfEvHintDisp: live.some(function (t) { return cfMap[t.id]; }) ? 'none' : 'block',
       cfKeepLabel: live.some(function (t) { return cfMap[t.id]; }) ? '先不管' : '知道了', cfKeepFlex: live.some(function (t) { return cfMap[t.id]; }) ? 'none' : '1', fixConflict: fixConflict,
       keepConflict: function () { self.setState({ cfIgnore: JSON.stringify(Object.keys(cfMap).sort()) }); },
-      rpOn: !!S.rpCard && S.tier !== 'free',
-      rpText: (function () { var c = S.rpCard; if (!c) return ''; if (c.kind === 'move') return c.text; var ids = c.opts[c.idx % c.opts.length], q = function (n) { n = String(n || ''); return '「' + (n.length > 10 ? n.slice(0, 10) + '…' : n) + '」'; }; return (ids.length === 1 ? '今天时间有点紧，把' + q(c.names[ids[0]]) + '挪到明天吧？剩下的照常做' : '今天排不下了，把' + ids.map(function (i) { return q(c.names[i]); }).join('和') + '挪到明天吧？其他的照常'); })(),
-      rpAsk: !!S.rpCard && S.rpCard.kind === 'ask',
-      rpMove: !!S.rpCard && S.rpCard.kind === 'move',
-      rpAlt: !!S.rpCard && S.rpCard.kind === 'ask' && S.rpCard.opts.length > 1,
-      rpOk: function () { var c = S.rpCard; if (!c) return; if (c.kind === 'ask') { var ids = c.opts[c.idx % c.opts.length], st = Object.assign({}, S.st); ids.forEach(function (i) { st[i] = { s: 'later', when: '明天' }; }); self.setState({ st: st, rpCard: null, toast: '好，' + ids.map(function (i) { return '「' + c.names[i] + '」'; }).join('和') + '明天再做' }); } else self.setState({ rpCard: null }); },
-      rpNext: function () { var c = S.rpCard; if (!c) return; self.setState({ rpCard: Object.assign({}, c, { idx: c.idx + 1 }) }); },
-      rpNo: function () { self.setState({ rpCard: null }); },
-      rpUndo: function () { var c = S.rpCard; if (!c || !c.undo) return; self.setState({ extra: c.undo.extra, retime: c.undo.retime, retimeWhy: c.undo.retimeWhy, rpCard: null, toast: '好，放回原来的位置了' }); },
+      rpOn: false,
+      rpOk: function () { var c = S.rpCard; if (!c) return; var L = (S.chatLog || []).slice(); if (c.kind === 'ask') { var ids = c.opts[c.idx % c.opts.length], st = Object.assign({}, S.st); ids.forEach(function (i) { st[i] = { s: 'later', when: '明天' }; }); L.push({ r: 'u', t: '好' }, { r: 'm', t: '好，' + ids.map(function (i) { return '「' + c.names[i] + '」'; }).join('和') + '明天再做' }); self.setState({ st: st, rpCard: null, chatLog: L }); } else self.setState({ rpCard: null }); },
+      rpNext: function () { var c = S.rpCard; if (!c) return; var c2 = Object.assign({}, c, { idx: c.idx + 1 }), t2 = self.rpTxt(c2); self.setState({ rpCard: c2, chatLog: (S.chatLog || []).map(function (m) { return m.mid === c.mid ? Object.assign({}, m, { t: t2 }) : m; }) }); },
+      rpNo: function () { self.setState({ rpCard: null, chatLog: (S.chatLog || []).concat([{ r: 'u', t: '不用' }, { r: 'm', t: '好，那就照原来的来' }]) }); },
+      rpUndo: function () { var c = S.rpCard; if (!c || !c.undo) return; self.setState({ extra: c.undo.extra, retime: c.undo.retime, retimeWhy: c.undo.retimeWhy, rpCard: null, chatLog: (S.chatLog || []).concat([{ r: 'u', t: '挪回去吧' }, { r: 'm', t: '好，放回原来的位置了' }]) }); },
       fixMsg: S.fixMsg || '', fixMsgDisp: S.fixMsg && !live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none',
       tl: tl, quick: quick, quickEmpty: QUICK.length === 0, pins: pins, hasPins: pins.length > 0, hasQuick: false,
       qChipDisp: OBS === 'done' ? 'inline-flex' : 'none', qLeft: QUICK.filter(function (q) { return !q.done; }).length, qBadgeBg: QUICK.some(function (q) { return !q.done && q.due === '今天'; }) ? '#D4553F' : '', qBadgeDisp: QUICK.filter(function (q) { return !q.done; }).length ? 'inline-flex' : 'none',
@@ -3517,7 +3512,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       coins: coins, harvest: harvest, todaySales: todaySales, pct: (counted ? Math.round(done / counted * 100) : 0) + '%', tasks: tasks,
       isToday: S.tab === 'today', isPlan: S.tab === 'plan', isWeek: S.tab === 'plan' && S.planSeg === 'week', isMonth: S.tab === 'plan' && S.planSeg === 'month', isTown: S.tab === 'town', isYear: S.tab === 'plan' && S.planSeg === 'year', isMoo: S.tab === 'moo', isMe: S.tab === 'me',
       chatLog: (S.chatLog || []).map(function (m, idx) { if (Array.isArray(m)) m = { r: m[0], t: m[1] };
-        var base = { segs: HL(m.t), isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
+        var base = { segs: HL(m.t), rpAct: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid), rpAsk: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask'), rpMove: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'move'), rpAlt: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask' && S.rpCard.opts.length > 1), isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
         if (base.isChip) base.open = function () { openMail(m.mid, false); };
         if (m.r === 'plan') { var P = m.plan, col = function (c) { return (C[c] || C.life)[1]; };
           base.secs = planSecs(P);
@@ -3530,7 +3525,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       sendChat: function () { var t = (S.chatIn || '').trim(); if (!t) return; var el = document.getElementById('coach-input'); if (el) el.value = '';
         var log = (S.chatLog || []).map(function (m) { return Array.isArray(m) ? { r: m[0], t: m[1] } : m; }).filter(function (m) { return m.t !== '……'; }).concat([{ r: 'u', t: t }]);
         self.setState({ chatIn: '', chatLog: log });
-        if (!S.aiOn) { setTimeout(function () { self.setState({ chatLog: log.concat([{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：打开 AI 小moo后我才能真的回你）' }]) }); }, 500); return; }
+        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { setTimeout(function () { self.setState({ chatLog: log.concat([{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：打开 AI 小moo后我才能真的回你）' }]) }); }, 500); return; }
         coachReply(log, S.obLetterTxt || ('用户今天的安排：' + tasks.map(function (x) { return x.at + ' ' + x.name; }).join('；')));
       },
       typeObYear: function (e) { self.setState({ obYearT: e.target.value, obWarnTxt: '' }); }, typeObWeek: function (e) { self.setState({ obWeekT: e.target.value, obWarnTxt: '' }); }, typeObMore: function (e) { self.setState({ obMoreT: e.target.value }); },
@@ -3538,8 +3533,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       obYearVal: S.obYearT || '', obWeekVal: S.obWeekT || '', obMoreVal: S.obMoreT || '', obNickVal: S.nick || '', obTownVal: S.townEdited ? (S.townName || '') : '', chatInVal: S.chatIn || '',
       obWakeVal: S.obWake || S.wakeT || '07:30', obSleepVal: S.obSleep || S.sleepT || '23:30',
       obDays: ['一', '二', '三', '四', '五', '六', '日'].map(function (l, k) { var on = (S.obBusy || []).indexOf(k) >= 0; return { l: l, on: on ? 'true' : 'false', bg: on ? '#FBE7B5' : '#FFFDF8', bd: on ? '#C9962E' : '#EADFCB', go: function () { var b = (S.obBusy || []).slice(); var x = b.indexOf(k); if (x >= 0) b.splice(x, 1); else b.push(k); self.setState({ obBusy: b }); } }; }),
-      obSendBg: '#F6D58A', obSendFg: '#3D2A08', obAiOn: !!S.aiOn, obAiOff: !S.aiOn,
-      obModeText: S.aiOn ? '寄出后小moo会直接给你排好第一版，哪里不合适跟它说一句就能改。' : '现在是示例模式，小moo只能给示例回复。想真的聊，去「我的 → 设置」打开 AI 小moo。',
+      obSendBg: '#F6D58A', obSendFg: '#3D2A08', obAiOn: !!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obAiOff: !(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)),
+      obModeText: (S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) ? '寄出后小moo会直接给你排好第一版，哪里不合适跟它说一句就能改。' : '现在是示例模式，小moo只能给示例回复。想真的聊，去「我的 → 设置」打开 AI 小moo。',
       sendOb: function () {
         var obEmpty = !((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() && !(S.obBusy || []).length;
         if (!(S.obYearT || '').trim() && !self._obWarn) { self._obWarn = true; self.setState({ obWarnTxt: obEmpty ? '信还是空的哦。直接寄出的话，我**先不帮你排计划**，等你想好了随时找我。确定的话，**再点一次「寄给小moo」**。' : '先写下**今年的目标**再寄出吧。如果还没想好的话，**再点一次「寄给小moo」**直接寄出，后面你可以随时自己添加年计划。', obWarnAnim: true }); clearTimeout(self._owT); self._owT = setTimeout(function () { self.setState({ obWarnAnim: false }); }, 600); try { if (navigator.vibrate) navigator.vibrate([8, 40, 8]); } catch (e) {} return; }
@@ -3556,14 +3551,14 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       wakeT: S.wakeT || '09:00', sleepT: S.sleepT || '00:15',
       dayEndSub: (function () { var m = self.dayEndMin(S), t = ('0' + Math.floor(m / 60)).slice(-2) + ':00'; return (typeof S.dayEnd === 'number' ? '' : '跟着你的睡觉时间（' + (S.sleepT || '00:00') + '）自动定：') + '每天 ' + t + ' 给出本日总结，并换成新一天的计划。熬夜到这个点之前，都还算「今天」。' + (S.dayEndNext != null ? '（新的设置「' + (S.dayEndNext === 'auto' ? '自动' : S.dayEndNext + ':00') + '」从明天开始生效）' : ''); })(),
       dayEndOpts: [['auto', '自动']].concat([0, 1, 2, 3, 4, 5, 6].map(function (h) { return [h, h + ':00']; })).map(function (o) { var eff = S.dayEndNext != null ? S.dayEndNext : (typeof S.dayEnd === 'number' ? S.dayEnd : 'auto'), on = o[0] === 'auto' ? eff === 'auto' : eff === o[0]; return { l: o[1], on: on ? 'true' : 'false', bg: on ? '#F6D58A' : '#FFFFFF', bd: on ? '#D9B25E' : '#E6DCCB', go: function () { var nv = o[0] === 'auto' ? 'auto' : o[0], cur = typeof S.dayEnd === 'number' ? S.dayEnd : 'auto'; if (!CAL.real || !S.dayKey) { self.setState({ dayEnd: nv === 'auto' ? null : nv, dayEndNext: null, dayEndFrom: null }); return; } if (nv === cur) { self.setState({ dayEndNext: null, dayEndFrom: null, toast: '好，保持现在的设置。' }); return; } var p = S.dayKey.split('-'), nx = new Date(+p[0], +p[1] - 1, +p[2] + 1), fk = nx.getFullYear() + '-' + ('0' + (nx.getMonth() + 1)).slice(-2) + '-' + ('0' + nx.getDate()).slice(-2); self.setState({ dayEndNext: nv, dayEndFrom: fk, toast: '好，从明天开始按新的时间换日，今天不受影响。' }); } }; }),
-      toggleAi: function () { self.setState({ aiOn: !S.aiOn }); },
+      toggleAi: function () { self.setState({ aiOn: !(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) }); },
       openMove: function () { self._moveOut = ''; self.setState({ sheet: 'move', moveShow: false, toast: '' }); },
       moveCode: function () { var o = {}, skip = { sheet: 1, menu: 1, toast: 1, info: 1, mile: 1, celeb: 1, moveShow: 1, sendFx: 1, letterAnim: 1, restFx: 1, mailOpen: 1, hPop: 1, cowSay: 1, dayDraft: 1, cloudSt: 1 }; Object.keys(S).forEach(function (k) { if (!skip[k] && typeof S[k] !== 'function') o[k] = S[k]; }); return 'DREAMOO1:' + JSON.stringify(o); },
       moveCopy: function () { var c = (function () { var o = {}, skip = { sheet: 1, menu: 1, toast: 1, info: 1, mile: 1, celeb: 1, moveShow: 1, sendFx: 1, letterAnim: 1, restFx: 1, mailOpen: 1, hPop: 1, cowSay: 1, dayDraft: 1, cloudSt: 1 }; Object.keys(S).forEach(function (k) { if (!skip[k] && typeof S[k] !== 'function') o[k] = S[k]; }); return 'DREAMOO1:' + JSON.stringify(o); })(); self._moveOut = c; var ok = function () { self.setState({ moveShow: true, toast: '搬家码已复制。去 app 里点「粘贴搬家码」就行。' }); }, fail = function () { self.setState({ moveShow: true, toast: '没能自动复制，长按下面的框全选复制。' }); }; try { navigator.clipboard.writeText(c).then(ok, fail); } catch (e) { fail(); } },
       moveOutVal: self._moveOut || '', moveOutDisp: S.moveShow && self._moveOut ? 'block' : 'none',
       typeMoveIn: function (e) { self._moveIn = e.target.value; },
-      moveImport: function () { var t = (self._moveIn || '').trim(); var go = function (t) { t = (t || '').trim(); var i = t.indexOf('DREAMOO1:'); if (i < 0) { self.setState({ toast: '这不像是搬家码，确认整段都复制了吗？' }); return; } var o; try { o = JSON.parse(t.slice(i + 9)); } catch (e) { self.setState({ toast: '搬家码不完整，可能没复制全。' }); return; } if (!o || !o.habs) { self.setState({ toast: '搬家码里没找到数据。' }); return; } self._moveIn = ''; self.setState(Object.assign(o, { sheet: null, moveShow: false, toast: '搬家完成，欢迎回家！' })); }; if (t) go(t); else { try { navigator.clipboard.readText().then(go, function () { self.setState({ toast: '读不到剪贴板，把搬家码粘贴到框里再点导入。' }); }); } catch (e) { self.setState({ toast: '把搬家码粘贴到框里再点导入。' }); } } }, aiOnStr: S.aiOn ? 'true' : 'false', aiTrack: S.aiOn ? '#C9962E' : '#E3D9C9', aiKnob: S.aiOn ? 21 : 3, fxOnStr: S.fxOn === false ? 'false' : 'true', fxTrack: S.fxOn === false ? '#E3D9C9' : '#C9962E', fxKnob: S.fxOn === false ? 3 : 21, toggleFx: function () { var on = S.fxOn === false; window.__dmMute = !on; self.setState({ fxOn: on, toast: on ? '声音和震动已打开' : '已静音' }); },
-      tierProStr: S.tier === 'free' ? 'false' : 'true', tierTrack: S.tier === 'free' ? '#E3D9C9' : '#C9962E', tierKnob: S.tier === 'free' ? 3 : 21, tierSub: S.tier === 'free' ? '现在是免费版：每周一封信，聊天用快捷按钮' : '可以随时和小moo 打字聊天', isFreeTier: S.tier === 'free', isProTier: S.tier !== 'free',
+      moveImport: function () { var t = (self._moveIn || '').trim(); var go = function (t) { t = (t || '').trim(); var i = t.indexOf('DREAMOO1:'); if (i < 0) { self.setState({ toast: '这不像是搬家码，确认整段都复制了吗？' }); return; } var o; try { o = JSON.parse(t.slice(i + 9)); } catch (e) { self.setState({ toast: '搬家码不完整，可能没复制全。' }); return; } if (!o || !o.habs) { self.setState({ toast: '搬家码里没找到数据。' }); return; } self._moveIn = ''; self.setState(Object.assign(o, { sheet: null, moveShow: false, toast: '搬家完成，欢迎回家！' })); }; if (t) go(t); else { try { navigator.clipboard.readText().then(go, function () { self.setState({ toast: '读不到剪贴板，把搬家码粘贴到框里再点导入。' }); }); } catch (e) { self.setState({ toast: '把搬家码粘贴到框里再点导入。' }); } } }, aiOnStr: (S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) ? 'true' : 'false', aiTrack: (S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) ? '#C9962E' : '#E3D9C9', aiKnob: (S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) ? 21 : 3, fxOnStr: S.fxOn === false ? 'false' : 'true', fxTrack: S.fxOn === false ? '#E3D9C9' : '#C9962E', fxKnob: S.fxOn === false ? 3 : 21, toggleFx: function () { var on = S.fxOn === false; window.__dmMute = !on; self.setState({ fxOn: on, toast: on ? '声音和震动已打开' : '已静音' }); },
+      tierProStr: S.tier === 'free' ? 'false' : 'true', tierTrack: S.tier === 'free' ? '#E3D9C9' : '#C9962E', tierKnob: S.tier === 'free' ? 3 : 21, tierSub: S.tier === 'free' ? '免费版：每周一封信，聊天用快捷按钮' : '小moo 用 AI 回信，随时打字聊天，帮你重排计划', isFreeTier: S.tier === 'free', isProTier: S.tier !== 'free',
       toggleTier: function () { self.setState({ tier: S.tier === 'free' ? 'pro' : 'free', toast: S.tier === 'free' ? '已切到订阅版' : '已切到免费版' }); },
       freeChips: (function () {
         var pk = function (a) { return a[Math.floor(Math.random() * a.length)]; };
@@ -3672,7 +3667,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       morningHi: CAL.nowMin < 11 * 60 ? '早安，今天还没排' : CAL.nowMin < 18 * 60 ? '下午好，今天还没排' : '晚上好，今天还没排',
       ySumDisp: S.ySum ? 'block' : 'none', ySumText: S.ySum ? '昨天完成了 ' + S.ySum.done + ' / ' + S.ySum.total + ' 件' + (S.ySum.harvest ? '，农场收获 ' + S.ySum.harvest + ' 件，已经放进仓库。' : '。') + (S.ySum.total && S.ySum.done / S.ySum.total < 0.5 ? '今天少排一点也没关系。' : '') : '',
       hasCarry: (S.carryover || []).length > 0, carryText: (S.carryover || []).map(function (c) { return c.name; }).join('、'),
-      planBtn: S.aiOn ? '让小moo排今天' : '让小moo排今天（示例）',
+      planBtn: (S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) ? '让小moo排今天' : '让小moo排今天（示例）',
       planToday: function () {
         var wk = (S.weekGoals || []).filter(function (g) { return !g.cancel && g.done < g.total; }), carry = S.carryover || [], busy = (S.obBusy || []).indexOf(CAL.wd) >= 0;
         var ruleDay = function () { var start = Math.max(CAL.nowMin + 30, +(S.wakeT || '09:00').slice(0, 2) * 60 + 60), end = (function () { var t = S.sleepT || '00:00', mm = +t.slice(0, 2) * 60 + +t.slice(3); return mm < 6 * 60 ? 23 * 60 + 30 : mm - 30; })();
@@ -3682,7 +3677,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           var evs = EVENTS.map(function (e) { var a = +e.at.slice(0, 2) * 60 + +e.at.slice(3); return [a, a + e.mins + (e.fuzzy ? 30 : 0)]; });
           items.forEach(function (it, i) { var moved = true; while (moved) { moved = false; evs.forEach(function (ev) { if (t < ev[1] + 10 && t + it.mins + 10 > ev[0]) { t = Math.ceil((ev[1] + 15) / 15) * 15; moved = true; } }); } if (t + it.mins > end) return; out.push({ gid: it.gid, name: it.name, cat: C[it.cat] ? it.cat : 'life', at: ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + t % 60).slice(-2), mins: it.mins, why: it.why }); t += it.mins + (it.mins >= 60 ? 30 : 15); t = Math.ceil(t / 15) * 15; });
           return out; };
-        if (!S.aiOn) { var d0 = ruleDay(); self.setState({ dayDraft: { day: d0, note: d0.length ? (busy ? '今天你比较忙，我只排了 ' + d0.length + ' 件。' : '按本周目标排的，事情之间留了休息。') + '（示例模式）' : '今天剩下的时间不多了，好好休息吧。' } }); return; }
+        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { var d0 = ruleDay(); self.setState({ dayDraft: { day: d0, note: d0.length ? (busy ? '今天你比较忙，我只排了 ' + d0.length + ' 件。' : '按本周目标排的，事情之间留了休息。') + '（示例模式）' : '今天剩下的时间不多了，好好休息吧。' } }); return; }
         self.setState({ dayDraft: { day: [], note: '小moo在排……', loading: true } });
         (async function () {
           var sm = null; try { sm = window.claude && window.claude.use ? await window.claude.use('sample') : null; } catch (e) { sm = null; }
@@ -3722,7 +3717,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       ovImg: (['hfurn', 'hlog', 'stamps', 'hcal'].indexOf(S.sheet) >= 0 || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) ? 'linear-gradient(rgba(43,38,34,0.42), rgba(43,38,34,0.42)), url(' + '46f6cd913b6ce44b19d37ee8048dda31.jpg' + '), linear-gradient(#FFF8EE, #FFF8EE)' : 'none',
       menuIsWork: menuIsWork, sheetOpen: !!S.sheet, sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
       close: function () { if (S.sheet === 'ob' && !(S.mbox || []).some(function (x) { return x.kind === 'first'; })) return; if (S.sheet === 'hfurn' || S.sheet === 'hlog' || S.sheet === 'stamps' || S.sheet === 'hcal' || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) { self.setState({ sheet: 'home', toast: '' }); return; } if ((S.sheet === 'furn' || S.sheet === 'ware' || S.sheet === 'recipe') && !S.fromMill) { self.setState({ sheet: 'store', toast: '' }); return; } self.setState({ sheet: null, menu: null, sowing: null, info: null, toast: '' }); },
-      tabs: [['today', '今日'], ['moo', '小moo'], ['town', '小镇'], ['plan', '目标'], ['me', '我的']].map(function (t) { var on = S.tab === t[0]; return { label: t[1], center: t[0] === 'town', side: t[0] !== 'town', ico: NAVICO(t[0], on), cbg: on ? '#F6D58A' : '#FFF3D6', fg: on ? '#4A3424' : '#9A8C7C', fw: on ? 700 : 500, lift: on ? '-2px' : '0', dot: t[0] === 'moo' && S.mailFlag && !on ? 'block' : t[0] === 'town' ? 'none' : 'none', go: goTab(t[0]) }; }),
+      tabs: [['today', '今日'], ['moo', '小moo'], ['town', '小镇'], ['plan', '目标'], ['me', '我的']].map(function (t) { var on = S.tab === t[0]; return { label: t[1], center: t[0] === 'town', side: t[0] !== 'town', ico: NAVICO(t[0], on), cbg: on ? '#F6D58A' : '#FFF3D6', fg: on ? '#4A3424' : '#9A8C7C', fw: on ? 700 : 500, lift: on ? '-2px' : '0', dot: t[0] === 'moo' && (S.mailFlag || (S.mooUnread && S.tier !== 'free')) && !on ? 'block' : t[0] === 'town' ? 'none' : 'none', go: goTab(t[0]) }; }),
       partDone: function () { setSt(S.menu, { s: 'part', when: '明天' }); },
       laterTomorrow: function () { setSt(S.menu, { s: 'later', when: '明天' }); },
       pickDate: function (e) { self.setState({ pick: e && e.target ? e.target.value : '' }); },
