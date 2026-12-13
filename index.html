@@ -719,6 +719,13 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .wfenv:after{content:'';position:absolute;left:50%;top:44%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#C2453B;box-shadow:0 0 0 3px rgba(194,69,59,.18)}
 @keyframes dmWfIn{from{opacity:0}to{opacity:1}}
 @keyframes dmWfPop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+
+.dbsl{all:unset;display:contents;cursor:pointer}
+.slask{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:8px 10px;background:#FFFCF5;border:1px solid #EADCC4;border-radius:12px;font-size:12.5px;color:#5A4430;line-height:1.5}
+.slbtns{display:flex;gap:6px;align-items:center}
+.sledit{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px;padding:8px 10px;background:#FFFCF5;border:1px solid #EADCC4;border-radius:12px;font-size:12.5px;color:#5A4430}
+.sledit label{display:flex;align-items:center;gap:6px}
+.sledit input{border:1px solid #E6D8C0;border-radius:10px;min-height:36px;padding:0 8px;font-size:15px;background:#fff;color:#2B2622}
 @keyframes dmMbWig{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}85%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}95%{transform:rotate(1deg)}}
 @keyframes dmMbDot{0%,100%{box-shadow:0 0 0 3px rgba(224,88,75,.15)}50%{box-shadow:0 0 0 5px rgba(224,88,75,.06)}}
 @media (prefers-reduced-motion: reduce){.mbimg.wig,.mbdot{animation:none}}
@@ -755,7 +762,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         <div style="display: flex; align-items: center; gap: 10px">
           <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
             <span style="font-size: 13px; color: #6B625A; font-weight: 600; display: flex; align-items: center; gap: 6px">{{calDate}}{{demoTag}}<span style="display: {{wxIcoDisp}}; align-items: center; gap: 3px; font-weight: 500"><img src="{{wxIco}}" alt="" style="width: 16px; height: 16px">{{wxTemp}}</span></span>
-            <span class="daybar"><span class="dbt" style="color: #8A5A12"><svg width="14" height="13" viewBox="0 0 14 12" aria-hidden="true"><path d="M3.6 9a3.4 3.4 0 0 1 6.8 0z" fill="#E8A83A"></path><path d="M1 9.6h12" stroke="#C98A1E" stroke-width="1.2" stroke-linecap="round"></path><path d="M7 1.4v1.6M2.8 3.4l1 1M11.2 3.4l-1 1" stroke="#E8A83A" stroke-width="1.2" stroke-linecap="round"></path></svg>{{wakeT}}</span><span class="dbline"><span class="dbfill" style="width: {{dayPct}}%"></span><span class="dbnow" style="left: {{dayPct}}%; display: {{dayNowDisp}}"></span></span><span class="dbt" style="color: #4A5288"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#7B84BC"></path></svg>{{sleepT}}</span><button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" class="dbrest" style="color: {{restTxtFg}}"><svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.5v3a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z"></path><path d="M9.5 5.5h1a1.5 1.5 0 0 1 0 3h-1"></path><path d="M4.5 1.2c-.4.5.4.9 0 1.6M7 1.2c-.4.5.4.9 0 1.6"></path></svg>{{restChip}}</button></span>
+            <span class="daybar"><button type="button" onClick="{{slEditOpen}}" class="dbsl" style="display: {{sleepBarDisp}}" aria-label="改起床和睡觉时间"><span class="dbt" style="color: #8A5A12"><svg width="14" height="13" viewBox="0 0 14 12" aria-hidden="true"><path d="M3.6 9a3.4 3.4 0 0 1 6.8 0z" fill="#E8A83A"></path><path d="M1 9.6h12" stroke="#C98A1E" stroke-width="1.2" stroke-linecap="round"></path><path d="M7 1.4v1.6M2.8 3.4l1 1M11.2 3.4l-1 1" stroke="#E8A83A" stroke-width="1.2" stroke-linecap="round"></path></svg>{{wakeT}}</span><span class="dbline"><span class="dbfill" style="width: {{dayPct}}%"></span><span class="dbnow" style="left: {{dayPct}}%; display: {{dayNowDisp}}"></span></span><span class="dbt" style="color: #4A5288"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M8.6 8.9A4.6 4.6 0 0 1 4.3 1.6a4.6 4.6 0 1 0 6.1 6.1 4.6 4.6 0 0 1-1.8 1.2z" fill="#7B84BC"></path></svg>{{sleepT}}</span></button><button type="button" onClick="{{toggleRestDay}}" aria-pressed="{{restOnStr}}" class="dbrest" style="color: {{restTxtFg}}"><svg aria-hidden="true" width="13" height="12" viewBox="0 0 14 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h7.5v3a3 3 0 0 1-3 3h-1.5a3 3 0 0 1-3-3z"></path><path d="M9.5 5.5h1a1.5 1.5 0 0 1 0 3h-1"></path><path d="M4.5 1.2c-.4.5.4.9 0 1.6M7 1.2c-.4.5.4.9 0 1.6"></path></svg>{{restChip}}</button></span>
+            <sc-if value="{{slAskOn}}" hint-placeholder-val="{{false}}"><span class="slask"><span>{{slAskTxt}}</span><span class="slbtns"><button type="button" onClick="{{slOk}}" class="tvb m">可以</button><button type="button" onClick="{{slEditOpen}}" class="tvb">我自己定</button></span></span></sc-if>
+            <sc-if value="{{slEditOn}}" hint-placeholder-val="{{false}}"><span class="sledit"><label>睡觉<input type="time" value="{{slDraftS}}" onChange="{{typeSlS}}"></label><label>起床<input type="time" value="{{slDraftW}}" onChange="{{typeSlW}}"></label><span class="slbtns"><button type="button" onClick="{{slSave}}" class="tvb m">好了</button><button type="button" onClick="{{slCancel}}" class="tvb g">取消</button></span></span></sc-if>
             
           </div>
         </div>
@@ -1350,7 +1359,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
             <button type="button" onClick="{{toggleFx}}" role="switch" aria-checked="{{fxOnStr}}" class="merow"><span>声音和震动</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{fxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{fxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             
             <button type="button" onClick="{{toggleWx}}" role="switch" aria-checked="{{wxOnStr}}" class="merow"><span>小moo 说天气</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{wxTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{wxKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
-            <button type="button" onClick="{{toggleSleep}}" role="switch" aria-checked="{{sleepOnStr}}" class="merow"><span>睡觉 / 起床打卡</span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{sleepTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{sleepKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
+            <button type="button" onClick="{{toggleSleep}}" role="switch" aria-checked="{{sleepOnStr}}" class="merow"><span style="display: flex; flex-direction: column; align-items: flex-start"><span>睡眠功能</span><small style="font-size: 11px; color: #A39684; font-weight: 400">起床 / 睡觉打卡、睡眠奶牛、作息建议</small></span><span style="flex: none; width: 46px; height: 28px; border-radius: 999px; background: {{sleepTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{sleepKnob}}px; width: 22px; height: 22px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
             <button type="button" onClick="{{open.dayend}}" class="merow"><span>一天在几点结束</span><span class="mer">{{dayEndShort}} ›</span></button>
             <div class="merow"><span>云端存档</span><span class="mer" style="color: {{cloudFg}}">{{cloudLabel}}</span></div>
         </div>
@@ -2756,10 +2765,12 @@ class Component extends DCLogic {
         '【排计划的底层逻辑：科学、因人而异】\n' +
         '- 先读懂这个人：现在真实几点睡、几点起（信里写了就以信为准，App 里默认的时间不算数），一天里什么时候精力最好（早起型 / 夜猫子），每天大概有多少可用时间，有哪些固定安排。\n' +
         '- 计划要建立在对方「现在的样子」上，而不是理想中的样子。对方还在睡觉的时间不排任何事；最难、最需要专注的事放在对方精力最好的时段（夜猫子就放晚上），机械、轻松的事放在精力低的时候。\n' +
-        '- 改变一定是循序渐进的，这是默认规则，不需要对方提出：作息只要有调整，每次只挪 15-30 分钟，稳定几天再挪下一步；新习惯从很小的量开始（比如每天 10-20 分钟），做到了再加量；第一周宁可排少。在回复里用一句话说清这一周的节奏和下一步什么时候调。\n' +
+        '- 作息或习惯要调整时，由你根据科学依据决定调整的速度和步子（比如睡眠一般每次挪 15-30 分钟、稳定几天再挪；新习惯从每天 10-20 分钟开始，做到了再加量），并用一句话说清理由和这周的节奏。这是你作为时间管理大师的专业判断，不需要对方先提出。\n' +
+        '- 但如果对方明确说了自己的打算（比如「明天开始我就要 11 点睡」），尊重 TA 的决定，就按 TA 说的排；最多用一句话提醒可能的难点和一个应对办法，不要反复劝。\n' +
         '- 对方没打算改作息，就尊重 TA 现在的作息，在这个基础上排得更高效，不要说教「早睡早起」。\n' +
         '- 用科学常识作依据，并在合适的时候用一句话、一个数字讲给对方听：成年人一般需要 7-9 小时睡眠；深度专注一次 60-90 分钟后要休息；记忆类任务用间隔重复；一天里真正能专注的时间通常只有 4 小时左右；事情之间留缓冲。\n' +
-        '- propose_plan 的 wake / sleep 填「这周」要执行的起床、睡觉时间（按上面的渐进节奏），不是最终目标。\n' +
+        '- propose_plan 的 wake / sleep 填「这周」要执行的起床、睡觉时间，不是最终目标。\n' +
+        (S.sleepOn === false ? '- 【对方在设置里关掉了睡眠功能】不要主动聊睡觉、起床、作息调整，也不要建议几点睡；routine 只排对方醒着能做事的时间；wake / sleep 不用填。\n' : '') +
         '- 年度目标要带 label：这个方向的分类名，2-4 个字，用对方自己的说法（「日语」「求职」「作品集」「健身」）。App 里的分类会按这个改名。\n' +
         '- 对方提出修改或追加需求时，不用再征求同意，直接再调用一次 propose_plan 给出改好的版本。\n' +
         '- 【重要：不要重复】propose_plan 里的 day 是「改完之后今天还没做的全部安排」，会整体替换之前小moo排的、还没做的事。所以：要保留的旧安排也要写进去；已经完成的事不要再写；同一件事只出现一次；新追加的事插进合适的空档，不要和已有安排撞时间。年度目标、本周目标没变就传空数组（表示不改），要改就传改完后的完整列表。\n' +
@@ -3614,6 +3625,17 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       waitFullDone: !!S.waitFull && (S.mbox || []).some(function (x) { return x.id === S.waitFull && !x.loading; }),
       waitFullHide: function () { self.setState({ waitFull: null }); },
       waitFullOpen: function () { var id = S.waitFull; self.setState({ waitFull: null, tab: 'moo' }); openMail(id, false); },
+      sleepBarDisp: S.sleepOn === false ? 'none' : 'contents',
+      slAskOn: S.sleepOn !== false && S.tier !== 'free' && CAL.real && OBS === 'done' && !(S.sleepOk || {})[CAL.key] && !S.slEdit,
+      slAskTxt: '小moo 建议今晚 ' + (S.sleepT || '23:30') + ' 睡、明早 ' + (S.wakeT || '07:30') + ' 起，可以吗？',
+      slOk: function () { var o = Object.assign({}, S.sleepOk || {}); o[CAL.key] = 'ok'; self.setState({ sleepOk: o }); },
+      slEditOpen: function () { if (S.sleepOn === false) return; self.setState({ slEdit: true, slDraftW: S.wakeT || '07:30', slDraftS: S.sleepT || '23:30' }); },
+      slEditOn: !!S.slEdit && S.sleepOn !== false,
+      slDraftW: S.slDraftW || S.wakeT || '07:30', slDraftS: S.slDraftS || S.sleepT || '23:30',
+      typeSlW: function (e) { self.setState({ slDraftW: e && e.target ? e.target.value : '' }); },
+      typeSlS: function (e) { self.setState({ slDraftS: e && e.target ? e.target.value : '' }); },
+      slSave: function () { var w = /^\d\d:\d\d$/.test(S.slDraftW || '') ? S.slDraftW : (S.wakeT || '07:30'), z = /^\d\d:\d\d$/.test(S.slDraftS || '') ? S.slDraftS : (S.sleepT || '23:30'), o = Object.assign({}, S.sleepOk || {}); o[CAL.key] = 'custom'; self.setState({ wakeT: w, sleepT: z, sleepOk: o, slEdit: false, toast: '好，今晚 ' + z + ' 睡、明早 ' + w + ' 起' }); },
+      slCancel: function () { self.setState({ slEdit: false }); },
       guideBtn: OBS === 'chat' ? '去看小moo的回信' : '给小moo写第一封信',
       chatFocus: function (e) { var w = e && e.target && e.target.closest ? e.target.closest('.chatwin') : null; if (w) setTimeout(function () { try { w.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (x) {} }, 260); }, guideMail: function () { if (OBS === 'chat') { var un = (S.mbox || []).filter(function (x) { return x.from === 'moo' && !x.read && !x.loading; })[0]; self.setState({ tab: 'moo', toast: '' }); if (un) openMail(un.id, true); return; } self.setState({ sheet: 'ob', toast: '' }); },
       conflicts: conflicts, hasConflict: conflicts.length > 0,
