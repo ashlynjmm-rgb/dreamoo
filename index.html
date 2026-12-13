@@ -706,6 +706,19 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 @keyframes dmWaitMsg{0%{opacity:0;transform:translateY(8px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-8px)}}
 @keyframes dmWaitDot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
 @media (prefers-reduced-motion: reduce){.waitsc *,.waitmsg span,.waitdots i{animation:none!important}.waitmsg span:first-child{opacity:1}}
+
+.waitfull{position:absolute;left:0;top:0;width:100%;height:100%;z-index:60;background:#FFF8EE;background-image:radial-gradient(#EADCC4 1px,transparent 1px);background-size:18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 32px;box-sizing:border-box;animation:dmWfIn .45s ease both}
+.waitsc.big{transform:scale(1.7);margin-bottom:36px}
+.wft{font-family:'ZCOOL XiaoWei','Songti SC',serif;font-size:22px;color:#3B2716;font-weight:400}
+.waitfull .waitmsg span{font-size:14px}
+.wfskip{margin-top:18px;border:none;background:transparent;color:#9A8466;font-size:13px;text-decoration:underline;cursor:pointer;min-height:40px}
+.wfsub{font-size:13px;color:#8A6A44}
+.wfopen{margin-top:10px;border:none;background:#3D2A18;color:#FFF3DC;font-size:15px;min-height:46px;padding:0 34px;border-radius:999px;cursor:pointer;box-shadow:0 3px 0 #1F150C}
+.wfenv{width:96px;height:66px;border-radius:6px;background:#F3E3C3;border:1.5px solid #B08A5E;position:relative;animation:dmWfPop .6s cubic-bezier(.2,1.4,.4,1) both}
+.wfenv:before{content:'';position:absolute;inset:0;background:#EBD6AE;clip-path:polygon(0 0,100% 0,50% 58%)}
+.wfenv:after{content:'';position:absolute;left:50%;top:44%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#C2453B;box-shadow:0 0 0 3px rgba(194,69,59,.18)}
+@keyframes dmWfIn{from{opacity:0}to{opacity:1}}
+@keyframes dmWfPop{from{transform:scale(.6) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
 @keyframes dmMbWig{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}85%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}95%{transform:rotate(1deg)}}
 @keyframes dmMbDot{0%,100%{box-shadow:0 0 0 3px rgba(224,88,75,.15)}50%{box-shadow:0 0 0 5px rgba(224,88,75,.06)}}
 @media (prefers-reduced-motion: reduce){.mbimg.wig,.mbdot{animation:none}}
@@ -1455,6 +1468,24 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
       </div>
     </sc-for>
   </nav>
+
+  <sc-if value="{{waitFullOn}}" hint-placeholder-val="{{false}}">
+    <div class="waitfull" role="dialog" aria-modal="true" aria-label="小moo 正在回信">
+      <sc-if value="{{waitFullBusy}}" hint-placeholder-val="{{true}}">
+        <div class="waitsc big" aria-hidden="true"><img src="{{mooAva}}" alt="" class="wmoo"><span class="wz">♪</span><span class="wpaper"><i></i><i></i><i></i><i></i></span><span class="wpen">✎</span></div>
+        <b class="wft">小moo 正在给你回信</b>
+        <div class="waitmsg" role="status"><span>正在认真读你的信</span><span>在算你现在的作息和精力</span><span>一笔一笔写回信</span><span>快好了，装进信封里</span></div>
+        <div class="waitdots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <button type="button" onClick="{{waitFullHide}}" class="wfskip">先去逛逛，写好了会放进信箱</button>
+      </sc-if>
+      <sc-if value="{{waitFullDone}}" hint-placeholder-val="{{false}}">
+        <span aria-hidden="true" class="wfenv"></span>
+        <b class="wft">小moo 的回信到了</b>
+        <span class="wfsub">第一周的计划夹在附页里</span>
+        <button type="button" onClick="{{waitFullOpen}}" class="wfopen">拆开看</button>
+      </sc-if>
+    </div>
+  </sc-if>
 
   <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
     <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(43,38,34,0.4); background-image: {{ovImg}}; background-repeat: no-repeat; background-size: 100% 100%, 92% auto, 100% 100%; background-position: 0 0, center 72px, 0 0; display: flex; flex-direction: column; justify-content: flex-end">
@@ -2722,11 +2753,13 @@ class Component extends DCLogic {
         '- 第一次回复就调用 propose_plan 给出完整的第一版（年度目标、本周目标、今天的时间表），回复正文 2-3 句：一句判断/假设 + 一句「哪里不合适直接说」。只有目标明显不现实时，才先不出方案、直接说清楚。第一周宁可少排。\n' +
         '- 本周目标 = 这周结束时能检验的阶段成果（学到第几单元、完成哪个作品、投出几份简历），total 是要做到的数量，一次性的成果 total 填 1。每天重复的事（每天学日语 1 小时、每天运动）不能当周目标，放进 habits（习惯打卡），同时排进每天的时间表里。\n' +
         '- App 把「时间表」和「待办」分开：routine 是一套每天固定的作息时间块（几点到几点做哪类事，比如 10:00-12:00 日语块、14:00-17:00 作品集、19:00 运动），按对方的起床和睡觉时间排，每天自动套用；day 是今天具体要做完的待办（「背第 4 单元单词」「投 2 份简历」），每条用 block 填它放进哪个时间块。对方还没有时间表时，第一版一定要给 routine；之后只有对方要改作息时才传 routine。\n' +
-        '【作息：最重要】\n' +
-        '- 先从信里读出对方「现在真实的」作息：几点睡、几点起、一天里什么时候精力最好。信里写了就以信为准，App 里默认的起床 / 睡觉时间不算数。\n' +
-        '- routine 和今天的时间表按对方「现在的」作息排，不是按理想作息排。对方还在睡觉的时间不能排任何事；最难、最重要的事放在对方精力最好的时段（夜猫子就放在晚上）。\n' +
-        '- 对方说想调整作息时，用渐进法：每 3-4 天提前 20-30 分钟，第一周的 routine 只比现在早一点点，绝不一步到位。在回复里用一句话说清节奏（比如「这周先 4 点睡、11 点半起，下周再往前挪 30 分钟」）。\n' +
-        '- propose_plan 的 wake / sleep 填「这周」要执行的起床、睡觉时间（按上面的渐进法），不是最终目标。\n' +
+        '【排计划的底层逻辑：科学、因人而异】\n' +
+        '- 先读懂这个人：现在真实几点睡、几点起（信里写了就以信为准，App 里默认的时间不算数），一天里什么时候精力最好（早起型 / 夜猫子），每天大概有多少可用时间，有哪些固定安排。\n' +
+        '- 计划要建立在对方「现在的样子」上，而不是理想中的样子。对方还在睡觉的时间不排任何事；最难、最需要专注的事放在对方精力最好的时段（夜猫子就放晚上），机械、轻松的事放在精力低的时候。\n' +
+        '- 改变一定是循序渐进的，这是默认规则，不需要对方提出：作息只要有调整，每次只挪 15-30 分钟，稳定几天再挪下一步；新习惯从很小的量开始（比如每天 10-20 分钟），做到了再加量；第一周宁可排少。在回复里用一句话说清这一周的节奏和下一步什么时候调。\n' +
+        '- 对方没打算改作息，就尊重 TA 现在的作息，在这个基础上排得更高效，不要说教「早睡早起」。\n' +
+        '- 用科学常识作依据，并在合适的时候用一句话、一个数字讲给对方听：成年人一般需要 7-9 小时睡眠；深度专注一次 60-90 分钟后要休息；记忆类任务用间隔重复；一天里真正能专注的时间通常只有 4 小时左右；事情之间留缓冲。\n' +
+        '- propose_plan 的 wake / sleep 填「这周」要执行的起床、睡觉时间（按上面的渐进节奏），不是最终目标。\n' +
         '- 年度目标要带 label：这个方向的分类名，2-4 个字，用对方自己的说法（「日语」「求职」「作品集」「健身」）。App 里的分类会按这个改名。\n' +
         '- 对方提出修改或追加需求时，不用再征求同意，直接再调用一次 propose_plan 给出改好的版本。\n' +
         '- 【重要：不要重复】propose_plan 里的 day 是「改完之后今天还没做的全部安排」，会整体替换之前小moo排的、还没做的事。所以：要保留的旧安排也要写进去；已经完成的事不要再写；同一件事只出现一次；新追加的事插进合适的空档，不要和已有安排撞时间。年度目标、本周目标没变就传空数组（表示不改），要改就传改完后的完整列表。\n' +
@@ -2851,7 +2884,7 @@ class Component extends DCLogic {
     var postLetter = function (txt, quote, ctx, kind) {
       var now = Date.now(), mid0 = 'm' + now, mid1 = 'm' + (now + 1), M = (S.mbox || []).concat([{ id: mid0, from: 'me', kind: kind, title: kind === 'week' ? '我的周信' : '我的第一封信', body: txt, at: now, read: true }, { id: mid1, from: 'moo', kind: kind, title: kind === 'week' ? '小moo的周信回信' : '小moo的回信', quote: quote, loading: true, at: now, read: false }]);
       var log = (S.chatLog || []).filter(function (m) { return m.t !== '……'; }).concat([{ r: 'letter', t: txt, mid: mid0 }]);
-      var upL = { mbox: M, chatLog: log, sheet: null, tab: kind === 'first' ? 'today' : 'moo', sendFx: now }; if (kind === 'first' && !(S.w1 || {}).letter) { upL.w1 = Object.assign({}, S.w1, { letter: true }); upL.cowbw = true; } self.setState(upL);
+      var upL = { mbox: M, chatLog: log, sheet: null, tab: kind === 'first' ? 'today' : 'moo', sendFx: now, waitFull: kind === 'first' ? mid1 : null }; if (kind === 'first' && !(S.w1 || {}).letter) { upL.w1 = Object.assign({}, S.w1, { letter: true }); upL.cowbw = true; } self.setState(upL);
       clearTimeout(self._sfx); self._sfx = setTimeout(function () { self.setState({ sendFx: null }); }, 2050);
       mooLetter(mid1, txt, ctx, kind);
     };
@@ -3576,6 +3609,11 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       guideTitle: OBS === 'chat' ? ((S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }) ? '小moo正在读你的信' : '小moo回信啦') : '今天还是空白的',
       guideBody: OBS === 'chat' ? ((S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }) ? '它在认真给你回信，一会儿就好。回信里会夹着第一周的计划。' : '第一周的计划夹在回信的附页里，去看看，觉得合适就定下来。') : '先给小moo写第一封信：说说你最近想做成的事。小moo会帮你排好第一天的时间表。',
       guideWait: OBS === 'chat' && (S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }), guideIdle: !(OBS === 'chat' && (S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; })),
+      waitFullOn: !!S.waitFull && (S.mbox || []).some(function (x) { return x.id === S.waitFull; }),
+      waitFullBusy: !!S.waitFull && (S.mbox || []).some(function (x) { return x.id === S.waitFull && x.loading; }),
+      waitFullDone: !!S.waitFull && (S.mbox || []).some(function (x) { return x.id === S.waitFull && !x.loading; }),
+      waitFullHide: function () { self.setState({ waitFull: null }); },
+      waitFullOpen: function () { var id = S.waitFull; self.setState({ waitFull: null, tab: 'moo' }); openMail(id, false); },
       guideBtn: OBS === 'chat' ? '去看小moo的回信' : '给小moo写第一封信',
       chatFocus: function (e) { var w = e && e.target && e.target.closest ? e.target.closest('.chatwin') : null; if (w) setTimeout(function () { try { w.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (x) {} }, 260); }, guideMail: function () { if (OBS === 'chat') { var un = (S.mbox || []).filter(function (x) { return x.from === 'moo' && !x.read && !x.loading; })[0]; self.setState({ tab: 'moo', toast: '' }); if (un) openMail(un.id, true); return; } self.setState({ sheet: 'ob', toast: '' }); },
       conflicts: conflicts, hasConflict: conflicts.length > 0,
