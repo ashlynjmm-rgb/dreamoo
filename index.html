@@ -682,6 +682,30 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .gprow{display:flex;gap:8px;font-size:12.5px;line-height:1.5;padding:6px 0;border-top:1px dashed #EADCC4;color:#3D2A18}
 .gprow b{flex:none;width:58px;color:#A0721A;font-weight:600}
 .prochips{display:flex;gap:6px;padding:6px 10px 0;background:#FFFCF5;border-top:1px solid #F0E6D6}
+
+.ink.stdfont { font-family: -apple-system, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; font-size: 15px; }
+.rpaper.lvp { background-image: none; }
+.rpaper.lvp > span:not(.quote):not(.rsign) { line-height: 30px; background-image: linear-gradient(transparent 29px, #EDE1CB 29px); background-size: 100% 30px; background-repeat: repeat-y; }
+.waitsc{position:relative;width:132px;height:84px;margin:2px auto 0}
+.waitsc .wmoo{position:absolute;left:6px;bottom:4px;width:56px;height:56px;animation:dmWaitBob 1.6s ease-in-out infinite}
+.waitsc .wpaper{position:absolute;right:8px;bottom:8px;width:58px;height:44px;background:#FFFDF6;border:1px solid #E6D8C0;border-radius:4px;transform:rotate(-4deg);box-shadow:0 2px 4px rgba(120,90,50,.12);padding:8px 7px;box-sizing:border-box;display:flex;flex-direction:column;gap:6px}
+.waitsc .wpaper i{display:block;height:2px;border-radius:2px;background:#C9A97F;width:0;animation:dmWaitLine 3.6s ease-in-out infinite}
+.waitsc .wpaper i:nth-child(2){animation-delay:.9s}.waitsc .wpaper i:nth-child(3){animation-delay:1.8s}
+.waitsc .wpen{position:absolute;right:6px;bottom:30px;font-size:18px;color:#8A6A44;animation:dmWaitPen 1.2s ease-in-out infinite;transform-origin:20% 90%}
+.waitsc .wz{position:absolute;left:52px;top:4px;font-size:12px;color:#C9A97F;animation:dmWaitZ 2.4s ease-in-out infinite}
+.waitmsg{position:relative;height:22px;width:100%;overflow:hidden}
+.waitmsg span{position:absolute;left:0;right:0;text-align:center;font-size:13px;color:#6B5A48;opacity:0;animation:dmWaitMsg 12s linear infinite}
+.waitmsg span:nth-child(2){animation-delay:3s}.waitmsg span:nth-child(3){animation-delay:6s}.waitmsg span:nth-child(4){animation-delay:9s}
+.waitdots{display:flex;gap:6px;justify-content:center;padding:4px 0 2px}
+.waitdots i{width:7px;height:7px;border-radius:50%;background:#E3C48A;animation:dmWaitDot 1.2s ease-in-out infinite}
+.waitdots i:nth-child(2){animation-delay:.2s}.waitdots i:nth-child(3){animation-delay:.4s}
+@keyframes dmWaitBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes dmWaitLine{0%{width:0}35%,80%{width:100%}100%{width:100%;opacity:.2}}
+@keyframes dmWaitPen{0%,100%{transform:translate(0,0) rotate(-8deg)}25%{transform:translate(-14px,3px) rotate(4deg)}50%{transform:translate(-26px,0) rotate(-6deg)}75%{transform:translate(-12px,4px) rotate(5deg)}}
+@keyframes dmWaitZ{0%,100%{opacity:0;transform:translateY(4px)}40%,60%{opacity:1;transform:translateY(-2px)}}
+@keyframes dmWaitMsg{0%{opacity:0;transform:translateY(8px)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes dmWaitDot{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion: reduce){.waitsc *,.waitmsg span,.waitdots i{animation:none!important}.waitmsg span:first-child{opacity:1}}
 @keyframes dmMbWig{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}85%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}95%{transform:rotate(1deg)}}
 @keyframes dmMbDot{0%,100%{box-shadow:0 0 0 3px rgba(224,88,75,.15)}50%{box-shadow:0 0 0 5px rgba(224,88,75,.06)}}
 @media (prefers-reduced-motion: reduce){.mbimg.wig,.mbdot{animation:none}}
@@ -808,11 +832,20 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
         <sc-if value="{{isEmptyDay}}" hint-placeholder-val="{{false}}">
           <div class="guide">
+            <sc-if value="{{guideWait}}" hint-placeholder-val="{{false}}">
+              <div class="waitsc" aria-hidden="true"><img src="{{mooAva}}" alt="" class="wmoo"><span class="wz">♪</span><span class="wpaper"><i></i><i></i><i></i></span><span class="wpen">✎</span></div>
+              <b style="font-size: 16px; color: #3D2A18">小moo 正在给你回信</b>
+              <div class="waitmsg" role="status"><span>正在认真读你的信</span><span>在想怎么排最适合你</span><span>一笔一笔写回信</span><span>快好了，装进信封里</span></div>
+              <div class="waitdots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span style="font-size: 12px; line-height: 1.6; color: #9A8466">写好会放进「小moo」页的信箱，先随便逛逛也可以</span>
+            </sc-if>
+            <sc-if value="{{guideIdle}}" hint-placeholder-val="{{true}}">
             <span aria-hidden="true" class="envl" style="width: 44px; height: 32px"></span>
             <b style="font-size: 16px; color: #3D2A18">{{guideTitle}}</b>
             <span style="font-size: 13px; line-height: 1.7; color: #6B5A48">{{guideBody}}</span>
             <button type="button" onClick="{{guideMail}}" style="border: none; background: #F6D58A; color: #3D2A08; font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 22px; border-radius: 12px; cursor: pointer">{{guideBtn}}</button>
             <button type="button" onClick="{{open.add}}" style="border: none; background: transparent; color: #8A6A44; font-size: 12px; min-height: 32px; padding: 0 8px; cursor: pointer; text-decoration: underline">或者先自己加一件事</button>
+            </sc-if>
           </div>
         </sc-if>
         <div style="display: {{tlHeadDisp}}; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: -4px">
@@ -2631,7 +2664,7 @@ class Component extends DCLogic {
     var OB_CATS = { job: '求职/工作', jp: '语言学习', art: '创作/作品', life: '生活/阅读/习惯', sport: '运动/健康' };
     var obClean = function (r) {
       var cat = function (c) { return C[c] ? c : 'life'; }, tm = function (t) { return /^\d{1,2}:\d\d$/.test(t || '') ? ('0' + t).slice(-5) : null; };
-      var out = { letter: String(r.letter || '').slice(0, 400), wake: tm(r.wake) || '09:00', sleep: tm(r.sleep) || '00:00',
+      var out = { letter: String(r.letter || '').slice(0, 400), wake: tm(r.wake) || null, sleep: tm(r.sleep) || null,
         year: (r.yearGoals || []).slice(0, 3).map(function (g) { return { name: String(g.name || '').slice(0, 20), measure: String(g.measure || '').slice(0, 24), cat: cat(g.cat), label: String(g.label || '').slice(0, 4) }; }).filter(function (g) { return g.name; }),
         week: (r.weekGoals || []).slice(0, 4).map(function (g) { return { name: String(g.name || '').slice(0, 24), from: String(g.from || '').slice(0, 20), cat: cat(g.cat), total: Math.max(1, Math.min(20, +g.total || 1)) }; }).filter(function (g) { return g.name; }),
         routine: (r.routine || []).slice(0, 10).map(function (b) { return { name: String(b.name || '').slice(0, 8), start: tm(b.start), end: tm(b.end), cat: cat(b.cat) }; }).filter(function (b) { return b.name && b.start && b.end; }),
@@ -2642,11 +2675,11 @@ class Component extends DCLogic {
       out.day.sort(function (a, b) { return (a.at || '99') < (b.at || '99') ? -1 : 1; }); return out;
     };
     var genRoutine = function (wake, cats) {
-      var mm = function (t) { var p = String(t || '09:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }, f = function (m) { return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
+      var mm = function (t) { var p = String(t || '09:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }, f = function (m) { m = m % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
       cats = (cats || []).filter(function (c) { return C[c]; }); if (!cats.length) cats = ['life'];
       var nm = function (c) { return C[c][0] + '块'; }, w = mm(wake), out = [], t = w;
       [['早晨缓冲', 60, 'life'], [nm(cats[0]), 150, cats[0]], ['午饭休息', 60, 'life'], [nm(cats[1] || cats[0]), 150, cats[1] || cats[0]], ['运动', 60, 'sport'], ['晚饭自由', 90, 'life'], [cats[2] ? nm(cats[2]) : '读书放松', 90, cats[2] || 'life'], ['收尾复盘', 30, 'life']].forEach(function (b, i) {
-        if (t + 30 > 23 * 60 + 30) return; var e = Math.min(23 * 60 + 30, t + b[1]); out.push({ id: 'r' + Date.now() + i, name: b[0], start: f(t), end: f(e), cat: b[2] }); t = e; });
+        var lim = Math.max(23 * 60 + 30, w + 15 * 60); if (t + 30 > lim) return; var e = Math.min(lim, t + b[1]); out.push({ id: 'r' + Date.now() + i, name: b[0], start: f(t), end: f(e), cat: b[2] }); t = e; });
       return out;
     };
     var obFallback = function (txt) {
@@ -2660,7 +2693,7 @@ class Component extends DCLogic {
       var wk = yg.map(function (g) { return { name: { job: '投出 5 份简历', jp: '学完一个单元', art: '完成一件小作品', sport: '运动 3 次', life: '把作息调到 12 点前' }[g.cat] || '迈出第一步', from: g.name, cat: g.cat, total: { job: 5, jp: 1, art: 1, sport: 3, life: 1 }[g.cat] || 1 }; });
       var day = [{ name: '整理今天要做的事', cat: 'life', at: '10:00', mins: 15, why: '先花 15 分钟热身，看看这一周的安排。' }];
       yg.forEach(function (g, i) { day.push({ name: { job: '投一份简历', jp: '学 30 分钟语言', art: '动手做 45 分钟作品', sport: '出门走 30 分钟', life: '读书 30 分钟' }[g.cat], cat: g.cat, at: ['10:30', '14:30', '19:30'][i], mins: { job: 60, jp: 30, art: 45, sport: 30, life: 30 }[g.cat], why: i === 0 ? '最重要的一件放在上午精力最好的时候。' : '和上一件之间留了休息，不会太满。' }); });
-      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: (txt.match(/(\d{1,2})\s*[点:：]\s*起/) || [])[1] ? ('0' + txt.match(/(\d{1,2})\s*[点:：]\s*起/)[1]).slice(-2) + ':00' : (S.wakeT || '07:30'), sleep: (S.sleepT || '23:30'), yearGoals: yg, weekGoals: wk, day: day };
+      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: (txt.match(/(\d{1,2})\s*[点:：]\s*起/) || [])[1] ? ('0' + txt.match(/(\d{1,2})\s*[点:：]\s*起/)[1]).slice(-2) + ':00' : (function () { var m0 = txt.match(/(?:凌晨|半夜)?\s*([0-6一二三四五六])\s*(?:点|、\d点|[一二三四五六]点)?.{0,4}(?:睡|才睡)/) || txt.match(/(?:凌晨|到)\s*([1-6一二三四五六])\s*[、到-]?\s*[1-6一二三四五六]?\s*点/); if (!m0) return S.wakeT || '07:30'; var n0 = '一二三四五六'.indexOf(m0[1]) + 1 || +m0[1]; return ('0' + Math.min(14, n0 + 8)).slice(-2) + ':00'; })(), sleep: (function () { var m0 = txt.match(/(?:凌晨|半夜)?\s*([0-6一二三四五六])\s*(?:点|、\d点|[一二三四五六]点)?.{0,4}(?:睡|才睡)/) || txt.match(/(?:凌晨|到)\s*([1-6一二三四五六])\s*[、到-]?\s*[1-6一二三四五六]?\s*点/); if (!m0) return S.sleepT || '23:30'; var n0 = '一二三四五六'.indexOf(m0[1]) + 1 || +m0[1]; return ('0' + n0).slice(-2) + ':00'; })(), yearGoals: yg, weekGoals: wk, day: day };
     };
     var obPrompt = function (txt) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
@@ -2689,6 +2722,11 @@ class Component extends DCLogic {
         '- 第一次回复就调用 propose_plan 给出完整的第一版（年度目标、本周目标、今天的时间表），回复正文 2-3 句：一句判断/假设 + 一句「哪里不合适直接说」。只有目标明显不现实时，才先不出方案、直接说清楚。第一周宁可少排。\n' +
         '- 本周目标 = 这周结束时能检验的阶段成果（学到第几单元、完成哪个作品、投出几份简历），total 是要做到的数量，一次性的成果 total 填 1。每天重复的事（每天学日语 1 小时、每天运动）不能当周目标，放进 habits（习惯打卡），同时排进每天的时间表里。\n' +
         '- App 把「时间表」和「待办」分开：routine 是一套每天固定的作息时间块（几点到几点做哪类事，比如 10:00-12:00 日语块、14:00-17:00 作品集、19:00 运动），按对方的起床和睡觉时间排，每天自动套用；day 是今天具体要做完的待办（「背第 4 单元单词」「投 2 份简历」），每条用 block 填它放进哪个时间块。对方还没有时间表时，第一版一定要给 routine；之后只有对方要改作息时才传 routine。\n' +
+        '【作息：最重要】\n' +
+        '- 先从信里读出对方「现在真实的」作息：几点睡、几点起、一天里什么时候精力最好。信里写了就以信为准，App 里默认的起床 / 睡觉时间不算数。\n' +
+        '- routine 和今天的时间表按对方「现在的」作息排，不是按理想作息排。对方还在睡觉的时间不能排任何事；最难、最重要的事放在对方精力最好的时段（夜猫子就放在晚上）。\n' +
+        '- 对方说想调整作息时，用渐进法：每 3-4 天提前 20-30 分钟，第一周的 routine 只比现在早一点点，绝不一步到位。在回复里用一句话说清节奏（比如「这周先 4 点睡、11 点半起，下周再往前挪 30 分钟」）。\n' +
+        '- propose_plan 的 wake / sleep 填「这周」要执行的起床、睡觉时间（按上面的渐进法），不是最终目标。\n' +
         '- 年度目标要带 label：这个方向的分类名，2-4 个字，用对方自己的说法（「日语」「求职」「作品集」「健身」）。App 里的分类会按这个改名。\n' +
         '- 对方提出修改或追加需求时，不用再征求同意，直接再调用一次 propose_plan 给出改好的版本。\n' +
         '- 【重要：不要重复】propose_plan 里的 day 是「改完之后今天还没做的全部安排」，会整体替换之前小moo排的、还没做的事。所以：要保留的旧安排也要写进去；已经完成的事不要再写；同一件事只出现一次；新追加的事插进合适的空档，不要和已有安排撞时间。年度目标、本周目标没变就传空数组（表示不改），要改就传改完后的完整列表。\n' +
@@ -2697,7 +2735,7 @@ class Component extends DCLogic {
         '用户：最多一个半小时\n小moo：那我们先瞄准 N4 吧，7 月考，每天一个半小时刚好够。等 N4 过了再冲 N3，节奏会稳很多。这样行不行？\n' +
         '用户：最近好累不想动\n小moo：嗯，那今天先充个电。就像我电量低的时候只开天线一样，今天只留一件最小的事：背 10 分钟单词，别的我挪到明天。\n' +
         '- 分类 cat 只能是：' + Object.keys(OB_CATS).map(function (k) { return k + '=' + OB_CATS[k]; }).join('，') + '。\n' +
-        '现在时间 ' + nowS + '（' + CAL.date + '）。今天的时间表从下一个整点或半点开始排，不要超过对方的睡觉时间（' + (S.sleepT || '00:00') + '）。\n背景信息：\n' + letter + curState();
+        '现在时间 ' + nowS + '（' + CAL.date + '）。今天的时间表从下一个整点或半点开始排，' + (OBS === 'done' ? '不要超过对方的睡觉时间（' + (S.sleepT || '00:00') + '）。' : '作息以信里写的为准，排到对方平时睡觉之前为止。') + '\n背景信息：\n' + letter + curState();
     };
     var curState = function () {
       var L = []; try { (tasks || []).forEach(function (t) { var s0 = ((S.st || {})[t.id] || {}).s || 'todo'; if (s0 === 'cancel') return; L.push((t.at || '--:--') + ' ' + t.name + '（' + t.mins + '分钟' + (s0 === 'done' ? '，已完成' : s0 === 'part' ? '，做了一半' : s0 === 'later' ? '，已推迟' : '') + '）'); }); } catch (e) {}
@@ -2712,7 +2750,7 @@ class Component extends DCLogic {
       weekGoals: { type: 'array', items: { type: 'object', properties: { name: { type: 'string' }, from: { type: 'string' }, total: { type: 'number' }, cat: { type: 'string' } }, required: ['name', 'cat'] } },
       routine: { type: 'array', description: '用户每天固定的作息时间块（一套，每天自动套用），比如 10:00-12:00 日语块。用户还没有作息、或者要改作息时才传完整列表，否则传空数组表示不改', items: { type: 'object', properties: { name: { type: 'string', description: '≤6字，比如「日语块」「作品集」「运动」「午饭休息」' }, start: { type: 'string', description: 'HH:MM' }, end: { type: 'string', description: 'HH:MM' }, cat: { type: 'string' } }, required: ['name', 'start', 'end'] } },
       day: { type: 'array', description: '今天的待办（具体要做完的事）', items: { type: 'object', properties: { name: { type: 'string' }, cat: { type: 'string' }, block: { type: 'string', description: '放进哪个作息时间块（填时间块的名字），没有合适的就留空' }, at: { type: 'string', description: 'HH:MM，可选' }, mins: { type: 'number' }, why: { type: 'string' } }, required: ['name', 'cat', 'mins'] } },
-      wake: { type: 'string' }, sleep: { type: 'string' } }, required: ['yearGoals', 'weekGoals', 'day'] };
+      wake: { type: 'string', description: '这周要执行的起床时间 HH:MM：按对方现在的作息，要调整时只往前挪一点点' }, sleep: { type: 'string', description: '这周要执行的睡觉时间 HH:MM，可以是凌晨，比如 04:00' } }, required: ['yearGoals', 'weekGoals', 'day'] };
     self._nowMin = CAL.nowMin; self._calKey = CAL.key; self._calReal = CAL.real;
     var OUTRE = /骑马|看病|看医生|医院|诊所|牙医|看牙|体检|面试|约会|聚餐|约饭|吃饭|见朋友|见面|上课|游泳|健身|理发|剪头|逛街|出门|取快递|看展|看电影|拜访|机场|车站|马场|图书馆|超市|银行|演唱会|音乐会|聚会|球场|练车/;
     var GOALRE = /(今年|年底|明年|年内|\d+\s*个?月|月底|暑假|寒假|之前).{0,15}(考|过|拿|学会|达到|跑|减|通过|完成|拿下|上岸)|雅思|托福|考研|考公|N[1-5]|半马|全马|马拉松|证书|上岸/;
@@ -2784,12 +2822,12 @@ class Component extends DCLogic {
     };
     var mooLetter = function (mid, letterTxt, ctx, kind) {
       var nick = S.nick || '你', yr = (S.obYearT || '').trim(), how = (S.wlHow || '').trim();
-      var done = function (body, plan) { body = String(body || '').replace(/^[^\n]{1,14}[：:]\s*\n/, '').replace(/\n*[—-]{1,2}\s*小moo\s*$/, ''); var c = plan ? obClean(plan) : null; if (c && !(c.day.length || c.week.length || c.year.length || (c.routine || []).length)) c = null;
+      var done = function (body, plan) { body = String(body || '').replace(/[\uE000-\uF8FF\uFFF0-\uFFFF\u25A0-\u25FF\u2580-\u259F]/g, '').replace(/^[^\n]{1,14}[：:]\s*\n/, '').replace(/\n*[—-]{1,2}\s*小moo\s*$/, ''); var c = plan ? obClean(plan) : null; if (c && !(c.day.length || c.week.length || c.year.length || (c.routine || []).length)) c = null;
         var M = (self.state.mbox || []).map(function (x) { return x.id === mid ? Object.assign({}, x, { loading: false, body: body, plan: c, planState: c ? 'pending' : '', at: Date.now() }) : x; });
         var log = (self.state.chatLog || []).filter(function (m) { return m.t !== '……'; }).map(function (m) { return m.r === 'plan' && m.state === 'pending' && c ? Object.assign({}, m, { state: 'old' }) : m; }).concat([{ r: 'mletter', t: body, mid: mid }]);
         self.setState({ mbox: M, chatLog: log }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
-        var d = obFallback(letterTxt); if (!(S.routine || []).length) d.routine = genRoutine(S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
+        var d = obFallback(letterTxt); if (!(S.routine || []).length) d.routine = genRoutine(d.wake || S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
         if (kind === 'week') { d.yearGoals = []; d.routine = []; }
         var body = kind === 'week'
           ? '这周辛苦啦。\n' + (how ? '原来如此，小moo记下了！' : '没什么想法也没关系，从小moo定的计划里找找灵感吧。') + '\n那下周我们还按这个节奏来。根据你的想法，我草拟了几个**可以挑战一下的周目标**，有不喜欢的，点「我想改改」告诉我就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：连上 AI 后，我才能真的读懂你的信）'
@@ -3484,7 +3522,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         self._obFT = setTimeout(function () { self.setState({ obFolding: false, obFold: true, obFoldAnim: true }); self._obFT = setTimeout(function () { self.setState({ obFoldAnim: false }); }, 1300); }, 1330); },
       toggleObFold: function () { self.setState({ obFold: !S.obFold, obFoldAnim: false }); },
       obWarnOn: !!S.obWarnTxt, obWarnSegs: HL(S.obWarnTxt || ''), obTipAi: !S.obWarnTxt && !!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipDemo: !S.obWarnTxt && !(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipCls: S.obWarnTxt ? 'warn' + (S.obWarnAnim ? ' shake' : '') : '', obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
-      lvFontCls: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; return x && x.from === 'moo' ? 'moofont' : ''; })(), lvAnim: false, lvPaperAnim: 'none',
+      lvFontCls: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; return x && x.from === 'moo' ? (x.kind === 'first' ? 'moofont lvp' : 'stdfont lvp') : 'lvp'; })(), lvAnim: false, lvPaperAnim: 'none',
       lv: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; if (!x) return { hello: '', body: '', bodySegs: [], sign: '', date: '', hasQuote: false, hasPlan: false, secs: [], chat: function () {}, ok: function () {} };
         var d = new Date(x.at), mine = x.from === 'me', chat = function () { self.setState({ sheet: null, tab: 'moo' }); setTimeout(function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：日语每天只能 20 分钟'; } }, 350); };
         return { hello: mine ? '小moo：' : (S.nick || '你') + '：', body: x.loading ? '……' : x.body, bodySegs: HL(x.loading ? '……' : x.body), quote: x.quote || '', hasQuote: !mine && !!x.quote, sign: mine ? (S.nick || '我') : '小moo', date: (d.getMonth() + 1) + '月' + d.getDate() + '日',
@@ -3537,6 +3575,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       addRtOpts: ROUT.map(function (r) { return [r.id, r.name || '未命名', r.start]; }).concat([['', '随时', '']]).map(function (o) { var on = (S.addRb === undefined ? (rtNow ? rtNow.id : '') : S.addRb) === o[0]; return { l: o[1], sub: o[2], bg: on ? '#F6D58A' : '#FFFFFF', bd: on ? '#D9B25E' : '#E6DCCB', go: function () { self.setState({ addRb: o[0] }); } }; }),
       guideTitle: OBS === 'chat' ? ((S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }) ? '小moo正在读你的信' : '小moo回信啦') : '今天还是空白的',
       guideBody: OBS === 'chat' ? ((S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }) ? '它在认真给你回信，一会儿就好。回信里会夹着第一周的计划。' : '第一周的计划夹在回信的附页里，去看看，觉得合适就定下来。') : '先给小moo写第一封信：说说你最近想做成的事。小moo会帮你排好第一天的时间表。',
+      guideWait: OBS === 'chat' && (S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; }), guideIdle: !(OBS === 'chat' && (S.mbox || []).some(function (x) { return x.from === 'moo' && x.loading; })),
       guideBtn: OBS === 'chat' ? '去看小moo的回信' : '给小moo写第一封信',
       chatFocus: function (e) { var w = e && e.target && e.target.closest ? e.target.closest('.chatwin') : null; if (w) setTimeout(function () { try { w.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (x) {} }, 260); }, guideMail: function () { if (OBS === 'chat') { var un = (S.mbox || []).filter(function (x) { return x.from === 'moo' && !x.read && !x.loading; })[0]; self.setState({ tab: 'moo', toast: '' }); if (un) openMail(un.id, true); return; } self.setState({ sheet: 'ob', toast: '' }); },
       conflicts: conflicts, hasConflict: conflicts.length > 0,
