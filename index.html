@@ -670,6 +670,14 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .rpb.ghost{background:transparent;color:#9A8466;padding:6px 8px}
 @keyframes dmRpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.rpcard{animation:none}}
+
+.trvask{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:11.5px;color:#8A6A44}
+.tvb{border:none;border-radius:999px;padding:4px 10px;font-size:11.5px;background:#F2E6CF;color:#5A3420;cursor:pointer;font-family:inherit}
+.tvb.m{background:#3D2A18;color:#FFF3DC}.tvb.g{background:transparent;color:#9A8466;padding:4px 4px}
+.trvdone{display:block;margin-top:4px;font-size:11.5px;color:#2F6B2E}
+.gprow{display:flex;gap:8px;font-size:12.5px;line-height:1.5;padding:6px 0;border-top:1px dashed #EADCC4;color:#3D2A18}
+.gprow b{flex:none;width:58px;color:#A0721A;font-weight:600}
+.prochips{display:flex;gap:6px;padding:6px 10px 0;background:#FFFCF5;border-top:1px solid #F0E6D6}
 @keyframes dmMbWig{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}85%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}95%{transform:rotate(1deg)}}
 @keyframes dmMbDot{0%,100%{box-shadow:0 0 0 3px rgba(224,88,75,.15)}50%{box-shadow:0 0 0 5px rgba(224,88,75,.06)}}
 @media (prefers-reduced-motion: reduce){.mbimg.wig,.mbdot{animation:none}}
@@ -1204,6 +1212,27 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               <sc-if value="{{cm.isChip}}" hint-placeholder-val="{{false}}">
                 <button type="button" onClick="{{cm.open}}" class="mailchip">{{cm.t}}</button>
               </sc-if>
+              <sc-if value="{{cm.isTrv}}" hint-placeholder-val="{{false}}">
+                <div class="bubm">{{cm.trvHead}}<sc-if value="{{cm.trvAsk}}" hint-placeholder-val="{{true}}"><span class="trvask"><span>好像要出门，路程算进去吗？</span><button type="button" onClick="{{cm.trvYes}}" class="tvb m">算 {{cm.trvMins}} 分</button><button type="button" onClick="{{cm.trvAlt}}" class="tvb">换时长</button><button type="button" onClick="{{cm.trvNo}}" class="tvb g">不用</button></span></sc-if><sc-if value="{{cm.trvDone}}" hint-placeholder-val="{{false}}"><span class="trvdone">{{cm.trvDone}}</span></sc-if></div>
+              </sc-if>
+              <sc-if value="{{cm.isGofr}}" hint-placeholder-val="{{false}}">
+                <div class="bubm">{{cm.gofrTxt}}<span class="trvdone" style="color: #8A6A44">{{cm.gofrSub}}</span></div>
+                <sc-if value="{{cm.gofrAsk}}" hint-placeholder-val="{{true}}"><div class="rpbtns inchat"><button type="button" onClick="{{cm.gofrYes}}" class="rpb main">好，帮我定</button><button type="button" onClick="{{cm.gofrNo}}" class="rpb ghost">先不用</button></div></sc-if>
+              </sc-if>
+              <sc-if value="{{cm.isGplan}}" hint-placeholder-val="{{false}}">
+                <div class="plancard">
+                  <b style="font-size: 14px; color: #3D2A18">{{cm.gpTitle}}</b>
+                  <sc-for list="{{cm.gpRows}}" as="gr" hint-placeholder-count="3"><span class="gprow"><b>{{gr.when}}</b><span>{{gr.what}}</span></span></sc-for>
+                  <sc-if value="{{cm.gpPending}}" hint-placeholder-val="{{true}}">
+                    <div style="display: flex; gap: 8px; margin-top: 8px">
+                      <button type="button" onClick="{{cm.gpOk}}" style="flex: 1; border: none; background: #F6D58A; color: #3D2A08; font-size: 13px; font-weight: 700; min-height: 40px; border-radius: 10px; cursor: pointer">就这样</button>
+                      <button type="button" onClick="{{cm.gpLite}}" style="flex: none; border: 1px solid #E6DCCB; background: #FFFFFF; color: #6B5A48; font-size: 13px; min-height: 40px; padding: 0 12px; border-radius: 10px; cursor: pointer">轻一点</button>
+                      <button type="button" onClick="{{cm.gpMore}}" style="flex: none; border: 1px solid #E6DCCB; background: #FFFFFF; color: #6B5A48; font-size: 13px; min-height: 40px; padding: 0 12px; border-radius: 10px; cursor: pointer">再聊聊</button>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{cm.gpApplied}}" hint-placeholder-val="{{false}}"><span style="font-size: 12px; color: #2F6B2E; font-weight: 700; margin-top: 6px">已经放进目标和习惯打卡了</span></sc-if>
+                </div>
+              </sc-if>
               <sc-if value="{{cm.isPlan}}" hint-placeholder-val="{{false}}">
                 <div class="plancard">
                   <b style="font-size: 14px; color: #3D2A18">小moo起草的计划</b>
@@ -1211,6 +1240,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
                     <span style="font-size: 11px; font-weight: 700; color: #A0721A; margin-top: 6px">{{ps.title}}</span>
                     <sc-for list="{{ps.rows}}" as="pr" hint-placeholder-count="2">
                       <span class="planrow"><i style="background: {{pr.color}}"></i><b>{{pr.at}}</b>{{pr.name}}<em>{{pr.sub}}</em></span>
+                      <sc-if value="{{pr.trvAsk}}" hint-placeholder-val="{{false}}"><span class="trvask"><span>好像要出门，路程算进去吗？</span><button type="button" onClick="{{pr.trvYes}}" class="tvb m">算 {{pr.trvMins}} 分</button><button type="button" onClick="{{pr.trvAlt}}" class="tvb">换时长</button><button type="button" onClick="{{pr.trvNo}}" class="tvb g">不用</button></span></sc-if>
+                      <sc-if value="{{pr.trvMsg}}" hint-placeholder-val="{{false}}"><span class="trvdone">{{pr.trvMsg}}</span></sc-if>
                     </sc-for>
                   </sc-for>
                   <sc-if value="{{cm.pending}}" hint-placeholder-val="{{true}}">
@@ -1232,6 +1263,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           </div>
           </sc-if>
           <sc-if value="{{isProTier}}" hint-placeholder-val="{{true}}">
+          <div class="prochips"><button type="button" onClick="{{gpAsk}}" class="fchip">帮我定一份学习计划</button></div>
           <div class="chatin">
             <label for="coach-input" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">对小moo说</label>
             <input id="coach-input" value="{{chatInVal}}" placeholder="对小moo说点什么…" onChange="{{typeChat}}" onKeyDown="{{chatKey}}" onFocus="{{chatFocus}}" enterkeyhint="send" style="flex: 1; min-width: 0; border: 1.5px solid #E6D8C0; border-radius: 999px; min-height: 40px; padding: 0 14px; font-size: 14px; background: #FFFFFF; color: #2B2622">
@@ -1395,7 +1427,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </div>
 
         <sc-if value="{{sh.add}}" hint-placeholder-val="{{false}}">
-          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; background: #F4EDE2; padding: 4px; border-radius: 12px">
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: #F4EDE2; padding: 4px; border-radius: 12px">
             <sc-for list="{{addKinds}}" as="ak" hint-placeholder-count="3">
               <button type="button" onClick="{{ak.go}}" style="border: none; cursor: pointer; border-radius: 9px; min-height: 40px; font-size: 14px; background: {{ak.bg}}; color: #2B2622; font-weight: {{ak.fw}}; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2">{{ak.label}}<span style="font-size: 10px; font-weight: 400; color: #8A8178">{{ak.sub}}</span></button>
             </sc-for>
@@ -1429,7 +1461,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               </sc-for>
             </div>
           </sc-if>
-          <sc-if value="{{addIsEvent}}" hint-placeholder-val="{{false}}">
+          <sc-if value="{{addEvOrTrv}}" hint-placeholder-val="{{false}}">
             <span style="font-size: 12px; color: #6B625A">哪天</span>
             <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
               <sc-for list="{{addDayOpts}}" as="ady" hint-placeholder-count="3">
@@ -1438,9 +1470,19 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               <input id="add-date" type="date" value="{{addDateVal}}" onChange="{{typeAddDate}}" aria-label="选日期" style="min-width: 0; border: 1px solid #E6DCCB; border-radius: 10px; min-height: 42px; padding: 0 4px; font-size: 12px; background: #FFFFFF; color: #2B2622">
             </div>
             <div style="display: flex; gap: 8px; align-items: center">
-              <label for="add-at" style="font-size: 12px; color: #6B625A; flex: none; width: 56px">开始时间</label>
+              <label for="add-at" style="font-size: 12px; color: #6B625A; flex: none; width: 56px">{{addAtLabel}}</label>
               <input id="add-at" type="time" value="{{addAtVal}}" onChange="{{typeAt}}" style="flex: 1; min-width: 0; border: 1px solid #E6DCCB; border-radius: 12px; min-height: 44px; padding: 0 12px; font-size: 15px; background: #FFFFFF; color: #2B2622">
             </div>
+            <sc-if value="{{addIsTravel}}" hint-placeholder-val="{{false}}">
+            <span style="font-size: 12px; color: #6B625A">路上多久（出门 + 交通）</span>
+            <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px">
+              <sc-for list="{{addTrvOpts}}" as="atv" hint-placeholder-count="4">
+                <button type="button" onClick="{{atv.go}}" style="border: none; background: {{atv.bg}}; color: {{atv.fg}}; font-size: 13px; min-height: 42px; border-radius: 10px; cursor: pointer">{{atv.label}}</button>
+              </sc-for>
+              <input type="number" min="5" max="240" value="{{addTrvVal}}" onChange="{{typeTrv}}" aria-label="自定义分钟" style="min-width: 0; border: 1px solid #E6DCCB; border-radius: 10px; min-height: 42px; padding: 0 6px; font-size: 14px; text-align: center; background: #FFFFFF; color: #2B2622">
+            </div>
+            </sc-if>
+            <sc-if value="{{addIsEvent}}" hint-placeholder-val="{{true}}">
             <span style="font-size: 12px; color: #6B625A">大概多久（估一下就好）</span>
             <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px">
               <sc-for list="{{addDurOpts}}" as="ad" hint-placeholder-count="4">
@@ -1448,6 +1490,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               </sc-for>
             </div>
             <button type="button" onClick="{{toggleFuzzy}}" role="switch" aria-checked="{{addFuzzyStr}}" class="swrow"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">结束时间不确定</span><span style="font-size: 12px; color: #6B625A">小moo会在后面多留一点缓冲</span></span><span style="flex: none; width: 44px; height: 26px; border-radius: 999px; background: {{fzTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{fzKnob}}px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
+            </sc-if>
           </sc-if>
           <sc-if value="{{addIsQuick}}" hint-placeholder-val="{{false}}">
             <span style="font-size: 12px; color: #6B625A">什么时候之前做完</span>
@@ -1457,7 +1500,9 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               </sc-for>
             </div>
           </sc-if>
+          <sc-if value="{{addNotTravel}}" hint-placeholder-val="{{true}}">
           <button type="button" onClick="{{toggleAddPin}}" role="switch" aria-checked="{{addPinStr}}" class="swrow"><span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 500; color: #2B2622">★ 别忘了</span><span style="font-size: 12px; color: #6B625A">放进今天首页的便利贴，一定会看到</span></span><span style="flex: none; width: 44px; height: 26px; border-radius: 999px; background: {{pinTrack}}; position: relative"><span style="position: absolute; top: 3px; left: {{pinKnob}}px; width: 20px; height: 20px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 1px 3px rgba(0,0,0,0.25)"></span></span></button>
+          </sc-if>
           <span style="font-size: 12px; line-height: 1.6; color: #8A5A1F; background: #FFF6E0; border-radius: 10px; padding: 8px 10px">{{addHint}}</span>
           <button type="button" onClick="{{addTask}}" style="border: none; background: {{addTaskBg}}; color: {{addTaskFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">{{addBtnLabel}}</button>
         </sc-if>
@@ -1763,6 +1808,8 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
                     <span style="font-size: 11px; font-weight: 700; color: #A0721A; margin-top: 6px">{{ps.title}}</span>
                     <sc-for list="{{ps.rows}}" as="pr" hint-placeholder-count="2">
                       <span class="planrow"><i style="background: {{pr.color}}"></i><b>{{pr.at}}</b>{{pr.name}}<em>{{pr.sub}}</em></span>
+                      <sc-if value="{{pr.trvAsk}}" hint-placeholder-val="{{false}}"><span class="trvask"><span>好像要出门，路程算进去吗？</span><button type="button" onClick="{{pr.trvYes}}" class="tvb m">算 {{pr.trvMins}} 分</button><button type="button" onClick="{{pr.trvAlt}}" class="tvb">换时长</button><button type="button" onClick="{{pr.trvNo}}" class="tvb g">不用</button></span></sc-if>
+                      <sc-if value="{{pr.trvMsg}}" hint-placeholder-val="{{false}}"><span class="trvdone">{{pr.trvMsg}}</span></sc-if>
                     </sc-for>
                   </sc-for>
                   <sc-if value="{{lv.pending}}" hint-placeholder-val="{{true}}">
@@ -2444,7 +2491,10 @@ class Component extends DCLogic {
     return ids.length === 1 ? '今天时间有点紧，把' + q(c.names[ids[0]]) + '挪到明天吧？剩下的照常做' : '今天排不下了，把' + ids.map(function (i) { return q(c.names[i]); }).join('和') + '挪到明天吧？其他的照常';
   }
   replanCheck() {
-    var S = this.state, rp = this._rp; if (!rp || S.rpCard || S.sheet) return;
+    var S = this.state, rp = this._rp;
+    if (S.tier !== 'free' && this._calReal) { var nm0 = this._nowMin, rem = S.trvRem || {}, due = (S.events || []).filter(function (e) { if (!e.travel || !/^去/.test(e.name) || rem[e.id]) return false; var p = String(e.at).split(':'), a = +p[0] * 60 + +p[1]; return nm0 >= a - 15 && nm0 <= a + 5; });
+      if (due.length) { var e0 = due[0], r2 = Object.assign({}, rem); r2[e0.id] = 1; this.setState({ trvRem: r2, mooUnread: S.tab !== 'moo', chatLog: (S.chatLog || []).concat([{ r: 'm', t: e0.at + ' 要出发' + e0.name + '啦，路上大概 ' + e0.mins + ' 分钟，东西都带好🐮' }]) }); S = this.state; } }
+    if (!rp || S.rpCard || S.sheet) return;
     var k = S.dayKey, log = S.rpLog && S.rpLog.k === k ? S.rpLog : { k: k, n: 0, sigs: [] };
     if (log.n >= 2 || log.sigs.indexOf(rp.sig) >= 0) return;
     var q = function (n) { n = String(n || ''); return '「' + (n.length > 10 ? n.slice(0, 10) + '…' : n) + '」'; };
@@ -2496,12 +2546,12 @@ class Component extends DCLogic {
     if (realNow.getTime() >= rel.getTime()) { var stk2 = Object.assign({}, S.stock || {}); Object.keys(pend).forEach(function (it) { stk2[it] = (stk2[it] || 0) + pend[it]; }); up.stock = stk2; up.pendH = null; } else { up.pendH = { items: pend, at: rel.getTime() }; }
     var rtExtra = null; if ((S.routine || []).length) { rtExtra = carry.map(function (c, i) { return { id: 'c' + realNow.getTime() + i, cat: c.cat, name: c.name, mins: c.mins, at: c.at || '', rb: c.rb || '', blk: 'pm', why: c.why }; }); carry = []; }
     Object.assign(up, { lastSeen: realNow.getTime(), rollV: 2, history: hist, carryover: carry, earned: earned, ySum: { date: S.dayKey, done: nDone, total: hist[S.dayKey].total, harvest: nHarv },
-      extra: rtExtra || [], st: {}, events: dueEv, futureEvents: fe.filter(function (e) { return e.date > k; }), slept: false, woke: false, wokeToday: false, sleptToday: false, sleptOnTime: false, night: 'ask', urg: {}, pin: {}, retime: {}, retimeWhy: {}, rpCard: null, fixMsg: '', cfIgnore: '', stUnlock: false, dayDraft: null, dayPlanned: false,
+      extra: rtExtra || [], st: {}, events: dueEv, futureEvents: fe.filter(function (e) { return e.date > k; }), slept: false, woke: false, wokeToday: false, sleptToday: false, sleptOnTime: false, night: 'ask', urg: {}, pin: {}, retime: {}, retimeWhy: {}, rpCard: null, trvRem: {}, fixMsg: '', cfIgnore: '', stUnlock: false, dayDraft: null, dayPlanned: false,
       quick: (S.quick || []).filter(function (q) { return !q.done; }).map(function (q) { return q.due === '明天' ? Object.assign({}, q, { due: '今天' }) : q; }), dayKey: k, foldMemo: false, foldTl: false });
     Object.assign(up, saleUp);
     if (S.weekKey !== wk) {
       var wh = (S.weekHistory || []).concat([{ week: S.weekKey, goals: S.weekGoals || [] }]).slice(-12);
-      Object.assign(up, { weekHistory: wh, weekKey: wk, weekGoals: (S.weekGoals || []).map(function (g) { return Object.assign({}, g, { done: 0 }); }), weekSet: false, wgEdit: false, mailFlag: true, wlHow: '', wlNext: '' });
+      Object.assign(up, { weekHistory: wh, weekKey: wk, weekGoals: (S.weekGoals || []).map(function (g) { var nt = g.total; if (g.gp) nt = g.done >= g.total ? Math.min(7, g.total + 1) : g.done < Math.ceil(g.total / 2) ? Math.max(1, g.total - 1) : g.total; return Object.assign({}, g, { done: 0, total: nt }); }), weekSet: false, wgEdit: false, mailFlag: true, wlHow: '', wlNext: '' });
     }
     if (S.monthKey !== mk) { up.monthKey = mk; var pmk = S.monthKey || ''; if (pmk && (S.mGoals || []).length) { var mh = Object.assign({}, S.mGoalsHist || {}); mh[pmk] = S.mGoals; up.mGoalsHist = mh; up.mGoals = []; } up.habs = (S.habs || []).map(function (h) { var hs = (h.hist || []).slice(); if (pmk) (h.done || []).forEach(function (d) { var kk = pmk + '-' + ('0' + d).slice(-2); if (hs.indexOf(kk) < 0) hs.push(kk); }); return Object.assign({}, h, { done: [], hist: hs.sort().slice(-400) }); }); }
     this.setState(up);
@@ -2658,8 +2708,53 @@ class Component extends DCLogic {
       routine: { type: 'array', description: '用户每天固定的作息时间块（一套，每天自动套用），比如 10:00-12:00 日语块。用户还没有作息、或者要改作息时才传完整列表，否则传空数组表示不改', items: { type: 'object', properties: { name: { type: 'string', description: '≤6字，比如「日语块」「作品集」「运动」「午饭休息」' }, start: { type: 'string', description: 'HH:MM' }, end: { type: 'string', description: 'HH:MM' }, cat: { type: 'string' } }, required: ['name', 'start', 'end'] } },
       day: { type: 'array', description: '今天的待办（具体要做完的事）', items: { type: 'object', properties: { name: { type: 'string' }, cat: { type: 'string' }, block: { type: 'string', description: '放进哪个作息时间块（填时间块的名字），没有合适的就留空' }, at: { type: 'string', description: 'HH:MM，可选' }, mins: { type: 'number' }, why: { type: 'string' } }, required: ['name', 'cat', 'mins'] } },
       wake: { type: 'string' }, sleep: { type: 'string' } }, required: ['yearGoals', 'weekGoals', 'day'] };
+    self._nowMin = CAL.nowMin; self._calKey = CAL.key; self._calReal = CAL.real;
+    var OUTRE = /骑马|看病|看医生|医院|诊所|牙医|看牙|体检|面试|约会|聚餐|约饭|吃饭|见朋友|见面|上课|游泳|健身|理发|剪头|逛街|出门|取快递|看展|看电影|拜访|机场|车站|马场|图书馆|超市|银行|演唱会|音乐会|聚会|球场|练车/;
+    var GOALRE = /(今年|年底|明年|年内|\d+\s*个?月|月底|暑假|寒假|之前).{0,15}(考|过|拿|学会|达到|跑|减|通过|完成|拿下|上岸)|雅思|托福|考研|考公|N[1-5]|半马|全马|马拉松|证书|上岸/;
+    var hmOf = function (m) { m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
+    var mOf = function (t) { var p = String(t || '0:0').split(':'); return +p[0] * 60 + (+p[1] || 0); };
+    var parseWhen = function (t) {
+      var m = t.match(/(凌晨|早上|上午|中午|下午|傍晚|晚上)?\s*(\d{1,2})\s*(?:[:：]\s*(\d{2})|点\s*(半|\d{1,2}\s*分?)?)/); if (!m) return null;
+      var h = +m[2], mi = m[3] ? +m[3] : m[4] === '半' ? 30 : m[4] ? parseInt(m[4], 10) : 0;
+      if (/下午|傍晚|晚上/.test(m[1] || '') && h < 12) h += 12; else if (!m[1] && h >= 1 && h <= 6) h += 12;
+      if (h > 23 || mi > 59) return null;
+      var base = new Date(+CAL.key.slice(0, 4), +CAL.key.slice(5, 7) - 1, +CAL.key.slice(8, 10)), add = 0;
+      if (/后天/.test(t)) add = 2; else if (/明天/.test(t)) add = 1; else { var w = t.match(/(?:周|星期|礼拜)([一二三四五六日天])/); if (w) { var tg = '日一二三四五六'.indexOf(w[1] === '天' ? '日' : w[1]); add = (tg - base.getDay() + 7) % 7; if (/下(?:周|星期|礼拜)/.test(t)) add += 7; } }
+      base.setDate(base.getDate() + add);
+      var key = base.getFullYear() + '-' + ('0' + (base.getMonth() + 1)).slice(-2) + '-' + ('0' + base.getDate()).slice(-2);
+      return { key: key, at: hmOf(h * 60 + mi), when: add === 0 ? '今天' : add === 1 ? '明天' : add === 2 ? '后天' : '周' + '日一二三四五六'[base.getDay()] };
+    };
+    var outClause = function (t) { var cs = String(t || '').split(/[，。,.!！；;\n]/); for (var i = 0; i < cs.length; i++) { if (OUTRE.test(cs[i])) { var w = parseWhen(cs[i]) || (parseWhen(t)); if (!w) continue; var nm = cs[i].replace(/(今天|明天|后天|下?(?:周|星期|礼拜)[一二三四五六日天])|(凌晨|早上|上午|中午|下午|傍晚|晚上)|\d{1,2}\s*(?:[:：]\s*\d{2}|点\s*(?:半|\d{1,2}\s*分?)?)|我|要|得|打算|准备|的|了|会/g, '').replace(/^\s*去/, '').trim().slice(0, 12); if (!nm) nm = (cs[i].match(OUTRE) || [''])[0]; return { name: nm, key: w.key, at: w.at, when: w.when }; } } return null; };
+    var mkTravel = function (key, at, actMins, place, mins) { var now = Date.now(), a = mOf(at), go = { id: 'v' + now + 'a', name: '去' + place, at: hmOf(a - mins), mins: mins, travel: true }, back = { id: 'v' + now + 'b', name: '回家', at: hmOf(a + actMins), mins: mins, travel: true }; return [go, back].map(function (e) { if (key !== CAL.key) e.date = key; return e; }); };
+    var putEvents = function (list, up) { up = up || {}; var today = list.filter(function (e) { return !e.date; }), fut = list.filter(function (e) { return !!e.date; }); if (today.length) up.events = (up.events || EVENTS).concat(today); if (fut.length) up.futureEvents = (up.futureEvents || S.futureEvents || []).concat(fut); return up; };
+    var gpWord = function (g) { return /跑|马拉松|半马|全马|减|瘦|健身|练/.test(g) ? '训练' : /考|学|雅思|托福|N\d|语|证|课|单词|上岸/.test(g) ? '学习' : ''; };
+    var gpTitle = function (g) { return String(g || '').replace(/^(我)?(今年|明年|年底前|这半年)?(我)?\s*(想|想要|希望|打算|要)?\s*/, '').replace(/[。！!，,]+$/, '').trim().slice(0, 18) || '我的目标'; };
+    var gpFallback = function (g) {
+      var subj = (g.match(/雅思|托福|考研|考公|日语|英语|韩语|法语|德语|驾照|N[1-5]|编程|钢琴|吉他|画画|半马|全马|马拉松/) || [''])[0];
+      var mm = g.match(/(\d{1,2})\s*月/), M = mm ? ((+mm[1] - CAL.m + 12) % 12 || 12) : /年底|今年|年内/.test(g) ? (12 - CAL.m || 12) : 6; if (M < 3) M = 3;
+      var lab = function (a, b) { var x = (CAL.m - 1 + a) % 12 + 1, y = (CAL.m - 1 + b) % 12 + 1; return x === y ? x + ' 月' : x + '–' + y + ' 月'; };
+      var p1 = Math.max(1, Math.round(M / 3)), p2 = Math.max(p1 + 1, Math.round(M * 2 / 3));
+      var until = mm ? mm[1] + ' 月前' : /年底|今年|年内/.test(g) ? '年底前' : M + ' 个月内';
+      if (/跑|马拉松|半马|全马/.test(g)) return { title: gpTitle(g), until: until, word: '训练', phases: [{ when: lab(0, p1 - 1), what: '打底：每周跑 3 次，慢跑 30 分钟就好' }, { when: lab(p1, p2 - 1), what: '加量：每周一次长距离，一周比一周多一点' }, { when: lab(p2, M - 1), what: '调整：减量养状态，练一次比赛配速' }], week: [{ name: '跑步', total: 3 }], daily: [{ name: '拉伸 10 分钟', mins: 10 }] };
+      var S2 = subj || '这个目标';
+      return { title: gpTitle(g), until: until, word: gpWord(g) || '学习', phases: [{ when: lab(0, p1 - 1), what: '打基础：每天' + (subj ? ' ' + subj + ' ' : '') + ' 30 分钟，先补最弱的部分' }, { when: lab(p1, p2 - 1), what: '系统练习：每周做一次完整练习，错的记下来' }, { when: lab(p2, M - 1), what: '冲刺：每周模拟 1–2 次，查漏补缺' }], week: [{ name: S2 + ' 练习', total: 3 }, { name: '整理一次错题', total: 1 }], daily: [{ name: (subj ? subj + ' ' : '') + '30 分钟', mins: 30 }] };
+    };
+    var gpMake = function (goal, cb) {
+      var fb = function () { cb(gpFallback(goal)); };
+      if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { setTimeout(fb, 700); return; }
+      (async function () { try { var sm = await window.claude.use('sample'); if (!sm) return fb();
+        var ask = '你是 DreaMoo 里的小moo，帮用户把一个长期目标定成一份详细计划。现在是 ' + CAL.y + ' 年 ' + CAL.m + ' 月。目标：「' + goal + '」。\n只输出一个 JSON，不要别的字：{"title":"目标的简短名字，18 字内","until":"截止时间，比如 6 月前","phases":[{"when":"几月到几月","what":"这一段做什么，具体，20 字内"}],"week":[{"name":"这周要做到的事，10 字内","total":次数}],"daily":[{"name":"每天的小习惯，10 字内","mins":分钟}]}\nphases 3-4 段，week 1-3 条，daily 1-2 条。量要现实，第一周宁可少一点。';
+        var r = await sm([{ role: 'user', content: ask }], { modelTier: 'default', cache: false }); var tx = (r && r.text) || ''; var j = JSON.parse((tx.match(/\{[\s\S]*\}/) || ['{}'])[0]);
+        if (!j || !(j.phases || []).length) return fb();
+        cb({ title: String(j.title || gpTitle(goal)).slice(0, 18), until: String(j.until || '').slice(0, 12), word: gpWord(goal) || '学习', phases: j.phases.slice(0, 4).map(function (p) { return { when: String(p.when || '').slice(0, 10), what: String(p.what || '').slice(0, 30) }; }), week: (j.week || []).slice(0, 3).map(function (w) { return { name: String(w.name || '').slice(0, 12), total: Math.max(1, Math.min(7, +w.total || 1)) }; }), daily: (j.daily || []).slice(0, 2).map(function (d) { return { name: String(d.name || '').slice(0, 12), mins: Math.max(5, Math.min(120, +d.mins || 20)) }; }) });
+      } catch (e) { fb(); } })();
+    };
+    var gpStart = function (goal, logBase) {
+      var L = logBase.concat([{ r: 'm', t: '好，我来想想……' }]); self.setState({ chatLog: L, gpWait: false });
+      gpMake(goal, function (p) { var L2 = (self.state.chatLog || []).filter(function (m) { return m.t !== '好，我来想想……'; }); self.setState({ chatLog: L2.concat([{ r: 'm', t: '定好了一版，你看看量合不合适🐮' }, { r: 'gplan', plan: p, state: 'pending' }]) }); });
+    };
     var coachReply = function (log, letter) {
-      var put = function (extra) { self.setState({ chatLog: log.concat(extra) }); };
+      var put = function (extra) { var add = extra; if (!(extra.length === 1 && extra[0].t === '……') && self._after && self._after.length) { add = extra.concat(self._after); self._after = null; } self.setState({ chatLog: log.concat(add) }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
         var d = obFallback(letter); if (!(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; }));
         var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的**日语大概是什么水平**？**每天准备花多少时间**学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，**第一周宁可少一点**。哪里不合适直接说。';
@@ -2878,8 +2973,8 @@ class Component extends DCLogic {
     self._rp = RP;
     var evItems = EVENTS.map(function (e) {
       var h = +e.at.split(':')[0], end = hm(e.at, e.mins);
-      return { isTask: false, isEvent: true, isDone: false, cfDisp: cfMap[e.id] && conflicts.length ? 'inline-block' : 'none', id: e.id, name: e.name, at: e.at, dur: '', blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', color: '#BFA27A', dot: '#FFF8EE', nodeLine: 'dashed', pinDisp: e.pin ? 'inline' : 'none', evBB: e.fuzzy ? 'dashed' : 'solid',
-        span: e.fuzzy ? '预计 ' + durTxt(e.mins) + ' · 大概 ' + end + ' 结束？' : e.at + ' – ' + end + ' · ' + durTxt(e.mins), aria: '日程：' + e.name + '，点开可以编辑',
+      return { isTask: false, isEvent: true, isDone: false, cfDisp: cfMap[e.id] && conflicts.length ? 'inline-block' : 'none', id: e.id, name: e.travel ? '🚶 ' + e.name : e.name, at: e.at, dur: '', blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', color: e.travel ? '#D9C29C' : '#BFA27A', dot: '#FFF8EE', nodeLine: 'dashed', pinDisp: e.pin ? 'inline' : 'none', evBB: e.fuzzy ? 'dashed' : 'solid',
+        span: e.travel ? '路上 · ' + e.at + ' – ' + end + ' · ' + durTxt(e.mins) : e.fuzzy ? '预计 ' + durTxt(e.mins) + ' · 大概 ' + end + ' 结束？' : e.at + ' – ' + end + ' · ' + durTxt(e.mins), aria: (e.travel ? '路程：' : '日程：') + e.name + '，点开可以编辑',
         tap: function () { self.setState({ sheet: 'ev', evSel: e.id }); } };
     });
     var BLK = [['am', '上午', { energy: '精力最好 · 做最难的', timebox: '每一块都有固定时间', pomo: '一个番茄 25 分钟', matrix: '先做重要的', '135': '大事放在上午', ivy: '从 No.1 开始' }],
@@ -3336,25 +3431,28 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       addCatsDisp: ACT.length ? 'flex' : 'none', addCatsNone: ACT.length ? 'none' : 'block',
       addCats: ACT.map(function (k) { var on = S.addCat === k; return { name: C[k][0], color: C[k][1], bg: on ? C[k][2] : '#FFFFFF', border: on ? C[k][1] : '#EADFCB', go: function () { self.setState({ addCat: k }); } }; }),
       addMinsOpts: [15, 30, 60, 90].map(function (m) { var on = S.addMins === m; return { label: m + ' 分钟', bg: on ? '#F6D58A' : '#F4EDE2', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ addMins: m }); } }; }),
-      addKinds: [['task', '待办', '要做的事'], ['event', '日程', '约好的时间'], ['quick', '顺手做', '几分钟小事']].map(function (k) { var on = AK === k[0]; return { label: k[1], sub: k[2], bg: on ? '#FFFFFF' : 'transparent', fw: on ? 700 : 400, go: function () { self.setState({ addKind: k[0] }); } }; }),
-      addIsTask: AK === 'task', addIsEvent: AK === 'event', addIsQuick: AK === 'quick',
-      addAsk: AK === 'event' ? '是什么安排' : '要做什么',
-      addPh: AK === 'event' ? '比如：10 点组会 / 和朋友逛街' : AK === 'quick' ? '比如：周五前回一封邮件' : '比如：把论文最后一节写完',
+      addKinds: [['task', '待办', '要做的事'], ['event', '日程', '约好的时间'], ['travel', '路程', '出门路上'], ['quick', '顺手做', '几分钟小事']].map(function (k) { var on = AK === k[0]; return { label: k[1], sub: k[2], bg: on ? '#FFFFFF' : 'transparent', fw: on ? 700 : 400, go: function () { self.setState({ addKind: k[0] }); } }; }),
+      addIsTask: AK === 'task', addIsEvent: AK === 'event', addIsQuick: AK === 'quick', addIsTravel: AK === 'travel', addNotTravel: AK !== 'travel', addEvOrTrv: AK === 'event' || AK === 'travel', addAtLabel: AK === 'travel' ? '出发时间' : '开始时间',
+      addTrvOpts: [[15, '15 分'], [30, '30 分'], [45, '45 分'], [60, '1 小时']].map(function (d) { var on = (S.addTrv || 30) === d[0]; return { label: d[1], bg: on ? '#F6D58A' : '#F4EDE2', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ addTrv: d[0] }); } }; }),
+      addTrvVal: S.addTrv || 30, typeTrv: function (e) { var v = Math.max(5, Math.min(240, parseInt(e && e.target ? e.target.value : '', 10) || 30)); self.setState({ addTrv: v }); },
+      addAsk: AK === 'event' ? '是什么安排' : AK === 'travel' ? '去哪里' : '要做什么',
+      addPh: AK === 'event' ? '比如：10 点组会 / 和朋友逛街' : AK === 'travel' ? '比如：马场 / 医院 / 回家' : AK === 'quick' ? '比如：周五前回一封邮件' : '比如：把论文最后一节写完',
       addUrgOpts: URGL.map(function (l) { return urgBtn(addUrg, l, function () { self.setState({ addUrg: l[0] }); }); }),
       addAtVal: S.addAt || '10:00', typeAt: function (e) { self.setState({ addAt: e && e.target ? e.target.value : '' }); },
       addDurOpts: [[30, '30 分'], [60, '1 小时'], [120, '2 小时'], [240, '半天']].map(function (d) { var on = addDur === d[0]; return { label: d[1], bg: on ? '#F6D58A' : '#F4EDE2', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ addDur: d[0] }); } }; }),
       toggleFuzzy: function () { self.setState({ addFuzzy: !S.addFuzzy }); }, addFuzzyStr: S.addFuzzy ? 'true' : 'false', fzTrack: sw(S.addFuzzy).t, fzKnob: sw(S.addFuzzy).k,
       addDueOpts: ['今天', '明天', '周五前', '不急'].map(function (d) { var on = addDue === d; return { label: d, bg: on ? '#F6D58A' : '#F4EDE2', fg: on ? '#3D2A08' : '#2B2622', go: function () { self.setState({ addDue: d }); } }; }),
       toggleAddPin: function () { self.setState({ addPin: !S.addPin }); }, addPinStr: S.addPin ? 'true' : 'false', pinTrack: sw(S.addPin).t, pinKnob: sw(S.addPin).k,
-      addHint: AK === 'event' ? '日程会画在时间表上，但不算任务、不用打卡。' + (S.addFuzzy ? '结束时间不确定，小moo会把后面的事往后挪一点留缓冲。' : '小moo会绕开这段时间排别的事。')
+      addHint: AK === 'travel' ? '路程是虚线的一类：不用打卡，不算进完成数，只占时间。' : AK === 'event' ? '日程会画在时间表上，但不算任务、不用打卡。' + (S.addFuzzy ? '结束时间不确定，小moo会把后面的事往后挪一点留缓冲。' : '小moo会绕开这段时间排别的事。')
         : AK === 'quick' ? '不占时间表，放进「顺手做」清单。快到期的排在最上面，有空两分钟就做掉。'
         : hasRT ? (function () { var rb = S.addRb === undefined ? (rtNow ? rtNow.id : '') : S.addRb, r = ROUT.filter(function (x) { return x.id === rb; })[0]; return (r ? '放进「' + r.name + '」这一块' : '放进「随时」，不占时间块') + (addUrg === 2 ? '，盖上急字章' : '') + '。今天没做完，明天会自动接上。'; })()
         : addUrg === 2 ? '今天必须做完：盖上急字章，小moo把它排进最近的空档 13:00。' : (function () { var slot = S.addMins >= 60 ? '下午 16:00' : '晚上 20:30'; return '小moo会把它排进今天' + slot + '的空档' + (S.addMins >= 60 ? '，那时你没有别的专注块。' : '，不会挤掉已经排好的事。'); })(),
-      addBtnLabel: AK === 'event' ? '放进时间表' : AK === 'quick' ? '放进顺手做' : '加进今天',
+      addBtnLabel: AK === 'event' || AK === 'travel' ? '放进时间表' : AK === 'quick' ? '放进顺手做' : '加进今天',
       addTaskBg: (S.addName || '').trim() ? '#F6D58A' : '#F4EDE2', addTaskFg: (S.addName || '').trim() ? '#3D2A08' : '#8A8178',
       addTask: function () {
         var n = (S.addName || '').trim(); if (!n) return; var id = 'x' + Date.now(), up = { sheet: null, addName: '', fixMsg: '', cfIgnore: '' };
-        if (AK === 'event') { var ev = { id: id, name: n, at: S.addAt || '10:00', mins: addDur, fuzzy: !!S.addFuzzy, pin: !!S.addPin }; if (CAL.real && S.addDate && S.addDate !== CAL.key) { ev.date = S.addDate; up.futureEvents = (S.futureEvents || []).concat([ev]); up.toast = ''; } else { up.events = EVENTS.concat([ev]); } }
+        if (AK === 'travel') { var tv0 = { id: id, name: /^(去|回)/.test(n) ? n : '去' + n, at: S.addAt || '10:00', mins: S.addTrv || 30, travel: true }; if (CAL.real && S.addDate && S.addDate !== CAL.key) { tv0.date = S.addDate; up.futureEvents = (S.futureEvents || []).concat([tv0]); } else { up.events = EVENTS.concat([tv0]); } }
+        else if (AK === 'event') { var ev = { id: id, name: n, at: S.addAt || '10:00', mins: addDur, fuzzy: !!S.addFuzzy, pin: !!S.addPin }; if (CAL.real && S.addDate && S.addDate !== CAL.key) { ev.date = S.addDate; up.futureEvents = (S.futureEvents || []).concat([ev]); up.toast = ''; } else { up.events = EVENTS.concat([ev]); } }
         else if (AK === 'quick') { up.quick = QUICK.concat([{ id: id, name: n, due: addDue, pin: !!S.addPin, done: false }]); }
         else { var big = S.addMins >= 60; var at = addUrg === 2 ? '13:00' : big ? '16:00' : '20:30', rb0 = '';
           if (hasRT) { rb0 = S.addRb === undefined ? (rtNow ? rtNow.id : '') : S.addRb; var rr0 = ROUT.filter(function (r) { return r.id === rb0; })[0]; at = rr0 ? rr0.start : ''; up.addRb = undefined; }
@@ -3512,20 +3610,61 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       coins: coins, harvest: harvest, todaySales: todaySales, pct: (counted ? Math.round(done / counted * 100) : 0) + '%', tasks: tasks,
       isToday: S.tab === 'today', isPlan: S.tab === 'plan', isWeek: S.tab === 'plan' && S.planSeg === 'week', isMonth: S.tab === 'plan' && S.planSeg === 'month', isTown: S.tab === 'town', isYear: S.tab === 'plan' && S.planSeg === 'year', isMoo: S.tab === 'moo', isMe: S.tab === 'me',
       chatLog: (S.chatLog || []).map(function (m, idx) { if (Array.isArray(m)) m = { r: m[0], t: m[1] };
-        var base = { segs: HL(m.t), rpAct: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid), rpAsk: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask'), rpMove: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'move'), rpAlt: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask' && S.rpCard.opts.length > 1), isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
+        var base = { segs: HL(m.t), rpAct: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid), rpAsk: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask'), rpMove: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'move'), rpAlt: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask' && S.rpCard.opts.length > 1), isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', isTrv: m.r === 'trv', isGofr: m.r === 'gofr', isGplan: m.r === 'gplan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
         if (base.isChip) base.open = function () { openMail(m.mid, false); };
+        var setM = function (patch, up) { var L = (self.state.chatLog || []).map(function (x, j) { return j === idx ? Object.assign({}, x, patch) : x; }); self.setState(Object.assign({ chatLog: L }, up || {})); };
+        var nextMins = function (v) { var o = [15, 30, 45, 60, 90]; return o[(o.indexOf(v) + 1) % o.length]; };
+        if (m.r === 'trv') {
+          base.trvHead = '记下了：' + m.when + ' ' + m.at + ' ' + m.name; base.trvAsk = m.state === 'ask'; base.trvMins = m.mins;
+          base.trvDone = m.state === 'yes' ? '已放进时间表：' + hmOf(mOf(m.at) - m.mins) + ' 出门，' + hmOf(mOf(m.at) + m.act + m.mins) + ' 到家' : m.state === 'no' ? '好，只记了' + m.name + '，不算路程' : '';
+          var actEv = function () { var e = { id: 'x' + Date.now() + 'e', name: m.name, at: m.at, mins: m.act, fuzzy: false, pin: false }; if (m.key !== CAL.key) e.date = m.key; return e; };
+          base.trvYes = function () { var mem = Object.assign({}, S.trvMem || {}); mem[m.name] = m.mins; setM({ state: 'yes' }, putEvents([actEv()].concat(mkTravel(m.key, m.at, m.act, m.name, m.mins)), { trvMem: mem })); };
+          base.trvAlt = function () { setM({ mins: nextMins(m.mins) }); };
+          base.trvNo = function () { setM({ state: 'no' }, putEvents([actEv()])); };
+        }
+        if (m.r === 'gofr') {
+          var w0 = gpWord(m.goal); base.gofrTxt = '要不要我针对这个目标，帮你定一份详细的' + (w0 ? w0 + '计划' : '计划') + '？'; base.gofrSub = '目标：' + gpTitle(m.goal); base.gofrAsk = m.state === 'ask';
+          base.gofrYes = function () { setM({ state: 'yes' }); var L0 = (self.state.chatLog || []).slice(); gpStart(m.goal, L0); };
+          base.gofrNo = function () { setM({ state: 'no' }); };
+        }
+        if (m.r === 'gplan') {
+          var GP = m.plan; base.gpTitle = GP.title + (GP.until ? ' · ' + GP.until : ''); base.gpRows = GP.phases.map(function (p) { return { when: p.when, what: p.what }; }).concat(GP.week.length ? [{ when: '这周', what: GP.week.map(function (w) { return w.name + (w.total > 1 ? ' ' + w.total + ' 次' : ''); }).join(' · ') }] : []).concat(GP.daily.length ? [{ when: '每天', what: GP.daily.map(function (d) { return d.name; }).join(' · ') + '（放进习惯打卡）' }] : []);
+          base.gpPending = m.state === 'pending'; base.gpApplied = m.state === 'applied';
+          base.gpOk = function () { var now = Date.now(), cat = (ACT.filter(function (k) { return k !== 'life' && k !== 'sport'; })[0]) || ACT[0] || 'none'; var HC = ['#93B3A6', '#D6B46A', '#A3A0C4', '#C99A9E'], hs = (S.habs || []).slice();
+            GP.daily.forEach(function (d, i) { if (!hs.some(function (h) { return h.name === d.name; })) hs.push({ id: 'h' + now + i, name: d.name, color: HC[hs.length % 4], goal: 20, done: [] }); });
+            setM({ state: 'applied' }, { yearGoals: (S.yearGoals || []).concat([{ cat: cat, name: GP.title, measure: GP.until || '', gp: 1 }]), weekGoals: (S.weekGoals || []).concat(GP.week.map(function (w, i) { return { id: 'g' + now + i, cat: cat, name: w.name, from: '来自「' + GP.title + '」的' + (GP.word || '') + '计划', done: 0, total: w.total, gp: 1 }; })), habs: hs });
+            setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: '好，已经放进目标和习惯打卡里了。每周日我会看看你这周做了多少，再调一下下周的量🐮' }]) }); }, 50); };
+          base.gpLite = function () { setM({ plan: Object.assign({}, GP, { week: GP.week.map(function (w) { return Object.assign({}, w, { total: Math.max(1, w.total - 1) }); }), daily: GP.daily.map(function (d) { var n2 = Math.max(10, Math.round(d.mins * 0.6 / 5) * 5); return Object.assign({}, d, { mins: n2, name: d.name.replace(/\d+\s*分钟/, n2 + ' 分钟') }); }) }) }); };
+          base.gpMore = function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：每天只能 20 分钟'; } };
+        }
         if (m.r === 'plan') { var P = m.plan, col = function (c) { return (C[c] || C.life)[1]; };
-          base.secs = planSecs(P);
+          base.secs = planSecs(P); var tv = m.trv || {};
+          base.secs.forEach(function (sec) { sec.rows.forEach(function (r) { r.trvAsk = false; r.trvMsg = ''; }); if (sec.title !== '今天的待办' || S.tier === 'free') return;
+            sec.rows.forEach(function (r, ri) { var dt = P.day[ri]; if (!dt || !OUTRE.test(dt.name)) return; var at0 = dt.at || ((S.routine || []).filter(function (b) { return b.name === dt.block; })[0] || {}).start; if (!at0) return; var mm0 = tv[ri] && tv[ri].m || (S.trvMem || {})[dt.name] || 30;
+              if (tv[ri] && tv[ri].s) { r.trvMsg = tv[ri].s === 'yes' ? '路程已算进去：' + hmOf(mOf(at0) - mm0) + ' 出门，' + hmOf(mOf(at0) + dt.mins + mm0) + ' 到家' : ''; return; }
+              r.trvAsk = true; r.trvMins = mm0;
+              var setT = function (o, up) { var t2 = Object.assign({}, tv); t2[ri] = Object.assign({}, t2[ri] || {}, o); setM({ trv: t2 }, up); };
+              r.trvYes = function () { var mem = Object.assign({}, S.trvMem || {}); mem[dt.name] = mm0; setT({ s: 'yes', m: mm0 }, m.state === 'applied' ? putEvents(mkTravel(CAL.key, at0, dt.mins, dt.name, mm0), { trvMem: mem }) : { trvMem: mem }); };
+              r.trvAlt = function () { setT({ m: nextMins(mm0) }); };
+              r.trvNo = function () { setT({ s: 'no' }); }; }); });
           base.pending = m.state === 'pending'; base.applied = m.state === 'applied'; base.old = m.state === 'old';
-          base.ok = function () { applyPlan(P, idx); }; base.more = function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：日语每天只能 20 分钟'; } }; }
+          base.ok = function () { applyPlan(P, idx); var tv2 = m.trv || {}, evs = []; Object.keys(tv2).forEach(function (k) { var dt = P.day[+k]; if (!dt || !tv2[k] || tv2[k].s !== 'yes') return; var at0 = dt.at || ((S.routine || []).filter(function (b) { return b.name === dt.block; })[0] || {}).start; if (at0) evs = evs.concat(mkTravel(CAL.key, at0, dt.mins, dt.name, tv2[k].m || 30)); }); if (evs.length) setTimeout(function () { self.setState({ events: (self.state.events || []).concat(evs) }); }, 30); }; base.more = function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：日语每天只能 20 分钟'; } }; }
         return base; }),
       demoChat: !S.logBlank && !(S.chatLog || []).length, chatHello: S.logBlank && !(S.chatLog || []).length,
       typeChat: function (e) { self.setState({ chatIn: e && e.target ? e.target.value : '' }); },
       chatKey: function (e) { if (!e || e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return; if (e.preventDefault) e.preventDefault(); if (e.target) S.chatIn = e.target.value; self.renderVals().sendChat(); },
+      gpAsk: function () { self.setState({ gpWait: true, chatLog: (S.chatLog || []).concat([{ r: 'm', t: '好呀，是哪个目标？直接告诉我就行，比如：今年雅思 7 分' }]) }); setTimeout(function () { var el = document.getElementById('coach-input'); if (el) el.focus(); }, 50); },
       sendChat: function () { var t = (S.chatIn || '').trim(); if (!t) return; var el = document.getElementById('coach-input'); if (el) el.value = '';
         var log = (S.chatLog || []).map(function (m) { return Array.isArray(m) ? { r: m[0], t: m[1] } : m; }).filter(function (m) { return m.t !== '……'; }).concat([{ r: 'u', t: t }]);
+        var after = [];
+        if (S.tier !== 'free') {
+          if (S.gpWait) { gpStart(t, log); self.setState({ chatIn: '' }); return; }
+          var oc = outClause(t); if (oc) after.push({ r: 'trv', name: oc.name, key: oc.key, at: oc.at, when: oc.when, mins: (S.trvMem || {})[oc.name] || 30, act: 60, state: 'ask' });
+          if (GOALRE.test(t)) { var gcl = String(t).split(/[，。,.!！；;\n]/).filter(function (c) { return GOALRE.test(c); })[0] || t; after.push({ r: 'gofr', goal: gcl.trim(), state: 'ask' }); }
+        }
+        self._after = after;
         self.setState({ chatIn: '', chatLog: log });
-        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { setTimeout(function () { self.setState({ chatLog: log.concat([{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：打开 AI 小moo后我才能真的回你）' }]) }); }, 500); return; }
+        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { setTimeout(function () { var af = self._after || []; self._after = null; self.setState({ chatLog: log.concat(af.length ? [{ r: 'm', t: '收到～' }] : [{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：打开 AI 小moo后我才能真的回你）' }]).concat(af) }); }, 500); return; }
         coachReply(log, S.obLetterTxt || ('用户今天的安排：' + tasks.map(function (x) { return x.at + ' ' + x.name; }).join('；')));
       },
       typeObYear: function (e) { self.setState({ obYearT: e.target.value, obWarnTxt: '' }); }, typeObWeek: function (e) { self.setState({ obWeekT: e.target.value, obWarnTxt: '' }); }, typeObMore: function (e) { self.setState({ obMoreT: e.target.value }); },
