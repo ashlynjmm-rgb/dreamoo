@@ -2758,23 +2758,55 @@ class Component extends DCLogic {
     var genRoutine = function (wake, cats) {
       var mm = function (t) { var p = String(t || '09:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }, f = function (m) { m = m % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
       cats = (cats || []).filter(function (c) { return C[c]; }); if (!cats.length) cats = ['life'];
-      var nm = function (c) { return C[c][0] + '块'; }, w = mm(wake), out = [], t = w;
+      var nm = function (c) { return (C[c][0] === '未分类' ? { job: '工作', jp: '学习', art: '创作', life: '生活', sport: '运动' }[c] : C[c][0]) + '块'; }, w = mm(wake), out = [], t = w;
       [['早晨缓冲', 60, 'life'], [nm(cats[0]), 150, cats[0]], ['午饭休息', 60, 'life'], [nm(cats[1] || cats[0]), 150, cats[1] || cats[0]], ['运动', 60, 'sport'], ['晚饭自由', 90, 'life'], [cats[2] ? nm(cats[2]) : '读书放松', 90, cats[2] || 'life'], ['收尾复盘', 30, 'life']].forEach(function (b, i) {
         var lim = Math.max(23 * 60 + 30, w + 15 * 60); if (t + 30 > lim) return; var e = Math.min(lim, t + b[1]); out.push({ id: 'r' + Date.now() + i, name: b[0], start: f(t), end: f(e), cat: b[2] }); t = e; });
       return out;
     };
+    var CN = { '零': 0, '一': 1, '二': 2, '两': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9, '十': 10, '十一': 11, '十二': 12 };
+    var cnN = function (x) { return /^\d+$/.test(x) ? +x : (CN[x] != null ? CN[x] : NaN); };
+    var NUMS = '(\\d{1,2}|十二|十一|十|[零一二两三四五六七八九])';
+    var tFmt = function (m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
+    var parseRoutine = function (txt) {
+      var t = String(txt || '').replace(/作息：[^\n]*/g, '').replace(/一觉|睡一觉|睡不着/g, ''), wake = null, sleep = null, mm, re;
+      var tail = function (h, x) { return h * 60 + (x === '半' ? 30 : x === '多' ? 20 : /^\d\d$/.test(x || '') ? +x : 0); };
+      re = new RegExp(NUMS + '\\s*(?:[:：点]\\s*(\\d\\d|半|多)?)?\\s*(?:[–\\-~到至]\\s*' + NUMS + '\\s*点?(?:半|多)?)?[^，。,\\n点]{0,3}?(?:才)?(?:起床|起来|醒)|' + NUMS + '\\s*[:：点]\\s*(\\d\\d|半|多)?\\s*起(?!码)');
+      mm = t.match(re);
+      if (mm) { var h1 = cnN(mm[1] || mm[4]), x1 = mm[2] || mm[5], h2 = mm[3] ? cnN(mm[3]) : NaN; if (!isNaN(h1)) { var w0 = tail(h1, x1); if (!isNaN(h2)) w0 = (w0 + h2 * 60) / 2; if (w0 < 4 * 60 && h1 < 4) w0 += 12 * 60; wake = w0; } }
+      if (wake == null) { var wk = t.match(new RegExp(NUMS + '\\s*[:：点]\\s*(\\d\\d|半)?\\s*(?:到|-|–)?[^，。]{0,8}上班')), cm = t.match(/通勤\s*(\d{1,3})\s*分/); if (wk && !isNaN(cnN(wk[1]))) wake = tail(cnN(wk[1]), wk[2]) - (cm ? +cm[1] : 40) - 60; }
+      re = new RegExp('(?:凌晨|半夜|晚上|夜里)?\\s*' + NUMS + '\\s*(?:[:：点]\\s*(\\d\\d|半|多)?)?\\s*(?:[–\\-~到至、]?\\s*' + NUMS + '\\s*点?(?:半|多)?)?[^，。,\\n]{0,4}?(?:才)?(?:睡觉|睡|入睡)');
+      mm = t.match(re); var late = t.match(new RegExp('(?:画|写|玩|做|熬|弄|学|忙)到\\s*(?:凌晨)?\\s*' + NUMS + '\\s*' + NUMS + '?\\s*点'));
+      var toSleep = function (h, x, h2) { var m0 = tail(h, x); if (!isNaN(h2)) m0 = (m0 + h2 * 60) / 2; if (h >= 7 && h <= 11) m0 += 12 * 60; if (h === 12) m0 = tail(0, x); return m0; };
+      if (mm && !isNaN(cnN(mm[1]))) sleep = toSleep(cnN(mm[1]), mm[2], mm[3] ? cnN(mm[3]) : NaN);
+      else if (late && !isNaN(cnN(late[1]))) { var lh = late[2] && !isNaN(cnN(late[2])) ? cnN(late[2]) : cnN(late[1]); sleep = toSleep(lh, '', NaN) + 20; }
+      var wkm = t.match(new RegExp(NUMS + '\\s*[:：点]\\s*(\\d\\d|半)?\\s*(?:到|-|–|至)\\s*' + NUMS + '\\s*[:：点]\\s*(\\d\\d|半)?\\s*(?:下班|上班)')), work = null;
+      if (wkm && !isNaN(cnN(wkm[1])) && !isNaN(cnN(wkm[3]))) { var ws = tail(cnN(wkm[1]), wkm[2]), we = tail(cnN(wkm[3]), wkm[4]); if (we <= ws) we += 12 * 60; var cmu = (t.match(/通勤\s*(\d{1,3})\s*分/) || [])[1]; work = { start: ws, end: we, comm: cmu ? +cmu : 0 }; }
+      if (wake == null && sleep != null) wake = sleep + 8 * 60; if (sleep == null && wake != null) sleep = wake + 16 * 60;
+      return { wake: wake == null ? null : tFmt(wake), sleep: sleep == null ? null : tFmt(sleep), work: work };
+    };
+    var catOfTxt = function (x) { return /工作|求职|面试|简历|上岸|offer|客户|交稿|项目|开会|报告|作业|论文/i.test(x) ? 'job' : /日语|英语|韩语|语言|N\d|雅思|托福|单词|口语|作文/i.test(x) ? 'jp' : /作品|设计|画|创作|视频|摄影|游戏|demo|写/i.test(x) ? 'art' : /运动|健身|跑步|跑跑步|减肥|瘦|瑜伽|锻炼|普拉提|游泳|骑|身体|健康/.test(x) ? 'sport' : 'life'; };
+    var bitsOf = function (line) { return String(line || '').split(/[，,。；;、！!\n]|还有|以及|然后|而且/).map(function (x) { return x.replace(/^\s*(?:我|想|要|还|就是|最好能?|最好|希望|争取|能|和|并且|把握)+/, '').replace(/[吧啊呀呢嘛😭😅🥲～~！!\s]+$/g, '').trim(); }).filter(function (x) { return x.length >= 2 && !/^(还没想好|先从这周开始|你帮我拆|没有)/.test(x); }); };
     var obFallback = function (txt) {
       var has = function (re) { return re.test(txt); }, yg = [];
-      if (has(/工作|求职|面试|简历|上岸|offer/i)) yg.push({ name: '找到想做的工作', measure: '投递 + 面试', cat: 'job' });
-      if (has(/日语|英语|韩语|语言|N\d|雅思|托福/i)) yg.push({ name: '把语言考下来', measure: '每天学一点', cat: 'jp' });
-      if (has(/作品|设计|画|写|创作|视频|摄影/)) yg.push({ name: '做出一套作品', measure: '每周一件', cat: 'art' });
-      if (has(/运动|健身|跑步|减肥|瑜伽|锻炼/)) yg.push({ name: '养成运动习惯', measure: '每周 3 次', cat: 'sport' });
-      if (!yg.length) yg = [{ name: '好好照顾自己', measure: '规律作息', cat: 'life' }, { name: '读完 12 本书', measure: '每月一本', cat: 'life' }];
-      yg = yg.slice(0, 3);
-      var wk = yg.map(function (g) { return { name: { job: '投出 5 份简历', jp: '学完一个单元', art: '完成一件小作品', sport: '运动 3 次', life: '把作息调到 12 点前' }[g.cat] || '迈出第一步', from: g.name, cat: g.cat, total: { job: 5, jp: 1, art: 1, sport: 3, life: 1 }[g.cat] || 1 }; });
-      var day = [{ name: '整理今天要做的事', cat: 'life', at: '10:00', mins: 15, why: '先花 15 分钟热身，看看这一周的安排。' }];
-      yg.forEach(function (g, i) { day.push({ name: { job: '投一份简历', jp: '学 30 分钟语言', art: '动手做 45 分钟作品', sport: '出门走 30 分钟', life: '读书 30 分钟' }[g.cat], cat: g.cat, at: ['10:30', '14:30', '19:30'][i], mins: { job: 60, jp: 30, art: 45, sport: 30, life: 30 }[g.cat], why: i === 0 ? '最重要的一件放在上午精力最好的时候。' : '和上一件之间留了休息，不会太满。' }); });
-      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: (txt.match(/(\d{1,2})\s*[点:：]\s*起/) || [])[1] ? ('0' + txt.match(/(\d{1,2})\s*[点:：]\s*起/)[1]).slice(-2) + ':00' : (function () { var m0 = txt.match(/(?:凌晨|半夜)?\s*([0-6一二三四五六])\s*(?:点|、\d点|[一二三四五六]点)?.{0,4}(?:睡|才睡)/) || txt.match(/(?:凌晨|到)\s*([1-6一二三四五六])\s*[、到-]?\s*[1-6一二三四五六]?\s*点/); if (!m0) return S.wakeT || '07:30'; var n0 = '一二三四五六'.indexOf(m0[1]) + 1 || +m0[1]; return ('0' + Math.min(14, n0 + 8)).slice(-2) + ':00'; })(), sleep: (function () { var m0 = txt.match(/(?:凌晨|半夜)?\s*([0-6一二三四五六])\s*(?:点|、\d点|[一二三四五六]点)?.{0,4}(?:睡|才睡)/) || txt.match(/(?:凌晨|到)\s*([1-6一二三四五六])\s*[、到-]?\s*[1-6一二三四五六]?\s*点/); if (!m0) return S.sleepT || '23:30'; var n0 = '一二三四五六'.indexOf(m0[1]) + 1 || +m0[1]; return ('0' + n0).slice(-2) + ':00'; })(), yearGoals: yg, weekGoals: wk, day: day };
+      var yl = (txt.match(/今年想做成：([^\n]*)/) || [])[1] || '', wl = (txt.match(/这周想推进：([^\n]*)/) || [])[1] || '';
+      bitsOf(yl).forEach(function (x) { var c = catOfTxt(x), last = yg[yg.length - 1]; if (last && last.cat === c && (last.name + '，' + x).length <= 20) last.name += '，' + x; else yg.push({ name: x.slice(0, 20), measure: '', cat: c }); });
+      if (!yg.length) {
+        if (has(/工作|求职|面试|简历|上岸|offer/i)) yg.push({ name: '找到想做的工作', measure: '投递 + 面试', cat: 'job' });
+        if (has(/日语|英语|韩语|语言|N\d|雅思|托福/i)) yg.push({ name: '把语言考下来', measure: '每天学一点', cat: 'jp' });
+        if (has(/作品|设计|画|创作|视频|摄影/)) yg.push({ name: '做出一套作品', measure: '每周一件', cat: 'art' });
+        if (has(/运动|健身|跑步|减肥|瑜伽|锻炼/)) yg.push({ name: '养成运动习惯', measure: '每周 3 次', cat: 'sport' });
+        if (!yg.length) yg = [{ name: '好好照顾自己', measure: '规律作息', cat: 'life' }];
+      }
+      yg = yg.slice(0, 3); var LB = { job: '工作', jp: '学习', art: '创作', life: '生活', sport: '运动' }; yg.forEach(function (g) { g.label = g.label || LB[g.cat]; });
+      var ycats = yg.map(function (g) { return g.cat; }), fixCat = function (c) { return ycats.indexOf(c) >= 0 ? c : ycats.indexOf('life') >= 0 ? 'life' : ycats[0]; };
+      var wk = bitsOf(wl).slice(0, 4).map(function (x) { var n = x.match(new RegExp(NUMS + '\\s*(?:次|篇|份|张)')); var tot = n ? cnN(n[1]) : 1; return { name: x.slice(0, 24), from: '', cat: catOfTxt(x), total: Math.max(1, Math.min(20, tot || 1)) }; });
+      if (!wk.length) wk = yg.map(function (g) { return { name: { job: '推进一件工作上的事', jp: '每天学一点', art: '动手做一点作品', sport: '运动 2 次', life: '照顾好自己' }[g.cat] || '迈出第一步', from: g.name, cat: g.cat, total: g.cat === 'sport' ? 2 : 1 }; });
+      wk.forEach(function (w) { w.cat = fixCat(w.cat); if (!w.from) { var g = yg.filter(function (y) { return y.cat === w.cat; })[0]; w.from = g ? g.name : '这周'; } });
+      var R = parseRoutine(txt), wmin = (function () { var p = String(R.wake || S.wakeT || '08:00').split(':'); return +p[0] * 60 + +p[1]; })();
+      var day = [{ name: '整理今天要做的事', cat: 'life', at: tFmt(wmin + 45), mins: 15, why: '起床后先花 15 分钟看看今天，心里有数。' }], slots = [wmin + 90, wmin + 330, wmin + 570];
+      wk.filter(function (w) { return !/周[一二三四五六日天末]|医院|复查|约|吃饭|聚|上课/.test(w.name); }).slice(0, 2).forEach(function (w, i) { day.push({ name: w.name.replace(new RegExp('\\s*' + NUMS + '\\s*(次|个|篇|份|张)$'), '').slice(0, 20), cat: w.cat, at: tFmt(slots[i]), mins: w.cat === 'life' ? 30 : 45, why: i === 0 ? '这周你最想推进的事，先做一小块，放在刚醒来精神还不错的时候。' : '和上一件之间留了足够的空，不会排太满。' }); });
+      var rtW = null; if (R.work) { var W = R.work, sl = (function () { var p = String(R.sleep || '23:30').split(':'), v = +p[0] * 60 + +p[1]; return v < wmin ? v + 1440 : v; })(), ev0 = W.end + W.comm; rtW = [{ name: '早晨缓冲', start: tFmt(wmin), end: tFmt(W.start - W.comm), cat: 'life' }].concat(W.comm ? [{ name: '通勤', start: tFmt(W.start - W.comm), end: tFmt(W.start), cat: 'life' }] : []).concat([{ name: '上班', start: tFmt(W.start), end: tFmt(W.end), cat: 'job' }]).concat(W.comm ? [{ name: '通勤', start: tFmt(W.end), end: tFmt(ev0), cat: 'life' }] : []).concat([{ name: '晚饭自由', start: tFmt(ev0), end: tFmt(ev0 + 60), cat: 'life' }]); var gc = (yg.filter(function (g) { return g.cat !== 'job'; })[0] || { cat: 'life' }).cat; if (sl - (ev0 + 60) >= 90) rtW.push({ name: { jp: '学习块', art: '创作块', sport: '运动', life: '自己的时间' }[gc] || '自己的时间', start: tFmt(ev0 + 60), end: tFmt(Math.min(ev0 + 120, sl - 45)), cat: gc }); rtW.push({ name: '收尾复盘', start: tFmt(sl - 30), end: tFmt(sl), cat: 'life' }); rtW = rtW.filter(function (b) { return b.start !== b.end; }); day = day.map(function (d0, i) { return i === 0 ? Object.assign({}, d0, { at: tFmt(Math.max(wmin + 15, W.start - W.comm - 20)) }) : Object.assign({}, d0, { at: tFmt(ev0 + 60 + (i - 1) * 50) }); }); }
+      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: R.wake, sleep: R.sleep, routine: rtW || undefined, yearGoals: yg, weekGoals: wk, day: day, year: yg, week: wk };
     };
     var obPrompt = function (txt) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
@@ -2837,22 +2869,24 @@ class Component extends DCLogic {
       day: { type: 'array', description: '今天的待办（具体要做完的事）', items: { type: 'object', properties: { name: { type: 'string' }, cat: { type: 'string' }, block: { type: 'string', description: '放进哪个作息时间块（填时间块的名字），没有合适的就留空' }, at: { type: 'string', description: 'HH:MM，可选' }, mins: { type: 'number' }, why: { type: 'string' } }, required: ['name', 'cat', 'mins'] } },
       wake: { type: 'string', description: '这周要执行的起床时间 HH:MM：按对方现在的作息，要调整时只往前挪一点点' }, sleep: { type: 'string', description: '这周要执行的睡觉时间 HH:MM，可以是凌晨，比如 04:00' } }, required: ['yearGoals', 'weekGoals', 'day'] };
     self._nowMin = CAL.nowMin; self._calKey = CAL.key; self._calReal = CAL.real;
-    var OUTRE = /骑马|看病|看医生|医院|诊所|牙医|看牙|体检|面试|约会|聚餐|约饭|吃饭|见朋友|见面|上课|游泳|健身|理发|剪头|逛街|出门|取快递|看展|看电影|拜访|机场|车站|马场|图书馆|超市|银行|演唱会|音乐会|聚会|球场|练车/;
-    var GOALRE = /(今年|年底|明年|年内|\d+\s*个?月|月底|暑假|寒假|之前).{0,15}(考|过|拿|学会|达到|跑|减|通过|完成|拿下|上岸)|雅思|托福|考研|考公|N[1-5]|半马|全马|马拉松|证书|上岸/;
+    var OUTRE = /马术|去趟|去一趟|出发|几点(?:得|要)?走|走过去|开车过去|宠物店|菜市场|买菜|商场|普拉提|瑜伽课|舞蹈课|骑马|看病|看医生|医院|诊所|牙医|看牙|体检|面试|约会|聚餐|约饭|吃饭|见朋友|见面|上课|游泳|健身|理发|剪头|逛街|出门|取快递|看展|看电影|拜访|机场|车站|马场|图书馆|超市|银行|演唱会|音乐会|聚会|球场|练车/;
+    var GOALRE = /(今年|年底|明年|年内|(?:\d+|[一两三四五六七八九十半几])\s*个?月内?|月底|暑假|寒假|之前).{0,15}(考|过|拿|学会|达到|跑|减|通过|完成|拿下|上岸|做出来|做完|写完|学完|做好|上线)|雅思|托福|考研|考公|N[1-5]|半马|全马|马拉松|证书|上岸/;
     var hmOf = function (m) { m = ((m % 1440) + 1440) % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
     var mOf = function (t) { var p = String(t || '0:0').split(':'); return +p[0] * 60 + (+p[1] || 0); };
     var parseWhen = function (t) {
-      var m = t.match(/(凌晨|早上|上午|中午|下午|傍晚|晚上)?\s*(\d{1,2})\s*(?:[:：]\s*(\d{2})|点\s*(半|\d{1,2}\s*分?)?)/); if (!m) return null;
+      var m = t.match(/(凌晨|早上|上午|中午|下午|傍晚|晚上)?\s*(\d{1,2})\s*(?:[:：]\s*(\d{2})|点\s*(半|\d{1,2}\s*分?)?)/), approx = '';
+      if (!m) { var cz = t.match(/(凌晨|早上|上午|中午|下午|傍晚|晚上)?\s*(十二|十一|十|[一二两三四五六七八九])\s*点\s*(半)?/); if (cz) m = [null, cz[1], String(cnN(cz[2])), null, cz[3] || null]; }
+      if (!m) { var ap = t.match(/等下|等会儿?|待会儿?|一会儿?|马上|上午|中午|下午|傍晚|今晚|晚上/); if (!ap) return null; var nowM = new Date().getHours() * 60 + new Date().getMinutes(), am0 = { '上午': 600, '中午': 720, '下午': 900, '傍晚': 1050, '今晚': 1170, '晚上': 1170 }[ap[0]]; if (am0 == null) am0 = Math.ceil((nowM + 30) / 15) * 15; if (am0 < nowM && !/明天|后天|周|星期/.test(t)) am0 = Math.ceil((nowM + 30) / 15) * 15; approx = /下午|上午|中午|傍晚|今晚|晚上/.test(ap[0]) ? ap[0].replace('今晚', '晚上') : '等下'; m = [null, null, String(Math.floor(am0 / 60) % 24), am0 % 60 ? ('0' + am0 % 60).slice(-2) : null, null]; }
       var h = +m[2], mi = m[3] ? +m[3] : m[4] === '半' ? 30 : m[4] ? parseInt(m[4], 10) : 0;
-      if (/下午|傍晚|晚上/.test(m[1] || '') && h < 12) h += 12; else if (!m[1] && h >= 1 && h <= 6) h += 12;
+      if (/下午|傍晚|晚上/.test(m[1] || '') && h < 12) h += 12; else if (!m[1] && !approx && h >= 1 && h <= 6) h += 12;
       if (h > 23 || mi > 59) return null;
       var base = new Date(+CAL.key.slice(0, 4), +CAL.key.slice(5, 7) - 1, +CAL.key.slice(8, 10)), add = 0;
       if (/后天/.test(t)) add = 2; else if (/明天/.test(t)) add = 1; else { var w = t.match(/(?:周|星期|礼拜)([一二三四五六日天])/); if (w) { var tg = '日一二三四五六'.indexOf(w[1] === '天' ? '日' : w[1]); add = (tg - base.getDay() + 7) % 7; if (/下(?:周|星期|礼拜)/.test(t)) add += 7; } }
       base.setDate(base.getDate() + add);
       var key = base.getFullYear() + '-' + ('0' + (base.getMonth() + 1)).slice(-2) + '-' + ('0' + base.getDate()).slice(-2);
-      return { key: key, at: hmOf(h * 60 + mi), when: add === 0 ? '今天' : add === 1 ? '明天' : add === 2 ? '后天' : '周' + '日一二三四五六'[base.getDay()] };
+      return { key: key, at: hmOf(h * 60 + mi), approx: approx, when: (add === 0 ? '今天' : add === 1 ? '明天' : add === 2 ? '后天' : '周' + '日一二三四五六'[base.getDay()]) + (approx && approx !== '等下' ? approx : '') };
     };
-    var outClause = function (t) { var cs = String(t || '').split(/[，。,.!！；;\n]/); for (var i = 0; i < cs.length; i++) { if (OUTRE.test(cs[i])) { var w = parseWhen(cs[i]) || (parseWhen(t)); if (!w) continue; var nm = cs[i].replace(/(今天|明天|后天|下?(?:周|星期|礼拜)[一二三四五六日天])|(凌晨|早上|上午|中午|下午|傍晚|晚上)|\d{1,2}\s*(?:[:：]\s*\d{2}|点\s*(?:半|\d{1,2}\s*分?)?)|我|要|得|打算|准备|的|了|会/g, '').replace(/^\s*去/, '').trim().slice(0, 12); if (!nm) nm = (cs[i].match(OUTRE) || [''])[0]; return { name: nm, key: w.key, at: w.at, when: w.when }; } } return null; };
+    var outClause = function (t) { var cs = String(t || '').split(/[，。,.!！；;\n]/); for (var i = 0; i < cs.length; i++) { if (OUTRE.test(cs[i])) { var w = parseWhen(cs[i]) || (parseWhen(t)); if (!w) continue; var nm = cs[i].replace(/(今天|明天|后天|下?(?:周|星期|礼拜)[一二三四五六日天])|(凌晨|早上|上午|中午|下午|傍晚|晚上)|\d{1,2}\s*(?:[:：]\s*\d{2}|点\s*(?:半|\d{1,2}\s*分?)?)|我|要|得|打算|准备|的|了|会/g, '').replace(/^\s*去/, '').trim().slice(0, 12); if (!nm) nm = (cs[i].match(OUTRE) || [''])[0]; nm = nm.replace(/^(等下|等会儿?|待会儿?|一会儿?|今晚|下午|上午|晚上|还|就|也)+/, '').replace(/(差不多|大概|大约)?\d+\s*分钟?.*$|(走过去|开车|骑车|坐地铁|过去).*$|顺便.*$|帮我.*$|你能.*$/, '').trim().slice(0, 12) || (cs[i].match(OUTRE) || [''])[0]; var sm0 = String(t).match(/(\d{1,3})\s*多?\s*分钟|半(?:个)?小时|(一|两|三|四|五)十多?分钟/); var smin = sm0 ? (sm0[1] ? +sm0[1] : /半/.test(sm0[0]) ? 30 : cnN(sm0[2]) * 10) : 0; return { name: nm, key: w.key, at: w.at, when: w.when, approx: w.approx, mins: smin }; } } return null; };
     var mkTravel = function (key, at, actMins, place, mins) { var now = Date.now(), a = mOf(at), go = { id: 'v' + now + 'a', name: '去' + place, at: hmOf(a - mins), mins: mins, travel: true }, back = { id: 'v' + now + 'b', name: '回家', at: hmOf(a + actMins), mins: mins, travel: true }; return [go, back].map(function (e) { if (key !== CAL.key) e.date = key; return e; }); };
     var putEvents = function (list, up) { up = up || {}; var today = list.filter(function (e) { return !e.date; }), fut = list.filter(function (e) { return !!e.date; }); if (today.length) up.events = (up.events || EVENTS).concat(today); if (fut.length) up.futureEvents = (up.futureEvents || S.futureEvents || []).concat(fut); return up; };
     var gpWord = function (g) { return /跑|马拉松|半马|全马|减|瘦|健身|练/.test(g) ? '训练' : /考|学|雅思|托福|N\d|语|证|课|单词|上岸/.test(g) ? '学习' : ''; };
@@ -2891,15 +2925,23 @@ class Component extends DCLogic {
       self.setState(up);
     };
     var forgetMemo = function (items) { var M = self.state.memo || [], gone = []; (items || []).forEach(function (q) { q = memNorm(q); if (q.length < 2) return; M.forEach(function (m) { var k = memNorm(m.t); var sh0 = 0; q.split('').filter(function (c, i, A) { return A.indexOf(c) === i && !/[的了是在有我要去和一]/.test(c); }).forEach(function (c) { if (k.indexOf(c) >= 0) sh0++; }); if (k.indexOf(q) >= 0 || q.indexOf(k) >= 0 || (q.length <= 8 && sh0 >= 2)) gone.push(m.id); }); }); if (!gone.length) return []; var txt = M.filter(function (m) { return gone.indexOf(m.id) >= 0; }).map(function (m) { return m.t; }); self.setState({ memo: M.filter(function (m) { return gone.indexOf(m.id) < 0; }) }); return txt; };
+    var fbReply = function (t) {
+      if (/睡过头|起晚了|睡过了|没起来|刚起来|刚醒|才起/.test(t)) { setTimeout(function () { try { self.replanCheck && self.replanCheck(); } catch (e) {} }, 900); return '没事，今天从现在开始算就好。过了点的事我会帮你往后挪，先做眼前这一件。（示例模式）'; }
+      if (/能不能|可不可以|帮我留|给我留|每天留/.test(t) && !/挪|改/.test(t)) return '好主意。可以在「目标」里把它加成每天的习惯，连上 AI 后我能直接帮你排进时间表。（示例模式）';
+      if (/坚持不了|没做多少|没动|是不是.{0,6}(不行|废)|好失败|又没/.test(t)) return '不会的，偶尔做得少很正常，地里的东西也不是一天长大的。下周我们排少一点，先做到再说。（示例模式）'; 
+      if (/累|困|少排|别排|不想|先别|歇/.test(t)) return '好，今天就做最要紧的一件，其他的放到明天也没关系。（示例模式）';
+      if (/改到|改成|挪|推迟|延期|取消|不上课|不用去|临时/.test(t)) return '收到。这种变动直接在「今日」点那件事改时间最快；连上 AI 后我可以帮你自动挪。（示例模式）';
+      if (/交了|做完|完成|搞定|终于/.test(t)) return '太好了，辛苦啦！记得在「今日」把它打个勾，地里会有收获。（示例模式）';
+      return '收到，我记下了。（示例模式：连上 AI 后我才能真的回你）'; };
     var MEMRE = /^(?:我)?(?:一般|通常|总是|经常|老是|容易|习惯|一直|不太|不喜欢|喜欢|最怕|讨厌|很难|没法|每周[一二三四五六日天]|周[一二三四五六日]|每天|周末|工作日|早上|上午|下午|晚上|白天)/;
-    var memoFrom = function (t) { var out = []; String(t || '').split(/[，。,.!！；;\n]/).forEach(function (c) { c = c.trim(); var c2 = c.replace(/^我/, ''); if (c.length < 4 || /今天|明天|后天|这周|下周|刚才|现在/.test(c)) return; if (MEMRE.test(c) && (/我/.test(c) || /^(一般|通常|总是|经常|老是|容易|习惯|每周|周[一二三四五六日])/.test(c2))) out.push(c2); }); return out.slice(0, 2); };
+    var memoFrom = function (t) { var out = []; String(t || '').split(/[，。,.!！；;\n]/).forEach(function (c) { c = c.trim(); var c2 = c.replace(/^我/, ''); if (c.length < 4 || /今天|明天|后天|这周|下周|刚才|现在/.test(c)) return; if (MEMRE.test(c) && /一般|通常|总是|经常|老是|容易|习惯|一直|每周|每天|每个|周末|工作日|以后都|固定|不喜欢|讨厌|最怕/.test(c) && !/帮我|吗|吧$|[？?]/.test(c)) out.push(c2); }); return out.slice(0, 2); };
     var memoCtx = function () { var M = (S.memo || []).filter(function (m) { return !m.until || m.until >= CAL.key; }); if (!M.length || S.tier === 'free') return ''; return '\n\n【你记得的关于对方的事，排计划和说话时要用上，但不用每次都提；带截止日期的，过了日期就不再按它排】\n' + M.map(function (m) { return '- ' + m.t + (m.until ? '（到 ' + m.until + '）' : ''); }).join('\n'); };
     var memTool = { name: 'remember', description: '对方说了一件长期有效、以后排计划用得上的事（习惯、作息规律、偏好、固定安排、身体状况、某天总是很忙等）时，把它记下来。只记对方亲口说的，不记一次性的安排，不记你自己的推测。每条 20 字以内，用第三人称简短写，比如「下午容易犯困」「周三下午有固定的课」。有期限的事（一期课程、几周的项目、考试前的冲刺），一定要估一个结束日期填 until（YYYY-MM-DD），比如一期 10 节、每周一节，就从今天往后推 10 周。', inputSchema: { type: 'object', properties: { facts: { type: 'array', items: { type: 'object', properties: { t: { type: 'string' }, until: { type: 'string', description: 'YYYY-MM-DD，有期限才填' } }, required: ['t'] } } }, required: ['facts'] }, execute: function (input) { self._memFacts = (self._memFacts || []).concat((input && input.facts) || []); return '记下了。'; } };
     var forgetTool = { name: 'forget', description: '对方说某件你记得的事已经结束或不对了（比如「马术课这期上完了」「我不去健身房了」），把它从记忆里删掉。items 填要删的那条记忆的关键词。', inputSchema: { type: 'object', properties: { items: { type: 'array', items: { type: 'string' } } }, required: ['items'] }, execute: function (input) { self._memForget = (self._memForget || []).concat((input && input.items) || []); return '删掉了。'; } };
     var coachReply = function (log, letter) {
       var put = function (extra) { var add = extra; if (!(extra.length === 1 && extra[0].t === '……') && self._after && self._after.length) { add = extra.concat(self._after); self._after = null; } self.setState({ chatLog: log.concat(add) }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
-        var d = obFallback(letter); if (!(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; }));
+        var d = obFallback(letter); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; }));
         var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的**日语大概是什么水平**？**每天准备花多少时间**学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，**第一周宁可少一点**。哪里不合适直接说。';
         setTimeout(function () { put([{ r: 'm', t: q + '（示例模式：连上 AI 后我才能真的跟你聊）' }, { r: 'plan', plan: obClean(d), state: 'pending' }]); }, 900);
         put([{ r: 'm', t: '……' }]); return;
@@ -2927,7 +2969,7 @@ class Component extends DCLogic {
         var log = (self.state.chatLog || []).filter(function (m) { return m.t !== '……'; }).map(function (m) { return m.r === 'plan' && m.state === 'pending' && c ? Object.assign({}, m, { state: 'old' }) : m; }).concat([{ r: 'mletter', t: body, mid: mid }]);
         self.setState({ mbox: M, chatLog: log }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
-        var d = obFallback(letterTxt); if (!(S.routine || []).length) d.routine = genRoutine(d.wake || S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
+        var d = obFallback(letterTxt); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake || S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
         if (kind === 'week') { d.yearGoals = []; d.routine = []; }
         var body = kind === 'week'
           ? '这周辛苦啦。\n' + (how ? '原来如此，小moo记下了！' : '没什么想法也没关系，从小moo定的计划里找找灵感吧。') + '\n那下周我们还按这个节奏来。根据你的想法，我草拟了几个**可以挑战一下的周目标**，有不喜欢的，点「我想改改」告诉我就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：连上 AI 后，我才能真的读懂你的信）'
@@ -3783,7 +3825,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var setM = function (patch, up) { var L = (self.state.chatLog || []).map(function (x, j) { return j === idx ? Object.assign({}, x, patch) : x; }); self.setState(Object.assign({ chatLog: L }, up || {})); };
         var nextMins = function (v) { var o = [15, 30, 45, 60, 90]; return o[(o.indexOf(v) + 1) % o.length]; };
         if (m.r === 'trv') {
-          base.trvHead = '记下了：' + m.when + ' ' + m.at + ' ' + m.name; base.trvAsk = m.state === 'ask'; base.trvMins = m.mins;
+          base.trvHead = '记下了：' + m.when + ' ' + (m.approx ? '约 ' : '') + m.at + ' ' + m.name; base.trvAsk = m.state === 'ask'; base.trvMins = m.mins;
           base.trvDone = m.state === 'yes' ? '已放进时间表：' + hmOf(mOf(m.at) - m.mins) + ' 出门，' + hmOf(mOf(m.at) + m.act + m.mins) + ' 到家' : m.state === 'no' ? '好，只记了' + m.name + '，不算路程' : '';
           var actEv = function () { var e = { id: 'x' + Date.now() + 'e', name: m.name, at: m.at, mins: m.act, fuzzy: false, pin: false }; if (m.key !== CAL.key) e.date = m.key; return e; };
           base.trvYes = function () { var mem = Object.assign({}, S.trvMem || {}); mem[m.name] = m.mins; setM({ state: 'yes' }, putEvents([actEv()].concat(mkTravel(m.key, m.at, m.act, m.name, m.mins)), { trvMem: mem })); };
@@ -3827,12 +3869,12 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var after = [];
         if (S.tier !== 'free') {
           if (S.gpWait) { gpStart(t, log); self.setState({ chatIn: '' }); return; }
-          var oc = outClause(t); if (oc) after.push({ r: 'trv', name: oc.name, key: oc.key, at: oc.at, when: oc.when, mins: (S.trvMem || {})[oc.name] || 30, act: 60, state: 'ask' });
+          var oc = outClause(t); if (oc) after.push({ r: 'trv', name: oc.name, key: oc.key, at: oc.at, when: oc.when, mins: oc.mins || (S.trvMem || {})[oc.name] || 30, approx: oc.approx, act: 60, state: 'ask' });
           if (GOALRE.test(t)) { var gcl = String(t).split(/[，。,.!！；;\n]/).filter(function (c) { return GOALRE.test(c); })[0] || t; after.push({ r: 'gofr', goal: gcl.trim(), state: 'ask' }); }
         }
         self._after = after;
         self.setState({ chatIn: '', chatLog: log });
-        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { var mfR = S.tier !== 'free' ? memoFrom(t) : []; if (S.tier !== 'free' && /停了|不上了|结束了|上完了|取消了|不去了|不做了/.test(t)) { var gone1 = forgetMemo(String(t).split(/[，。,.!！]/).filter(function (c) { return /停了|不上了|结束了|上完了|取消了|不去了|不做了/.test(c); }).map(function (c) { return c.replace(/停了|不上了|结束了|上完了|取消了|不去了|不做了|这一?期|已经|我|了|的/g, ''); })); if (gone1.length) { clearTimeout(self._mtT); setTimeout(function () { self.setState({ memoToast: { id: 'mt' + Date.now(), t: gone1.join('、'), del: true } }); self._mtT = setTimeout(function () { self.setState({ memoToast: null }); }, 4500); }, 40); } } setTimeout(function () { var af = self._after || []; self._after = null; if (mfR.length) setTimeout(function () { addMemo(mfR, 'chat'); }, 30); self.setState({ chatLog: log.concat(af.length ? [{ r: 'm', t: '收到～' }] : [{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：连上 AI 后我才能真的回你）' }]).concat(af) }); }, 500); return; }
+        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { var mfR = S.tier !== 'free' ? memoFrom(t) : []; if (S.tier !== 'free' && /停了|不上了|结束了|上完了|取消了|不去了|不做了/.test(t)) { var gone1 = forgetMemo(String(t).split(/[，。,.!！]/).filter(function (c) { return /停了|不上了|结束了|上完了|取消了|不去了|不做了/.test(c); }).map(function (c) { return c.replace(/停了|不上了|结束了|上完了|取消了|不去了|不做了|这一?期|已经|我|了|的/g, ''); })); if (gone1.length) { clearTimeout(self._mtT); setTimeout(function () { self.setState({ memoToast: { id: 'mt' + Date.now(), t: gone1.join('、'), del: true } }); self._mtT = setTimeout(function () { self.setState({ memoToast: null }); }, 4500); }, 40); } } setTimeout(function () { var af = self._after || []; self._after = null; if (mfR.length) setTimeout(function () { addMemo(mfR, 'chat'); }, 30); self.setState({ chatLog: log.concat(af.length ? [{ r: 'm', t: '收到～' }] : [{ r: 'm', t: fbReply(t) }]).concat(af) }); }, 500); return; }
         coachReply(log, S.obLetterTxt || ('用户今天的安排：' + tasks.map(function (x) { return x.at + ' ' + x.name; }).join('；')));
       },
       typeObYear: function (e) { self.setState({ obYearT: e.target.value, obWarnTxt: '' }); }, typeObWeek: function (e) { self.setState({ obWeekT: e.target.value, obWarnTxt: '' }); }, typeObMore: function (e) { self.setState({ obMoreT: e.target.value }); },
@@ -3850,8 +3892,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
             chatLog: (S.chatLog || []).concat([{ r: 'letter', t: '（一封空信）', mid: e0 }, { r: 'mletter', t: '', mid: e1 }]) });
           return; }
         var busy = (S.obBusy || []).slice().sort().map(function (k) { return '周' + '一二三四五六日'[k]; }).join('、');
-        var letter = (S.nick ? '叫我' + S.nick + '就好。\n' : '') + '今年想做成：' + ((S.obYearT || '').trim() || '还没想好，先从这周开始') + '\n这周想推进：' + ((S.obWeekT || '').trim() || '还没想好，你帮我拆') + '\n作息：' + (S.obWake || S.wakeT || '07:30') + ' 起床，' + (S.obSleep || S.sleepT || '23:30') + ' 睡觉\n比较忙的日子：' + (busy || '没有特别忙的') + ((S.obMoreT || '').trim() ? '\n另外：' + S.obMoreT.trim() : '');
-        self.setState({ ob: 'chat', wakeT: S.obWake || S.wakeT || '07:30', sleepT: S.obSleep || S.sleepT || '23:30', obLetterTxt: letter });
+        var letter = (S.nick ? '叫我' + S.nick + '就好。\n' : '') + '今年想做成：' + ((S.obYearT || '').trim() || '还没想好，先从这周开始') + '\n这周想推进：' + ((S.obWeekT || '').trim() || '还没想好，你帮我拆') + (S.obWake || S.obSleep ? '\n作息：' + (S.obWake || S.wakeT || '07:30') + ' 起床，' + (S.obSleep || S.sleepT || '23:30') + ' 睡觉' : '') + (busy ? '\n比较忙的日子：' + busy : '') + ((S.obMoreT || '').trim() ? '\n另外：' + S.obMoreT.trim() : '');
+        var sOff = /(睡眠|睡觉).{0,8}(不用|不要|别|不需要).{0,6}(打卡|记录|管)|(不用|不要|别).{0,6}(帮我)?.{0,2}(睡眠|睡觉)(打卡|记录)|手表.{0,6}(有|会)?记录?(睡眠)?/.test(S.obMoreT || ''); self.setState(Object.assign({ ob: 'chat', obLetterTxt: letter }, S.obWake ? { wakeT: S.obWake } : {}, S.obSleep ? { sleepT: S.obSleep } : {}, sOff ? { sleepOn: false, sleepAutoOff: true } : {}));
         postLetter(letter, ((S.obYearT || '').trim() || (S.obWeekT || '').trim()).slice(0, 60), letter, 'first');
       },
       redoOb: function () { self.setState({ ob: 'welcome', sheet: 'ob' }); },
