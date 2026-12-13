@@ -2816,6 +2816,7 @@ class Component extends DCLogic {
         '只输出 JSON，不要其他文字，格式：{"letter":"给用户的回信，80-150字，中文","wake":"HH:MM 建议起床","sleep":"HH:MM 建议入睡","yearGoals":[{"name":"≤12字","measure":"怎么算做到，≤14字","cat":"..."}],"weekGoals":[{"name":"≤16字","from":"对应的年度目标名","total":数字次数,"cat":"..."}],"day":[{"name":"≤14字","cat":"...","at":"HH:MM","mins":分钟数,"why":"为什么排在这里，≤30字"}]}\n' +
         '<letter>\n' + txt + '\n</letter>';
     };
+    var aiTidy = function (txt) { var seen = '', out = []; String(txt || '').split(/\n+/).forEach(function (para) { var p0 = para.trim(); if (!p0) return; if (/^(计划卡|卡片)(已经|又)?(放|发)出来了/.test(p0) && out.length) return; var n0 = p0.replace(/[\s*「」，。,.!！？?~～]/g, ''); if (n0.length >= 8 && seen.indexOf(n0) >= 0) return; var sents = (p0.match(/[^。！？!?]+[。！？!?]*/g) || [p0]).filter(function (x) { var nx = x.replace(/[\s*「」，。,.!！？?~～]/g, ''); return !(nx.length >= 8 && seen.indexOf(nx) >= 0); }); if (!sents.join('').trim()) return; seen += n0; out.push(sents.join('').trim()); }); return out.join('\n\n'); };
     var coachSys = function (letter) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       return '你是「小moo」，DreaMoo 这个计划 App 里的牛牛机器人，住在用户的「' + '梦哞小镇' + '」里。用户叫「' + (S.nick || '你') + '」。\n' +
@@ -2958,7 +2959,7 @@ class Component extends DCLogic {
         if (msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: '继续' });
         try {
           var r = await sm(msgs, { modelTier: 'default', cache: false, tools: (S.tier !== 'free' ? [memTool, forgetTool] : []).concat([{ name: 'propose_plan', description: '对方同意后，把定好的计划展示给对方确认。', inputSchema: planSchema, execute: function (input) { proposed = input; return '计划卡片已经展示给用户，等用户确认。'; } }]) });
-          var extra = [{ r: 'm', t: (r && r.text ? r.text.trim() : '') || '嗯，我在听。' }];
+          var extra = [{ r: 'm', t: aiTidy(r && r.text ? r.text.trim() : '') || '嗯，我在听。' }];
           if (proposed) { var c = obClean(proposed); if (c.day.length || c.week.length || c.year.length || (c.routine || []).length) { log = log.map(function (m) { return m.r === 'plan' && m.state === 'pending' ? Object.assign({}, m, { state: 'old' }) : m; }); extra.push({ r: 'plan', plan: c, state: 'pending' }); } }
           put(extra); if (self._memForget && self._memForget.length) { var fg = self._memForget; self._memForget = null; var gone0 = forgetMemo(fg); if (gone0.length) { clearTimeout(self._mtT); self.setState({ memoToast: { id: 'mt' + Date.now(), t: gone0.join('、'), del: true } }); self._mtT = setTimeout(function () { self.setState({ memoToast: null }); }, 4500); } } if (self._memFacts && self._memFacts.length) { var mf = self._memFacts; self._memFacts = null; addMemo(mf, 'chat'); }
         } catch (e) { put([{ r: 'm', t: e && e.code === 'rate_limited' ? '我这会儿有点忙，过一下再聊好吗？' : e && e.code === 'not_granted' ? '没有允许调用 AI，我先没法真的回你。' : '刚才没接上，再说一次？' }]); }
@@ -2966,7 +2967,7 @@ class Component extends DCLogic {
     };
     var mooLetter = function (mid, letterTxt, ctx, kind) {
       var nick = S.nick || '你', yr = (S.obYearT || '').trim(), how = (S.wlHow || '').trim();
-      var done = function (body, plan) { body = String(body || '').replace(/[\uE000-\uF8FF\uFFF0-\uFFFF\u25A0-\u25FF\u2580-\u259F]/g, '').replace(/^[^\n]{1,14}[：:]\s*\n/, '').replace(/\n*[—-]{1,2}\s*小moo\s*$/, ''); var c = plan ? obClean(plan) : null; if (c && !(c.day.length || c.week.length || c.year.length || (c.routine || []).length)) c = null;
+      var done = function (body, plan) { body = aiTidy(String(body || '')).replace(/[\uE000-\uF8FF\uFFF0-\uFFFF\u25A0-\u25FF\u2580-\u259F]/g, '').replace(/^[^\n]{1,14}[：:]\s*\n/, '').replace(/\n*[—-]{1,2}\s*小moo\s*$/, ''); var c = plan ? obClean(plan) : null; if (c && !(c.day.length || c.week.length || c.year.length || (c.routine || []).length)) c = null;
         var M = (self.state.mbox || []).map(function (x) { return x.id === mid ? Object.assign({}, x, { loading: false, body: body, plan: c, planState: c ? 'pending' : '', at: Date.now() }) : x; });
         var log = (self.state.chatLog || []).filter(function (m) { return m.t !== '……'; }).map(function (m) { return m.r === 'plan' && m.state === 'pending' && c ? Object.assign({}, m, { state: 'old' }) : m; }).concat([{ r: 'mletter', t: body, mid: mid }]);
         self.setState({ mbox: M, chatLog: log }); };
@@ -3843,7 +3844,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           var GP = m.plan; base.gpTitle = GP.title + (GP.until ? ' · ' + GP.until : ''); base.gpRows = GP.phases.map(function (p) { return { when: p.when, what: p.what }; }).concat(GP.week.length ? [{ when: '这周', what: GP.week.map(function (w) { return w.name + (w.total > 1 ? ' ' + w.total + ' 次' : ''); }).join(' · ') }] : []).concat(GP.daily.length ? [{ when: '每天', what: GP.daily.map(function (d) { return d.name; }).join(' · ') + '（放进习惯打卡）' }] : []);
           base.gpPending = m.state === 'pending'; base.gpApplied = m.state === 'applied';
           base.gpOk = function () { var now = Date.now(), cat = (ACT.filter(function (k) { return k !== 'life' && k !== 'sport'; })[0]) || ACT[0] || 'none'; var HC = ['#93B3A6', '#D6B46A', '#A3A0C4', '#C99A9E'], hs = (S.habs || []).slice();
-            GP.daily.forEach(function (d, i) { if (!hs.some(function (h) { return h.name === d.name; })) hs.push({ id: 'h' + now + i, name: d.name, color: HC[hs.length % 4], goal: 20, done: [] }); });
+            var simi = function (a, b) { a = memNorm(a); b = memNorm(b); var sh = a.length <= b.length ? a : b, lg = sh === a ? b : a, hit = 0; sh.split('').forEach(function (c) { if (lg.indexOf(c) >= 0) hit++; }); return sh.length >= 3 && hit / sh.length >= 0.6; };
+            GP.daily.forEach(function (d, i) { if (!hs.some(function (h) { return h.name === d.name || simi(h.name, d.name); })) hs.push({ id: 'h' + now + i, name: d.name, color: HC[hs.length % 4], goal: 20, done: [] }); });
             var YG0 = (S.yearGoals || []).slice(), tk = memNorm(GP.title), yi = -1; YG0.forEach(function (g, i) { var gk = memNorm(g.name), hit = 0; (gk.length <= tk.length ? gk : tk).split('').forEach(function (c) { if ((gk.length <= tk.length ? tk : gk).indexOf(c) >= 0) hit++; }); if (yi < 0 && Math.min(gk.length, tk.length) >= 3 && hit / Math.min(gk.length, tk.length) >= 0.5) yi = i; }); if (yi >= 0) { YG0[yi] = Object.assign({}, YG0[yi], { name: GP.title, measure: GP.until || YG0[yi].measure, gp: 1 }); } else YG0.push({ cat: cat, name: GP.title, measure: GP.until || '', gp: 1 });
             setM({ state: 'applied' }, { yearGoals: YG0, weekGoals: (S.weekGoals || []).concat(GP.week.map(function (w, i) { return { id: 'g' + now + i, cat: cat, name: w.name, from: '来自「' + GP.title + '」的' + (GP.word || '') + '计划', done: 0, total: w.total, gp: 1 }; })), habs: hs });
             setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: '好，已经放进目标和习惯打卡里了。每周日我会看看你这周做了多少，再调一下下周的量🐮' }]) }); }, 50); };
