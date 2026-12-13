@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/iP(hone|ad|od)/.test(navigator.userAgent)&&document.querySelector('meta[name=viewport]').setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover");</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FFF8EE"><title>DreaMoo</title>
 <link rel="manifest" href="manifest.json">
@@ -743,10 +743,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 @keyframes dmMbDot{0%,100%{box-shadow:0 0 0 3px rgba(224,88,75,.15)}50%{box-shadow:0 0 0 5px rgba(224,88,75,.06)}}
 @media (prefers-reduced-motion: reduce){.mbimg.wig,.mbdot{animation:none}}
 
-</style><script>(function(){var no=function(e){e.preventDefault();};
-["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,no,{passive:false});});
-document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault();},{passive:false});
-document.addEventListener("focusout",function(){setTimeout(function(){if(window.visualViewport&&visualViewport.scale>1)window.scrollTo(window.scrollX,window.scrollY);},50);});})();</script>
+</style>
 </head><body><div id="root"></div>
 <template id="tpl">
 <div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; background: #FFF8EE; color: #2B2622; font-family: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
@@ -1367,7 +1364,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <button type="button" onClick="{{open.rep}}" class="metile"><span class="mtk">报告</span><b class="mtv">{{repTileV}}</b><span class="mts">{{repTileS}}</span></button>
           <button type="button" onClick="{{open.cats}}" class="metile"><span class="mtk">分类和作物</span><span style="display: flex; gap: 4px; margin: 7px 0 3px"><sc-for list="{{catRows}}" as="cd" hint-placeholder-count="5"><i style="width: 10px; height: 10px; border-radius: 50%; background: {{cd.color}}"></i></sc-for></span><span class="mts">{{catTileSub}}</span></button>
           <button type="button" onClick="{{open.method}}" class="metile"><span class="mtk">规划方法</span><b class="mtv" style="font-size: 16px">{{methodName}}</b><span class="mts">小moo 按它排时间表</span></button>
-          <button type="button" onClick="{{openMove}}" class="metile"><span class="mtk">搬家</span><b class="mtv" style="font-size: 16px">复制 / 粘贴</b><span class="mts">换手机时用</span></button>
+          <button type="button" onClick="{{openMove}}" class="metile"><span class="mtk">备份与搬家</span><b class="mtv" style="font-size: 16px">存成文件</b><span class="mts" style="color: {{bkTileFg}}">{{bkTileSub}}</span></button>
         </div>
         <span style="font-size: 12px; color: #A39684; font-weight: 600; letter-spacing: 1px; margin: 2px 4px -6px">设置</span>
         <div class="megrp">
@@ -2123,10 +2120,20 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </sc-if>
 
         <sc-if value="{{sh.move}}" hint-placeholder-val="{{false}}">
-          <span style="font-size: 13px; line-height: 1.7; color: #6B625A">网页版和手机 app 的数据是分开存的。在旧的地方点「复制搬家码」，到新的地方点「粘贴搬家码」，农场、仓库、打卡、信件就整个搬过去了。</span>
+          <span style="font-size: 13px; line-height: 1.7; color: #6B625A">你的计划、信件、农场都存在这台设备的浏览器里。清理浏览器或换手机前，存一份备份文件就不怕丢了。</span>
+          <div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #EFE5D4">
+            <div style="display: flex; justify-content: space-between; align-items: baseline"><b style="font-size: 14px; color: #2B2622">备份文件</b><span style="font-size: 11px; color: {{bkTileFg}}">{{bkTileSub}}</span></div>
+            <div style="display: flex; gap: 8px">
+              <button type="button" onClick="{{bkExport}}" style="flex: 1; border: none; background: #4A3424; color: #FFF8EE; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 14px; cursor: pointer">存一份备份</button>
+              <button type="button" onClick="{{bkPick}}" style="flex: 1; border: 1.5px solid #4A3424; background: transparent; color: #4A3424; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 14px; cursor: pointer">从备份恢复</button>
+            </div>
+            <input id="bk-file" type="file" accept=".json,application/json,text/plain" onChange="{{bkFile}}" style="display: none">
+            <span style="font-size: 11px; line-height: 1.6; color: #A39684">手机上可以存到「文件」或发给自己；恢复会替换这里现在的数据。</span>
+          </div>
+          <b style="font-size: 12px; color: #A39684; font-weight: 600; letter-spacing: 1px; margin: 4px 4px -4px">备用：复制粘贴搬家码</b>
           <div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #EFE5D4">
             <b style="font-size: 14px; color: #2B2622">① 从这里搬走</b>
-            <button type="button" onClick="{{moveCopy}}" style="border: none; background: #4A3424; color: #FFF8EE; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 14px; cursor: pointer">复制搬家码</button>
+            <button type="button" onClick="{{moveCopy}}" style="border: 1.5px solid #4A3424; background: transparent; color: #4A3424; font-size: 15px; font-weight: 600; min-height: 46px; border-radius: 14px; cursor: pointer">复制搬家码</button>
             <textarea readonly="" value="{{moveOutVal}}" rows="3" aria-label="搬家码" style="display: {{moveOutDisp}}; border: 1px solid #E6DCCB; border-radius: 12px; padding: 10px; font-size: 11px; resize: none; background: #FBF6EE; color: #6B625A; word-break: break-all"></textarea>
           </div>
           <div style="background: #FFFFFF; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #EFE5D4">
@@ -3160,7 +3167,7 @@ class Component extends DCLogic {
     var urgBtn = function (cur, l, go) { var on = cur === l[0]; return { label: l[1], bd: on ? (l[0] === 2 ? '#C2594B' : l[0] === 1 ? '#D99A55' : '#4A3424') : '#EADFCB', bg: on ? (l[0] === 2 ? '#FBE9E4' : l[0] === 1 ? '#FBEBDC' : '#F6F0E6') : '#FFFFFF', fg: on && l[0] === 2 ? '#B5543F' : '#2B2622', go: go }; };
     var HL = function (t) { return String(t == null ? '' : t).split('**').map(function (p, i) { return { t: p, c: i % 2 ? 'hl' : '' }; }).filter(function (x) { return x.t; }); };
     var coins = (S.gift ? 10 : 0) - S.spent + (S.earned || 0);
-    var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', scedit: '编辑集点卡', move: '搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo', memo: '小moo 的 memory' };
+    var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', scedit: '编辑集点卡', move: '备份与搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo', memo: '小moo 的 memory' };
     var sh = {}; Object.keys(titles).forEach(function (k) { sh[k] = S.sheet === k; });
     var open = {}; Object.keys(titles).forEach(function (k) { open[k] = function () { self.setState({ sheet: k, sowing: null, info: null, toast: '', fromMill: false, fromHome: k === 'hstore' && (S.sheet === 'hlog' || S.sheet === 'hfurn' || S.sheet === 'home') }); }; });
     open.chat = function () { self.setState({ tab: 'moo', sheet: null, farmOpen: false, info: null, toast: '', gift: true, giftNew: !S.gift }); };
@@ -3852,6 +3859,16 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       dayEndSub: (function () { var m = self.dayEndMin(S), t = ('0' + Math.floor(m / 60)).slice(-2) + ':00'; return (typeof S.dayEnd === 'number' ? '' : '跟着你的睡觉时间（' + (S.sleepT || '00:00') + '）自动定：') + '每天 ' + t + ' 给出本日总结，并换成新一天的计划。熬夜到这个点之前，都还算「今天」。' + (S.dayEndNext != null ? '（新的设置「' + (S.dayEndNext === 'auto' ? '自动' : S.dayEndNext + ':00') + '」从明天开始生效）' : ''); })(),
       dayEndOpts: [['auto', '自动']].concat([0, 1, 2, 3, 4, 5, 6].map(function (h) { return [h, h + ':00']; })).map(function (o) { var eff = S.dayEndNext != null ? S.dayEndNext : (typeof S.dayEnd === 'number' ? S.dayEnd : 'auto'), on = o[0] === 'auto' ? eff === 'auto' : eff === o[0]; return { l: o[1], on: on ? 'true' : 'false', bg: on ? '#F6D58A' : '#FFFFFF', bd: on ? '#D9B25E' : '#E6DCCB', go: function () { var nv = o[0] === 'auto' ? 'auto' : o[0], cur = typeof S.dayEnd === 'number' ? S.dayEnd : 'auto'; if (!CAL.real || !S.dayKey) { self.setState({ dayEnd: nv === 'auto' ? null : nv, dayEndNext: null, dayEndFrom: null }); return; } if (nv === cur) { self.setState({ dayEndNext: null, dayEndFrom: null, toast: '好，保持现在的设置。' }); return; } var p = S.dayKey.split('-'), nx = new Date(+p[0], +p[1] - 1, +p[2] + 1), fk = nx.getFullYear() + '-' + ('0' + (nx.getMonth() + 1)).slice(-2) + '-' + ('0' + nx.getDate()).slice(-2); self.setState({ dayEndNext: nv, dayEndFrom: fk, toast: '好，从明天开始按新的时间换日，今天不受影响。' }); } }; }),
       toggleAi: function () { self.setState({ aiOn: !(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) }); },
+      bkTileSub: S.bkAt ? ((Date.now() - S.bkAt) > 30 * 864e5 ? '上次备份是 ' + Math.floor((Date.now() - S.bkAt) / 864e5) + ' 天前' : '上次备份 ' + (new Date(S.bkAt).getMonth() + 1) + ' 月 ' + new Date(S.bkAt).getDate() + ' 日') : '还没备份过',
+      bkTileFg: (!S.bkAt || (Date.now() - S.bkAt) > 30 * 864e5) && (S.mbox || []).length ? '#B2561C' : '#A39684',
+      bkExport: function () { var o = {}, skip = { sheet: 1, menu: 1, toast: 1, info: 1, mile: 1, celeb: 1, moveShow: 1, sendFx: 1, letterAnim: 1, restFx: 1, mailOpen: 1, hPop: 1, cowSay: 1, dayDraft: 1, cloudSt: 1 }; Object.keys(S).forEach(function (k) { if (!skip[k] && typeof S[k] !== 'function') o[k] = S[k]; }); var now = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; }; o.bkAt = now.getTime(); var txt = JSON.stringify({ app: 'DreaMoo', v: 1, at: now.getTime(), data: o }); var name = 'DreaMoo备份-' + now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + '.json'; var done = function () { self.setState({ bkAt: now.getTime(), toast: '备份存好了：' + name }); };
+        var dl = function () { try { var u = URL.createObjectURL(new Blob([txt], { type: 'application/json' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); URL.revokeObjectURL(u); }, 1500); done(); } catch (e) { self.setState({ toast: '这里没法存文件，可以用下面的搬家码。' }); } };
+        var viaShare = function () { try { var f = new File([txt], name, { type: 'application/json' }); if (('ontouchstart' in window) && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: name }).then(done, function (e) { if (!e || e.name !== 'AbortError') dl(); }); return; } } catch (e) {} dl(); };
+        if (typeof window !== 'undefined' && window.claude && window.claude.use) { window.claude.use('downloads').then(function (dn) { if (!dn) { viaShare(); return; } dn.save({ filename: name, data: txt }).then(done, function () { self.setState({ toast: '这次没存成，可以再点一次，或者用下面的搬家码。' }); }); }, viaShare); return; }
+        viaShare(); return;
+        try { var f = new File([txt], name, { type: 'application/json' }); if (('ontouchstart' in window) && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: name }).then(done, function (e) { if (!e || e.name !== 'AbortError') dl(); }); return; } } catch (e) {} dl(); },
+      bkPick: function () { try { var el = document.getElementById('bk-file'); if (el) { el.value = ''; el.click(); } } catch (e) {} },
+      bkFile: function (e) { var f = e && e.target && e.target.files && e.target.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { var t = String(rd.result || '').trim(), o = null; try { if (t.indexOf('DREAMOO1:') >= 0) o = JSON.parse(t.slice(t.indexOf('DREAMOO1:') + 9)); else { var j = JSON.parse(t); o = j && j.app === 'DreaMoo' ? j.data : null; } } catch (x) { o = null; } if (!o || !o.habs) { self.setState({ toast: '这个文件不像是 DreaMoo 的备份。' }); return; } try { localStorage.setItem('dreamoo.preRestore', JSON.stringify({ at: Date.now() })); } catch (x) {} var d = o.bkAt ? new Date(o.bkAt) : null; self.setState(Object.assign(o, { sheet: null, moveShow: false, toast: '恢复好了' + (d ? '（' + (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日的备份）' : '') + '，欢迎回家！' })); }; rd.onerror = function () { self.setState({ toast: '没读到这个文件，再试一次？' }); }; rd.readAsText(f); },
       openMove: function () { self._moveOut = ''; self.setState({ sheet: 'move', moveShow: false, toast: '' }); },
       moveCode: function () { var o = {}, skip = { sheet: 1, menu: 1, toast: 1, info: 1, mile: 1, celeb: 1, moveShow: 1, sendFx: 1, letterAnim: 1, restFx: 1, mailOpen: 1, hPop: 1, cowSay: 1, dayDraft: 1, cloudSt: 1 }; Object.keys(S).forEach(function (k) { if (!skip[k] && typeof S[k] !== 'function') o[k] = S[k]; }); return 'DREAMOO1:' + JSON.stringify(o); },
       moveCopy: function () { var c = (function () { var o = {}, skip = { sheet: 1, menu: 1, toast: 1, info: 1, mile: 1, celeb: 1, moveShow: 1, sendFx: 1, letterAnim: 1, restFx: 1, mailOpen: 1, hPop: 1, cowSay: 1, dayDraft: 1, cloudSt: 1 }; Object.keys(S).forEach(function (k) { if (!skip[k] && typeof S[k] !== 'function') o[k] = S[k]; }); return 'DREAMOO1:' + JSON.stringify(o); })(); self._moveOut = c; var ok = function () { self.setState({ moveShow: true, toast: '搬家码已复制。去 app 里点「粘贴搬家码」就行。' }); }, fail = function () { self.setState({ moveShow: true, toast: '没能自动复制，长按下面的框全选复制。' }); }; try { navigator.clipboard.writeText(c).then(ok, fail); } catch (e) { fail(); } },
@@ -4471,7 +4488,7 @@ function render(){
  var vals2;try{vals2=comp.renderVals();}catch(e){console.error(e);return;}
  var frag=document.createDocumentFragment();kids(TPL,[vals2],frag);
  root.innerHTML='';root.appendChild(frag);
- Object.keys(vals).forEach(function(id){var e=document.getElementById(id);if(e&&e.type!=='date')e.value=vals[id];});
+ Object.keys(vals).forEach(function(id){var e=document.getElementById(id);if(e&&e.type!=='date'&&e.type!=='file')e.value=vals[id];});
  Object.keys(scrolls).forEach(function(k){var e=root;k.split('/').forEach(function(i){if(e)e=e.children[+i];});if(e){e.scrollTop=scrolls[k][0];e.scrollLeft=scrolls[k][1];}});
  if(aid){var f=document.getElementById(aid);if(f){f.focus();try{if(sel)f.setSelectionRange(sel[0],sel[1]);}catch(e){}}}
  try{var cb=root.querySelector('.chatbody'),cl=(comp.state.chatLog||[]).length+':'+JSON.stringify((comp.state.chatLog||[]).slice(-1)).length;if(cb&&window._chatLen!==cl){cb.scrollTop=cb.scrollHeight;window._chatLen=cl;}}catch(e){}
