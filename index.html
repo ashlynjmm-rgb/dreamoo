@@ -730,6 +730,11 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .sledit{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:6px;padding:8px 10px;background:#FFFCF5;border:1px solid #EADCC4;border-radius:12px;font-size:12.5px;color:#5A4430}
 .sledit label{display:flex;align-items:center;gap:6px}
 .sledit input{border:1px solid #E6D8C0;border-radius:10px;min-height:36px;padding:0 8px;font-size:15px;background:#fff;color:#2B2622}
+
+.memochip{align-self:center;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:#7A6650;background:#F5EBD8;border-radius:999px;padding:4px 10px;max-width:92%}
+.memochip button{border:none;background:transparent;color:#B2561C;font-size:11.5px;padding:0 2px;cursor:pointer;text-decoration:underline}
+.memorow{display:flex;align-items:center;gap:10px;background:#FFFCF5;border:1px solid #EADCC4;border-radius:12px;padding:10px 10px 10px 12px}
+.memorow button{flex:none;width:30px;height:30px;border-radius:50%;border:none;background:#F2E6CF;color:#8A6A44;font-size:16px;cursor:pointer}
 @keyframes dmMbWig{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}85%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}95%{transform:rotate(1deg)}}
 @keyframes dmMbDot{0%,100%{box-shadow:0 0 0 3px rgba(224,88,75,.15)}50%{box-shadow:0 0 0 5px rgba(224,88,75,.06)}}
 @media (prefers-reduced-motion: reduce){.mbimg.wig,.mbdot{animation:none}}
@@ -1276,6 +1281,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
               <sc-if value="{{cm.isChip}}" hint-placeholder-val="{{false}}">
                 <button type="button" onClick="{{cm.open}}" class="mailchip">{{cm.t}}</button>
               </sc-if>
+              <sc-if value="{{cm.isMemo}}" hint-placeholder-val="{{false}}"><span class="memochip"><span aria-hidden="true">📝</span>小moo 记下了：{{cm.t}}<button type="button" onClick="{{cm.memoUndo}}">不对，删掉</button></span></sc-if>
               <sc-if value="{{cm.isTrv}}" hint-placeholder-val="{{false}}">
                 <div class="bubm">{{cm.trvHead}}<sc-if value="{{cm.trvAsk}}" hint-placeholder-val="{{true}}"><span class="trvask"><span>好像要出门，路程算进去吗？</span><button type="button" onClick="{{cm.trvYes}}" class="tvb m">算 {{cm.trvMins}} 分</button><button type="button" onClick="{{cm.trvAlt}}" class="tvb">换时长</button><button type="button" onClick="{{cm.trvNo}}" class="tvb g">不用</button></span></sc-if><sc-if value="{{cm.trvDone}}" hint-placeholder-val="{{false}}"><span class="trvdone">{{cm.trvDone}}</span></sc-if></div>
               </sc-if>
@@ -1355,6 +1361,7 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           <button type="button" onClick="{{open.rep}}" class="metile"><span class="mtk">报告</span><b class="mtv">{{repTileV}}</b><span class="mts">{{repTileS}}</span></button>
           <button type="button" onClick="{{open.cats}}" class="metile"><span class="mtk">分类和作物</span><span style="display: flex; gap: 4px; margin: 7px 0 3px"><sc-for list="{{catRows}}" as="cd" hint-placeholder-count="5"><i style="width: 10px; height: 10px; border-radius: 50%; background: {{cd.color}}"></i></sc-for></span><span class="mts">{{catTileSub}}</span></button>
           <button type="button" onClick="{{open.method}}" class="metile"><span class="mtk">规划方法</span><b class="mtv" style="font-size: 16px">{{methodName}}</b><span class="mts">小moo 按它排时间表</span></button>
+          <button type="button" onClick="{{open.memo}}" class="metile"><span class="mtk">小moo 记得的事</span><b class="mtv" style="font-size: 16px">{{memoN}} 条</b><span class="mts">{{memoTileSub}}</span></button>
           <button type="button" onClick="{{openMove}}" class="metile"><span class="mtk">搬家</span><b class="mtv" style="font-size: 16px">复制 / 粘贴</b><span class="mts">换手机时用</span></button>
         </div>
         <span style="font-size: 12px; color: #A39684; font-weight: 600; letter-spacing: 1px; margin: 2px 4px -6px">设置</span>
@@ -1867,6 +1874,19 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
           </div>
         </sc-if>
 
+        <sc-if value="{{sh.memo}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 13px; line-height: 1.6; color: #6B5A48">小moo 会记住你说过的习惯和情况，排计划时自动考虑。不对的随时删掉。</span>
+            <sc-if value="{{memoFree}}" hint-placeholder-val="{{false}}"><span style="font-size: 12.5px; color: #8A6A44; background: #FFF3DC; border-radius: 10px; padding: 8px 10px">这是订阅版的功能。免费版也能先看看，但小moo 不会自动记。</span></sc-if>
+            <sc-if value="{{memoEmpty}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #A39684; text-align: center; padding: 14px 0">还没有记住什么。跟小moo 聊聊你的习惯，比如「我下午容易犯困」。</span></sc-if>
+            <sc-for list="{{memoList}}" as="mm" hint-placeholder-count="3">
+              <div class="memorow"><span style="flex: 1; min-width: 0"><span style="display: block; font-size: 14px; color: #2B2622">{{mm.t}}</span><span style="font-size: 11px; color: #A39684">{{mm.tag}}</span></span><button type="button" onClick="{{mm.del}}" aria-label="删掉这条">×</button></div>
+            </sc-for>
+            <sc-if value="{{memoPro}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; gap: 8px; margin-top: 4px"><input id="memo-in" value="{{memoIn}}" onChange="{{typeMemo}}" placeholder="直接告诉小moo，比如：周三下午有固定的课" style="flex: 1; min-width: 0; border: 1px solid #E6DCCB; border-radius: 12px; min-height: 42px; padding: 0 12px; font-size: 14px; background: #FFFFFF; color: #2B2622"><button type="button" onClick="{{memoAdd}}" style="flex: none; border: none; background: #3D2A18; color: #FFF3DC; font-size: 13px; min-height: 42px; padding: 0 14px; border-radius: 12px; cursor: pointer">记下</button></div>
+            </sc-if>
+          </div>
+        </sc-if>
         <sc-if value="{{sh.letter}}" hint-placeholder-val="{{false}}">
           <div style="position: relative">
             <sc-if value="{{lvAnim}}" hint-placeholder-val="{{false}}">
@@ -2624,6 +2644,9 @@ class Component extends DCLogic {
     if (S.sleepOn && S.cowbw) { var mk2 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); if (mk2) stock.milk = (stock.milk || 0) + mk2; } var dN = +String(S.dayKey || '').slice(8), hDone = function (nm) { return !!nm && (S.habs || []).some(function (h) { return h.name === nm && (h.done || []).indexOf(dN) >= 0; }); }; if (S.duck && hDone(S.duckHabit)) stock.duckegg = (stock.duckegg || 0) + 1; if (S.goat && hDone(S.goatHabit)) stock.goatmilk = (stock.goatmilk || 0) + 1; if (S.sheep && hDone(S.sheepHabit)) { var swl = (S.sheepWool || 0) + 1; if (swl >= 3) { stock.wool = (stock.wool || 0) + 1; swl = 0; } up.sheepWool = swl; }
     var fe = S.futureEvents || [], dueEv = fe.filter(function (e) { return e.date <= k; }).map(function (e) { var c = Object.assign({}, e); delete c.date; return c; });
     hist[S.dayKey] = { tasks: tasks, done: nDone, total: tasks.filter(function (t) { return t.s !== 'cancel'; }).length, events: (S.events || []).length };
+    try { if (S.tier !== 'free' && S.dayKey) { var wdOf = function (kk) { var p = kk.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }, wd0 = wdOf(S.dayKey), smp = Object.keys(hist).filter(function (kk) { return wdOf(kk) === wd0 && hist[kk].total >= 2; }).sort().slice(-3);
+      if (smp.length >= 3) { var rate = smp.reduce(function (a, kk) { return a + hist[kk].done / hist[kk].total; }, 0) / smp.length, WDN = '日一二三四五六'[wd0], txt0 = '周' + WDN + '常常做不完，排得少一点比较好';
+        if (rate < 0.5 && !(S.memo || []).some(function (m) { return m.t === txt0; })) { up.memo = (S.memo || []).concat([{ id: 'mm' + realNow.getTime(), t: txt0, src: 'auto', at: realNow.getTime() }]).slice(-40); up.chatLog = (S.chatLog || []).concat([{ r: 'memo', t: txt0, mmid: up.memo[up.memo.length - 1].id }]); up.mooUnread = true; } } } } catch (e) {}
     var rel = new Date(realNow.getTime()); rel.setHours(6, 0, 0, 0); var pend = Object.assign({}, (S.pendH && S.pendH.items) || {}); Object.keys(stock).forEach(function (it) { pend[it] = (pend[it] || 0) + stock[it]; });
     if (realNow.getTime() >= rel.getTime()) { var stk2 = Object.assign({}, S.stock || {}); Object.keys(pend).forEach(function (it) { stk2[it] = (stk2[it] || 0) + pend[it]; }); up.stock = stk2; up.pendH = null; } else { up.pendH = { items: pend, at: rel.getTime() }; }
     var rtExtra = null; if ((S.routine || []).length) { rtExtra = carry.map(function (c, i) { return { id: 'c' + realNow.getTime() + i, cat: c.cat, name: c.name, mins: c.mins, at: c.at || '', rb: c.rb || '', blk: 'pm', why: c.why }; }); carry = []; }
@@ -2783,7 +2806,7 @@ class Component extends DCLogic {
         '用户：最多一个半小时\n小moo：那我们先瞄准 N4 吧，7 月考，每天一个半小时刚好够。等 N4 过了再冲 N3，节奏会稳很多。这样行不行？\n' +
         '用户：最近好累不想动\n小moo：嗯，那今天先充个电。就像我电量低的时候只开天线一样，今天只留一件最小的事：背 10 分钟单词，别的我挪到明天。\n' +
         '- 分类 cat 只能是：' + Object.keys(OB_CATS).map(function (k) { return k + '=' + OB_CATS[k]; }).join('，') + '。\n' +
-        '现在时间 ' + nowS + '（' + CAL.date + '）。今天的时间表从下一个整点或半点开始排，' + (OBS === 'done' ? '不要超过对方的睡觉时间（' + (S.sleepT || '00:00') + '）。' : '作息以信里写的为准，排到对方平时睡觉之前为止。') + '\n背景信息：\n' + letter + curState();
+        '现在时间 ' + nowS + '（' + CAL.date + '）。今天的时间表从下一个整点或半点开始排，' + (OBS === 'done' ? '不要超过对方的睡觉时间（' + (S.sleepT || '00:00') + '）。' : '作息以信里写的为准，排到对方平时睡觉之前为止。') + '\n背景信息：\n' + letter + curState() + memoCtx();
     };
     var curState = function () {
       var L = []; try { (tasks || []).forEach(function (t) { var s0 = ((S.st || {})[t.id] || {}).s || 'todo'; if (s0 === 'cancel') return; L.push((t.at || '--:--') + ' ' + t.name + '（' + t.mins + '分钟' + (s0 === 'done' ? '，已完成' : s0 === 'part' ? '，做了一半' : s0 === 'later' ? '，已推迟' : '') + '）'); }); } catch (e) {}
@@ -2844,6 +2867,19 @@ class Component extends DCLogic {
       var L = logBase.concat([{ r: 'm', t: '好，我来想想……' }]); self.setState({ chatLog: L, gpWait: false });
       gpMake(goal, function (p) { var L2 = (self.state.chatLog || []).filter(function (m) { return m.t !== '好，我来想想……'; }); self.setState({ chatLog: L2.concat([{ r: 'm', t: '定好了一版，你看看量合不合适🐮' }, { r: 'gplan', plan: p, state: 'pending' }]) }); });
     };
+    var memNorm = function (t) { return String(t || '').replace(/[\s，。,.!！？?~～]/g, ''); };
+    var addMemo = function (facts, src, silent) {
+      var cur = (self.state.memo || []).slice(), have = {}; cur.forEach(function (m) { have[memNorm(m.t)] = 1; });
+      var add = []; (facts || []).forEach(function (f) { f = String(f || '').replace(/^[\s，,]+|[\s，。,]+$/g, '').slice(0, 30); var k = memNorm(f); if (f.length < 3 || have[k]) return; have[k] = 1; add.push({ id: 'mm' + Date.now() + add.length, t: f, src: src || 'chat', at: Date.now() }); });
+      if (!add.length) return;
+      var up = { memo: cur.concat(add).slice(-40) };
+      if (!silent) up.chatLog = (self.state.chatLog || []).concat(add.map(function (a) { return { r: 'memo', t: a.t, mmid: a.id }; }));
+      self.setState(up);
+    };
+    var MEMRE = /^(?:我)?(?:一般|通常|总是|经常|老是|容易|习惯|一直|不太|不喜欢|喜欢|最怕|讨厌|很难|没法|每周[一二三四五六日天]|周[一二三四五六日]|每天|周末|工作日|早上|上午|下午|晚上|白天)/;
+    var memoFrom = function (t) { var out = []; String(t || '').split(/[，。,.!！；;\n]/).forEach(function (c) { c = c.trim(); var c2 = c.replace(/^我/, ''); if (c.length < 4 || /今天|明天|后天|这周|下周|刚才|现在/.test(c)) return; if (MEMRE.test(c) && (/我/.test(c) || /^(一般|通常|总是|经常|老是|容易|习惯|每周|周[一二三四五六日])/.test(c2))) out.push(c2); }); return out.slice(0, 2); };
+    var memoCtx = function () { var M = (S.memo || []); if (!M.length || S.tier === 'free') return ''; return '\n\n【你记得的关于对方的事，排计划和说话时要用上，但不用每次都提】\n' + M.map(function (m) { return '- ' + m.t; }).join('\n'); };
+    var memTool = { name: 'remember', description: '对方说了一件长期有效、以后排计划用得上的事（习惯、作息规律、偏好、固定安排、身体状况、某天总是很忙等）时，把它记下来。只记对方亲口说的，不记一次性的安排，不记你自己的推测。每条 20 字以内，用第三人称简短写，比如「下午容易犯困」「周三下午有固定的课」。', inputSchema: { type: 'object', properties: { facts: { type: 'array', items: { type: 'string' } } }, required: ['facts'] }, execute: function (input) { self._memFacts = (self._memFacts || []).concat((input && input.facts) || []); return '记下了。'; } };
     var coachReply = function (log, letter) {
       var put = function (extra) { var add = extra; if (!(extra.length === 1 && extra[0].t === '……') && self._after && self._after.length) { add = extra.concat(self._after); self._after = null; } self.setState({ chatLog: log.concat(add) }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
@@ -2861,10 +2897,10 @@ class Component extends DCLogic {
         log.forEach(function (m) { if (m.r === 'letter') msgs.push({ role: 'user', content: '（这是我的第一封信）\n' + m.t }); else if (m.r === 'u') msgs.push({ role: 'user', content: m.t }); else if (m.r === 'm' && m.t !== '……') msgs.push({ role: 'assistant', content: m.t }); else if (m.r === 'plan') msgs.push({ role: 'assistant', content: '（我给出了一版计划卡片）' }); else if (m.r === 'mletter') msgs.push({ role: 'assistant', content: '（我回了一封信）\n' + m.t }); });
         if (msgs[msgs.length - 1].role !== 'user') msgs.push({ role: 'user', content: '继续' });
         try {
-          var r = await sm(msgs, { modelTier: 'default', cache: false, tools: [{ name: 'propose_plan', description: '对方同意后，把定好的计划展示给对方确认。', inputSchema: planSchema, execute: function (input) { proposed = input; return '计划卡片已经展示给用户，等用户确认。'; } }] });
+          var r = await sm(msgs, { modelTier: 'default', cache: false, tools: (S.tier !== 'free' ? [memTool] : []).concat([{ name: 'propose_plan', description: '对方同意后，把定好的计划展示给对方确认。', inputSchema: planSchema, execute: function (input) { proposed = input; return '计划卡片已经展示给用户，等用户确认。'; } }]) });
           var extra = [{ r: 'm', t: (r && r.text ? r.text.trim() : '') || '嗯，我在听。' }];
           if (proposed) { var c = obClean(proposed); if (c.day.length || c.week.length || c.year.length || (c.routine || []).length) { log = log.map(function (m) { return m.r === 'plan' && m.state === 'pending' ? Object.assign({}, m, { state: 'old' }) : m; }); extra.push({ r: 'plan', plan: c, state: 'pending' }); } }
-          put(extra);
+          put(extra); if (self._memFacts && self._memFacts.length) { var mf = self._memFacts; self._memFacts = null; addMemo(mf, 'chat'); }
         } catch (e) { put([{ r: 'm', t: e && e.code === 'rate_limited' ? '我这会儿有点忙，过一下再聊好吗？' : e && e.code === 'not_granted' ? '没有允许调用 AI，我先没法真的回你。' : '刚才没接上，再说一次？' }]); }
       })();
     };
@@ -2889,8 +2925,8 @@ class Component extends DCLogic {
         var ask = (kind === 'week' ? '（这是我这周的周信）\n' : '（这是我的第一封信）\n') + letterTxt + '\n\n请用写信的方式回我：第一句直接叫我的称呼；中间引用我信里的一句原话（用「」括起来）；一共 4-6 句，顺序是：①说你读懂了什么 ②给出你作为时间管理大师的判断（为什么这样安排、哪里要先放慢，有不现实的地方直接说）③一句话说附页里有什么 ④一句有温度的话收尾。语气：平时像朋友，温暖、口语；讲到计划时像靠谱的专业管家，清楚、有理由。' + (kind === 'week' ? (S.earned ? '这周有收获，结尾可以轻轻提一句农场或杂货店（比如收了几样作物），只提一句。' : '这次结尾不要提农场。') : '这是第一封信，结尾可以轻轻提一句农场（比如完成第一件事，地里就会冒出第一棵小麦苗），只提一句。') + '不要列清单；' + (kind === 'week' ? '下周的周目标' : '第一版计划（一定要给）') + '用 propose_plan 夹在附页里，信里只说思路，不要逐条写计划；不用写署名。';
         var msgs = [{ role: 'user', content: coachSys(ctx || letterTxt) }, { role: 'assistant', content: '明白，我是小moo。' }, { role: 'user', content: ask }];
         try {
-          var r = await sm(msgs, { modelTier: 'default', cache: false, tools: [{ name: 'propose_plan', description: '把计划作为附页夹在信里，给对方确认。', inputSchema: planSchema, execute: function (input) { proposed = input; return '附页已经夹进信里。'; } }] });
-          done((r && r.text ? r.text.trim() : '') || '信收到啦！我先把计划夹在附页里，你看看。', proposed);
+          var r = await sm(msgs, { modelTier: 'default', cache: false, tools: (S.tier !== 'free' ? [memTool] : []).concat([{ name: 'propose_plan', description: '把计划作为附页夹在信里，给对方确认。', inputSchema: planSchema, execute: function (input) { proposed = input; return '附页已经夹进信里。'; } }]) });
+          done((r && r.text ? r.text.trim() : '') || '信收到啦！我先把计划夹在附页里，你看看。', proposed); if (self._memFacts && self._memFacts.length) { var mf2 = self._memFacts; self._memFacts = null; addMemo(mf2, 'letter', true); }
         } catch (e) { done(e && e.code === 'rate_limited' ? '我这会儿收到的信有点多，过一下再给你认真回。' : '刚才写到一半断了，等一下我重新写给你。', null); }
       })();
     };
@@ -3115,7 +3151,7 @@ class Component extends DCLogic {
     var urgBtn = function (cur, l, go) { var on = cur === l[0]; return { label: l[1], bd: on ? (l[0] === 2 ? '#C2594B' : l[0] === 1 ? '#D99A55' : '#4A3424') : '#EADFCB', bg: on ? (l[0] === 2 ? '#FBE9E4' : l[0] === 1 ? '#FBEBDC' : '#F6F0E6') : '#FFFFFF', fg: on && l[0] === 2 ? '#B5543F' : '#2B2622', go: go }; };
     var HL = function (t) { return String(t == null ? '' : t).split('**').map(function (p, i) { return { t: p, c: i % 2 ? 'hl' : '' }; }).filter(function (x) { return x.t; }); };
     var coins = (S.gift ? 10 : 0) - S.spent + (S.earned || 0);
-    var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', scedit: '编辑集点卡', move: '搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo' };
+    var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', scedit: '编辑集点卡', move: '搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo', memo: '小moo 记得的事' };
     var sh = {}; Object.keys(titles).forEach(function (k) { sh[k] = S.sheet === k; });
     var open = {}; Object.keys(titles).forEach(function (k) { open[k] = function () { self.setState({ sheet: k, sowing: null, info: null, toast: '', fromMill: false, fromHome: k === 'hstore' && (S.sheet === 'hlog' || S.sheet === 'hfurn' || S.sheet === 'home') }); }; });
     open.chat = function () { self.setState({ tab: 'moo', sheet: null, farmOpen: false, info: null, toast: '', gift: true, giftNew: !S.gift }); };
@@ -3641,6 +3677,11 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       typeSlS: function (e) { self.setState({ slDraftS: e && e.target ? e.target.value : '' }); },
       slSave: function () { var w = /^\d\d:\d\d$/.test(S.slDraftW || '') ? S.slDraftW : (S.wakeT || '07:30'), z = /^\d\d:\d\d$/.test(S.slDraftS || '') ? S.slDraftS : (S.sleepT || '23:30'), o = Object.assign({}, S.sleepOk || {}); o[CAL.key] = 'custom'; self.setState({ wakeT: w, sleepT: z, sleepOk: o, slEdit: false, toast: '好，今晚 ' + z + ' 睡、明早 ' + w + ' 起' }); },
       slCancel: function () { self.setState({ slEdit: false }); },
+      memoN: (S.memo || []).length, memoTileSub: S.tier === 'free' ? '订阅版的小moo 会记住你' : (S.memo || []).length ? '排计划时会用上' : '聊得越多，记得越多',
+      memoList: (S.memo || []).slice().reverse().map(function (m) { return { t: m.t, tag: m.src === 'auto' ? '小moo 发现' : m.src === 'me' ? '你告诉的' : m.src === 'letter' ? '来自信里' : '来自聊天', del: function () { self.setState({ memo: (S.memo || []).filter(function (x) { return x.id !== m.id; }) }); } }; }),
+      memoEmpty: !(S.memo || []).length, memoPro: S.tier !== 'free', memoFree: S.tier === 'free',
+      memoIn: S.memoIn || '', typeMemo: function (e) { self.setState({ memoIn: e && e.target ? e.target.value : '' }); },
+      memoAdd: function () { var t = (S.memoIn || '').trim(); if (!t) return; self.setState({ memoIn: '' }); var el = document.getElementById('memo-in'); if (el) el.value = ''; addMemo([t], 'me', true); },
       guideBtn: OBS === 'chat' ? '去看小moo的回信' : '给小moo写第一封信',
       chatFocus: function (e) { var w = e && e.target && e.target.closest ? e.target.closest('.chatwin') : null; if (w) setTimeout(function () { try { w.scrollIntoView({ block: 'end', behavior: 'smooth' }); } catch (x) {} }, 260); }, guideMail: function () { if (OBS === 'chat') { var un = (S.mbox || []).filter(function (x) { return x.from === 'moo' && !x.read && !x.loading; })[0]; self.setState({ tab: 'moo', toast: '' }); if (un) openMail(un.id, true); return; } self.setState({ sheet: 'ob', toast: '' }); },
       conflicts: conflicts, hasConflict: conflicts.length > 0,
@@ -3719,7 +3760,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       coins: coins, harvest: harvest, todaySales: todaySales, pct: (counted ? Math.round(done / counted * 100) : 0) + '%', tasks: tasks,
       isToday: S.tab === 'today', isPlan: S.tab === 'plan', isWeek: S.tab === 'plan' && S.planSeg === 'week', isMonth: S.tab === 'plan' && S.planSeg === 'month', isTown: S.tab === 'town', isYear: S.tab === 'plan' && S.planSeg === 'year', isMoo: S.tab === 'moo', isMe: S.tab === 'me',
       chatLog: (S.chatLog || []).map(function (m, idx) { if (Array.isArray(m)) m = { r: m[0], t: m[1] };
-        var base = { segs: HL(m.t), rpAct: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid), rpAsk: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask'), rpMove: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'move'), rpAlt: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask' && S.rpCard.opts.length > 1), isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', isTrv: m.r === 'trv', isGofr: m.r === 'gofr', isGplan: m.r === 'gplan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
+        var base = { segs: HL(m.t), rpAct: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid), rpAsk: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask'), rpMove: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'move'), rpAlt: !!(m.rp && S.rpCard && S.rpCard.mid === m.mid && S.rpCard.kind === 'ask' && S.rpCard.opts.length > 1), isText: m.r === 'u' || m.r === 'm', isLetter: m.r === 'letter' && !m.mid, isChip: (m.r === 'letter' && !!m.mid) || m.r === 'mletter', isPlan: m.r === 'plan', isMemo: m.r === 'memo', memoUndo: function () { self.setState({ memo: (self.state.memo || []).filter(function (x) { return x.id !== m.mmid; }), chatLog: (self.state.chatLog || []).filter(function (x, j) { return j !== idx; }) }); }, isTrv: m.r === 'trv', isGofr: m.r === 'gofr', isGplan: m.r === 'gplan', cls: m.r === 'u' ? 'bubu' : 'bubm', t: m.r === 'mletter' ? '✉ 小moo回了一封信 · 点开看' : m.r === 'letter' && m.mid ? '✉ 你寄出了一封信 · 点开看' : (m.t || '') };
         if (base.isChip) base.open = function () { openMail(m.mid, false); };
         var setM = function (patch, up) { var L = (self.state.chatLog || []).map(function (x, j) { return j === idx ? Object.assign({}, x, patch) : x; }); self.setState(Object.assign({ chatLog: L }, up || {})); };
         var nextMins = function (v) { var o = [15, 30, 45, 60, 90]; return o[(o.indexOf(v) + 1) % o.length]; };
@@ -3773,7 +3814,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         }
         self._after = after;
         self.setState({ chatIn: '', chatLog: log });
-        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { setTimeout(function () { var af = self._after || []; self._after = null; self.setState({ chatLog: log.concat(af.length ? [{ r: 'm', t: '收到～' }] : [{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：连上 AI 后我才能真的回你）' }]).concat(af) }); }, 500); return; }
+        if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { var mfR = S.tier !== 'free' ? memoFrom(t) : []; setTimeout(function () { var af = self._after || []; self._after = null; if (mfR.length) setTimeout(function () { addMemo(mfR, 'chat'); }, 30); self.setState({ chatLog: log.concat(af.length ? [{ r: 'm', t: '收到～' }] : [{ r: 'm', t: /累|困|少/.test(t) ? '那今晚就别硬撑了。我建议把晚上的日语挪到明天上午，今天只留读书。行吗？（示例模式）' : '收到，我记下了，排明天的时候会考虑进去。（示例模式：连上 AI 后我才能真的回你）' }]).concat(af) }); }, 500); return; }
         coachReply(log, S.obLetterTxt || ('用户今天的安排：' + tasks.map(function (x) { return x.at + ' ' + x.name; }).join('；')));
       },
       typeObYear: function (e) { self.setState({ obYearT: e.target.value, obWarnTxt: '' }); }, typeObWeek: function (e) { self.setState({ obWeekT: e.target.value, obWarnTxt: '' }); }, typeObMore: function (e) { self.setState({ obMoreT: e.target.value }); },
