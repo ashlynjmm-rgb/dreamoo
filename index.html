@@ -659,6 +659,16 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .mbox:focus-visible{outline:2px solid #E0A24B;outline-offset:2px;border-radius:12px}
 .mbimg{display:block;width:100%;height:auto;transform-origin:50% 90%}
 .mbimg.wig{animation:dmMbWig 4.2s ease-in-out 1s infinite}
+
+.rpcard{display:flex;gap:10px;align-items:flex-start;background:#FFFCF5;border-radius:16px;padding:12px 12px 12px 10px;box-shadow:0 0 0 1px #EBDDC5,0 3px 8px -4px rgba(120,84,40,.2);animation:dmRpIn .35s cubic-bezier(.2,.8,.3,1) both}
+.rpava{flex:none;width:34px;height:34px;border-radius:50%;background:#F6E7C9;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px #EAD9BB}
+.rptxt{margin:2px 0 8px;font-size:13.5px;line-height:1.55;color:#3D2A18}
+.rpbtns{display:flex;gap:8px;flex-wrap:wrap}
+.rpb{border:none;border-radius:999px;font-size:12.5px;padding:6px 14px;min-height:32px;cursor:pointer;background:#F2E6CF;color:#5A3420;font-family:inherit}
+.rpb.main{background:#3D2A18;color:#FFF3DC}
+.rpb.ghost{background:transparent;color:#9A8466;padding:6px 8px}
+@keyframes dmRpIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.rpcard{animation:none}}
 @keyframes dmMbWig{0%,76%,100%{transform:rotate(0)}80%{transform:rotate(-4deg)}85%{transform:rotate(3deg)}90%{transform:rotate(-2deg)}95%{transform:rotate(1deg)}}
 @keyframes dmMbDot{0%,100%{box-shadow:0 0 0 3px rgba(224,88,75,.15)}50%{box-shadow:0 0 0 5px rgba(224,88,75,.06)}}
 @media (prefers-reduced-motion: reduce){.mbimg.wig,.mbdot{animation:none}}
@@ -814,6 +824,18 @@ document.addEventListener("focusout",function(){setTimeout(function(){if(window.
         </button>
         </sc-if>
                 <span style="display: {{whyDisp}}; font-size: 12px; line-height: 1.6; color: #8A5A1F; background: #FFF6E0; border-radius: 10px; padding: 8px 10px">今天按「{{methodName}}」排。想换方法，去「我的 → 规划方法」。</span>
+        <sc-if value="{{rpOn}}" hint-placeholder-val="{{false}}">
+          <div class="rpcard" role="status">
+            <img src="{{mooNow}}" alt="" class="rpava">
+            <div style="flex: 1; min-width: 0">
+              <p class="rptxt">{{rpText}}</p>
+              <div class="rpbtns">
+                <sc-if value="{{rpAsk}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{rpOk}}" class="rpb main">好</button><sc-if value="{{rpAlt}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{rpNext}}" class="rpb">换一个</button></sc-if><button type="button" onClick="{{rpNo}}" class="rpb ghost">不用</button></sc-if>
+                <sc-if value="{{rpMove}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{rpOk}}" class="rpb main">好</button><button type="button" onClick="{{rpUndo}}" class="rpb ghost">挪回去</button></sc-if>
+              </div>
+            </div>
+          </div>
+        </sc-if>
         <span style="display: {{fixMsgDisp}}; font-size: 12px; line-height: 1.6; color: #2F6B2E; background: #EAF3E2; border-radius: 10px; padding: 8px 10px">{{fixMsg}}</span>
         <sc-if value="{{hasConflict}}" hint-placeholder-val="{{false}}">
           <div class="conflict">
@@ -2424,10 +2446,29 @@ class Component extends DCLogic {
     ], openH: { h1: true }, adding: false, newName: '', newGoal: 20, spent: 0, bought: {}, unl: {}, mail: 'idle', coach: 'pending', night: 'ask', logTab: 'book', rep: 'week', carry: { job: 0, jp: 0.5, art: 0 }, stock: { wheat: 0, tomato: 0, potato: 0, egg: 0, milk: 0, bigmilk: 0, duckegg: 0, flour: 0, pudding: 0, tpudding: 0, saltegg: 0, goatmilk: 0, wool: 0, cheese: 0, gcheese: 0, butter: 0 }, duck: false, duckPick: false, duckHabit: '', goat: false, goatHabit: '', sheep: false, sheepHabit: '', sheepWool: 0, sleepOn: true, slept: true, woke: false, farmOpen: false, info: null, toast: '', winter: false, w1: { letter: false, week: false, year: false }, gift: false, giftNew: false, seeds: { wheat: false, tomato: false, potato: false }, chick: false, cowbw: false, cowbrown: false, storeOn: false, shopTab: 'seed', shelf: { tomato: 0, potato: 0, wheat: 0, egg: 0, duckegg: 0, milk: 0, bigmilk: 0, pudding: 0, tpudding: 0, saltegg: 0, goatmilk: 0, wool: 0, cheese: 0, gcheese: 0, butter: 0 }, furn: 'produce', furnSel: '', earned: 0, wTab: 'all', wSort: 'kind', wSel: '', rIdx: 0, hsel: 'bed', hNight: false, planSeg: 'week', catColor: {}, catSel: 'job', hexIn: '', method: 'energy', showWhy: false, extra: [], addName: '', addCat: 'job', addMins: 30, wgNew: '', weekSet: false, wgEdit: true, weekGoals: [{ id: 'g1', cat: 'job', name: '投递 12 个职位', from: '来自年度目标「找到工作」· 小moo根据你的信起草', done: 3, total: 12 }, { id: 'g2', cat: 'jp', name: '背完 N3 词汇第 4 章', from: '来自年度目标「日语 N3」· 小moo起草', done: 1, total: 5 }, { id: 'g3', cat: 'art', name: '完成一张海报并保存 PSD', from: '来自年度目标「作品集」· 小moo起草', done: 0, total: 1 }], mailFlag: true, calStamp: [true, true, false, true, true, false, false] };
   }
   dayEndMin(S) { S = S || this.state; if (typeof S.dayEnd === 'number') return S.dayEnd * 60; var p = String(S.sleepT || '00:00').split(':'), m = (+p[0] || 0) * 60 + (+p[1] || 0); if (m > 6 * 60) return 0; return Math.min(6 * 60, Math.ceil((m + 60) / 60) * 60); }
+  replanCheck() {
+    var S = this.state, rp = this._rp; if (!rp || S.rpCard || S.sheet) return;
+    var k = S.dayKey, log = S.rpLog && S.rpLog.k === k ? S.rpLog : { k: k, n: 0, sigs: [] };
+    if (log.n >= 2 || log.sigs.indexOf(rp.sig) >= 0) return;
+    var q = function (n) { n = String(n || ''); return '「' + (n.length > 10 ? n.slice(0, 10) + '…' : n) + '」'; };
+    var log2 = { k: k, n: log.n + 1, sigs: log.sigs.concat([rp.sig]) };
+    if (rp.kind === 'move') {
+      var undo = { extra: S.extra, retime: S.retime, retimeWhy: S.retimeWhy };
+      var ex = (S.extra || []).map(function (x) { var m = rp.mv.filter(function (y) { return y.id === x.id && y.rb; })[0]; return m ? Object.assign({}, x, { rb: m.rb }) : x; });
+      var rt = Object.assign({}, S.retime || {}), why = Object.assign({}, S.retimeWhy || {});
+      rp.mv.forEach(function (m) { if (m.at) rt[m.id] = m.at; why[m.id] = '刚才没来得及，小moo 把它挪到' + m.to + '了。'; });
+      var tos = rp.mv.map(function (m) { return m.to; }).filter(function (v, i, a) { return a.indexOf(v) === i; });
+      var txt = rp.mv.length === 1 ? q(rp.mv[0].name) + '刚才没来得及，我挪到' + rp.mv[0].to + '了' : rp.mv.slice(0, 2).map(function (m) { return q(m.name); }).join('和') + (rp.mv.length > 2 ? '这几件' : '') + '刚才没来得及，' + (tos.length === 1 ? '我挪到' + tos[0] + '了' : '我往后挪了挪');
+      this.setState({ extra: ex, retime: rt, retimeWhy: why, rpCard: { kind: 'move', text: txt, undo: undo }, rpLog: log2 });
+    } else {
+      this.setState({ rpCard: { kind: 'ask', opts: rp.opts, names: rp.names, idx: 0 }, rpLog: log2 });
+    }
+  }
   dayCheck() {
     var S = this.state;
     if ((S.mbox || []).some(function (x) { return x.loading && Date.now() - x.at > 90000; })) { this.setState({ mbox: S.mbox.map(function (x) { return x.loading && Date.now() - x.at > 90000 ? Object.assign({}, x, { loading: false, body: '这封回信在路上耽搁了一下。点下面的「找小moo聊聊」跟我说一声，我马上重新给你排。' }) : x; }) }); S = this.state; }
     if (!S.logBlank) return;
+    try { this.replanCheck(); S = this.state; } catch (e) {}
     var pad = function (n) { return ('0' + n).slice(-2); }, realNow = new Date(), now = new Date(realNow.getTime() - this.dayEndMin(S) * 60000);
     if (S.pendH && realNow.getTime() >= S.pendH.at) { var stk = Object.assign({}, S.stock || {}); Object.keys(S.pendH.items || {}).forEach(function (it) { stk[it] = (stk[it] || 0) + S.pendH.items[it]; }); this.setState({ stock: stk, pendH: null }); S = this.state; }
     var key = function (dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); };
@@ -2456,7 +2497,7 @@ class Component extends DCLogic {
     if (realNow.getTime() >= rel.getTime()) { var stk2 = Object.assign({}, S.stock || {}); Object.keys(pend).forEach(function (it) { stk2[it] = (stk2[it] || 0) + pend[it]; }); up.stock = stk2; up.pendH = null; } else { up.pendH = { items: pend, at: rel.getTime() }; }
     var rtExtra = null; if ((S.routine || []).length) { rtExtra = carry.map(function (c, i) { return { id: 'c' + realNow.getTime() + i, cat: c.cat, name: c.name, mins: c.mins, at: c.at || '', rb: c.rb || '', blk: 'pm', why: c.why }; }); carry = []; }
     Object.assign(up, { lastSeen: realNow.getTime(), rollV: 2, history: hist, carryover: carry, earned: earned, ySum: { date: S.dayKey, done: nDone, total: hist[S.dayKey].total, harvest: nHarv },
-      extra: rtExtra || [], st: {}, events: dueEv, futureEvents: fe.filter(function (e) { return e.date > k; }), slept: false, woke: false, wokeToday: false, sleptToday: false, sleptOnTime: false, night: 'ask', urg: {}, pin: {}, retime: {}, retimeWhy: {}, fixMsg: '', cfIgnore: '', stUnlock: false, dayDraft: null, dayPlanned: false,
+      extra: rtExtra || [], st: {}, events: dueEv, futureEvents: fe.filter(function (e) { return e.date > k; }), slept: false, woke: false, wokeToday: false, sleptToday: false, sleptOnTime: false, night: 'ask', urg: {}, pin: {}, retime: {}, retimeWhy: {}, rpCard: null, fixMsg: '', cfIgnore: '', stUnlock: false, dayDraft: null, dayPlanned: false,
       quick: (S.quick || []).filter(function (q) { return !q.done; }).map(function (q) { return q.due === '明天' ? Object.assign({}, q, { due: '今天' }) : q; }), dayKey: k, foldMemo: false, foldTl: false });
     Object.assign(up, saleUp);
     if (S.weekKey !== wk) {
@@ -2808,6 +2849,34 @@ class Component extends DCLogic {
       });
       self.setState({ retime: rt, retimeWhy: why, st: st2, toast: '', fixMsg: '挪好了：' + moved.concat(later.map(function (n) { return n + ' → 明天'; })).join('；') });
     };
+    var RP = null;
+    try { if (S.tier !== 'free' && OBS === 'done' && CAL.real && S.logBlank && !(S.restDays || {})[CAL.key] && CAL.nowMin >= 8 * 60) {
+      var nowM = CAL.nowMin, stOf = function (t) { return ((S.st || {})[t.id] || {}).s || 'todo'; };
+      var pend = tasks.filter(function (t) { var x = stOf(t); return (x === 'todo' || x === 'part') && (S.extra || []).some(function (e) { return e.id === t.id; }); });
+      var endOf = function (t) { var b = rtOf(t); if (b) return rtSpan(b)[1]; if (/^\d\d:\d\d$/.test(t.at)) return toM(t.at) + t.mins; return null; };
+      var restRe = /饭|餐|休息|睡|自由|放松|午休|洗漱/;
+      var blocksLeft = hasRT ? ROUT.filter(function (b) { return !restRe.test(b.name) && rtSpan(b)[1] > nowM + 15; }).sort(function (a, b) { return rtSpan(a)[0] - rtSpan(b)[0]; }) : [];
+      var need = pend.reduce(function (a, t) { return a + (stOf(t) === 'part' ? Math.round(t.mins / 2) : t.mins); }, 0);
+      var cap = hasRT ? blocksLeft.reduce(function (a, b) { var sp = rtSpan(b); return a + Math.max(0, sp[1] - Math.max(sp[0], nowM)); }, 0) : Math.max(0, Math.round((22 * 60 + 30 - nowM) * 0.8) - EVENTS.reduce(function (a, e) { return a + (toM(e.at) >= nowM ? e.mins : 0); }, 0));
+      var over = need - cap;
+      if (over >= 20 && pend.length >= 2 && cap > 0 && nowM < 20 * 60) {
+        var cands = pend.filter(function (t) { return t.urg < 2 && !t.pin; }).sort(function (a, b) { return (a.urg - b.urg) || (b.q - a.q) || (b.mins - a.mins); });
+        var opts = [];
+        for (var oi = 0; oi < Math.min(3, cands.length); oi++) { var pick = [], fr = 0; for (var oj = 0; oj < cands.length && fr < over; oj++) { var c0 = cands[(oi + oj) % cands.length]; if (pick.length >= 3) break; pick.push(c0.id); fr += c0.mins; } var sig0 = pick.slice().sort().join(','); if (pick.length && pick.length < pend.length && !opts.some(function (o) { return o.slice().sort().join(',') === sig0; })) opts.push(pick); }
+        if (opts.length) RP = { kind: 'ask', opts: opts, names: pend.reduce(function (m, t) { m[t.id] = t.name; return m; }, {}), sig: 'ask:' + opts[0].slice().sort().join(',') };
+      } else {
+        var od = pend.filter(function (t) { var e = endOf(t); return e != null && e < nowM - 10; });
+        if (od.length) {
+          var mv = [], busy2 = hasRT ? [] : EVENTS.map(function (e) { return [toM(e.at), toM(e.at) + e.mins + (e.fuzzy ? 30 : 0)]; });
+          od.forEach(function (t) {
+            if (hasRT) { var cur = rtOf(t), tg = blocksLeft.filter(function (b) { return (!cur || b.id !== cur.id) && rtSpan(b)[1] - Math.max(rtSpan(b)[0], nowM) >= Math.min(t.mins, 30); }); var same = tg.filter(function (b) { return b.cat && b.cat === t.cat; })[0]; var b1 = same || tg[0]; if (b1) mv.push({ id: t.id, name: t.name, rb: b1.id, to: '「' + b1.name + '」' }); }
+            else { var x0 = Math.ceil((nowM + 10) / 15) * 15, f = -1; for (var x = x0; x + t.mins <= 23 * 60; x += 15) { if (busy2.every(function (bz) { return x + t.mins + 10 <= bz[0] || x >= bz[1] + 10; })) { f = x; break; } } if (f >= 0) { var nt = ('0' + Math.floor(f / 60)).slice(-2) + ':' + ('0' + f % 60).slice(-2); busy2.push([f, f + t.mins]); mv.push({ id: t.id, name: t.name, at: nt, to: nt }); } }
+          });
+          if (mv.length) RP = { kind: 'move', mv: mv, sig: 'move:' + mv.map(function (m) { return m.id + '>' + (m.rb || m.at); }).join(',') };
+        }
+      }
+    } } catch (e) { RP = null; }
+    self._rp = RP;
     var evItems = EVENTS.map(function (e) {
       var h = +e.at.split(':')[0], end = hm(e.at, e.mins);
       return { isTask: false, isEvent: true, isDone: false, cfDisp: cfMap[e.id] && conflicts.length ? 'inline-block' : 'none', id: e.id, name: e.name, at: e.at, dur: '', blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', color: '#BFA27A', dot: '#FFF8EE', nodeLine: 'dashed', pinDisp: e.pin ? 'inline' : 'none', evBB: e.fuzzy ? 'dashed' : 'solid',
@@ -3097,7 +3166,29 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         habFull: false && OBS === 'done' && (S.habs || []).length > 0 && (S.habOpen || !(S.habs || []).every(function (h) { return h.done.indexOf(CAL.d) >= 0; })),
         progTxt: counted ? (Math.round(done * 10) / 10) + ' / ' + counted + ' 件' : '还没排事情',
         dailyLine: (function () {
-          if ((S.restDays || {})[CAL.key]) return '今天就好好休息吧';
+          if ((S.restDays || {})[CAL.key]) return '今天就好好休息吧'; if (S.tier !== 'free' && OBS === 'done') { var sm = (function () {
+            var live = tasks.filter(function (t) { var x = (S.st[t.id] || {}).s; return x !== 'cancel' && x !== 'later'; });
+            if (!live.length) return '';
+            var dn = live.filter(function (t) { return (S.st[t.id] || {}).s === 'done'; }).length, left = live.filter(function (t) { return (S.st[t.id] || {}).s !== 'done'; });
+            var nm = function (t) { var x = String(t.name || ''); return '「' + (x.length > 8 ? x.slice(0, 8) + '…' : x) + '」'; };
+            var key = left.slice().sort(function (a, b) { return (b.urg - a.urg) || ((b.pin ? 1 : 0) - (a.pin ? 1 : 0)) || (b.q - a.q); })[0];
+            var h = CAL.nowMin / 60, v = (CAL.d + live.length) % 2, N = live.length;
+            if (h < 11) {
+              if (!left.length) return '一早就做完了，今天剩下的时间都是你的🐮';
+              if (N >= 6) return v ? '今天有点满，先把' + nm(key) + '搞定，别的可以晚点' : '今天事情不少，先做' + nm(key) + '，其他的慢慢来';
+              if (key.blk === 'am') return '今天 ' + N + ' 件事，' + nm(key) + '放在上午了';
+              return v ? '今天 ' + N + ' 件事，最要紧的是' + nm(key) : '今天 ' + N + ' 件事，记得留点时间给' + nm(key);
+            }
+            if (h < 17) {
+              if (!left.length) return v ? '今天的都做完了，下午随便过🐮' : '都做完啦，下午做点喜欢的事吧';
+              if (left.length <= 2) return '还剩 ' + left.length + ' 件，晚饭前做完就好';
+              return v ? '还剩 ' + left.length + ' 件，先做' + nm(key) + '吧' : '下午还有 ' + left.length + ' 件，一件一件来';
+            }
+            if (!left.length) return v ? '今天全做完了，好好歇歇🐮' : '今天的都做完了，辛苦啦';
+            if (!dn) return '今天没怎么动也没关系，明天再来';
+            if (h >= 21) return '做完 ' + dn + ' 件了，剩下的明天接着来，早点睡';
+            return v ? '做完 ' + dn + ' 件，剩下的明天接着来🐮' : '今天做完 ' + dn + ' 件，晚上就别太累了';
+          })(); if (sm) return sm; }
           var P = {"good": ["昨天很棒了，今天也继续加油吧", "昨天做得真好，今天也慢慢来", "你昨天很努力，今天对自己温柔一点"], "low": ["昨天没做完也没关系，今天重新开始", "新的一天，从一件小事开始就好"], "busy": ["也许今天可以休息一会？", "今天事情有点多，记得喘口气"], "sun": ["天气这么好，出去走走吧", "阳光不错，记得晒晒太阳"], "rain": ["下雨天，适合待在屋里慢慢来", "听着雨声，做一件喜欢的事吧"], "cold": ["天冷了，多穿一件再出门", "冷的日子，先给自己泡杯热的吧"], "wkend": ["周末了，给自己留点空白吧", "周末慢一点也没关系"], "mon": ["新的一周，慢慢来就好"], "gen": ["今天也要好好吃饭呀", "一步一步来，你已经在路上了", "今天也辛苦你了", "记得多喝水哦", "不用完美，开始就好", "今天也有我在"]}, wx = S.wxOn && S.wx && S.wx.key === CAL.key ? S.wx : null, c = [];
           if (wx) { var wc = wx.code; if ((wc >= 51 && wc <= 67) || (wc >= 80 && wc <= 82) || wc >= 95 || wx.rain >= 60) c.push('rain'); else if (wx.max <= 6 || (wc >= 71 && wc <= 77)) c.push('cold'); else if (wc <= 2) c.push('sun'); }
           var yd = new Date(CAL.y, CAL.m - 1, CAL.d - 1), yk = yd.getFullYear() + '-' + ('0' + (yd.getMonth() + 1)).slice(-2) + '-' + ('0' + yd.getDate()).slice(-2), yh = (S.history || {})[yk];
@@ -3350,6 +3441,15 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       cfFixDisp: live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none', cfEvHintDisp: live.some(function (t) { return cfMap[t.id]; }) ? 'none' : 'block',
       cfKeepLabel: live.some(function (t) { return cfMap[t.id]; }) ? '先不管' : '知道了', cfKeepFlex: live.some(function (t) { return cfMap[t.id]; }) ? 'none' : '1', fixConflict: fixConflict,
       keepConflict: function () { self.setState({ cfIgnore: JSON.stringify(Object.keys(cfMap).sort()) }); },
+      rpOn: !!S.rpCard && S.tier !== 'free',
+      rpText: (function () { var c = S.rpCard; if (!c) return ''; if (c.kind === 'move') return c.text; var ids = c.opts[c.idx % c.opts.length], q = function (n) { n = String(n || ''); return '「' + (n.length > 10 ? n.slice(0, 10) + '…' : n) + '」'; }; return (ids.length === 1 ? '今天时间有点紧，把' + q(c.names[ids[0]]) + '挪到明天吧？剩下的照常做' : '今天排不下了，把' + ids.map(function (i) { return q(c.names[i]); }).join('和') + '挪到明天吧？其他的照常'); })(),
+      rpAsk: !!S.rpCard && S.rpCard.kind === 'ask',
+      rpMove: !!S.rpCard && S.rpCard.kind === 'move',
+      rpAlt: !!S.rpCard && S.rpCard.kind === 'ask' && S.rpCard.opts.length > 1,
+      rpOk: function () { var c = S.rpCard; if (!c) return; if (c.kind === 'ask') { var ids = c.opts[c.idx % c.opts.length], st = Object.assign({}, S.st); ids.forEach(function (i) { st[i] = { s: 'later', when: '明天' }; }); self.setState({ st: st, rpCard: null, toast: '好，' + ids.map(function (i) { return '「' + c.names[i] + '」'; }).join('和') + '明天再做' }); } else self.setState({ rpCard: null }); },
+      rpNext: function () { var c = S.rpCard; if (!c) return; self.setState({ rpCard: Object.assign({}, c, { idx: c.idx + 1 }) }); },
+      rpNo: function () { self.setState({ rpCard: null }); },
+      rpUndo: function () { var c = S.rpCard; if (!c || !c.undo) return; self.setState({ extra: c.undo.extra, retime: c.undo.retime, retimeWhy: c.undo.retimeWhy, rpCard: null, toast: '好，放回原来的位置了' }); },
       fixMsg: S.fixMsg || '', fixMsgDisp: S.fixMsg && !live.some(function (t) { return cfMap[t.id]; }) ? 'block' : 'none',
       tl: tl, quick: quick, quickEmpty: QUICK.length === 0, pins: pins, hasPins: pins.length > 0, hasQuick: false,
       qChipDisp: OBS === 'done' ? 'inline-flex' : 'none', qLeft: QUICK.filter(function (q) { return !q.done; }).length, qBadgeBg: QUICK.some(function (q) { return !q.done && q.due === '今天'; }) ? '#D4553F' : '', qBadgeDisp: QUICK.filter(function (q) { return !q.done; }).length ? 'inline-flex' : 'none',
