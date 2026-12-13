@@ -2414,6 +2414,7 @@ class Component extends DCLogic {
     var key = function (dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); };
     var monday = function (dt) { var x = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return key(x); };
     var k = key(now), wk = monday(now), mk = k.slice(0, 7);
+    if (S.dayEndNext != null && S.dayEndFrom && k >= S.dayEndFrom) { this.setState({ dayEnd: S.dayEndNext === 'auto' ? null : S.dayEndNext, dayEndNext: null, dayEndFrom: null }); }
     if (!S.dayKey) { this.setState({ dayKey: k, weekKey: wk, monthKey: mk, dayPlanned: (S.extra || []).length > 0, rollV: 2, lastSeen: realNow.getTime() }); return; }
     if (k < S.dayKey) k = S.dayKey;
     var bnd = new Date(realNow.getFullYear(), realNow.getMonth(), realNow.getDate()).getTime() + this.dayEndMin(S) * 60000; if (realNow.getTime() < bnd) bnd -= 86400000;
@@ -2939,7 +2940,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       door: { name: '拱门', label: '出门', made: '冰棍棍拼的门，门把手是一颗珠子', box: [67.6, 58, 12.1, 16.2] }
     };
     var HOUSE_KEYS = ['bed', 'stamp', 'lamp', 'shelf', 'tins', 'cal', 'tv', 'game', 'mail', 'door'];
-    var LA = S.logAdd || {}, todayStr = (new Date().getMonth() + 1) + '月' + new Date().getDate() + '日';
+    var LA = S.logAdd || {}, todayStr = CAL.m + '月' + CAL.d + '日';
     var mkLog = function (k, base, label, verb, unit, reward, items) {
       if (S.logBlank) { base = 0; items = ((S.logs || {})[k] || []).slice().reverse().map(function (x) { return [x.name, x.date, '★★★★★'.slice(0, x.star) + '☆☆☆☆☆'.slice(0, 5 - x.star)]; }); base = items.length; items = items; }
       var add = LA[k] || 0, n = base + add, r = 10 - n % 10, extra = [];
@@ -2954,7 +2955,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
     var HOUSE_INFO = function (k) {
       var night = !!S.hNight, toggleN = function () { self.setState({ hNight: !S.hNight }); };
       var DAYS = ['一', '二', '三', '四', '五', '六', '日'];
-      var now = new Date(), today = (now.getMonth() + 1) + '月' + now.getDate() + '日';
+      var now = new Date(), today = CAL.m + '月' + CAL.d + '日';
       var bn = logs.book.n, cap = bn < 8 ? 8 : bn < 12 ? 12 : 20, lv = bn < 8 ? 'Lv1' : bn < 12 ? 'Lv2' : 'Lv3';
       var spines = ['#C45C4E', '#7896B2', '#E2BA58', '#8CA878', '#D69678', '#9C86B8', '#C45C4E', '#7896B2', '#E2BA58', '#8CA878', '#D69678', '#9C86B8'];
       var stamps = S.calStamp || [];
@@ -3152,7 +3153,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
     })();
     if (CAL.real) (function () {
       var H = S.history || {}, pad = function (n) { return ('0' + n).slice(-2); }, kOf = function (dt) { return dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate()); };
-      var todayK = kOf(new Date()), tDone = tasks.filter(function (t) { return t.isDone; }), tCount = tasks.filter(function (t) { return t.label !== '已取消 · 不计入统计'; }).length;
+      var todayK = CAL.key, tDone = tasks.filter(function (t) { return t.isDone; }), tCount = tasks.filter(function (t) { return t.label !== '已取消 · 不计入统计'; }).length;
       var dayRec = function (k) { if (k === todayK) return { done: tDone.length, total: tCount, mins: tDone.reduce(function (a, t) { return a + t.mins; }, 0) }; var h = H[k]; return h ? { done: h.done, total: h.total, mins: (h.tasks || []).filter(function (t) { return t.s === 'done'; }).reduce(function (a, t) { return a + t.mins; }, 0) } : null; };
       var pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; }, hrs = function (m) { return (m / 60).toFixed(1).replace('.0', '') + 'h'; };
       var stampsM = Object.keys((S.stamps || {})[CAL.mk] || {}).length;
@@ -3160,7 +3161,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       var slots = Object.keys(bySlot).sort().slice(0, 7), mx = Math.max.apply(null, [60].concat(slots.map(function (h) { return bySlot[h]; })));
       var dayM = tDone.reduce(function (a, t) { return a + t.mins; }, 0);
       reps.day = { stats: [[pct(tDone.length, tCount) + '%', '完成度'], [hrs(dayM), '专注'], [tDone.length + ' / ' + tCount, '完成件数']], chartTitle: '今天各时段做了多少（分钟）', bars: slots.length ? slots.map(function (h) { return [String(+h), Math.round(bySlot[h] / mx * 100)]; }) : [['', 0]], note: tCount ? (tDone.length ? '今天已经做了 ' + tDone.length + ' 件，继续保持。' : '今天还没开张，先做第一件吧。') : '今天还没排计划。' };
-      var mon = new Date(); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
+      var mon = new Date(CAL.y, CAL.m - 1, CAL.d); mon.setDate(mon.getDate() - (mon.getDay() + 6) % 7);
       var wkBars = [], wD = 0, wT = 0, wM = 0, WD = '一二三四五六日';
       for (var i = 0; i < 7; i++) { var dd = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i), r = dayRec(kOf(dd)); if (r) { wD += r.done; wT += r.total; wM += r.mins; } wkBars.push([WD[i], r ? pct(r.done, r.total) : 0]); }
       var best = wkBars.reduce(function (a, b) { return b[1] > a[1] ? b : a; }, ['', 0]);
@@ -3427,8 +3428,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       },
       redoOb: function () { self.setState({ ob: 'welcome', sheet: 'ob' }); },
       wakeT: S.wakeT || '09:00', sleepT: S.sleepT || '00:15',
-      dayEndSub: (function () { var m = self.dayEndMin(S), t = ('0' + Math.floor(m / 60)).slice(-2) + ':00'; return (typeof S.dayEnd === 'number' ? '' : '跟着你的睡觉时间（' + (S.sleepT || '00:00') + '）自动定：') + '每天 ' + t + ' 给出本日总结，并换成新一天的计划。熬夜到这个点之前，都还算「今天」。'; })(),
-      dayEndOpts: [['auto', '自动']].concat([0, 1, 2, 3, 4, 5, 6].map(function (h) { return [h, h + ':00']; })).map(function (o) { var on = o[0] === 'auto' ? typeof S.dayEnd !== 'number' : S.dayEnd === o[0]; return { l: o[1], on: on ? 'true' : 'false', bg: on ? '#F6D58A' : '#FFFFFF', bd: on ? '#D9B25E' : '#E6DCCB', go: function () { self.setState({ dayEnd: o[0] === 'auto' ? null : o[0] }); } }; }),
+      dayEndSub: (function () { var m = self.dayEndMin(S), t = ('0' + Math.floor(m / 60)).slice(-2) + ':00'; return (typeof S.dayEnd === 'number' ? '' : '跟着你的睡觉时间（' + (S.sleepT || '00:00') + '）自动定：') + '每天 ' + t + ' 给出本日总结，并换成新一天的计划。熬夜到这个点之前，都还算「今天」。' + (S.dayEndNext != null ? '（新的设置「' + (S.dayEndNext === 'auto' ? '自动' : S.dayEndNext + ':00') + '」从明天开始生效）' : ''); })(),
+      dayEndOpts: [['auto', '自动']].concat([0, 1, 2, 3, 4, 5, 6].map(function (h) { return [h, h + ':00']; })).map(function (o) { var eff = S.dayEndNext != null ? S.dayEndNext : (typeof S.dayEnd === 'number' ? S.dayEnd : 'auto'), on = o[0] === 'auto' ? eff === 'auto' : eff === o[0]; return { l: o[1], on: on ? 'true' : 'false', bg: on ? '#F6D58A' : '#FFFFFF', bd: on ? '#D9B25E' : '#E6DCCB', go: function () { var nv = o[0] === 'auto' ? 'auto' : o[0], cur = typeof S.dayEnd === 'number' ? S.dayEnd : 'auto'; if (!CAL.real || !S.dayKey) { self.setState({ dayEnd: nv === 'auto' ? null : nv, dayEndNext: null, dayEndFrom: null }); return; } if (nv === cur) { self.setState({ dayEndNext: null, dayEndFrom: null, toast: '好，保持现在的设置。' }); return; } var p = S.dayKey.split('-'), nx = new Date(+p[0], +p[1] - 1, +p[2] + 1), fk = nx.getFullYear() + '-' + ('0' + (nx.getMonth() + 1)).slice(-2) + '-' + ('0' + nx.getDate()).slice(-2); self.setState({ dayEndNext: nv, dayEndFrom: fk, toast: '好，从明天开始按新的时间换日，今天不受影响。' }); } }; }),
       toggleAi: function () { self.setState({ aiOn: !S.aiOn }); },
       openMove: function () { self._moveOut = ''; self.setState({ sheet: 'move', moveShow: false, toast: '' }); },
       moveCode: function () { var o = {}, skip = { sheet: 1, menu: 1, toast: 1, info: 1, mile: 1, celeb: 1, moveShow: 1, sendFx: 1, letterAnim: 1, restFx: 1, mailOpen: 1, hPop: 1, cowSay: 1, dayDraft: 1, cloudSt: 1 }; Object.keys(S).forEach(function (k) { if (!skip[k] && typeof S[k] !== 'function') o[k] = S[k]; }); return 'DREAMOO1:' + JSON.stringify(o); },
