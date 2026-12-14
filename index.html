@@ -421,7 +421,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .stx-toast { position: absolute; z-index: 7; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 300px; font-size: 12.5px; line-height: 1.5; padding: 7px 14px; border-radius: 14px; background: rgba(74,52,36,.92); color: #FFF6E6; text-align: center; }
 .stx-demo { position: absolute; z-index: 7; left: 10px; bottom: 96px; border: 1px dashed #8A7560; background: rgba(255,250,240,.9); color: #6E4A12; font-size: 11px; padding: 4px 10px; border-radius: 10px; cursor: pointer; }
 .stx-dock { position: relative; z-index: 5; height: calc(84px + env(safe-area-inset-bottom)); margin-top: -18px; flex: none; }
-.stx-reg { position: absolute; left: 55.2%; top: 71.8%; width: 20%; aspect-ratio: 400 / 409; border: none; padding: 0; background: none; cursor: pointer; z-index: 4; transform-origin: 50% 100%; }
+.stx-reg { position: absolute; left: 57.4%; top: 73.6%; width: 15.6%; aspect-ratio: 400 / 409; border: none; padding: 0; background: none; cursor: pointer; z-index: 4; transform-origin: 50% 100%; }
 .stx-reg:before { content: ''; position: absolute; left: 2%; right: 3%; bottom: -2.5%; height: 9%; border-radius: 50%; background: rgba(110,80,50,.28); filter: blur(2.5px); }
 .stx-reg > i { position: absolute; inset: 0; background: center / 100% 100% no-repeat; z-index: 1; }
 .stx-reg > span { position: absolute; left: 20%; top: 14.7%; width: 60.5%; height: 19.5%; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, Menlo, monospace; font-size: 13px; font-weight: 700; color: #3E5A3A; z-index: 3; }
@@ -437,9 +437,9 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .stx-tp b { display: block; text-align: right; font-size: 10px; font-weight: 500; white-space: nowrap; margin: 1px 0 0; }
 .stx-bc { display: block; height: 8px; margin: 5px 3px 0; background: repeating-linear-gradient(90deg, #555 0 1px, transparent 1px 2px, #555 2px 4px, transparent 4px 5px, #555 5px 6px, transparent 6px 8px); opacity: .62; }
 .stx-reg.on .stx-slip { clip-path: inset(-6px -4px 0 -4px); }
-.stx-cloth { position: absolute; left: -10px; right: -10px; bottom: -22px; top: 0; background: top / 100% 100% no-repeat; display: flex; justify-content: center; align-items: flex-start; gap: 14px; padding: 26px 0 0; box-sizing: border-box; }
-.stx-tag { width: 96px; height: 44px; border: none; background: center / 100% 100% no-repeat transparent; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 0 0; font-size: 13.5px; font-weight: 800; color: #4A3424; cursor: pointer; font-family: inherit; }
-.stx-tag img { width: 19px; height: 19px; object-fit: contain; }
+.stx-cloth { position: absolute; left: -10px; right: -10px; bottom: -22px; top: 0; background: top / 100% 100% no-repeat; display: flex; justify-content: space-evenly; align-items: flex-start; gap: 0; padding: 24px 22px 0; box-sizing: border-box; }
+.stx-tag { width: 104px; height: 38px; border: none; background: center / 100% 100% no-repeat transparent; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0; font-size: 14.5px; font-weight: 800; color: #4A3424; cursor: pointer; font-family: inherit; }
+.stx-tag img { width: 21px; height: 21px; object-fit: contain; }
 .stx-tag:active, .stx-rc:active { transform: translateY(1px); }
 .planrow b { font-size: 12px; color: #4A3424; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; } .planrow b:empty { display: none; }
 .planrow em { font-style: normal; font-size: 11px; color: #A39684; margin-left: auto; white-space: nowrap; }
@@ -2456,9 +2456,9 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
             <button type="button" onClick="{{settleDemo}}" class="stx-demo" style="display: {{demoDisp}}">演示：18:00 打烊结算</button>
             <div class="stx-dock">
               <div class="stx-cloth" style="background-image: url('581a5334c58f4a9dfc5ba52f21065957.png')">
-                <button type="button" onClick="{{open.ware}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="0bc3a99190995b5328bf37d8feda12e9.png" alt="">仓库</button>
-                <button type="button" onClick="{{open.recipe}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="551b916c0cb0183febd756a24e8f075d.png" alt="">配方</button>
-                <button type="button" onClick="{{toggleRest}}" aria-pressed="{{restOnStr}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="32de680aab58a8519cad2f828a244245.png" alt="">{{stRestLbl}}</button>
+                <button type="button" onClick="{{open.ware}}" class="stx-tag" style="background-image: url('d4682a0d67ad08d3ca7cb28dd2b8b879.png')"><img src="0bc3a99190995b5328bf37d8feda12e9.png" alt="">仓库</button>
+                <button type="button" onClick="{{open.recipe}}" class="stx-tag" style="background-image: url('d4682a0d67ad08d3ca7cb28dd2b8b879.png')"><img src="551b916c0cb0183febd756a24e8f075d.png" alt="">配方</button>
+                <button type="button" onClick="{{toggleRest}}" aria-pressed="{{restOnStr}}" class="stx-tag" style="background-image: url('d4682a0d67ad08d3ca7cb28dd2b8b879.png')"><img src="32de680aab58a8519cad2f828a244245.png" alt="">{{stRestLbl}}</button>
               </div>
             </div>
           </div>
