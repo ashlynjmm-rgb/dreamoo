@@ -2818,6 +2818,22 @@ class Component extends DCLogic {
         '<letter>\n' + txt + '\n</letter>';
     };
     var aiTidy = function (txt) { var seen = '', out = []; String(txt || '').split(/\n+/).forEach(function (para) { var p0 = para.trim(); if (!p0) return; if (/^(计划卡|卡片)(已经|又)?(放|发)出来了/.test(p0) && out.length) return; var n0 = p0.replace(/[\s*「」，。,.!！？?~～]/g, ''); if (n0.length >= 8 && seen.indexOf(n0) >= 0) return; var sents = (p0.match(/[^。！？!?]+[。！？!?]*/g) || [p0]).filter(function (x) { var nx = x.replace(/[\s*「」，。,.!！？?~～]/g, ''); return !(nx.length >= 8 && seen.indexOf(nx) >= 0); }); if (!sents.join('').trim()) return; seen += n0; out.push(sents.join('').trim()); }); return out.join('\n\n'); };
+    var SUBJ = [['en', /英语|英文|雅思|ielts|托福|toefl|四级|六级|cet|gre|gmat|toeic/i], ['ielts', /雅思|ielts/i], ['toefl', /托福|toefl/i], ['jp', /日语|日文|n[1-5]\b|n[1-5]级|jlpt|假名|五十音/i], ['kr', /韩语|韩文|topik/i], ['fr', /法语|法文/], ['de', /德语|德文/], ['es', /西语|西班牙语/], ['game', /游戏|demo/i], ['thesis', /论文|毕设|毕业设计/], ['folio', /作品集/], ['client', /客户|交稿|甲方/], ['group', /小组作业|组作业/], ['pilates', /普拉提/], ['yoga', /瑜伽/], ['run', /跑步|跑跑|慢跑|\d+\s*公里/], ['gym', /健身|撸铁|力量训练/], ['dance', /舞蹈|跳舞/], ['horse', /马术|骑马/], ['swim', /游泳/], ['book', /读书|看书|阅读一本|一本书/], ['piano', /钢琴/], ['guitar', /吉他/], ['draw', /画画|绘画|插画|速写/], ['code', /编程|代码|leetcode|刷题/i], ['job', /简历|面试|求职|投递|offer/i], ['exam', /考研|考公|公考|司法考试|cpa|注会/i]];
+    var ACTV = [['vocab', /单词|词汇|背词/], ['write', /作文|写作|大作文|小作文/], ['listen', /听力|精听|泛听/], ['speak', /口语|跟读|影子跟读/], ['read', /阅读|精读|泛读/], ['gram', /语法/], ['mock', /真题|模考|套题|整套|模拟考/], ['lesson', /单元|课文|一课|网课|课程/], ['kana', /假名|五十音/], ['scene', /场景/], ['proto', /原型|关卡|玩法/], ['art', /立绘|原画|美术资源|画.{0,2}图/], ['resume', /简历/], ['apply', /投递|投简历|申请/], ['iv', /面试/]];
+    var tagsOf = function (x, T) { var o = {}; T.forEach(function (t) { if (t[1].test(String(x || ''))) o[t[0]] = 1; }); return o; };
+    var meet = function (a, b) { return Object.keys(a).some(function (k) { return b[k]; }); };
+    var LANGS = { en: 1, jp: 1, kr: 1, fr: 1, de: 1, es: 1 };
+    var sameThing = function (a, b, ctx) {
+      if (!a || !b) return false; if (memNorm(a) === memNorm(b)) return true;
+      var sa = tagsOf(a, SUBJ), sb = tagsOf(b, SUBJ), aa = tagsOf(a, ACTV), ab = tagsOf(b, ACTV);
+      if (!meet(aa, ab)) return false;
+      var ka = Object.keys(sa), kb = Object.keys(sb);
+      if (ka.length && kb.length) return meet(sa, sb);
+      if (!ka.length && !kb.length) return false;
+      var fam = {}; String(ctx || '').split('\n').forEach(function (line) { Object.keys(tagsOf(line, SUBJ)).forEach(function (k) { if (LANGS[k]) fam[k] = 1; }); }); var known = ka.length ? sa : sb;
+      return Object.keys(known).some(function (k) { return LANGS[k]; }) && Object.keys(fam).length === 1 && meet(fam, known);
+    };
+    var sameGoal = function (a, b) { var sa = tagsOf(a, SUBJ), sb = tagsOf(b, SUBJ); return memNorm(a) === memNorm(b) || (Object.keys(sa).length > 0 && meet(sa, sb) && !(sa.ielts && sb.toefl) && !(sa.toefl && sb.ielts)); };
     var coachSys = function (letter) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       return '你是「小moo」，DreaMoo 这个计划 App 里的牛牛机器人，住在用户的「' + '梦哞小镇' + '」里。用户叫「' + (S.nick || '你') + '」。\n' +
@@ -3846,11 +3862,12 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           var GP = m.plan; base.gpTitle = GP.title + (GP.until ? ' · ' + GP.until : ''); base.gpRows = GP.phases.map(function (p) { return { when: p.when, what: p.what }; }).concat(GP.week.length ? [{ when: '这周', what: GP.week.map(function (w) { return w.name + (w.total > 1 ? ' ' + w.total + ' 次' : ''); }).join(' · ') }] : []).concat(GP.daily.length ? [{ when: '每天', what: GP.daily.map(function (d) { return d.name; }).join(' · ') + '（放进习惯打卡）' }] : []);
           base.gpPending = m.state === 'pending'; base.gpApplied = m.state === 'applied';
           base.gpOk = function () { var now = Date.now(), cat = (ACT.filter(function (k) { return k !== 'life' && k !== 'sport'; })[0]) || ACT[0] || 'none'; var HC = ['#93B3A6', '#D6B46A', '#A3A0C4', '#C99A9E'], hs = (S.habs || []).slice();
-            var simi = function (a, b) { a = memNorm(a); b = memNorm(b); var sh = a.length <= b.length ? a : b, lg = sh === a ? b : a, hit = 0; sh.split('').forEach(function (c) { if (lg.indexOf(c) >= 0) hit++; }); return sh.length >= 3 && hit / sh.length >= 0.6; };
+            var ctx0 = (S.yearGoals || []).map(function (g) { return g.name; }).concat((S.weekGoals || []).map(function (g) { return g.name; }), (S.habs || []).map(function (h) { return h.name; }), [GP.title]).join('\n'); var simi = function (a, b) { return sameThing(a, b, ctx0); };
             GP.daily.forEach(function (d, i) { if (!hs.some(function (h) { return h.name === d.name || simi(h.name, d.name); })) hs.push({ id: 'h' + now + i, name: d.name, color: HC[hs.length % 4], goal: 20, done: [] }); });
-            var YG0 = (S.yearGoals || []).slice(), tk = memNorm(GP.title), yi = -1; YG0.forEach(function (g, i) { var gk = memNorm(g.name), hit = 0; (gk.length <= tk.length ? gk : tk).split('').forEach(function (c) { if ((gk.length <= tk.length ? tk : gk).indexOf(c) >= 0) hit++; }); if (yi < 0 && Math.min(gk.length, tk.length) >= 3 && hit / Math.min(gk.length, tk.length) >= 0.5) yi = i; }); if (yi >= 0) { YG0[yi] = Object.assign({}, YG0[yi], { name: GP.title, measure: GP.until || YG0[yi].measure, gp: 1 }); } else YG0.push({ cat: cat, name: GP.title, measure: GP.until || '', gp: 1 });
-            setM({ state: 'applied' }, { yearGoals: YG0, weekGoals: (S.weekGoals || []).concat(GP.week.map(function (w, i) { return { id: 'g' + now + i, cat: cat, name: w.name, from: '来自「' + GP.title + '」的' + (GP.word || '') + '计划', done: 0, total: w.total, gp: 1 }; })), habs: hs });
-            setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: '好，已经放进目标和习惯打卡里了。每周日我会看看你这周做了多少，再调一下下周的量🐮' }]) }); }, 50); };
+            var YG0 = (S.yearGoals || []).slice(), yi = -1; YG0.forEach(function (g, i) { if (yi < 0 && sameGoal(g.name, GP.title)) yi = i; }); if (yi >= 0) { YG0[yi] = Object.assign({}, YG0[yi], { name: GP.title, measure: GP.until || YG0[yi].measure, gp: 1 }); } else YG0.push({ cat: cat, name: GP.title, measure: GP.until || '', gp: 1 });
+            var WG0 = (S.weekGoals || []).slice(), used = {}, swapped = []; GP.week.forEach(function (w, i) { var from0 = '来自「' + GP.title + '」的' + (GP.word || '') + '计划', j = -1; WG0.forEach(function (g, k) { if (j < 0 && !used[k] && !g.gp && sameThing(g.name, w.name, ctx0)) j = k; }); if (j >= 0) { used[j] = 1; swapped.push(WG0[j].name + ' → ' + w.name); WG0[j] = Object.assign({}, WG0[j], { name: w.name, from: from0, total: w.total, done: Math.min(WG0[j].done || 0, w.total), gp: 1 }); } else WG0.push({ id: 'g' + now + i, cat: cat, name: w.name, from: from0, done: 0, total: w.total, gp: 1 }); }); self._gpSwap = swapped;
+            setM({ state: 'applied' }, { yearGoals: YG0, weekGoals: WG0, habs: hs });
+            setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: '好，已经放进目标和习惯打卡里了。' + ((self._gpSwap || []).length ? '本周目标里意思一样的我直接换成了更具体的版本（' + self._gpSwap.join('；') + '），做过的进度也带过去了，不会重复。' : '') + '每周日我会看看你这周做了多少，再调一下下周的量🐮' }]) }); }, 50); };
           base.gpLite = function () { setM({ plan: Object.assign({}, GP, { week: GP.week.map(function (w) { return Object.assign({}, w, { total: Math.max(1, w.total - 1) }); }), daily: GP.daily.map(function (d) { var n2 = Math.max(10, Math.round(d.mins * 0.6 / 5) * 5); return Object.assign({}, d, { mins: n2, name: d.name.replace(/\d+\s*分钟/, n2 + ' 分钟') }); }) }) }); };
           base.gpMore = function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：每天只能 20 分钟'; } };
         }
