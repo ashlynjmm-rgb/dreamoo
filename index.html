@@ -397,7 +397,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .plancard { align-self: flex-start; width: 90%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #E9CF8E; border-radius: 16px 16px 16px 4px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
 .planrow { display: flex; align-items: baseline; gap: 6px; font-size: 13px; color: #2B2622; padding: 3px 0; }
 .planrow i { width: 8px; height: 8px; flex: none; border-radius: 50%; align-self: center; } .gpswap { margin-top: 10px; padding: 12px; border-radius: 12px; background: #FFF8EA; border: 1px solid #EBD9B4; display: flex; flex-direction: column; gap: 8px; } .gpswap > b { font-size: 13px; color: #3D2A18; } .gpsub { font-size: 11px; color: #9A8A74; line-height: 1.5; } .gpsrow { display: flex; gap: 8px; align-items: flex-start; text-align: left; border: none; background: transparent; padding: 2px 0; cursor: pointer; font: inherit; } .gpsrow i { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid; color: #FFF8EE; font-style: normal; font-size: 12px; line-height: 16px; text-align: center; margin-top: 1px; } .gpsrow span { font-size: 13px; line-height: 1.55; color: #3D2A18; } .gpsrow em { font-style: normal; font-size: 11px; color: #A08A64; margin-right: 4px; }
-.shbox:has(.stx) { max-height: none !important; height: 100% !important; padding: 0 !important; gap: 0 !important; border-radius: 0 !important; overflow: hidden !important; position: relative; }
+div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; height: 100% !important; padding: 0 !important; gap: 0 !important; border-radius: 0 !important; overflow: hidden !important; position: relative; }
 .shbox:has(.stx) > div:first-child { display: none !important; }
 .stx { position: relative; flex: 1; height: 100%; min-height: 0; display: flex; flex-direction: column; background: #FCC499; overflow: hidden; color: #4A3424; }
 .stx-wall { position: absolute; left: 0; right: 0; top: 0; height: 160px; background: center top / auto 100% repeat-x; }
@@ -406,26 +406,34 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .stx-hd { position: relative; z-index: 4; height: 96px; margin-top: -18px; flex: none; }
 .stx-sign { position: absolute; left: 14px; top: -2px; width: 178px; height: 70px; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; padding-top: 20px; box-sizing: border-box; }
 .stx-sign b { font-family: 'ZCOOL XiaoWei', 'Songti SC', 'STSong', serif; font-weight: 400; font-size: 29px; letter-spacing: 5px; margin-left: 5px; color: #4A3424; }
-.stx-strip { position: absolute; left: 34px; top: 60px; width: 142px; height: 48px; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; padding-top: 17px; box-sizing: border-box; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
+.stx-strip { position: absolute; left: 34px; top: 60px; min-width: 142px; padding-left: 18px; padding-right: 18px; height: 48px; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; padding-top: 17px; box-sizing: border-box; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
 .stx-strip i { width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; flex: none; }
-.stx-rc { position: absolute; right: 54px; top: 6px; width: 116px; height: 96px; border: none; background: center / 100% 100% no-repeat transparent; transform: rotate(3deg); padding: 24px 14px 0 18px; box-sizing: border-box; text-align: center; line-height: 1.25; color: #4A3424; cursor: pointer; font-family: inherit; }
+.stx-rc { position: absolute; right: 58px; top: 10px; width: 92px; height: 104px; border: none; background: center / 100% 100% no-repeat transparent; transform: rotate(2.5deg); padding: 16px 6px 0; filter: drop-shadow(0 2px 2px rgba(90,60,30,.18)); box-sizing: border-box; text-align: center; line-height: 1.25; color: #4A3424; cursor: pointer; font-family: inherit; }
+.stx-pin { position: absolute; left: 50%; top: -7px; width: 18px; height: 18px; margin-left: -9px; background: center / contain no-repeat; }
 .stx-rc small { display: block; font-size: 10px; color: #8A7560; }
-.stx-rc b { display: block; font-size: 17px; font-weight: 800; margin-top: 2px; }
+.stx-rc b { display: block; font-size: 16px; font-weight: 800; margin-top: 3px; white-space: nowrap; }
 .stx-rc em { display: block; font-style: normal; font-size: 9px; white-space: nowrap; color: #8A7560; border-top: 1px dashed #CDBFA8; margin-top: 4px; padding-top: 3px; }
 .stx-room { position: relative; z-index: 2; flex: 1; min-height: 0; container-type: size; margin-top: -26px; overflow: hidden; }
 .stx-rb { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: min(100cqh, calc(100cqw * 1.776)); aspect-ratio: 1227 / 1282; background: bottom / 100% 100% no-repeat; }
 .stx-ext { position: absolute; left: 0; right: 0; bottom: 99.5%; height: 700px; background: bottom / 100% 100% no-repeat; }
-.stx-toast { position: absolute; z-index: 7; left: 50%; bottom: 150px; transform: translateX(-50%); max-width: 300px; font-size: 12.5px; line-height: 1.5; padding: 7px 14px; border-radius: 14px; background: rgba(74,52,36,.92); color: #FFF6E6; text-align: center; }
-.stx-demo { position: absolute; z-index: 7; left: 10px; bottom: 136px; border: 1px dashed #8A7560; background: rgba(255,250,240,.9); color: #6E4A12; font-size: 11px; padding: 4px 10px; border-radius: 10px; cursor: pointer; }
-.stx-dock { position: relative; z-index: 5; height: calc(128px + env(safe-area-inset-bottom)); margin-top: -34px; flex: none; }
-.stx-earn { position: absolute; left: 8px; top: 0; width: 232px; height: 36px; background: center / 100% 100% no-repeat; display: flex; align-items: center; padding-left: 20px; box-sizing: border-box; font-size: 12.5px; font-weight: 700; gap: 5px; z-index: 2; white-space: nowrap; }
-.stx-earn b { font-size: 16px; font-weight: 900; }
-.stx-reg { position: absolute; right: 12px; top: 0; width: 104px; height: 108px; z-index: 3; }
-.stx-reg i { position: absolute; inset: 0; background: center / 100% 100% no-repeat; transform: scaleX(-1); }
-.stx-reg span { position: absolute; left: 30%; top: 28%; width: 41%; height: 12%; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 700; color: #3E5A3A; }
-.stx-cloth { position: absolute; left: -10px; right: -10px; bottom: -22px; top: 32px; background: top / 100% 100% no-repeat; display: flex; justify-content: flex-start; align-items: flex-start; gap: 6px; padding: 30px 0 0 20px; box-sizing: border-box; }
-.stx-tag { width: 78px; height: 40px; border: none; background: center / 100% 100% no-repeat transparent; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 0 0; font-size: 12.5px; font-weight: 800; color: #4A3424; cursor: pointer; font-family: inherit; }
-.stx-tag img { width: 17px; height: 17px; object-fit: contain; }
+.stx-toast { position: absolute; z-index: 7; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 300px; font-size: 12.5px; line-height: 1.5; padding: 7px 14px; border-radius: 14px; background: rgba(74,52,36,.92); color: #FFF6E6; text-align: center; }
+.stx-demo { position: absolute; z-index: 7; left: 10px; bottom: 96px; border: 1px dashed #8A7560; background: rgba(255,250,240,.9); color: #6E4A12; font-size: 11px; padding: 4px 10px; border-radius: 10px; cursor: pointer; }
+.stx-dock { position: relative; z-index: 5; height: calc(84px + env(safe-area-inset-bottom)); margin-top: -18px; flex: none; }
+.stx-reg { position: absolute; left: 56.5%; top: 79.6%; width: 13.2%; aspect-ratio: 328 / 341; border: none; padding: 0; background: none; cursor: pointer; z-index: 4; transform-origin: 50% 100%; }
+.stx-reg:before { content: ''; position: absolute; left: 6%; right: 4%; bottom: -3%; height: 12%; border-radius: 50%; background: rgba(90,60,30,.22); filter: blur(2px); }
+.stx-reg > i { position: absolute; inset: 0; background: center / 100% 100% no-repeat; transform: scaleX(-1); }
+.stx-reg > span { position: absolute; left: 30%; top: 28%; width: 41%; height: 12%; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; color: #3E5A3A; z-index: 1; }
+.stx-reg.pop { animation: regBump .45s ease-out; }
+@keyframes regBump { 0% { transform: translateY(0) } 30% { transform: translateY(-4px) rotate(-2deg) } 60% { transform: translateY(0) rotate(1deg) } 100% { transform: none } }
+.stx-slip { position: absolute; left: 50%; bottom: 70%; width: 118%; aspect-ratio: 180 / 252; z-index: -1; transform: translateX(-50%) translateY(30%) scaleY(.2); transform-origin: 50% 100%; opacity: 0; pointer-events: none; font-style: normal; background: center / 100% 100% no-repeat; padding: 26% 4px 0; box-sizing: border-box; text-align: center; color: #4A3424; line-height: 1.2; transition: transform .35s cubic-bezier(.2,1.4,.4,1), opacity .2s; }
+.stx-reg.on .stx-slip { opacity: 1; transform: translateX(-50%) translateY(0) scaleY(1); }
+.stx-slip small { display: block; font-size: 8px; color: #8A7560; white-space: nowrap; }
+.stx-sl { display: block; font-style: normal; font-size: 7.5px; color: #8A7560; border-top: 1px dashed #CDBFA8; margin: 5px 6px 0; padding-top: 4px; white-space: nowrap; }
+.stx-sl + .stx-sl { border-top: none; margin-top: 1px; padding-top: 0; }
+.stx-slip b { display: block; font-size: 12px; font-weight: 900; white-space: nowrap; margin-top: 2px; }
+.stx-cloth { position: absolute; left: -10px; right: -10px; bottom: -22px; top: 0; background: top / 100% 100% no-repeat; display: flex; justify-content: center; align-items: flex-start; gap: 14px; padding: 26px 0 0; box-sizing: border-box; }
+.stx-tag { width: 96px; height: 44px; border: none; background: center / 100% 100% no-repeat transparent; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 0 0; font-size: 13.5px; font-weight: 800; color: #4A3424; cursor: pointer; font-family: inherit; }
+.stx-tag img { width: 19px; height: 19px; object-fit: contain; }
 .stx-tag:active, .stx-rc:active { transform: translateY(1px); }
 .planrow b { font-size: 12px; color: #4A3424; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; } .planrow b:empty { display: none; }
 .planrow em { font-style: normal; font-size: 11px; color: #A39684; margin-left: auto; white-space: nowrap; }
@@ -2416,11 +2424,12 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
             <div class="stx-hd">
               <div class="stx-sign" style="background-image: url('c1d6daacad83971cdfbba690df095c0a.png')"><b>杂货店</b></div>
               <div class="stx-strip" style="background-image: url('9038d21c66a5e7bdd0fffc5dddcef22b.png')"><i style="background: {{stDot}}"></i>{{stStrip}}</div>
-              <button type="button" onClick="{{stRcTap}}" class="stx-rc" style="background-image: url('c068fafff550b2d917be3f90821c7a01.png')"><small>{{stRcHead}}</small><b>{{stRcBig}}</b><em>{{stRcSub}}</em></button>
+              <button type="button" onClick="{{stRcTap}}" class="stx-rc" style="background-image: url('db67398049c4ed5680da0752039f6350.png')"><i class="stx-pin" style="background-image: url('f831cdb51f056e5fca84b22a0bd77ce6.png')"></i><small>{{stRcHead}}</small><b>{{stRcBig}}</b><em>{{stRcSub}}</em></button>
             </div>
             <div class="stx-room">
               <div class="stx-rb" style="background-image: url('8bc641504c99e5b81891a748a9353536.jpg')">
                 <div class="stx-ext" style="background-image: url('391d6f678c20c9163aa23f3a321972c2.jpg')"></div>
+                <button type="button" onClick="{{regTap}}" aria-label="收银机，点一下看今日收益" class="stx-reg {{regCls}}"><em class="stx-slip" style="background-image: url('56b119811455292cbf0062eed47f8eea.png')"><small>{{regSlipHead}}</small><b>{{regSlipBig}}</b><i class="stx-sl">{{regSlipL1}}</i><i class="stx-sl">{{regSlipL2}}</i></em><i style="background-image: url('0ddf06b44f10cc62784bc62efb777cee.png')"></i><span>{{stRegNum}}</span></button>
             <sc-for list="{{storeFridge}}" as="sf" hint-placeholder-count="4">
               <img src="{{sf.img}}" alt="{{sf.alt}}" style="position: absolute; left: {{sf.l}}%; top: {{sf.t}}%; width: {{sf.w}}%; height: {{sf.h}}%; object-fit: fill; pointer-events: none">
             </sc-for>
@@ -2440,8 +2449,6 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
             <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span class="stx-toast">{{toast}}</span></sc-if>
             <button type="button" onClick="{{settleDemo}}" class="stx-demo" style="display: {{demoDisp}}">演示：18:00 打烊结算</button>
             <div class="stx-dock">
-              <div class="stx-earn" style="background-image: url('33a24e8f21926da803e54212779860f9.png')">{{stEarnLbl}} <b>{{stEarnNum}}</b> {{stEarnUnit}}</div>
-              <div class="stx-reg"><i style="background-image: url('0ddf06b44f10cc62784bc62efb777cee.png')"></i><span>{{stRegNum}}</span></div>
               <div class="stx-cloth" style="background-image: url('581a5334c58f4a9dfc5ba52f21065957.png')">
                 <button type="button" onClick="{{open.ware}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="0bc3a99190995b5328bf37d8feda12e9.png" alt="">仓库</button>
                 <button type="button" onClick="{{open.recipe}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="551b916c0cb0183febd756a24e8f075d.png" alt="">配方</button>
@@ -4087,15 +4094,21 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       restChip: (S.restDays || {})[CAL.key] ? '休息日' : '休息', restChipBg: (S.restDays || {})[CAL.key] ? '#2E3550' : '#FFFFFF', restChipFg: (S.restDays || {})[CAL.key] ? '#F4E6C0' : '#6B5A48', restChipBd: (S.restDays || {})[CAL.key] ? '#2E3550' : '#E6DCCB',
       toggleRestDay: function () { var r = Object.assign({}, S.restDays || {}); var on = !r[CAL.key]; if (on) r[CAL.key] = true; else delete r[CAL.key]; self.setState({ restDays: r, restFx: on ? Date.now() : null, toast: on ? '' : '好，今天照常。' }); try { if (navigator.vibrate) navigator.vibrate(on ? [10, 40, 18] : 10); } catch (e) {} if (on) { clearTimeout(self._rfx); self._rfx = setTimeout(function () { self.setState({ restFx: null }); }, 1950); } },
       stDot: (S.winter || (S.restDays || {})[CAL.key]) ? '#B9A98F' : (CAL.nowMin >= 18 * 60 || CAL.nowMin < 8 * 60) ? '#B9A98F' : '#6E9A68',
-      stStrip: S.winter ? '冬眠中 · 店休' : (S.restDays || {})[CAL.key] ? '今天店休' : CAL.nowMin >= 18 * 60 ? '已打烊 · 明早 8:00 开门' : CAL.nowMin < 8 * 60 ? '8:00 开门 · 18:00 打烊' : '营业中 · 18:00 打烊',
-      stRcHead: S.lastSale ? ((function () { var y = new Date(+CAL.key.slice(0, 4), +CAL.key.slice(5, 7) - 1, +CAL.key.slice(8, 10) - 1); return S.lastSale.date === ('0' + (y.getMonth() + 1)).slice(-2) + '/' + ('0' + y.getDate()).slice(-2); })() ? '昨晚账单' : S.lastSale.date + ' 账单') : '还没结算过',
-      stRcBig: S.lastSale ? '+' + S.lastSale.g + ' 金币' : '18:00',
-      stRcSub: S.lastSale ? '卖出 ' + S.lastSale.n + ' 件' : '第一次打烊结算',
+      stStrip: S.winter ? '冬眠中 · 店休' : (S.restDays || {})[CAL.key] ? '今天店休' : CAL.nowMin >= 18 * 60 ? '已打烊 · 8:00 开门' : CAL.nowMin < 8 * 60 ? '8:00 开门' : '营业中 · 18:00 打烊',
+      stRcHead: (function () { var L = S.lastSale; if (!L) return '还没结算过'; var pk = function (dd) { return ('0' + (dd.getMonth() + 1)).slice(-2) + '/' + ('0' + dd.getDate()).slice(-2); }, t0 = new Date(+CAL.key.slice(0, 4), +CAL.key.slice(5, 7) - 1, +CAL.key.slice(8, 10)), y0 = new Date(t0.getTime() - 864e5); return L.date === pk(t0) ? '今晚账单' : L.date === pk(y0) ? '昨晚账单' : L.date + ' 账单'; })(),
+      stRcBig: !S.lastSale ? '18:00' : S.lastSale.n ? '+' + S.lastSale.g + ' 金币' : '没开张',
+      stRcSub: !S.lastSale ? '第一次打烊结算' : S.lastSale.n ? '卖出 ' + S.lastSale.n + ' 件' : '货架是空的',
       stRcTap: function () { self.setState({ toast: S.lastSale ? '上次打烊（' + S.lastSale.date + '）卖出 ' + S.lastSale.n + ' 件，+' + S.lastSale.g + ' 金币。' : '每天 18:00 自动打烊，货架上的东西会被买走，钱算进金币。' }); },
       stEarnLbl: (S.winter || (S.restDays || {})[CAL.key]) ? '今天店休，' : '今日预计收益',
       stEarnNum: (S.winter || (S.restDays || {})[CAL.key]) ? '' : '+' + Object.keys(SHELF_ITEMS).reduce(function (sum, k) { return sum + ((S.shelf || {})[k] || 0) * SHELF_ITEMS[k][2]; }, 0),
       stEarnUnit: (S.winter || (S.restDays || {})[CAL.key]) ? '货先留着' : '金币',
       stRegNum: (S.winter || (S.restDays || {})[CAL.key]) ? '—' : String(Object.keys(SHELF_ITEMS).reduce(function (sum, k) { return sum + ((S.shelf || {})[k] || 0) * SHELF_ITEMS[k][2]; }, 0)),
+      regCls: (S.regPop && Date.now() - S.regPop < 3000 ? 'on' : '') + (S.regPop && Date.now() - S.regPop < 500 ? ' pop' : ''),
+      regSlipHead: (S.winter || (S.restDays || {})[CAL.key]) ? '今天店休' : CAL.nowMin >= 18 * 60 ? '今晚已结算' : '今日预计收益',
+      regSlipBig: (S.winter || (S.restDays || {})[CAL.key]) ? '明天见' : CAL.nowMin >= 18 * 60 && S.lastSale ? '+' + S.lastSale.g + ' 金币' : '+' + Object.keys(SHELF_ITEMS).reduce(function (sum, k) { return sum + ((S.shelf || {})[k] || 0) * SHELF_ITEMS[k][2]; }, 0) + ' 金币',
+      regSlipL1: '架上 ' + Object.keys(SHELF_ITEMS).reduce(function (n, k) { return n + ((S.shelf || {})[k] || 0); }, 0) + ' 件货',
+      regSlipL2: (S.winter || (S.restDays || {})[CAL.key]) ? '今天不营业' : CAL.nowMin >= 18 * 60 ? '已结算 · 谢谢惠顾' : '18:00 打烊结算',
+      regTap: function () { clearTimeout(self._regT); self.setState({ regPop: Date.now() }); self._regT = setTimeout(function () { self.setState({ regPop: 0 }); }, 2800); },
       stRestLbl: S.winter ? '冬眠' : (S.restDays || {})[CAL.key] ? '开门' : '店休',
       storeSt: (S.winter || (S.restDays || {})[CAL.key]) ? '店休中' : CAL.nowMin >= 18 * 60 ? '已打烊' : CAL.nowMin < 8 * 60 ? '未开门' : '营业中',
       storeStBg: (S.winter || (S.restDays || {})[CAL.key]) ? '#E8EEF6' : CAL.nowMin >= 18 * 60 || CAL.nowMin < 8 * 60 ? '#EFE8DC' : '#E3F0DC',
