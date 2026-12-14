@@ -408,24 +408,26 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .stx-sign b { font-family: 'ZCOOL XiaoWei', 'Songti SC', 'STSong', serif; font-weight: 400; font-size: 29px; letter-spacing: 5px; margin-left: 5px; color: #4A3424; }
 .stx-strip { position: absolute; left: 34px; top: 60px; min-width: 142px; padding-left: 18px; padding-right: 18px; height: 48px; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; padding-top: 17px; box-sizing: border-box; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
 .stx-strip i { width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; flex: none; }
-.stx-rc { position: absolute; right: 58px; top: 10px; width: 92px; height: 104px; border: none; background: center / 100% 100% no-repeat transparent; transform: rotate(2.5deg); padding: 16px 6px 0; filter: drop-shadow(0 2px 2px rgba(90,60,30,.18)); box-sizing: border-box; text-align: center; line-height: 1.25; color: #4A3424; cursor: pointer; font-family: inherit; }
-.stx-pin { position: absolute; left: 50%; top: -7px; width: 18px; height: 18px; margin-left: -9px; background: center / contain no-repeat; }
-.stx-rc small { display: block; font-size: 10px; color: #8A7560; }
-.stx-rc b { display: block; font-size: 16px; font-weight: 800; margin-top: 3px; white-space: nowrap; }
-.stx-rc em { display: block; font-style: normal; font-size: 9px; white-space: nowrap; color: #8A7560; border-top: 1px dashed #CDBFA8; margin-top: 4px; padding-top: 3px; }
+.stx-rc { position: absolute; right: 62px; top: 14px; width: 74px; border: none; background: none; transform: rotate(2.5deg); padding: 0; filter: drop-shadow(0 1.5px 1.5px rgba(90,60,30,.22)) drop-shadow(0 4px 6px rgba(90,60,30,.10)); text-align: center; color: #4A3424; cursor: pointer; font-family: inherit; }
+.stx-paper { display: block; padding: 11px 5px 12px; line-height: 1.2; background-color: #FCF8EE; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(120,90,50,.10), rgba(255,255,255,0) 22%, rgba(255,255,255,0) 70%, rgba(120,90,50,.06)), linear-gradient(90deg, rgba(120,90,50,.05), rgba(255,255,255,0) 15%, rgba(255,255,255,0) 85%, rgba(120,90,50,.05)); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 7px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 7px 100%; }
+.stx-paper small, .stx-slip small { letter-spacing: 1px; }
+.stx-pin { position: absolute; left: 50%; top: -6px; width: 15px; height: 15px; margin-left: -7.5px; background: center / contain no-repeat; }
+.stx-rc small { display: block; font-size: 8.5px; color: #8A7560; white-space: nowrap; }
+.stx-rc b { display: block; font-size: 13.5px; font-weight: 800; margin-top: 2px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.stx-rc em { display: block; font-style: normal; font-size: 8px; white-space: nowrap; color: #8A7560; border-top: 1px dashed #D3C5AE; margin: 4px 2px 0; padding-top: 3px; }
 .stx-room { position: relative; z-index: 2; flex: 1; min-height: 0; container-type: size; margin-top: -26px; overflow: hidden; }
 .stx-rb { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: min(100cqh, calc(100cqw * 1.776)); aspect-ratio: 1227 / 1282; background: bottom / 100% 100% no-repeat; }
 .stx-ext { position: absolute; left: 0; right: 0; bottom: 99.5%; height: 700px; background: bottom / 100% 100% no-repeat; }
 .stx-toast { position: absolute; z-index: 7; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 300px; font-size: 12.5px; line-height: 1.5; padding: 7px 14px; border-radius: 14px; background: rgba(74,52,36,.92); color: #FFF6E6; text-align: center; }
 .stx-demo { position: absolute; z-index: 7; left: 10px; bottom: 96px; border: 1px dashed #8A7560; background: rgba(255,250,240,.9); color: #6E4A12; font-size: 11px; padding: 4px 10px; border-radius: 10px; cursor: pointer; }
 .stx-dock { position: relative; z-index: 5; height: calc(84px + env(safe-area-inset-bottom)); margin-top: -18px; flex: none; }
-.stx-reg { position: absolute; left: 56.5%; top: 79.6%; width: 13.2%; aspect-ratio: 328 / 341; border: none; padding: 0; background: none; cursor: pointer; z-index: 4; transform-origin: 50% 100%; }
+.stx-reg { position: absolute; left: 57%; top: 77.6%; width: 13.2%; aspect-ratio: 328 / 341; border: none; padding: 0; background: none; cursor: pointer; z-index: 4; transform-origin: 50% 100%; }
 .stx-reg:before { content: ''; position: absolute; left: 6%; right: 4%; bottom: -3%; height: 12%; border-radius: 50%; background: rgba(90,60,30,.22); filter: blur(2px); }
-.stx-reg > i { position: absolute; inset: 0; background: center / 100% 100% no-repeat; transform: scaleX(-1); }
-.stx-reg > span { position: absolute; left: 30%; top: 28%; width: 41%; height: 12%; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; color: #3E5A3A; z-index: 1; }
+.stx-reg > i { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+.stx-reg > span { position: absolute; left: 28%; top: 29%; width: 48%; height: 13%; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, Menlo, monospace; font-size: 10px; font-weight: 700; color: #3E5A3A; z-index: 1; }
 .stx-reg.pop { animation: regBump .45s ease-out; }
 @keyframes regBump { 0% { transform: translateY(0) } 30% { transform: translateY(-4px) rotate(-2deg) } 60% { transform: translateY(0) rotate(1deg) } 100% { transform: none } }
-.stx-slip { position: absolute; left: 50%; bottom: 70%; width: 118%; aspect-ratio: 180 / 252; z-index: -1; transform: translateX(-50%) translateY(30%) scaleY(.2); transform-origin: 50% 100%; opacity: 0; pointer-events: none; font-style: normal; background: center / 100% 100% no-repeat; padding: 26% 4px 0; box-sizing: border-box; text-align: center; color: #4A3424; line-height: 1.2; transition: transform .35s cubic-bezier(.2,1.4,.4,1), opacity .2s; }
+.stx-slip { position: absolute; left: 50%; bottom: 84%; width: 118%; z-index: -1; transform: translateX(-50%) translateY(30%) scaleY(.2); transform-origin: 50% 100%; opacity: 0; pointer-events: none; font-style: normal; padding: 9px 4px 11px; box-sizing: border-box; text-align: center; color: #4A3424; line-height: 1.2; transition: transform .35s cubic-bezier(.2,1.4,.4,1), opacity .2s;  background-color: #FCF8EE; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .36 0 0 0 0 .25 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, rgba(120,90,50,.10), rgba(255,255,255,0) 22%, rgba(255,255,255,0) 70%, rgba(120,90,50,.06)), linear-gradient(90deg, rgba(120,90,50,.05), rgba(255,255,255,0) 15%, rgba(255,255,255,0) 85%, rgba(120,90,50,.05)); -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 7px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 7px 100%; filter: drop-shadow(0 1px 1.5px rgba(90,60,30,.2)); }
 .stx-reg.on .stx-slip { opacity: 1; transform: translateX(-50%) translateY(0) scaleY(1); }
 .stx-slip small { display: block; font-size: 8px; color: #8A7560; white-space: nowrap; }
 .stx-sl { display: block; font-style: normal; font-size: 7.5px; color: #8A7560; border-top: 1px dashed #CDBFA8; margin: 5px 6px 0; padding-top: 4px; white-space: nowrap; }
@@ -2424,12 +2426,12 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
             <div class="stx-hd">
               <div class="stx-sign" style="background-image: url('c1d6daacad83971cdfbba690df095c0a.png')"><b>杂货店</b></div>
               <div class="stx-strip" style="background-image: url('9038d21c66a5e7bdd0fffc5dddcef22b.png')"><i style="background: {{stDot}}"></i>{{stStrip}}</div>
-              <button type="button" onClick="{{stRcTap}}" class="stx-rc" style="background-image: url('db67398049c4ed5680da0752039f6350.png')"><i class="stx-pin" style="background-image: url('f831cdb51f056e5fca84b22a0bd77ce6.png')"></i><small>{{stRcHead}}</small><b>{{stRcBig}}</b><em>{{stRcSub}}</em></button>
+              <button type="button" onClick="{{stRcTap}}" class="stx-rc"><span class="stx-paper"><small>{{stRcHead}}</small><b>{{stRcBig}}</b><em>{{stRcSub}}</em></span><i class="stx-pin" style="background-image: url('f831cdb51f056e5fca84b22a0bd77ce6.png')"></i></button>
             </div>
             <div class="stx-room">
               <div class="stx-rb" style="background-image: url('8bc641504c99e5b81891a748a9353536.jpg')">
                 <div class="stx-ext" style="background-image: url('391d6f678c20c9163aa23f3a321972c2.jpg')"></div>
-                <button type="button" onClick="{{regTap}}" aria-label="收银机，点一下看今日收益" class="stx-reg {{regCls}}"><em class="stx-slip" style="background-image: url('56b119811455292cbf0062eed47f8eea.png')"><small>{{regSlipHead}}</small><b>{{regSlipBig}}</b><i class="stx-sl">{{regSlipL1}}</i><i class="stx-sl">{{regSlipL2}}</i></em><i style="background-image: url('0ddf06b44f10cc62784bc62efb777cee.png')"></i><span>{{stRegNum}}</span></button>
+                <button type="button" onClick="{{regTap}}" aria-label="收银机，点一下看今日收益" class="stx-reg {{regCls}}"><em class="stx-slip"><small>{{regSlipHead}}</small><b>{{regSlipBig}}</b><i class="stx-sl">{{regSlipL1}}</i><i class="stx-sl">{{regSlipL2}}</i></em><i style="background-image: url('0ddf06b44f10cc62784bc62efb777cee.png')"></i><span>{{stRegNum}}</span></button>
             <sc-for list="{{storeFridge}}" as="sf" hint-placeholder-count="4">
               <img src="{{sf.img}}" alt="{{sf.alt}}" style="position: absolute; left: {{sf.l}}%; top: {{sf.t}}%; width: {{sf.w}}%; height: {{sf.h}}%; object-fit: fill; pointer-events: none">
             </sc-for>
@@ -2441,7 +2443,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
             </sc-for>
             <sc-for list="{{furnSpots}}" as="fs" hint-placeholder-count="6">
               <button type="button" onClick="{{fs.go}}" aria-label="{{fs.name}}，点进去上货" style="position: absolute; left: {{fs.l}}%; top: {{fs.t}}%; width: {{fs.w}}%; height: {{fs.h}}%; border: none; background: transparent; cursor: pointer; padding: 0">
-                <span style="position: absolute; left: 50%; bottom: {{fs.lb}}; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; line-height: 1; padding: 4px 8px; border-radius: 999px; background: #FFFDF7; border: 1.3px solid #6B5440; color: #4A3424; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.15)">{{fs.label}}</span>
+                
               </button>
             </sc-for>
               </div>
