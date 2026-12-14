@@ -397,6 +397,36 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .plancard { align-self: flex-start; width: 90%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #E9CF8E; border-radius: 16px 16px 16px 4px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
 .planrow { display: flex; align-items: baseline; gap: 6px; font-size: 13px; color: #2B2622; padding: 3px 0; }
 .planrow i { width: 8px; height: 8px; flex: none; border-radius: 50%; align-self: center; } .gpswap { margin-top: 10px; padding: 12px; border-radius: 12px; background: #FFF8EA; border: 1px solid #EBD9B4; display: flex; flex-direction: column; gap: 8px; } .gpswap > b { font-size: 13px; color: #3D2A18; } .gpsub { font-size: 11px; color: #9A8A74; line-height: 1.5; } .gpsrow { display: flex; gap: 8px; align-items: flex-start; text-align: left; border: none; background: transparent; padding: 2px 0; cursor: pointer; font: inherit; } .gpsrow i { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid; color: #FFF8EE; font-style: normal; font-size: 12px; line-height: 16px; text-align: center; margin-top: 1px; } .gpsrow span { font-size: 13px; line-height: 1.55; color: #3D2A18; } .gpsrow em { font-style: normal; font-size: 11px; color: #A08A64; margin-right: 4px; }
+.shbox:has(.stx) { max-height: none !important; height: 100% !important; padding: 0 !important; gap: 0 !important; border-radius: 0 !important; overflow: hidden !important; position: relative; }
+.shbox:has(.stx) > div:first-child { display: none !important; }
+.stx { position: relative; flex: 1; height: 100%; min-height: 0; display: flex; flex-direction: column; background: #FCC499; overflow: hidden; color: #4A3424; }
+.stx-wall { position: absolute; left: 0; right: 0; top: 0; height: 160px; background: center top / auto 100% repeat-x; }
+.stx-awn { position: relative; z-index: 3; height: 46px; margin: 0 -8px; background: center bottom / 104% auto no-repeat; flex: none; }
+.stx-x { position: absolute; z-index: 6; top: 8px; right: 10px; width: 36px; height: 36px; border: none; padding: 0; background: center / contain no-repeat transparent; cursor: pointer; }
+.stx-hd { position: relative; z-index: 4; height: 96px; margin-top: -18px; flex: none; }
+.stx-sign { position: absolute; left: 14px; top: -2px; width: 178px; height: 70px; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; padding-top: 20px; box-sizing: border-box; }
+.stx-sign b { font-family: 'ZCOOL XiaoWei', 'Songti SC', 'STSong', serif; font-weight: 400; font-size: 29px; letter-spacing: 5px; margin-left: 5px; color: #4A3424; }
+.stx-strip { position: absolute; left: 34px; top: 60px; width: 142px; height: 48px; background: center / 100% 100% no-repeat; display: flex; align-items: center; justify-content: center; padding-top: 17px; box-sizing: border-box; font-size: 11.5px; font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
+.stx-strip i { width: 6px; height: 6px; border-radius: 50%; margin-right: 5px; flex: none; }
+.stx-rc { position: absolute; right: 54px; top: 6px; width: 116px; height: 96px; border: none; background: center / 100% 100% no-repeat transparent; transform: rotate(3deg); padding: 24px 14px 0 18px; box-sizing: border-box; text-align: center; line-height: 1.25; color: #4A3424; cursor: pointer; font-family: inherit; }
+.stx-rc small { display: block; font-size: 10px; color: #8A7560; }
+.stx-rc b { display: block; font-size: 17px; font-weight: 800; margin-top: 2px; }
+.stx-rc em { display: block; font-style: normal; font-size: 9px; white-space: nowrap; color: #8A7560; border-top: 1px dashed #CDBFA8; margin-top: 4px; padding-top: 3px; }
+.stx-room { position: relative; z-index: 2; flex: 1; min-height: 0; container-type: size; margin-top: -26px; overflow: hidden; }
+.stx-rb { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: min(100cqh, calc(100cqw * 1.776)); aspect-ratio: 1227 / 1282; background: bottom / 100% 100% no-repeat; }
+.stx-ext { position: absolute; left: 0; right: 0; bottom: 99.5%; height: 700px; background: bottom / 100% 100% no-repeat; }
+.stx-toast { position: absolute; z-index: 7; left: 50%; bottom: 150px; transform: translateX(-50%); max-width: 300px; font-size: 12.5px; line-height: 1.5; padding: 7px 14px; border-radius: 14px; background: rgba(74,52,36,.92); color: #FFF6E6; text-align: center; }
+.stx-demo { position: absolute; z-index: 7; left: 10px; bottom: 136px; border: 1px dashed #8A7560; background: rgba(255,250,240,.9); color: #6E4A12; font-size: 11px; padding: 4px 10px; border-radius: 10px; cursor: pointer; }
+.stx-dock { position: relative; z-index: 5; height: calc(128px + env(safe-area-inset-bottom)); margin-top: -34px; flex: none; }
+.stx-earn { position: absolute; left: 8px; top: 0; width: 232px; height: 36px; background: center / 100% 100% no-repeat; display: flex; align-items: center; padding-left: 20px; box-sizing: border-box; font-size: 12.5px; font-weight: 700; gap: 5px; z-index: 2; white-space: nowrap; }
+.stx-earn b { font-size: 16px; font-weight: 900; }
+.stx-reg { position: absolute; right: 12px; top: 0; width: 104px; height: 108px; z-index: 3; }
+.stx-reg i { position: absolute; inset: 0; background: center / 100% 100% no-repeat; transform: scaleX(-1); }
+.stx-reg span { position: absolute; left: 30%; top: 28%; width: 41%; height: 12%; display: flex; align-items: center; justify-content: center; font-family: ui-monospace, Menlo, monospace; font-size: 14px; font-weight: 700; color: #3E5A3A; }
+.stx-cloth { position: absolute; left: -10px; right: -10px; bottom: -22px; top: 32px; background: top / 100% 100% no-repeat; display: flex; justify-content: flex-start; align-items: flex-start; gap: 6px; padding: 30px 0 0 20px; box-sizing: border-box; }
+.stx-tag { width: 78px; height: 40px; border: none; background: center / 100% 100% no-repeat transparent; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 0 0; font-size: 12.5px; font-weight: 800; color: #4A3424; cursor: pointer; font-family: inherit; }
+.stx-tag img { width: 17px; height: 17px; object-fit: contain; }
+.stx-tag:active, .stx-rc:active { transform: translateY(1px); }
 .planrow b { font-size: 12px; color: #4A3424; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; } .planrow b:empty { display: none; }
 .planrow em { font-style: normal; font-size: 11px; color: #A39684; margin-left: auto; white-space: nowrap; }
 .morning { background: linear-gradient(180deg, #FFF6DC, #FFFDF6); border: 1.5px solid #F0DDAA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
@@ -1523,7 +1553,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
   </sc-if>
 
   <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
-    <div style="position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: rgba(43,38,34,0.4); background-image: {{ovImg}}; background-repeat: no-repeat; background-size: 100% 100%, 92% auto, 100% 100%; background-position: 0 0, center 72px, 0 0; display: flex; flex-direction: column; justify-content: flex-end">
+    <div style="position: absolute; z-index: 50; left: 0; top: 0; width: 100%; height: 100%; background: rgba(43,38,34,0.4); background-image: {{ovImg}}; background-repeat: no-repeat; background-size: 100% 100%, 92% auto, 100% 100%; background-position: 0 0, center 72px, 0 0; display: flex; flex-direction: column; justify-content: flex-end">
       <div class="shbox" style="background: #FFF8EE; border-radius: 24px 24px 0 0; max-height: 680px; overflow-y: auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 12px">
         <div style="display: flex; justify-content: space-between; align-items: center">
           <h2 style="margin: 0; font-size: 19px; font-weight: 700">{{sheetTitle}}</h2>
@@ -2379,13 +2409,18 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
         </sc-if>
 
         <sc-if value="{{sh.store}}" hint-placeholder-val="{{false}}">
-          <div style="background: #FDEBC4; border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center">
-            <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; color: #6E4A12">{{storeHead}}</span><span style="font-size: 20px; font-weight: 700; color: #3D2A08">{{storeBig}}</span></div>
-            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 6px"><span style="font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; background: {{storeStBg}}; color: {{storeStFg}}">{{storeSt}}</span><button type="button" onClick="{{toggleRest}}" aria-pressed="{{restOnStr}}" style="border: 1px solid #D9B25E; background: {{restBtnBg}}; color: #6E4A12; font-size: 12px; min-height: 32px; padding: 0 10px; border-radius: 999px; cursor: pointer; white-space: nowrap">{{restBtn}}</button></div>
-          </div>
-          <span style="font-size: 12px; color: #6B625A; line-height: 1.6">你站在收银台后面。点一个货架进去上货。</span>
-          <div style="position: relative; flex: none; width: 100%; border-radius: 16px; overflow: hidden">
-            <img src="cc7fa9da9b317bc08b51dd6adcc0d063.jpg" alt="杂货店" style="display: block; width: 100%; height: auto">
+          <div class="stx">
+            <div class="stx-wall" style="background-image: url('391d6f678c20c9163aa23f3a321972c2.jpg')"></div>
+            <div class="stx-awn" style="background-image: url('8a48b3207c671aea2f3232b1691344ef.png')"></div>
+            <button type="button" onClick="{{close}}" aria-label="关闭" class="stx-x" style="background-image: url('78d7d83c3e12c39e28ed26579b9251d1.png')"></button>
+            <div class="stx-hd">
+              <div class="stx-sign" style="background-image: url('c1d6daacad83971cdfbba690df095c0a.png')"><b>杂货店</b></div>
+              <div class="stx-strip" style="background-image: url('9038d21c66a5e7bdd0fffc5dddcef22b.png')"><i style="background: {{stDot}}"></i>{{stStrip}}</div>
+              <button type="button" onClick="{{stRcTap}}" class="stx-rc" style="background-image: url('c068fafff550b2d917be3f90821c7a01.png')"><small>{{stRcHead}}</small><b>{{stRcBig}}</b><em>{{stRcSub}}</em></button>
+            </div>
+            <div class="stx-room">
+              <div class="stx-rb" style="background-image: url('8bc641504c99e5b81891a748a9353536.jpg')">
+                <div class="stx-ext" style="background-image: url('391d6f678c20c9163aa23f3a321972c2.jpg')"></div>
             <sc-for list="{{storeFridge}}" as="sf" hint-placeholder-count="4">
               <img src="{{sf.img}}" alt="{{sf.alt}}" style="position: absolute; left: {{sf.l}}%; top: {{sf.t}}%; width: {{sf.w}}%; height: {{sf.h}}%; object-fit: fill; pointer-events: none">
             </sc-for>
@@ -2397,17 +2432,23 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
             </sc-for>
             <sc-for list="{{furnSpots}}" as="fs" hint-placeholder-count="6">
               <button type="button" onClick="{{fs.go}}" aria-label="{{fs.name}}，点进去上货" style="position: absolute; left: {{fs.l}}%; top: {{fs.t}}%; width: {{fs.w}}%; height: {{fs.h}}%; border: none; background: transparent; cursor: pointer; padding: 0">
-                <span style="position: absolute; left: 50%; bottom: {{fs.lb}}; transform: translateX(-50%); font-size: 10px; font-weight: 700; line-height: 1; padding: 4px 7px; border-radius: 999px; background: rgba(255,255,255,0.94); color: #2B2622; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.15)">{{fs.label}}</span>
+                <span style="position: absolute; left: 50%; bottom: {{fs.lb}}; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; line-height: 1; padding: 4px 8px; border-radius: 999px; background: #FFFDF7; border: 1.3px solid #6B5440; color: #4A3424; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.15)">{{fs.label}}</span>
               </button>
             </sc-for>
+              </div>
+            </div>
+            <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span class="stx-toast">{{toast}}</span></sc-if>
+            <button type="button" onClick="{{settleDemo}}" class="stx-demo" style="display: {{demoDisp}}">演示：18:00 打烊结算</button>
+            <div class="stx-dock">
+              <div class="stx-earn" style="background-image: url('33a24e8f21926da803e54212779860f9.png')">{{stEarnLbl}} <b>{{stEarnNum}}</b> {{stEarnUnit}}</div>
+              <div class="stx-reg"><i style="background-image: url('0ddf06b44f10cc62784bc62efb777cee.png')"></i><span>{{stRegNum}}</span></div>
+              <div class="stx-cloth" style="background-image: url('581a5334c58f4a9dfc5ba52f21065957.png')">
+                <button type="button" onClick="{{open.ware}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="0bc3a99190995b5328bf37d8feda12e9.png" alt="">仓库</button>
+                <button type="button" onClick="{{open.recipe}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="551b916c0cb0183febd756a24e8f075d.png" alt="">配方</button>
+                <button type="button" onClick="{{toggleRest}}" aria-pressed="{{restOnStr}}" class="stx-tag" style="background-image: url('fdfc4efa997aff5d80d0e714548bbf0c.png')"><img src="32de680aab58a8519cad2f828a244245.png" alt="">{{stRestLbl}}</button>
+              </div>
+            </div>
           </div>
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-            <button type="button" onClick="{{open.ware}}" style="border: none; background: #FFFFFF; border-radius: 14px; padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: left"><img src="4f5a01bf53e774bf9b62f6758d642e74.png" alt="" style="width: 36px; height: 36px; object-fit: contain; flex: none"><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700; color: #2B2622">仓库</span><span style="font-size: 11px; color: #6B625A">{{wareSummary}}</span></span></button>
-            <button type="button" onClick="{{open.recipe}}" style="border: none; background: #FFFFFF; border-radius: 14px; padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 8px; text-align: left"><span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 6px; background: repeating-linear-gradient(180deg, #FFF8E4 0 7px, #E9DDC2 7px 8px); border-left: 4px solid #C9463D; box-sizing: border-box"></span><span style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700; color: #2B2622">配方</span><span style="font-size: 11px; color: #6B625A">{{recipeSummary}}</span></span></button>
-          </div>
-          <span style="display: {{realDisp}}; font-size: 12px; line-height: 1.6; color: #6B5A48; background: #FFF6E0; border-radius: 10px; padding: 8px 10px">{{saleNote}}</span>
-          <button type="button" onClick="{{settleDemo}}" style="display: {{demoDisp}}; border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer">演示：18:00 打烊结算</button>
-          <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #2F6B2E; font-weight: 500; line-height: 1.6">{{toast}}</span></sc-if>
         </sc-if>
 
         <sc-if value="{{sh.furn}}" hint-placeholder-val="{{false}}">
@@ -3312,7 +3353,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
     var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 求职任务'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 日语任务'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 创作任务'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周按时睡觉的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作']];
     var SHELF_ICON = { tomato: IMG.tomato, potato: IMG.sack, wheat: IMG.wheat, egg: IMG.eggbox, duckegg: IMG.duckbox, milk: IMG.milk, bigmilk: IMG.tokuno, pudding: IMG.pudding, tpudding: IMG.tpudding, saltegg: IMG.saltegg, goatmilk: IMG.goatmilk, wool: IMG.wool, cheese: IMG.cheese, gcheese: IMG.gcheese, butter: IMG.butter };
     var FRIDGE_CELLS = {"milk": ["2f25e3f88aea5f82c39bad05cf7d5582.png", 10.894, 6.604, 11.453, 6.682], "bigmilk": ["b45096904c20d1ab1e0740277e5ae84f.png", 21.788, 6.604, 10.615, 6.682], "goatmilk": ["d8de8f9ad7812b5f6857f55bdbfb144e.png", 31.844, 6.604, 11.173, 6.682], "pudding": ["755ee874108b2addb3e936897a2d2ace.png", 10.894, 12.972, 11.453, 4.324], "tpudding": ["1fc4d6f43942bb21bc28f0d090bc5bcf.png", 21.788, 12.972, 10.615, 4.324], "cheese": ["9ae1da358b9ec009007f67fb656318bb.png", 10.894, 16.981, 11.453, 4.088], "gcheese": ["056e1d8359549989ccff29da8069c55d.png", 21.788, 16.981, 10.615, 4.088], "butter": ["5f4def45f98cedbb8df835f18d3dece3.png", 31.844, 16.981, 11.173, 4.088]};
-    var fridgeCells = function () { return Object.keys(FRIDGE_CELLS).map(function (it) { var c = FRIDGE_CELLS[it]; return { img: c[0], alt: SHELF_ITEMS[it][0], n: (S.shelf || {})[it] || 0, l: c[1], t: c[2], w: c[3], h: c[4], cell: true }; }); };
+    var RMX = function (arr) { return (arr || []).map(function (o) { if (!o) return o; var r = Object.assign({}, o); if (typeof r.l === 'number') r.l = Math.round((20.375 + r.l * 0.5884) * 100) / 100; if (typeof r.w === 'number') r.w = Math.round(r.w * 0.5884 * 100) / 100; return r; }); }, fridgeCells = function () { return Object.keys(FRIDGE_CELLS).map(function (it) { var c = FRIDGE_CELLS[it]; return { img: c[0], alt: SHELF_ITEMS[it][0], n: (S.shelf || {})[it] || 0, l: c[1], t: c[2], w: c[3], h: c[4], cell: true }; }); };
     var tierBg = { '初级': '#DFF0D8', '中级': '#FDEBC4', '高级': '#EEE6F7', '甜品': '#FDEBC4', '腌制': '#E3EAF7', '乳制品': '#FFF1C9' };
     var recipeDefs = [
       ['甜品', '布丁', '鸡蛋 + 牛奶 ×2', 7, 0, ''], ['腌制', '咸鸭蛋', '鸭蛋（腌 7 天）', 4, 20, ''], ['甜品', '特浓牛奶布丁', '特浓牛奶 + 鸡蛋', 10, 40, ''], ['乳制品', '牛乳奶酪', '牛奶 ×3', 12, 30, ''], ['乳制品', '山羊奶酪', '羊奶 ×2', 14, 40, ''], ['乳制品', '黄油', '牛奶 ×2', 9, 20, '']
@@ -4045,6 +4086,17 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       todayTitle: (S.restDays || {})[CAL.key] ? '今天好好休息' : '今天也慢慢来',
       restChip: (S.restDays || {})[CAL.key] ? '休息日' : '休息', restChipBg: (S.restDays || {})[CAL.key] ? '#2E3550' : '#FFFFFF', restChipFg: (S.restDays || {})[CAL.key] ? '#F4E6C0' : '#6B5A48', restChipBd: (S.restDays || {})[CAL.key] ? '#2E3550' : '#E6DCCB',
       toggleRestDay: function () { var r = Object.assign({}, S.restDays || {}); var on = !r[CAL.key]; if (on) r[CAL.key] = true; else delete r[CAL.key]; self.setState({ restDays: r, restFx: on ? Date.now() : null, toast: on ? '' : '好，今天照常。' }); try { if (navigator.vibrate) navigator.vibrate(on ? [10, 40, 18] : 10); } catch (e) {} if (on) { clearTimeout(self._rfx); self._rfx = setTimeout(function () { self.setState({ restFx: null }); }, 1950); } },
+      stDot: (S.winter || (S.restDays || {})[CAL.key]) ? '#B9A98F' : (CAL.nowMin >= 18 * 60 || CAL.nowMin < 8 * 60) ? '#B9A98F' : '#6E9A68',
+      stStrip: S.winter ? '冬眠中 · 店休' : (S.restDays || {})[CAL.key] ? '今天店休' : CAL.nowMin >= 18 * 60 ? '已打烊 · 明早 8:00 开门' : CAL.nowMin < 8 * 60 ? '8:00 开门 · 18:00 打烊' : '营业中 · 18:00 打烊',
+      stRcHead: S.lastSale ? ((function () { var y = new Date(+CAL.key.slice(0, 4), +CAL.key.slice(5, 7) - 1, +CAL.key.slice(8, 10) - 1); return S.lastSale.date === ('0' + (y.getMonth() + 1)).slice(-2) + '/' + ('0' + y.getDate()).slice(-2); })() ? '昨晚账单' : S.lastSale.date + ' 账单') : '还没结算过',
+      stRcBig: S.lastSale ? '+' + S.lastSale.g + ' 金币' : '18:00',
+      stRcSub: S.lastSale ? '卖出 ' + S.lastSale.n + ' 件' : '第一次打烊结算',
+      stRcTap: function () { self.setState({ toast: S.lastSale ? '上次打烊（' + S.lastSale.date + '）卖出 ' + S.lastSale.n + ' 件，+' + S.lastSale.g + ' 金币。' : '每天 18:00 自动打烊，货架上的东西会被买走，钱算进金币。' }); },
+      stEarnLbl: (S.winter || (S.restDays || {})[CAL.key]) ? '今天店休，' : '今日预计收益',
+      stEarnNum: (S.winter || (S.restDays || {})[CAL.key]) ? '' : '+' + Object.keys(SHELF_ITEMS).reduce(function (sum, k) { return sum + ((S.shelf || {})[k] || 0) * SHELF_ITEMS[k][2]; }, 0),
+      stEarnUnit: (S.winter || (S.restDays || {})[CAL.key]) ? '货先留着' : '金币',
+      stRegNum: (S.winter || (S.restDays || {})[CAL.key]) ? '—' : String(Object.keys(SHELF_ITEMS).reduce(function (sum, k) { return sum + ((S.shelf || {})[k] || 0) * SHELF_ITEMS[k][2]; }, 0)),
+      stRestLbl: S.winter ? '冬眠' : (S.restDays || {})[CAL.key] ? '开门' : '店休',
       storeSt: (S.winter || (S.restDays || {})[CAL.key]) ? '店休中' : CAL.nowMin >= 18 * 60 ? '已打烊' : CAL.nowMin < 8 * 60 ? '未开门' : '营业中',
       storeStBg: (S.winter || (S.restDays || {})[CAL.key]) ? '#E8EEF6' : CAL.nowMin >= 18 * 60 || CAL.nowMin < 8 * 60 ? '#EFE8DC' : '#E3F0DC',
       storeStFg: (S.winter || (S.restDays || {})[CAL.key]) ? '#3E5670' : CAL.nowMin >= 18 * 60 || CAL.nowMin < 8 * 60 ? '#6B5A48' : '#2F6B2E',
@@ -4184,18 +4236,18 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         if (S.shopTab === 'furn') return [soon('格子桌布', '小屋家具'), soon('小冰箱', '小屋家具'), soon('奶牛抱枕', '小屋家具'), soon('落地台灯', '小屋家具')];
         return [soon('圣诞小树', '冬季限定'), soon('樱花窗帘', '春季限定')];
       })(),
-      storeFridge: fridgeCells().concat([['saltegg', 57.6], ['wool', 71.2]].map(function (x) { return { img: SHELF_ICON[x[0]], alt: SHELF_ITEMS[x[0]][0], n: (S.shelf || {})[x[0]] || 0, l: x[1], t: 26.0, w: 11.5, h: 5.2, bl: x[1] + 11.8, bt: 30.0 }; })).filter(function (c) { return c.n > 0; }),
-      storeLayers: Object.keys(SHELF_ITEMS).map(function (k) { var lk = layerKey(k, S.shelf[k] || 0); if (!lk) return null; var a = SL[lk]; return { img: a[0], l: a[1], t: a[2], w: a[3], alt: SHELF_ITEMS[k][0] }; }).filter(Boolean),
-      storeBadges: (function () {
+      storeFridge: RMX(fridgeCells().concat([['saltegg', 57.6], ['wool', 71.2]].map(function (x) { return { img: SHELF_ICON[x[0]], alt: SHELF_ITEMS[x[0]][0], n: (S.shelf || {})[x[0]] || 0, l: x[1], t: 26.0, w: 11.5, h: 5.2, bl: x[1] + 11.8, bt: 30.0 }; })).filter(function (c) { return c.n > 0; })),
+      storeLayers: RMX(Object.keys(SHELF_ITEMS).map(function (k) { var lk = layerKey(k, S.shelf[k] || 0); if (!lk) return null; var a = SL[lk]; return { img: a[0], l: a[1], t: a[2], w: a[3], alt: SHELF_ITEMS[k][0] }; }).filter(Boolean)),
+      storeBadges: RMX((function () {
         var B = { egg: [39.18, 29.98], duckegg: [55.39, 29.92] };
         return Object.keys(B).filter(function (k) { return (S.shelf[k] || 0) > 0; }).map(function (k) { return { l: B[k][0], t: B[k][1], n: S.shelf[k] }; }).concat([['saltegg', 69.4], ['wool', 83.0]].map(function (x) { return { n: (S.shelf || {})[x[0]] || 0, bl: x[1], bt: 30.0 }; }).filter(function (c) { return c.n > 0; }).map(function (c) { return { l: c.bl, t: c.bt, n: c.n }; }));
-      })(),
+      })()),
       shelfValue: Object.keys(SHELF_ITEMS).reduce(function (sum, k) { return sum + (S.shelf[k] || 0) * SHELF_ITEMS[k][2]; }, 0),
-      furnSpots: Object.keys(FURN).map(function (k) {
+      furnSpots: RMX(Object.keys(FURN).map(function (k) {
         var f = FURN[k], prod = f.slots.filter(function (sl) { return sl[0]; }), filled = prod.filter(function (sl) { return (S.shelf[sl[0]] || 0) > 0; }).length;
-        return { l: f.box[0], t: f.box[1], w: f.box[2], h: f.box[3], name: f.name, lb: k === 'deli' ? '8px' : '-2px', label: f.name + (prod.length ? ' · ' + filled + '/' + prod.length : ''),
+        return { l: f.box[0], t: f.box[1], w: f.box[2], h: f.box[3], name: f.name, lb: k === 'deli' ? '64%' : '-2px', label: f.name + (prod.length ? ' · ' + filled + '/' + prod.length : ''),
           go: function () { self.setState({ sheet: 'furn', furn: k, furnSel: prod.length ? prod[0][0] : '', toast: '' }); } };
-      }),
+      })),
       settleDemo: function () {
         var n = 0, g = 0, sh2 = {};
         Object.keys(SHELF_ITEMS).forEach(function (k) { n += S.shelf[k] || 0; g += (S.shelf[k] || 0) * SHELF_ITEMS[k][2]; sh2[k] = 0; });
