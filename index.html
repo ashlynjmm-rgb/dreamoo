@@ -396,7 +396,8 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .bubletter { align-self: flex-end; max-width: 86%; background: #FFFDF6; border: 1.5px solid #E6D3AE; border-radius: 6px 6px 4px 16px; padding: 10px 12px; font-size: 13px; line-height: 1.7; color: #3D2A18; display: flex; flex-direction: column; gap: 4px; background-image: linear-gradient(#F3EADA 1px, transparent 1px); background-size: 100% 22px; }
 .plancard { align-self: flex-start; width: 90%; box-sizing: border-box; background: #FFFFFF; border: 2px solid #E9CF8E; border-radius: 16px 16px 16px 4px; padding: 12px; display: flex; flex-direction: column; gap: 2px; }
 .planrow { display: flex; align-items: baseline; gap: 6px; font-size: 13px; color: #2B2622; padding: 3px 0; }
-.planrow i { width: 8px; height: 8px; flex: none; border-radius: 50%; align-self: center; } .planrow b { font-size: 12px; color: #4A3424; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; } .planrow b:empty { display: none; }
+.planrow i { width: 8px; height: 8px; flex: none; border-radius: 50%; align-self: center; } .gpswap { margin-top: 10px; padding: 12px; border-radius: 12px; background: #FFF8EA; border: 1px solid #EBD9B4; display: flex; flex-direction: column; gap: 8px; } .gpswap > b { font-size: 13px; color: #3D2A18; } .gpsub { font-size: 11px; color: #9A8A74; line-height: 1.5; } .gpsrow { display: flex; gap: 8px; align-items: flex-start; text-align: left; border: none; background: transparent; padding: 2px 0; cursor: pointer; font: inherit; } .gpsrow i { flex: none; width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid; color: #FFF8EE; font-style: normal; font-size: 12px; line-height: 16px; text-align: center; margin-top: 1px; } .gpsrow span { font-size: 13px; line-height: 1.55; color: #3D2A18; } .gpsrow em { font-style: normal; font-size: 11px; color: #A08A64; margin-right: 4px; }
+.planrow b { font-size: 12px; color: #4A3424; font-variant-numeric: tabular-nums; white-space: nowrap; flex: none; } .planrow b:empty { display: none; }
 .planrow em { font-style: normal; font-size: 11px; color: #A39684; margin-left: auto; white-space: nowrap; }
 .morning { background: linear-gradient(180deg, #FFF6DC, #FFFDF6); border: 1.5px solid #F0DDAA; border-radius: 18px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
 .wakebtn { border: 1.5px solid #F0DDAA; background: #FFFDF4; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
@@ -1295,6 +1296,17 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
                 <div class="plancard">
                   <b style="font-size: 14px; color: #3D2A18">{{cm.gpTitle}}</b>
                   <sc-for list="{{cm.gpRows}}" as="gr" hint-placeholder-count="3"><span class="gprow"><b>{{gr.when}}</b><span>{{gr.what}}</span></span></sc-for>
+                  <sc-if value="{{cm.gpSwap}}" hint-placeholder-val="{{false}}">
+                    <div class="gpswap">
+                      <b>这几条和你原来的意思差不多，要合并吗？</b>
+                      <span class="gpsub">打勾的会合并，做过的进度带过去；不确定的点一下取消就好。</span>
+                      <sc-for list="{{cm.gpSwapRows}}" as="sr" hint-placeholder-count="2"><button type="button" onClick="{{sr.tog}}" class="gpsrow" style="opacity: {{sr.op}}"><i style="background: {{sr.boxBg}}; border-color: {{sr.boxBd}}">{{sr.mark}}</i><span><em>{{sr.kind}}</em>「{{sr.a}}」{{sr.verb}}「{{sr.b}}」</span></button></sc-for>
+                      <div style="display: flex; gap: 8px; margin-top: 4px">
+                        <button type="button" onClick="{{cm.gpSwapOk}}" style="flex: 1; border: none; background: #F6D58A; color: #3D2A08; font-size: 13px; font-weight: 700; min-height: 40px; border-radius: 10px; cursor: pointer">确认</button>
+                        <button type="button" onClick="{{cm.gpSwapNone}}" style="flex: none; border: 1px solid #E6DCCB; background: #FFFFFF; color: #6B5A48; font-size: 13px; min-height: 40px; padding: 0 12px; border-radius: 10px; cursor: pointer">都不合并，全留着</button>
+                      </div>
+                    </div>
+                  </sc-if>
                   <sc-if value="{{cm.gpPending}}" hint-placeholder-val="{{true}}">
                     <div style="display: flex; gap: 8px; margin-top: 8px">
                       <button type="button" onClick="{{cm.gpOk}}" style="flex: 1; border: none; background: #F6D58A; color: #3D2A08; font-size: 13px; font-weight: 700; min-height: 40px; border-radius: 10px; cursor: pointer">就这样</button>
@@ -3861,13 +3873,24 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         if (m.r === 'gplan') {
           var GP = m.plan; base.gpTitle = GP.title + (GP.until ? ' · ' + GP.until : ''); base.gpRows = GP.phases.map(function (p) { return { when: p.when, what: p.what }; }).concat(GP.week.length ? [{ when: '这周', what: GP.week.map(function (w) { return w.name + (w.total > 1 ? ' ' + w.total + ' 次' : ''); }).join(' · ') }] : []).concat(GP.daily.length ? [{ when: '每天', what: GP.daily.map(function (d) { return d.name; }).join(' · ') + '（放进习惯打卡）' }] : []);
           base.gpPending = m.state === 'pending'; base.gpApplied = m.state === 'applied';
-          base.gpOk = function () { var now = Date.now(), cat = (ACT.filter(function (k) { return k !== 'life' && k !== 'sport'; })[0]) || ACT[0] || 'none'; var HC = ['#93B3A6', '#D6B46A', '#A3A0C4', '#C99A9E'], hs = (S.habs || []).slice();
-            var ctx0 = (S.yearGoals || []).map(function (g) { return g.name; }).concat((S.weekGoals || []).map(function (g) { return g.name; }), (S.habs || []).map(function (h) { return h.name; }), [GP.title]).join('\n'); var simi = function (a, b) { return sameThing(a, b, ctx0); };
-            GP.daily.forEach(function (d, i) { if (!hs.some(function (h) { return h.name === d.name || simi(h.name, d.name); })) hs.push({ id: 'h' + now + i, name: d.name, color: HC[hs.length % 4], goal: 20, done: [] }); });
-            var YG0 = (S.yearGoals || []).slice(), yi = -1; YG0.forEach(function (g, i) { if (yi < 0 && sameGoal(g.name, GP.title)) yi = i; }); if (yi >= 0) { YG0[yi] = Object.assign({}, YG0[yi], { name: GP.title, measure: GP.until || YG0[yi].measure, gp: 1 }); } else YG0.push({ cat: cat, name: GP.title, measure: GP.until || '', gp: 1 });
-            var WG0 = (S.weekGoals || []).slice(), used = {}, swapped = []; GP.week.forEach(function (w, i) { var from0 = '来自「' + GP.title + '」的' + (GP.word || '') + '计划', j = -1; WG0.forEach(function (g, k) { if (j < 0 && !used[k] && !g.gp && sameThing(g.name, w.name, ctx0)) j = k; }); if (j >= 0) { used[j] = 1; swapped.push(WG0[j].name + ' → ' + w.name); WG0[j] = Object.assign({}, WG0[j], { name: w.name, from: from0, total: w.total, done: Math.min(WG0[j].done || 0, w.total), gp: 1 }); } else WG0.push({ id: 'g' + now + i, cat: cat, name: w.name, from: from0, done: 0, total: w.total, gp: 1 }); }); self._gpSwap = swapped;
-            setM({ state: 'applied' }, { yearGoals: YG0, weekGoals: WG0, habs: hs });
-            setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: '好，已经放进目标和习惯打卡里了。' + ((self._gpSwap || []).length ? '本周目标里意思一样的我直接换成了更具体的版本（' + self._gpSwap.join('；') + '），做过的进度也带过去了，不会重复。' : '') + '每周日我会看看你这周做了多少，再调一下下周的量🐮' }]) }); }, 50); };
+          var gpMatch = function () { var ctx0 = (S.yearGoals || []).map(function (g) { return g.name; }).concat((S.weekGoals || []).map(function (g) { return g.name; }), (S.habs || []).map(function (h) { return h.name; }), [GP.title]).join('\n');
+            var used = {}, wk = GP.week.map(function (w) { var j = -1; (S.weekGoals || []).forEach(function (g, k) { if (j < 0 && !used[k] && !g.gp && sameThing(g.name, w.name, ctx0)) j = k; }); if (j >= 0) used[j] = 1; return j; });
+            var yi = -1; (S.yearGoals || []).forEach(function (g, i) { if (yi < 0 && sameGoal(g.name, GP.title)) yi = i; });
+            var hb = GP.daily.map(function (d) { var hh = -1; (S.habs || []).forEach(function (h, i) { if (hh < 0 && (h.name === d.name || sameThing(h.name, d.name, ctx0))) hh = i; }); return hh; });
+            var sw = []; if (yi >= 0 && (S.yearGoals[yi].name !== GP.title)) sw.push({ k: 'y', kind: '年度目标', a: S.yearGoals[yi].name, b: GP.title, verb: '换成' });
+            wk.forEach(function (j, i) { if (j >= 0) sw.push({ k: 'w' + i, kind: '本周目标', a: S.weekGoals[j].name, b: GP.week[i].name, verb: '换成' }); });
+            hb.forEach(function (hh, i) { if (hh >= 0 && S.habs[hh].name !== GP.daily[i].name) sw.push({ k: 'h' + i, kind: '习惯', a: S.habs[hh].name, b: GP.daily[i].name, verb: '已经有了，不再加' }); });
+            return { wk: wk, yi: yi, hb: hb, sw: sw }; };
+          var gpApply = function (off) { off = off || {}; var M = gpMatch(), now = Date.now(), cat = (ACT.filter(function (k) { return k !== 'life' && k !== 'sport'; })[0]) || ACT[0] || 'none'; var HC = ['#93B3A6', '#D6B46A', '#A3A0C4', '#C99A9E'], hs = (S.habs || []).slice(), swapped = [];
+            GP.daily.forEach(function (d, i) { if (M.hb[i] >= 0 && (hs[M.hb[i]].name === d.name || !off['h' + i])) return; hs.push({ id: 'h' + now + i, name: d.name, color: HC[hs.length % 4], goal: 20, done: [] }); });
+            var YG0 = (S.yearGoals || []).slice(); if (M.yi >= 0 && !off.y) { if (YG0[M.yi].name !== GP.title) swapped.push(YG0[M.yi].name + ' → ' + GP.title); YG0[M.yi] = Object.assign({}, YG0[M.yi], { name: GP.title, measure: GP.until || YG0[M.yi].measure, gp: 1 }); } else YG0.push({ cat: cat, name: GP.title, measure: GP.until || '', gp: 1 });
+            var WG0 = (S.weekGoals || []).slice(); GP.week.forEach(function (w, i) { var from0 = '来自「' + GP.title + '」的' + (GP.word || '') + '计划', j = M.wk[i]; if (j >= 0 && !off['w' + i]) { swapped.push(WG0[j].name + ' → ' + w.name); WG0[j] = Object.assign({}, WG0[j], { name: w.name, from: from0, total: w.total, done: Math.min(WG0[j].done || 0, w.total), gp: 1 }); } else WG0.push({ id: 'g' + now + i, cat: cat, name: w.name, from: from0, done: 0, total: w.total, gp: 1 }); });
+            setM({ state: 'applied', swaps: null }, { yearGoals: YG0, weekGoals: WG0, habs: hs });
+            setTimeout(function () { self.setState({ chatLog: (self.state.chatLog || []).concat([{ r: 'm', t: '好，已经放进目标和习惯打卡里了。' + (swapped.length ? '按你选的换好了，做过的进度也带过去了。' : '') + '每周日我会看看你这周做了多少，再调一下下周的量🐮' }]) }); }, 50); };
+          base.gpOk = function () { var M = gpMatch(); if (M.sw.length) { setM({ state: 'swap', swaps: M.sw.map(function (x) { return { k: x.k, kind: x.kind, a: x.a, b: x.b, verb: x.verb, on: true }; }) }); return; } gpApply({}); };
+          base.gpSwap = m.state === 'swap'; base.gpSwapRows = (m.swaps || []).map(function (x, i) { return { kind: x.kind, a: x.a, b: x.b, verb: x.verb, mark: x.on ? '✓' : '', boxBg: x.on ? '#4A3424' : '#FFFFFF', boxBd: x.on ? '#4A3424' : '#CDBFA8', op: x.on ? '1' : '.55', tog: function () { var L0 = (m.swaps || []).map(function (y, j) { return j === i ? Object.assign({}, y, { on: !y.on }) : y; }); setM({ swaps: L0 }); } }; });
+          base.gpSwapOk = function () { var off = {}; (m.swaps || []).forEach(function (x) { if (!x.on) off[x.k] = 1; }); gpApply(off); };
+          base.gpSwapNone = function () { var off = {}; (m.swaps || []).forEach(function (x) { off[x.k] = 1; }); gpApply(off); };
           base.gpLite = function () { setM({ plan: Object.assign({}, GP, { week: GP.week.map(function (w) { return Object.assign({}, w, { total: Math.max(1, w.total - 1) }); }), daily: GP.daily.map(function (d) { var n2 = Math.max(10, Math.round(d.mins * 0.6 / 5) * 5); return Object.assign({}, d, { mins: n2, name: d.name.replace(/\d+\s*分钟/, n2 + ' 分钟') }); }) }) }); };
           base.gpMore = function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：每天只能 20 分钟'; } };
         }
