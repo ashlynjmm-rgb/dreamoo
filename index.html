@@ -2223,7 +2223,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
           <span style="font-size: 12px; line-height: 1.6; color: #6B625A; margin-top: -6px">长尾夹夹着的这叠便利贴，就是这个月要养成的习惯。点今天的格子打卡。</span>
           <sc-for list="{{hcalRows}}" as="hc" hint-placeholder-count="3">
             <div style="background: #FFFFFF; border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 1px 0 #EFE5D4">
-              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{hc.color}}"></span><b style="flex: 1; font-size: 14px; color: #2B2622">{{hc.name}}</b><span style="display: {{hc.stDisp}}; align-items: center; gap: 3px; padding: 2px 8px 2px 6px; border-radius: 999px; background: {{hc.stBg}}; color: {{hc.stFg}}; font-size: 11px; font-weight: 600; white-space: nowrap; flex: none"><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M5.6 0.6C6 3 8.8 4.4 9.6 7.2C10.4 10.2 8.2 12.5 5.5 12.5C2.8 12.5 0.8 10.6 1.3 7.9C1.6 6.3 2.6 5.4 3.2 4.6C3.4 6 4 6.8 4.8 7C4.4 4.8 4.6 2.6 5.6 0.6Z" fill="{{hc.stFlame}}"></path></svg>{{hc.stTxt}}</span><span style="font-size: 12px; color: #8A8178">{{hc.count}} / {{hc.goal}}</span></span>
+              <span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{hc.color}}"></span><b style="flex: 1; font-size: 14px; color: #2B2622">{{hc.name}}</b><button type="button" onClick="{{hc.del}}" style="display: {{hc.delDisp}}; border: none; background: {{hc.delBg}}; color: {{hc.delFg}}; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; flex: none">{{hc.delLbl}}</button><span style="display: {{hc.stDisp}}; align-items: center; gap: 3px; padding: 2px 8px 2px 6px; border-radius: 999px; background: {{hc.stBg}}; color: {{hc.stFg}}; font-size: 11px; font-weight: 600; white-space: nowrap; flex: none"><svg width="11" height="13" viewBox="0 0 11 13" aria-hidden="true"><path d="M5.6 0.6C6 3 8.8 4.4 9.6 7.2C10.4 10.2 8.2 12.5 5.5 12.5C2.8 12.5 0.8 10.6 1.3 7.9C1.6 6.3 2.6 5.4 3.2 4.6C3.4 6 4 6.8 4.8 7C4.4 4.8 4.6 2.6 5.6 0.6Z" fill="{{hc.stFlame}}"></path></svg>{{hc.stTxt}}</span><span style="font-size: 12px; color: #8A8178">{{hc.count}} / {{hc.goal}}</span></span>
               <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px">
                 <sc-for list="{{hc.week}}" as="wd" hint-placeholder-count="7">
                   <button type="button" onClick="{{wd.tap}}" aria-label="{{wd.aria}}" style="border: {{wd.border}}; background: {{wd.bg}}; color: {{wd.fg}}; border-radius: 10px; min-height: 40px; font-size: 11px; cursor: {{wd.cur}}; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2">{{wd.l}}<b style="font-size: 12px">{{wd.d}}</b></button>
@@ -2231,7 +2231,8 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
               </div>
             </div>
           </sc-for>
-          <button type="button" onClick="{{hcalMore}}" style="border: 1px solid #E6DCCB; background: #FFFFFF; color: #2B2622; font-size: 13px; min-height: 42px; border-radius: 12px; cursor: pointer">看整个月 ›</button>
+          <span style="display: {{hcalEmptyDisp}}; font-size: 13px; line-height: 1.6; color: #6B625A; background: #FFFFFF; border-radius: 16px; padding: 14px">还没有要打卡的习惯。去小屋墙上的「长尾夹日历」里加一个就好。</span>
+          <div style="display: flex; gap: 8px"><button type="button" onClick="{{habEdTog}}" style="display: {{habEdBtnDisp}}; flex: 1; border: 1px solid #E6DCCB; background: #FFFFFF; color: #2B2622; font-size: 13px; min-height: 42px; border-radius: 12px; cursor: pointer">{{habEdLbl}}</button><button type="button" onClick="{{hcalMore}}" style="flex: 1; border: 1px solid #E6DCCB; background: #FFFFFF; color: #2B2622; font-size: 13px; min-height: 42px; border-radius: 12px; cursor: pointer">看整个月 ›</button></div>
         </sc-if>
 
         <sc-if value="{{sh.stamps}}" hint-placeholder-val="{{false}}">
@@ -2782,6 +2783,7 @@ class Component extends DCLogic {
     Object.keys(C).forEach(function (k) { var hx = (S.catColor && S.catColor[k]) || CAT_DEF[k]; C[k][1] = hx; C[k][2] = tint(hx); if (S.catName && S.catName[k]) C[k][0] = S.catName[k]; });
     var SLOTS = ['job', 'jp', 'art', 'life', 'sport'], CATMODE = !!S.logBlank && Array.isArray(S.catOn);
     var ACT = CATMODE ? SLOTS.filter(function (k) { return S.catOn.indexOf(k) >= 0; }) : SLOTS.slice();
+    if (S.logBlank) { var GEN = { job: '工作', jp: '学习', art: '创作', life: '生活', sport: '运动' }; SLOTS.forEach(function (k) { if (!(S.catName && S.catName[k])) C[k][0] = GEN[k]; }); }
     SLOTS.forEach(function (k) { if (ACT.indexOf(k) < 0) { C[k][0] = '未分类'; C[k][1] = '#B9AE9E'; C[k][2] = '#F1ECE4'; } });
     C.none = ['未分类', '#B9AE9E', '#F1ECE4', IMG.wheat, ''];
     var list = [['t1', 'job', '投递 3 个职位', 90], ['t2', 'jp', '日语 · 上午块', 50], ['t3', 'jp', '日语 · 晚间块', 40], ['t4', 'art', 'Photoshop 海报练习', 60], ['t5', 'life', '读书 30 分钟', 30], ['t6', 'sport', '散步 30 分钟', 30]];
@@ -2826,7 +2828,7 @@ class Component extends DCLogic {
         day: [] };
       var RTsrc = out.routine.length ? out.routine : (S.routine || []);
       var dMax = (function () { var b0 = new Date(+CAL.key.slice(0, 4), +CAL.key.slice(5, 7) - 1, +CAL.key.slice(8, 10) + 7); return b0.getFullYear() + '-' + ('0' + (b0.getMonth() + 1)).slice(-2) + '-' + ('0' + b0.getDate()).slice(-2); })();
-      out.day = (r.day || []).slice(0, 20).map(function (d) { var dt0 = /^\d{4}-\d\d-\d\d$/.test(d.date || '') && d.date > CAL.key && d.date <= dMax ? d.date : ''; var bn = String(d.block || '').trim(), b = bn ? RTsrc.filter(function (x) { return x.name === bn; })[0] : null; return { date: dt0, name: String(d.name || '').slice(0, 20), cat: cat(d.cat), block: b ? b.name : '', at: tm(d.at) || (b ? b.start : '') || (RTsrc.length ? '' : null), mins: Math.max(15, Math.min(180, +d.mins || 30)), why: String(d.why || '').slice(0, 60) }; }).filter(function (d) { return d.name && d.at !== null; });
+      out.day = (r.day || []).slice(0, 20).map(function (d) { var dt0 = /^\d{4}-\d\d-\d\d$/.test(d.date || '') && d.date > CAL.key && d.date <= dMax ? d.date : ''; var bn = String(d.block || '').trim(), dc = cat(d.cat), b = bn ? RTsrc.filter(function (x) { return x.name === bn; })[0] : null; if (b && b.cat && dc && b.cat !== dc && b.cat !== 'life') b = RTsrc.filter(function (x) { return x.cat === dc; })[0] || null; return { date: dt0, name: String(d.name || '').slice(0, 20), cat: cat(d.cat), block: b ? b.name : '', at: tm(d.at) || (b ? b.start : '') || (RTsrc.length ? '' : null), mins: Math.max(15, Math.min(180, +d.mins || 30)), why: String(d.why || '').slice(0, 60) }; }).filter(function (d) { return d.name && d.at !== null; });
       out.habits = (r.habits || []).slice(0, 4).map(function (h) { return { name: String(h.name || '').slice(0, 12), goal: Math.max(4, Math.min(31, +h.goal || 20)) }; }).filter(function (h) { return h.name; });
       out.day.sort(function (a, b) { return ((a.date || '') + (a.at || '99')) < ((b.date || '') + (b.at || '99')) ? -1 : 1; }); return out;
     };
@@ -2859,8 +2861,8 @@ class Component extends DCLogic {
       if (wake == null && sleep != null) wake = sleep + 8 * 60; if (sleep == null && wake != null) sleep = wake + 16 * 60;
       return { wake: wake == null ? null : tFmt(wake), sleep: sleep == null ? null : tFmt(sleep), work: work };
     };
-    var catOfTxt = function (x) { return /工作|求职|面试|简历|上岸|offer|客户|交稿|项目|开会|报告|作业|论文/i.test(x) ? 'job' : /日语|英语|韩语|语言|N\d|雅思|托福|单词|口语|作文/i.test(x) ? 'jp' : /作品|设计|画|创作|视频|摄影|游戏|demo|写/i.test(x) ? 'art' : /运动|健身|跑步|跑跑步|减肥|瘦|瑜伽|锻炼|普拉提|游泳|骑|身体|健康/.test(x) ? 'sport' : 'life'; };
-    var bitsOf = function (line) { return String(line || '').split(/[，,。；;、！!\n]|还有|以及|然后|而且/).map(function (x) { return x.replace(/^\s*(?:我|想|要|还|就是|最好能?|最好|希望|争取|能|和|并且|把握)+/, '').replace(/[吧啊呀呢嘛😭😅🥲～~！!\s]+$/g, '').trim(); }).filter(function (x) { return x.length >= 2 && !/^(还没想好|先从这周开始|你帮我拆|没有)/.test(x); }); };
+    var catOfTxt = function (x) { return /工作|求职|面试|简历|上岸|offer|客户|交稿|项目|开会|报告|作业|论文|开发|编程|代码|上线|上架|app|产品|程序|运营|发布|bug/i.test(x) ? 'job' : /日语|英语|韩语|语言|N\d|雅思|托福|单词|口语|作文/i.test(x) ? 'jp' : /美术|插画|绘|ui|界面|页面|排版|动画|建模|作品|设计|画|创作|视频|摄影|游戏|demo|写/i.test(x) ? 'art' : /运动|健身|跑步|跑跑步|减肥|瘦|瑜伽|锻炼|普拉提|游泳|骑|身体|健康/.test(x) ? 'sport' : 'life'; };
+    var bitsOf = function (line) { return String(line || '').split(/[，,。；;、！!\n]|还有|以及|然后|而且/).map(function (x) { return x.replace(/^\s*(?:这周|这一周|本周|这个星期|这星期|今天|明天|这个月|本月|今年|我们|我|想|要|还|就是|最好能?|最好|希望|争取|尽量|打算|准备|计划|能够|能|可以|会|先|至少|和|并且|把握|把)+/, '').replace(/[吧啊呀呢嘛😭😅🥲～~！!\s]+$/g, '').trim(); }).filter(function (x) { return x.length >= 2 && !/^(还没想好|先从这周开始|你帮我拆|没有)/.test(x); }); };
     var obFallback = function (txt) {
       var has = function (re) { return re.test(txt); }, yg = [];
       var yl = (txt.match(/今年想做成：([^\n]*)/) || [])[1] || '', wl = (txt.match(/这周想推进：([^\n]*)/) || [])[1] || '';
@@ -2876,13 +2878,20 @@ class Component extends DCLogic {
       var ycats = yg.map(function (g) { return g.cat; }), fixCat = function (c) { return ycats.indexOf(c) >= 0 ? c : ycats.indexOf('life') >= 0 ? 'life' : ycats[0]; };
       var wk = bitsOf(wl).slice(0, 4).map(function (x) { var n = x.match(new RegExp(NUMS + '\\s*(?:次|篇|份|张)')); var tot = n ? cnN(n[1]) : 1; return { name: x.slice(0, 24), from: '', cat: catOfTxt(x), total: Math.max(1, Math.min(20, tot || 1)) }; });
       if (!wk.length) wk = yg.map(function (g) { return { name: { job: '推进一件工作上的事', jp: '每天学一点', art: '动手做一点作品', sport: '运动 2 次', life: '照顾好自己' }[g.cat] || '迈出第一步', from: g.name, cat: g.cat, total: g.cat === 'sport' ? 2 : 1 }; });
+      var hb0 = []; wk = wk.filter(function (w) { var m = w.name.match(/^(?:每天|每日|天天)\s*(.{2,10})$/); if (m) { hb0.push({ name: m[1], goal: 20 }); return false; } return true; });
       wk.forEach(function (w) { w.cat = fixCat(w.cat); if (!w.from) { var g = yg.filter(function (y) { return y.cat === w.cat; })[0]; w.from = g ? g.name : '这周'; } });
       var R = parseRoutine(txt), wmin = (function () { var p = String(R.wake || S.wakeT || '08:00').split(':'); return +p[0] * 60 + +p[1]; })();
       var day = [{ name: '整理今天要做的事', cat: 'life', at: tFmt(wmin + 45), mins: 15, why: '起床后先花 15 分钟看看今天，心里有数。' }], slots = [wmin + 90, wmin + 330, wmin + 570];
       wk.filter(function (w) { return !/周[一二三四五六日天末]|医院|复查|约|吃饭|聚|上课/.test(w.name); }).slice(0, 2).forEach(function (w, i) { day.push({ name: w.name.replace(new RegExp('\\s*' + NUMS + '\\s*(次|个|篇|份|张)$'), '').slice(0, 20), cat: w.cat, at: tFmt(slots[i]), mins: w.cat === 'life' ? 30 : 45, why: i === 0 ? '这周你最想推进的事，先做一小块，放在刚醒来精神还不错的时候。' : '和上一件之间留了足够的空，不会排太满。' }); });
       var rtW = null; if (R.work) { var W = R.work, sl = (function () { var p = String(R.sleep || '23:30').split(':'), v = +p[0] * 60 + +p[1]; return v < wmin ? v + 1440 : v; })(), ev0 = W.end + W.comm; rtW = [{ name: '早晨缓冲', start: tFmt(wmin), end: tFmt(W.start - W.comm), cat: 'life' }].concat(W.comm ? [{ name: '通勤', start: tFmt(W.start - W.comm), end: tFmt(W.start), cat: 'life' }] : []).concat([{ name: '上班', start: tFmt(W.start), end: tFmt(W.end), cat: 'job' }]).concat(W.comm ? [{ name: '通勤', start: tFmt(W.end), end: tFmt(ev0), cat: 'life' }] : []).concat([{ name: '晚饭自由', start: tFmt(ev0), end: tFmt(ev0 + 60), cat: 'life' }]); var gc = (yg.filter(function (g) { return g.cat !== 'job'; })[0] || { cat: 'life' }).cat; if (sl - (ev0 + 60) >= 90) rtW.push({ name: { jp: '学习块', art: '创作块', sport: '运动', life: '自己的时间' }[gc] || '自己的时间', start: tFmt(ev0 + 60), end: tFmt(Math.min(ev0 + 120, sl - 45)), cat: gc }); rtW.push({ name: '收尾复盘', start: tFmt(sl - 30), end: tFmt(sl), cat: 'life' }); rtW = rtW.filter(function (b) { return b.start !== b.end; }); day = day.map(function (d0, i) { return i === 0 ? Object.assign({}, d0, { at: tFmt(Math.max(wmin + 15, W.start - W.comm - 20)) }) : Object.assign({}, d0, { at: tFmt(ev0 + 60 + (i - 1) * 50) }); }); }
-      return { letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: R.wake, sleep: R.sleep, routine: rtW || undefined, yearGoals: yg, weekGoals: wk, day: day, year: yg, week: wk };
+      return { habits: hb0, letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: R.wake, sleep: R.sleep, routine: rtW || undefined, yearGoals: yg, weekGoals: wk, day: day, year: yg, week: wk };
     };
+    var fitDay = function (d) { var R = d.routine || S.routine || []; if (!R.length) return d; var off = {}, skip = /缓冲|午饭|晚饭|收尾|通勤|上班|休息/, mm = function (t) { var p = String(t).split(':'); return +p[0] * 60 + +p[1]; }, len = function (b) { var a = mm(b.start), e = mm(b.end); if (e <= a) e += 1440; return e - a; };
+      (d.day || []).forEach(function (t, i) { if (i === 0 && /整理今天/.test(t.name)) { if (R[0]) t.block = R[0].name; return; }
+        var fits = function (x) { return !skip.test(x.name) && (off[x.name] || 0) + (t.mins || 30) <= len(x); };
+        var b = R.filter(function (x) { return x.cat === t.cat && fits(x); })[0] || R.filter(function (x) { return x.cat === 'life' && fits(x); })[0];
+        if (b) { var o = off[b.name] || 0; t.block = b.name; t.at = tFmt(mm(b.start) + o); off[b.name] = o + (t.mins || 30) + 10; } }); return d; };
+    if (typeof window !== 'undefined') window.__dmDbg = { obFallback: function (t) { return obFallback(t); }, genRoutine: genRoutine, fitDay: fitDay };
     var obPrompt = function (txt) {
       var now = new Date(), nowS = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
       return '你是「小moo」，一款叫 DreaMoo 的个人计划 App 里的小奶牛助手，语气温柔、具体、不说教，像朋友写信。用户第一次给你写信，内容在 <letter> 里。\n' +
@@ -2925,6 +2934,9 @@ class Component extends DCLogic {
         '- 目标不现实就直说并给依据（大概要多少小时、摊到每天多少），再给一个能做到的版本让对方选。对方坚持也可以，但要说清代价。\n' +
         '- 建议要落地：用哪个方法、为什么适合 TA、每天多久、放在几点。\n' +
         '- 第一次回复就调用 propose_plan 给出完整的第一版（年度目标、本周目标、今天的时间表），回复正文 2-3 句：一句判断/假设 + 一句「哪里不合适直接说」。只有目标明显不现实时，才先不出方案、直接说清楚。第一周宁可少排。\n' +
+        '- 名字要你自己概括，短而具体：待办 4-12 个字、动词开头（比如「画首页美术」「接好打卡页」），本周目标写成能检验的成果（「DreaMoo 开发到 80%」）。绝对不要把对方的原句（「这周我希望……」「至少……」）原样抄成目标或待办。\n' +
+        '- cat 按这件事本身的性质选，对方已有的分类里有同类就用那个；待办的 block 只能放进同一个 cat 的时间块（创作的事不能放进语言学习块），没有同类的时间块就填 at 放到空档。\n' +
+        '- habits 只放对方明确说了要每天或每周固定重复做的事；对方没提就传空数组，不要替对方加打卡习惯。\n' +
         '- 本周目标 = 这周结束时能检验的阶段成果（学到第几单元、完成哪个作品、投出几份简历），total 是要做到的数量，一次性的成果 total 填 1。每天重复的事（每天学日语 1 小时、每天运动）不能当周目标，放进 habits（习惯打卡），同时排进每天的时间表里。\n' +
         '- App 把「时间表」和「待办」分开：routine 是一套每天固定的作息时间块（几点到几点做哪类事，比如 10:00-12:00 日语块、14:00-17:00 作品集、19:00 运动），按对方的起床和睡觉时间排，每天自动套用；day 是今天具体要做完的待办（「背第 4 单元单词」「投 2 份简历」），每条用 block 填它放进哪个时间块。对方还没有时间表时，第一版一定要给 routine；之后只有对方要改作息时才传 routine。\n' +
         '【排计划的底层逻辑：科学、因人而异】\n' +
@@ -3035,7 +3047,7 @@ class Component extends DCLogic {
     var coachReply = function (log, letter) {
       var put = function (extra) { var add = extra; if (!(extra.length === 1 && extra[0].t === '……') && self._after && self._after.length) { add = extra.concat(self._after); self._after = null; } self.setState({ chatLog: log.concat(add) }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
-        var d = obFallback(letter); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; }));
+        var d = obFallback(letter); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; })); fitDay(d);
         var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的**日语大概是什么水平**？**每天准备花多少时间**学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，**第一周宁可少一点**。哪里不合适直接说。';
         setTimeout(function () { put([{ r: 'm', t: q + '（示例模式：连上 AI 后我才能真的跟你聊）' }, { r: 'plan', plan: obClean(d), state: 'pending' }]); }, 900);
         put([{ r: 'm', t: '……' }]); return;
@@ -3063,7 +3075,7 @@ class Component extends DCLogic {
         var log = (self.state.chatLog || []).filter(function (m) { return m.t !== '……'; }).map(function (m) { return m.r === 'plan' && m.state === 'pending' && c ? Object.assign({}, m, { state: 'old' }) : m; }).concat([{ r: 'mletter', t: body, mid: mid }]);
         self.setState({ mbox: M, chatLog: log }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
-        var d = obFallback(letterTxt); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake || S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; }));
+        var d = obFallback(letterTxt); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake || S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; })); fitDay(d);
         if (kind === 'week') { d.yearGoals = []; d.routine = []; }
         var body = kind === 'week'
           ? '这周辛苦啦。\n' + (how ? '原来如此，小moo记下了！' : '没什么想法也没关系，从小moo定的计划里找找灵感吧。') + '\n那下周我们还按这个节奏来。根据你的想法，我草拟了几个**可以挑战一下的周目标**，有不喜欢的，点「我想改改」告诉我就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：连上 AI 后，我才能真的读懂你的信）'
@@ -4063,9 +4075,10 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         else L = [['有点没动力', 'nomo'], ['剩下的推到明天', 'tmr'], ['今天就到这吧', 'end'], ['做了计划外的事', 'extra'], ['看看这周', 'week']];
         return L.map(function (c) { return { t: c[0], go: A[c[1]] }; });
       })(),
-      hcalRows: S.habs.map(function (h) { var WD = ['一', '二', '三', '四', '五', '六', '日'];
-        return Object.assign(streakView(h), { name: h.name, color: h.color, goal: h.goal, count: h.done.length, week: WD.map(function (w, j) { var day = CAL.d - CAL.wd + j, out = day < 1 || day > CAL.dim, on = h.done.indexOf(day) >= 0, fut = day > CAL.d || out, isT = day === CAL.d;
-          return { l: '周' + w, d: out ? '' : day, bg: on ? h.color : fut ? '#FBF6EE' : '#F1EADF', fg: on ? '#2B2622' : fut ? '#B9AE9E' : '#6B625A', border: isT ? '2px solid #4A3424' : '2px solid transparent', cur: fut ? 'default' : 'pointer', aria: h.name + ' 11月' + day + '日' + (on ? '已打卡' : ''),
+      hcalEmptyDisp: S.habs.length ? 'none' : 'block', habEdBtnDisp: S.habs.length ? 'block' : 'none', habEdLbl: S.habEdit ? '完成' : '管理习惯', habEdTog: function () { self.setState({ habEdit: !S.habEdit, habDelAsk: null }); },
+      hcalRows: S.habs.map(function (h) { var WD = ['一', '二', '三', '四', '五', '六', '日'], ask = S.habDelAsk === h.id;
+        return Object.assign(streakView(h), { delDisp: S.habEdit ? 'inline-block' : 'none', delLbl: ask ? '再点一次删掉' : '删掉', delBg: ask ? '#C0584A' : '#F4EDE2', delFg: ask ? '#FFFFFF' : '#8A5A4A', del: function () { if (S.habDelAsk !== h.id) { self.setState({ habDelAsk: h.id }); return; } var hs = S.habs.filter(function (x) { return x.id !== h.id; }); self.setState({ habs: hs, habDelAsk: null, habEdit: hs.length ? S.habEdit : false, toast: '删掉了「' + h.name + '」' }); }, name: h.name, color: h.color, goal: h.goal, count: h.done.length, week: WD.map(function (w, j) { var day = CAL.d - CAL.wd + j, out = day < 1 || day > CAL.dim, on = h.done.indexOf(day) >= 0, fut = day > CAL.d || out, isT = day === CAL.d;
+          return { l: '周' + w, d: out ? '' : day, bg: on ? h.color : fut ? '#FBF6EE' : '#F1EADF', fg: on ? '#2B2622' : fut ? '#B9AE9E' : '#6B625A', border: isT ? '2px solid #4A3424' : '2px solid transparent', cur: fut ? 'default' : 'pointer', aria: h.name + ' ' + CAL.m + '月' + day + '日' + (on ? '已打卡' : ''),
             tap: function () { if (fut) return; setTimeout(function () { var u = scSync(); if (u) self.setState(u); }, 800); self._mile = ''; var hs = S.habs.map(function (x) { return x.id !== h.id ? x : togHab(x, day); }); self.setState(self._mile ? { habs: hs, mile: self._mile } : { habs: hs }); if (self._mile) { clearTimeout(self._mileT); self._mileT = setTimeout(function () { self.setState({ mile: null }); }, 5200); } } }; }) }); }),
       hcalMore: goTab('plan', { planSeg: 'month' }),
       logAsk: { book: '读完了哪本书', movie: '看了哪部电影 / 剧', game: '玩了哪个游戏' }[S.logTab] || '名字', logPh: { book: '比如：《小王子》', movie: '比如：《海街日记》', game: '比如：《星露谷物语》' }[S.logTab] || '',
