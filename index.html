@@ -1139,33 +1139,37 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
       <sc-if value="{{townHome}}" hint-placeholder-val="{{true}}">
       <div style="display: flex; flex-direction: column; gap: 14px">
         <div style="position: relative; flex: none; width: 100%">
-          <div class="tmapview" style="height: {{mapViewH}}px">
-            <div style="position: relative; width: {{mapZoomPct}}%">
-              <img src="8ce84a2220073844627193b0448764f4.jpg" alt="{{townName}}地图" style="display: block; width: 100%; height: auto">
+          <div class="tmapview" style="height: calc(100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom))">
+            <div style="position: relative; width: max({{mapZoomPct}}%, calc((100dvh - 172px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.7022))">
+              <img src="10bb67d6f500827a706a073c1a845eab.jpg" alt="{{townName}}地图" style="display: block; width: 100%; height: auto">
               <sc-if value="{{restMapOn}}" hint-placeholder-val="{{false}}">
                 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46,53,80,0.20), rgba(46,53,80,0.06)); pointer-events: none"></div>
                 <span aria-hidden="true" style="position: absolute; left: 44%; top: 30%; font-size: 15px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out infinite">z z</span>
                 <span aria-hidden="true" style="position: absolute; left: 84%; top: 14%; font-size: 13px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out .9s infinite">z</span>
                 <span aria-hidden="true" style="position: absolute; left: 30%; top: 58%; font-size: 13px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out 1.6s infinite">z</span>
               </sc-if>
-              <button type="button" onClick="{{openFarm}}" aria-label="农场" class="tspot" style="left: 3.83%; top: 23.77%; width: 56.11%; height: 33.96%"><span class="tsign">农场</span></button>
-              <button type="button" onClick="{{openMill}}" aria-label="磨坊 · 加工" class="tspot" style="left: 6.06%; top: 63.58%; width: 38.1%; height: 27.54%"><span class="tsign">磨坊</span></button>
-              <button type="button" onClick="{{open.store}}" aria-label="杂货店" class="tspot" style="left: 52.39%; top: 10.11%; width: 41.45%; height: 26.46%"><span class="tsign">{{storeSign}}</span><span style="display: {{storeLockDisp}}; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: rgba(255,253,246,0.95); color: #6E4A12; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.15)">定好年计划后开张</span></button>
-              <button type="button" onClick="{{open.home}}" aria-label="牛奶盒小屋" class="tspot" style="left: 66.37%; top: 46.9%; width: 17.11%; height: 10.78%"><span class="tsign">牛奶盒小屋</span><span aria-hidden="true" class="tping" style="display: {{pingDisp}}"></span><span aria-hidden="true" class="tmail" style="display: {{townMailDisp}}; top: 6%; left: 86%"></span></button>
+              <button type="button" onClick="{{openFarm}}" aria-label="农场" class="tspot" style="left: 1.81%; top: 23.99%; width: 56.22%; height: 34.07%"><span class="tsign">农场</span></button>
+              <button type="button" onClick="{{openMill}}" aria-label="磨坊 · 加工" class="tspot" style="left: 59.62%; top: 63.13%; width: 38.26%; height: 27.65%"><span class="tsign">磨坊</span></button>
+              <button type="button" onClick="{{open.store}}" aria-label="杂货店" class="tspot" style="left: 51.17%; top: 12.72%; width: 41.6%; height: 26.57%"><span class="tsign">{{storeSign}}</span><span style="display: {{storeLockDisp}}; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: rgba(255,253,246,0.95); color: #6E4A12; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.15)">定好年计划后开张</span></button>
+              <button type="button" onClick="{{open.home}}" aria-label="牛奶盒小屋" class="tspot" style="left: 23.27%; top: 59.7%; width: 17.27%; height: 10.9%"><span class="tsign">牛奶盒小屋</span><span aria-hidden="true" class="tping" style="display: {{pingDisp}}"></span><span aria-hidden="true" class="tmail" style="display: {{townMailDisp}}; top: 6%; left: 86%"></span></button>
             </div>
           </div>
           <div style="position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px">
             <button type="button" onClick="{{zoomIn}}" aria-label="放大地图" class="tzoom">+</button>
             <button type="button" onClick="{{zoomOut}}" aria-label="缩小地图" class="tzoom">−</button>
+            <button type="button" onClick="{{townHelpTap}}" aria-label="小镇怎么运转" aria-expanded="{{townHelpOn}}" class="tzoom" style="font-size: 19px">?</button>
           </div>
-          <span style="display: {{zoomHintDisp}}; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font-size: 11px; color: #6E4A12; background: rgba(255,253,246,0.92); padding: 4px 10px; border-radius: 999px; pointer-events: none">拖动地图看看四周</span>
-        </div>
-        <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.6">
-          <span style="color: #6B625A">小镇怎么运转</span>
-          <span>工作 / 学习任务 → 作物长大；生活习惯 → 动物产出</span><span>清晨 6:00 收获 → 杂货店库存 → 18:00 打烊卖出 → 金币</span>
+          <sc-if value="{{townHelpOn}}" hint-placeholder-val="{{false}}">
+            <div onClick="{{townHelpTap}}" style="position: absolute; inset: 0; z-index: 3; border-radius: 22px; background: rgba(43,38,34,0.12)"></div>
+            <div role="dialog" aria-label="小镇怎么运转" style="position: absolute; left: 12px; right: 58px; top: 10px; z-index: 4; background: #FFFDF6; border-radius: 16px; box-shadow: 0 6px 18px rgba(60,40,20,0.22); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px; line-height: 1.6; animation: dmIFade .2s ease both">
+              <span style="display: flex; justify-content: space-between; align-items: center"><b style="font-size: 14px; color: #3D2A18">小镇怎么运转</b><button type="button" onClick="{{townHelpTap}}" aria-label="关闭" style="border: none; background: #F4EDE2; width: 26px; height: 26px; border-radius: 50%; color: #8A7A66; font-size: 14px; cursor: pointer">×</button></span>
+              <span>工作 / 学习任务 → 作物长大；生活习惯 → 动物产出</span><span>清晨 6:00 收获 → 杂货店库存 → 18:00 打烊卖出 → 金币</span>
           <span>按时睡觉 → 第二天早上一瓶牛奶</span>
           <span>完成周任务或在商店购买 → 解锁新种子、新动物</span>
-          <span style="font-size: 12px; color: #6B625A">点地图上的地方进去看看：农场、磨坊、杂货店，还有路边那个小小的牛奶盒。</span>
+          <span style="font-size: 12px; color: #6B625A">点地图上的地方进去看看：农场、磨坊、杂货店，还有河边那个小小的牛奶盒。</span>
+            </div>
+          </sc-if>
+          <span style="display: {{zoomHintDisp}}; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); font-size: 11px; color: #6E4A12; background: rgba(255,253,246,0.92); padding: 4px 10px; border-radius: 999px; pointer-events: none">拖动地图看看四周</span>
         </div>
       </div>
       </sc-if>
@@ -2645,6 +2649,10 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     if (typeof navigator !== 'undefined' && navigator.vibrate && !window.__dmVib) { window.__dmVib = 1; try { var ov0 = navigator.vibrate.bind(navigator); navigator.vibrate = function (p) { if (window.__dmMute) return false; var tn = Date.now(); if (tn - (window.__dmLastVib || 0) < 150) return false; window.__dmLastVib = tn; return ov0(p); }; } catch (e) {} }
+    if (typeof window !== 'undefined' && !window.__dmMapC && window.MutationObserver) { window.__dmMapC = 1; (function () {
+      var fix = function () { var v = document.querySelector('.tmapview'); if (!v || v.__c) return; var over = v.scrollWidth - v.clientWidth; if (over <= 0 && v.scrollHeight <= v.clientHeight) return; v.__c = 1; v.scrollLeft = window.__dmMapX != null ? window.__dmMapX : over / 2; if (window.__dmMapY != null) v.scrollTop = window.__dmMapY; v.addEventListener('scroll', function () { window.__dmMapX = v.scrollLeft; window.__dmMapY = v.scrollTop; }, { passive: true }); };
+      new MutationObserver(function () { try { fix(); } catch (e) {} }).observe(document.documentElement, { childList: true, subtree: true }); setTimeout(fix, 300);
+    })(); }
     if (typeof window !== 'undefined' && !window.__dmAK && window.MutationObserver && document.getAnimations) { window.__dmAK = 1; (function () {
       /* 动画续播：页面每次刷新会重建节点，CSS 动画会从头重播。这里把"同一个位置、同一个动画"的新节点接上旧节点的进度；想让它重播，就换 class/动画名，或在祖先加 data-replay。 */
       var seen = new WeakSet(), reg = new Map(), ended = new Map();
@@ -4224,7 +4232,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           { name: '鸭舍 · 未解锁', note: '连续 2 周完成运动任务', img: IMG.mallard, op: '0.6', filter: 'grayscale(1)' }
         ];
       })(),
-      mapZoomPct: Math.round((S.mapZoom || 1) * 100), mapViewH: (S.mapZoom || 1) > 1 ? 500 : 510, zoomHintDisp: (S.mapZoom || 1) > 1 ? 'block' : 'none',
+      mapZoomPct: Math.round((S.mapZoom || 1) * 100), mapViewH: (S.mapZoom || 1) > 1 ? 500 : 510, zoomHintDisp: (S.mapZoom || 1) > 1 ? 'block' : 'none', townHelpOn: !!S.townHelp, townHelpTap: function () { self.setState({ townHelp: !S.townHelp }); },
       zoomIn: function () { var z = S.mapZoom || 1; self.setState({ mapZoom: z < 1.5 ? 1.6 : 2.3 }); },
       zoomOut: function () { var z = S.mapZoom || 1; self.setState({ mapZoom: z > 2 ? 1.6 : 1 }); },
       storeLockDisp: S.storeOn ? 'none' : 'block',
