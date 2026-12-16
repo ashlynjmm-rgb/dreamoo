@@ -630,6 +630,10 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .giftnote .hl{color:#B98A4E}
 .giftbtn{all:unset;flex:none;box-sizing:border-box;width:92px;justify-content:center;display:inline-flex;align-items:center;gap:4px;background:rgba(246,213,138,.75);color:#6E4A12;font-weight:700;font-size:12.5px;padding:3px 10px 3px 6px;border-radius:12px;cursor:pointer;white-space:nowrap}
 .giftbtn.got{background:rgba(239,232,220,.8);color:#9A8A74;cursor:default}
+.obpaper .giftbtn:not(.got){position:relative;overflow:hidden;isolation:isolate}
+.obpaper .giftbtn:not(.got)::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;z-index:-1;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.95),rgba(255,255,255,0));animation:dmGiftShine 2.8s ease-in-out 1.5s infinite}
+@keyframes dmGiftShine{0%,55%{left:-60%}85%,100%{left:130%}}
+@media (prefers-reduced-motion: reduce){.obpaper .giftbtn:not(.got)::after{animation:none;display:none}}
 .obclosehint{align-self:center;font-size:11.5px;color:#A89275;margin-top:6px;animation:dmHintBob 1.6s ease-in-out infinite}
 @keyframes dmHintBob{50%{transform:translateY(-2px);opacity:.7}}
 .obpaper.tapclose{cursor:pointer}
