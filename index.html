@@ -2656,57 +2656,130 @@ class Component extends DCLogic {
     if (typeof window !== 'undefined' && !window.__dmTut && document.body) { window.__dmTut = 1; (function () {
       var vis = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth ? r : null; };
       var has = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? e : null; };
-      var q = function (sel, txt) { var L = [].slice.call(document.querySelectorAll(sel)); for (var i = 0; i < L.length; i++) { if ((!txt || (L[i].innerText || L[i].getAttribute('aria-label') || '').indexOf(txt) >= 0) && has(L[i])) return L[i]; } return null; };
-      var MAIN = [
-        { glow: true, find: function () { return q('.wfopen'); }, nh: true, t: '你收到了回信，这是根据你的需求为你安排的时间规划，打开看看它帮你安排的怎么样。' },
-        { find: function () { return q('.annex button', '就这样'); }, t: '这是小moo按你的信排的计划：今天做什么、这周的目标、还有你的作息时间表。觉得可以就点「就这样，开始」；想改的话，直接回信跟它说。' },
-        { find: function (S) { return S.tab === 'today' && !S.sheet ? q('button.tlnode') : null; }, t: '这是今天的第一件事。做完了就点这个圆圈打卡，点一下试试（点错了再点一次就能撤销）。长按卡片还能改时间、推迟或取消。' },
-        { find: function (S) { return !S.sheet ? q('button.navb', '小镇') : null; }, t: '做完的事，会变成小镇里的收获。去小镇看看吧！' },
-        { find: function (S) { return S.tab === 'town' && !S.farmOpen && !S.sheet ? q('button.tspot[aria-label="农场"]') : null; }, t: '这是你的农场，点进去看看。' },
-        { info: true, find: function (S) { return S.tab === 'town' && S.farmOpen && !S.sheet ? q('button[aria-label="打开农田"]') : null; }, t: '工作、学习的事每做完一件，田里就长一棵作物；打卡的习惯会把小动物养大。每天夜里 12 点自动收获，收进仓库。' },
-        { find: function (S) { return S.farmOpen && !S.sheet ? q('button[aria-label="返回小镇"]') : null; }, t: '回小镇，再去杂货店看看。' },
-        { find: function (S) { return S.tab === 'town' && !S.farmOpen && !S.sheet ? q('button.tspot[aria-label="杂货店"]') : null; }, t: '收获可以拿到杂货店卖钱，点进去看看。' },
-        { info: true, last: true, find: function (S) { return S.sheet === 'store' ? q('.stx-tag', '仓库') : null; }, t: '点「仓库」把收获摆上货架。每天 18:00 打烊，货架上的东西会自动卖掉换成金币，金币可以去商店买种子和小动物。点柜台上的收银机，能看今天预计卖多少。' }
-      ];
-      var TIPS = [
-        { k: 'hcal', on: function (S) { return S.sheet === 'hcal'; }, t: '这里是这个月要养成的习惯。点今天的格子打卡，一个月集满会得到集点卡奖励。底下「管理习惯」可以删掉不要的。' },
-        { k: 'moo', on: function (S) { return S.tab === 'moo' && !S.sheet; }, t: '这里可以随时跟小moo说话：临时有事、想改计划、今天太累了，都直接跟它说。' },
-        { k: 'plan', on: function (S) { return S.tab === 'plan' && !S.sheet; }, t: '这里是你的周、月、年目标。周目标每推进一次，就点一下记进度。' },
-        { k: 'me', on: function (S) { return S.tab === 'me' && !S.sheet; }, t: '这里是设置：分类和作物、作息时间、睡眠功能开关、备份与搬家都在这里。' },
-        { k: 'home', on: function (S) { return S.sheet === 'home'; }, t: '这是你的牛奶盒小屋。信箱里是小moo的信，墙上的长尾夹日历是你的打卡习惯，家具都可以自己摆。' },
-        { k: 'ware', on: function (S) { return S.sheet === 'ware'; }, t: '仓库里是收获的东西。选好要卖的，点上架就会摆到货架上。' },
-        { k: 'store', on: function (S) { return S.sheet === 'store'; }, t: '每天 18:00 打烊，货架上的东西会自动卖掉换金币。点收银机能看今天预计卖多少。' }
-      ];
-      var css = document.createElement('style'); css.textContent = '.dmtut-blk{position:fixed;z-index:9998;background:rgba(43,32,22,.62)}.dmtut-ring{position:fixed;z-index:9999;border-radius:14px;box-shadow:0 0 0 3px #F2B544,0 0 0 8px rgba(242,181,68,.35);pointer-events:none;animation:dmtutP 1.2s ease-in-out infinite}@keyframes dmtutP{50%{box-shadow:0 0 0 3px #F2B544,0 0 0 14px rgba(242,181,68,0)}}.dmtut-bub{position:fixed;z-index:10000;left:16px;right:16px;max-width:360px;margin:0 auto;background:#FFFDF6;border-radius:18px;box-shadow:0 10px 28px rgba(60,40,20,.28);padding:14px 16px 12px;font-size:14px;line-height:1.65;color:#3D2A18;animation:dmtutIn .25s ease both}@keyframes dmtutIn{from{opacity:0;transform:translateY(6px)}}.dmtut-bub b{display:block;font-size:13px;color:#B07A2A;margin-bottom:2px}.dmtut-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}.dmtut-row button{border:none;cursor:pointer;font-family:inherit;border-radius:999px}.dmtut-ok{background:#3D2A18;color:#FFF;font-size:13px;font-weight:600;padding:8px 18px}.dmtut-skip{background:none;color:#A8957E;font-size:12px;padding:6px 2px}.dmtut-n{font-size:12px;color:#A8957E}.dmtut-glow{position:fixed;z-index:9998;pointer-events:none;box-shadow:0 0 14px 4px rgba(246,206,120,.9),0 0 0 9999px rgba(43,32,22,.62);animation:dmtutG 1.4s ease-in-out infinite}@keyframes dmtutG{50%{box-shadow:0 0 26px 10px rgba(246,206,120,.55),0 0 0 9999px rgba(43,32,22,.62)}}.dmtut-arr{position:fixed;z-index:10000;width:24px;height:28px;pointer-events:none;animation:dmtutA 1s ease-in-out infinite}@keyframes dmtutA{50%{transform:translateY(5px)}}@media (prefers-reduced-motion: reduce){.dmtut-glow,.dmtut-arr{animation:none}}';
-      document.head.appendChild(css);
-      var box = document.createElement('div'); document.body.appendChild(box);
-      var cur = null, curEl = null, sig = '', scrolled = -1;
+      var q = function (sel, txt) { var L; try { L = [].slice.call(document.querySelectorAll(sel)); } catch (e) { return null; } for (var i = 0; i < L.length; i++) { if (L[i].closest && L[i].closest('#dmtut-ed')) continue; if ((!txt || ((L[i].innerText || '') + (L[i].getAttribute('aria-label') || '')).indexOf(txt) >= 0) && has(L[i])) return L[i]; } return null; };
+      var DEF = {
+        main: [
+          { sel: '.wfopen', when: {}, glow: true, pos: 'below', nh: true, t: '你收到了回信，这是根据你的需求为你安排的时间规划，打开看看它帮你安排的怎么样。' },
+          { sel: '.annex button', txt: '就这样', when: {}, t: '这是小moo按你的信排的计划：今天做什么、这周的目标、还有你的作息时间表。觉得可以就点「就这样，开始」；想改的话，直接回信跟它说。' },
+          { sel: 'button.tlnode', when: { tab: 'today', sheet: null }, t: '这是今天的第一件事。做完了就点这个圆圈打卡，点一下试试（点错了再点一次就能撤销）。长按卡片还能改时间、推迟或取消。' },
+          { sel: 'button.navb', txt: '小镇', when: { sheet: null }, t: '做完的事，会变成小镇里的收获。去小镇看看吧！' },
+          { sel: 'button.tspot[aria-label="农场"]', when: { tab: 'town', farm: false, sheet: null }, t: '这是你的农场，点进去看看。' },
+          { sel: 'button[aria-label="打开农田"]', info: true, when: { tab: 'town', farm: true, sheet: null }, t: '工作、学习的事每做完一件，田里就长一棵作物；打卡的习惯会把小动物养大。每天夜里 12 点自动收获，收进仓库。' },
+          { sel: 'button[aria-label="返回小镇"]', when: { farm: true, sheet: null }, t: '回小镇，再去杂货店看看。' },
+          { sel: 'button.tspot[aria-label="杂货店"]', when: { tab: 'town', farm: false, sheet: null }, t: '收获可以拿到杂货店卖钱，点进去看看。' },
+          { sel: '.stx-tag', txt: '仓库', info: true, when: { sheet: 'store' }, t: '点「仓库」把收获摆上货架。每天 18:00 打烊，货架上的东西会自动卖掉换成金币，金币可以去商店买种子和小动物。点柜台上的收银机，能看今天预计卖多少。' }
+        ],
+        tips: [
+          { k: 'hcal', when: { sheet: 'hcal' }, t: '这里是这个月要养成的习惯。点今天的格子打卡，一个月集满会得到集点卡奖励。底下「管理习惯」可以删掉不要的。' },
+          { k: 'moo', when: { tab: 'moo', sheet: null }, t: '这里可以随时跟小moo说话：临时有事、想改计划、今天太累了，都直接跟它说。' },
+          { k: 'plan', when: { tab: 'plan', sheet: null }, t: '这里是你的周、月、年目标。周目标每推进一次，就点一下记进度。' },
+          { k: 'me', when: { tab: 'me', sheet: null }, t: '这里是设置：分类和作物、作息时间、睡眠功能开关、备份与搬家都在这里。' },
+          { k: 'home', when: { sheet: 'home' }, t: '这是你的牛奶盒小屋。信箱里是小moo的信，墙上的长尾夹日历是你的打卡习惯，家具都可以自己摆。' },
+          { k: 'ware', when: { sheet: 'ware' }, t: '仓库里是收获的东西。选好要卖的，点上架就会摆到货架上。' },
+          { k: 'store', when: { sheet: 'store' }, t: '每天 18:00 打烊，货架上的东西会自动卖掉换金币。点收银机能看今天预计卖多少。' }
+        ]
+      };
       var me = function () { return (typeof comp !== 'undefined' && comp && comp.setState) ? comp : window.__dmSelf; };
       var st = function () { var s = me(); return s && s.state ? s.state : null; };
       var set = function (o) { var s = me(); if (s) s.setState(o); };
+      var CFG = function () { var S = st(); return (S && S.tutCfg && S.tutCfg.main) ? S.tutCfg : DEF; };
+      var match = function (w, S) { w = w || {}; if ('sheet' in w && (S.sheet || null) !== w.sheet) return false; if ('tab' in w && S.tab !== w.tab) return false; if ('farm' in w && !!S.farmOpen !== w.farm) return false; return true; };
+      var css = document.createElement('style'); css.textContent = '.dmtut-blk{position:fixed;z-index:9998;background:rgba(43,32,22,.62)}.dmtut-ring{position:fixed;z-index:9999;border-radius:14px;box-shadow:0 0 0 3px #F2B544,0 0 0 8px rgba(242,181,68,.35);pointer-events:none;animation:dmtutP 1.2s ease-in-out infinite}@keyframes dmtutP{50%{box-shadow:0 0 0 3px #F2B544,0 0 0 14px rgba(242,181,68,0)}}.dmtut-bub{position:fixed;z-index:10000;left:16px;right:16px;max-width:360px;margin:0 auto;background:#FFFDF6;border-radius:18px;box-shadow:0 10px 28px rgba(60,40,20,.28);padding:14px 16px 12px;font-size:14px;line-height:1.65;color:#3D2A18;animation:dmtutIn .25s ease both}@keyframes dmtutIn{from{opacity:0;transform:translateY(6px)}}.dmtut-bub b{display:block;font-size:13px;color:#B07A2A;margin-bottom:2px}.dmtut-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}.dmtut-row button{border:none;cursor:pointer;font-family:inherit;border-radius:999px}.dmtut-ok{background:#3D2A18;color:#FFF;font-size:13px;font-weight:600;padding:8px 18px}.dmtut-skip{background:none;color:#A8957E;font-size:12px;padding:6px 2px}.dmtut-n{font-size:12px;color:#A8957E}.dmtut-glow{position:fixed;z-index:9998;pointer-events:none;box-shadow:0 0 14px 4px rgba(246,206,120,.9),0 0 0 9999px rgba(43,32,22,.62);animation:dmtutG 1.4s ease-in-out infinite}@keyframes dmtutG{50%{box-shadow:0 0 26px 10px rgba(246,206,120,.55),0 0 0 9999px rgba(43,32,22,.62)}}.dmtut-arr{position:fixed;z-index:10000;width:24px;height:28px;pointer-events:none;animation:dmtutA 1s ease-in-out infinite}@keyframes dmtutA{50%{transform:translateY(5px)}}@media (prefers-reduced-motion: reduce){.dmtut-glow,.dmtut-arr,.dmtut-ring{animation:none}}';
+      document.head.appendChild(css);
+      var box = document.createElement('div'); document.body.appendChild(box);
+      var cur = null, curEl = null, sig = '', scrolled = -1;
       var clear = function () { if (sig) { box.innerHTML = ''; sig = ''; } cur = null; curEl = null; };
-      var bubble = function (r, html, btns, below) { var b = document.createElement('div'); b.className = 'dmtut-bub'; b.innerHTML = html; var row = document.createElement('div'); row.className = 'dmtut-row'; btns.forEach(function (x) { var e = document.createElement(x.tag || 'button'); e.className = x.c; e.textContent = x.l; if (x.f) e.onclick = function (ev) { ev.stopPropagation(); x.f(); }; row.appendChild(e); }); b.appendChild(row); box.appendChild(b);
-        var h = b.offsetHeight, H = window.innerHeight; if (!r) { b.style.bottom = 'calc(96px + env(safe-area-inset-bottom))'; return; } if (below) { b.style.top = Math.min(H - h - 12, r.bottom + 50) + 'px'; return; } if (r.top > H / 2) b.style.top = Math.max(12, r.top - h - 16) + 'px'; else b.style.top = Math.min(H - h - 12, r.bottom + 16) + 'px'; };
+      var bubble = function (r, html, btns, pos, arrow) { var b = document.createElement('div'); b.className = 'dmtut-bub'; b.innerHTML = html; var row = document.createElement('div'); row.className = 'dmtut-row'; btns.forEach(function (x) { var e = document.createElement(x.tag || 'button'); e.className = x.c; e.textContent = x.l; if (x.f) e.onclick = function (ev) { ev.stopPropagation(); x.f(); }; row.appendChild(e); }); b.appendChild(row); box.appendChild(b);
+        var h = b.offsetHeight, H = window.innerHeight; if (!r) { b.style.bottom = 'calc(96px + env(safe-area-inset-bottom))'; return; }
+        var below = pos === 'below' || pos === 'below-arrow' || (pos !== 'above' && r.top <= H / 2), gap = below && arrow ? 50 : 16;
+        if (below) b.style.top = Math.min(H - h - 12, r.bottom + gap) + 'px'; else b.style.top = Math.max(12, r.top - h - 16) + 'px'; };
+      var esc = function (t) { return String(t || '').replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); };
       var tick = function () { var S = st(); if (!S) return;
+        if (window.__dmEdOpen) { clear(); return; }
+        var MAIN = CFG().main, TIPS = CFG().tips || [];
         if (S.tutStep == null && !S.tutOff) { set(S.ob === 'done' ? { tutOff: true } : { tutStep: 0 }); return; }
-        if (!S.tutOff && S.tutStep != null && S.tutStep < MAIN.length) { var i = S.tutStep, M = MAIN[i], el = M.find(S); if (!el) { clear(); return; }
+        if (!S.tutOff && S.tutStep != null && S.tutStep < MAIN.length) { var i = S.tutStep, M = MAIN[i], el = match(M.when, S) ? q(M.sel, M.txt) : null; if (!el) { clear(); return; }
           if (scrolled !== i) { scrolled = i; if (!vis(el)) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} } }
           var r = vis(el); if (!r) { clear(); return; }
-          var key = 'm' + i + ':' + [r.left, r.top, r.width, r.height].map(Math.round).join(',');
+          var key = 'm' + i + ':' + [r.left, r.top, r.width, r.height].map(Math.round).join(',') + ':' + M.t;
           cur = M; curEl = el; if (key === sig) return; sig = key; box.innerHTML = '';
           var p = 6, L = r.left - p, T = r.top - p, R = r.right + p, B = r.bottom + p, W = window.innerWidth, H = window.innerHeight;
-          [[0, 0, W, T], [0, B, W, H - B], [0, T, L, B - T], [R, T, W - R, B - T]].forEach(function (a) { var d = document.createElement('div'); d.className = 'dmtut-blk'; d.style.cssText = 'left:' + a[0] + 'px;top:' + a[1] + 'px;width:' + Math.max(0, a[2]) + 'px;height:' + Math.max(0, a[3]) + 'px'; d.onclick = function (e) { e.stopPropagation(); }; box.appendChild(d); });
-          if (M.glow) { [].forEach.call(box.querySelectorAll('.dmtut-blk'), function (d) { d.style.background = 'transparent'; }); var gl = document.createElement('div'); gl.className = 'dmtut-glow'; gl.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + (getComputedStyle(el).borderRadius || '14px'); box.appendChild(gl); var ar = document.createElement('div'); ar.className = 'dmtut-arr'; ar.style.cssText = 'left:' + (r.left + r.width / 2 - 12) + 'px;top:' + (r.bottom + 10) + 'px'; ar.innerHTML = '<svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2L22 14H16V26H8V14H2Z" fill="#F6D58A" stroke="#8A5A12" stroke-width="1.5" stroke-linejoin="round"></path></svg>'; box.appendChild(ar); } else { var ring = document.createElement('div'); ring.className = 'dmtut-ring'; ring.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + (R - L) + 'px;height:' + (B - T) + 'px'; box.appendChild(ring); }
+          [[0, 0, W, T], [0, B, W, H - B], [0, T, L, B - T], [R, T, W - R, B - T]].forEach(function (a) { var d = document.createElement('div'); d.className = 'dmtut-blk'; d.style.cssText = 'left:' + a[0] + 'px;top:' + a[1] + 'px;width:' + Math.max(0, a[2]) + 'px;height:' + Math.max(0, a[3]) + 'px'; if (M.glow) d.style.background = 'transparent'; d.onclick = function (e) { e.stopPropagation(); }; box.appendChild(d); });
+          if (M.glow) { var gl = document.createElement('div'); gl.className = 'dmtut-glow'; gl.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + (getComputedStyle(el).borderRadius || '14px'); box.appendChild(gl); var ar = document.createElement('div'); ar.className = 'dmtut-arr'; ar.style.cssText = 'left:' + (r.left + r.width / 2 - 12) + 'px;top:' + (r.bottom + 10) + 'px'; ar.innerHTML = '<svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2L22 14H16V26H8V14H2Z" fill="#F6D58A" stroke="#8A5A12" stroke-width="1.5" stroke-linejoin="round"></path></svg>'; box.appendChild(ar); }
+          else { var ring = document.createElement('div'); ring.className = 'dmtut-ring'; ring.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + (R - L) + 'px;height:' + (B - T) + 'px'; box.appendChild(ring); }
+          var last = i === MAIN.length - 1;
           var btns = [{ c: 'dmtut-skip', l: '跳过新手引导', f: function () { clear(); set({ tutOff: true }); } }];
-          if (M.info) btns.push({ c: 'dmtut-ok', l: M.last ? '我明白了！' : '知道了', f: function () { clear(); set(M.last ? { tutOff: true, tutStep: MAIN.length, tips: Object.assign({}, st().tips || {}, { store: 1 }), toast: '新手引导完成！其他页面第一次打开时，小moo也会跟你讲讲。' } : { tutStep: i + 1 }); } });
+          if (M.info || last) btns.push({ c: 'dmtut-ok', l: last ? '我明白了！' : '知道了', f: function () { clear(); set(last ? { tutOff: true, tutStep: MAIN.length, tips: Object.assign({}, st().tips || {}, { store: 1 }), toast: '新手引导完成！其他页面第一次打开时，小moo也会跟你讲讲。' } : { tutStep: i + 1 }); } });
           else btns.push({ c: 'dmtut-n', tag: 'span', l: (i + 1) + ' / ' + MAIN.length });
-          bubble(r, (M.nh ? '' : '<b>小moo</b>') + M.t, btns, M.glow); return; }
-        var tips = S.tips || {}, T0 = null; for (var j = 0; j < TIPS.length; j++) { if (!tips[TIPS[j].k] && TIPS[j].on(S)) { T0 = TIPS[j]; break; } }
-        if (!T0 || !S.tutOff) { clear(); return; } var k2 = 't' + T0.k; if (sig === k2) return; box.innerHTML = ''; sig = k2;
+          bubble(r, (M.nh ? '' : '<b>小moo</b>') + esc(M.t), btns, M.pos || (M.glow ? 'below' : 'auto'), M.glow); return; }
+        var tips = S.tips || {}, T0 = null; for (var j = 0; j < TIPS.length; j++) { if (!tips[TIPS[j].k] && match(TIPS[j].when, S)) { T0 = TIPS[j]; break; } }
+        if (!T0 || !S.tutOff) { clear(); return; } var k2 = 't' + T0.k + T0.t; if (sig === k2) return; box.innerHTML = ''; sig = k2;
         var bg = document.createElement('div'); bg.className = 'dmtut-blk'; bg.style.cssText = 'inset:0'; bg.onclick = function (e) { e.stopPropagation(); }; box.appendChild(bg);
-        bubble(null, '<b>小moo</b>' + T0.t, [{ c: 'dmtut-skip', l: '以后都不用提示', f: function () { clear(); var o = {}; TIPS.forEach(function (x) { o[x.k] = 1; }); set({ tips: o }); } }, { c: 'dmtut-ok', l: '知道了', f: function () { clear(); var o = Object.assign({}, st().tips || {}); o[T0.k] = 1; set({ tips: o }); } }]); };
-      document.addEventListener('click', function (e) { var S = st(); if (!S || S.tutOff || !cur || cur.info || !curEl) return; if (curEl.contains(e.target)) { var i = S.tutStep; clear(); setTimeout(function () { set({ tutStep: i + 1 }); }, 60); } }, true);
+        bubble(null, (T0.nh ? '' : '<b>小moo</b>') + esc(T0.t), [{ c: 'dmtut-skip', l: '以后都不用提示', f: function () { clear(); var o = {}; TIPS.forEach(function (x) { o[x.k] = 1; }); set({ tips: o }); } }, { c: 'dmtut-ok', l: '知道了', f: function () { clear(); var o = Object.assign({}, st().tips || {}); o[T0.k] = 1; set({ tips: o }); } }]); };
+      document.addEventListener('click', function (e) { var S = st(); if (!S || S.tutOff || window.__dmEdOpen || !cur || cur.info || !curEl) return; if (curEl.contains(e.target)) { var i = S.tutStep; if (i === CFG().main.length - 1) return; clear(); setTimeout(function () { set({ tutStep: i + 1 }); }, 60); } }, true);
       setInterval(function () { try { tick(); } catch (e) {} }, 300); window.addEventListener('resize', function () { sig = ''; });
+      window.__dmTutApi = { DEF: DEF, CFG: CFG, st: st, set: set, q: q, match: match, redraw: function () { sig = ''; } };
+    })(); }
+    if (typeof window !== 'undefined' && window.__dmEditor && !window.__dmEdOn && document.body) { window.__dmEdOn = 1; (function () {
+      var A = function () { return window.__dmTutApi; };
+      var clone = function (o) { return JSON.parse(JSON.stringify(o)); };
+      var get = function () { return clone(A().CFG()); };
+      var save = function (c) { A().set({ tutCfg: c }); A().redraw(); };
+      var PAGE = { today: '今日', moo: '小moo', town: '小镇', plan: '目标', me: '我的' };
+      var SHEET = { store: '杂货店', ware: '仓库', recipe: '配方', home: '牛奶盒小屋', hcal: '习惯日历', stamps: '集点卡', furn: '家具', hfurn: '家具', hstore: '商店', mail: '信箱', add: '添加', letter: '回信', ob: '写信' };
+      var wname = function (w) { w = w || {}; if (w.sheet) return SHEET[w.sheet] || w.sheet; if (w.farm) return '农场'; if (w.tab) return PAGE[w.tab] || w.tab; return '任意页面'; };
+      var curWhen = function () { var S = A().st(); if (S.sheet) return { sheet: S.sheet }; if (S.tab === 'town') return { tab: 'town', farm: !!S.farmOpen, sheet: null }; return { tab: S.tab, sheet: null }; };
+      var css = document.createElement('style'); css.textContent = '#dmtut-ed,#dmtut-ed *{box-sizing:border-box;font-family:-apple-system,"PingFang SC","Noto Sans SC",sans-serif}#dmtut-fab{position:fixed;left:8px;top:calc(64px + env(safe-area-inset-top));z-index:100001;border:none;border-radius:999px;padding:7px 12px;font-size:12px;background:#2F5D50;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}#dmtut-ed{position:fixed;left:0;right:0;bottom:0;z-index:100002;max-height:72vh;display:flex;flex-direction:column;background:#FCFAF5;border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);color:#2B2622;font-size:13px}#dmtut-ed .hd{display:flex;align-items:center;gap:6px;padding:12px 14px 8px;border-bottom:1px solid #EEE6D8}#dmtut-ed .hd b{font-size:15px;flex:1}#dmtut-ed .tabs{display:flex;gap:4px;padding:8px 14px 0}#dmtut-ed .tabs button,#dmtut-ed .btn{border:1px solid #D9CDB8;background:#fff;color:#3D2A18;border-radius:10px;padding:6px 10px;font-size:12px;cursor:pointer}#dmtut-ed .tabs button.on{background:#2F5D50;color:#fff;border-color:#2F5D50}#dmtut-ed .btn.pri{background:#2F5D50;color:#fff;border-color:#2F5D50}#dmtut-ed .btn.dng{color:#B3412E;border-color:#E9C2B9}#dmtut-ed .bd{overflow:auto;padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px}#dmtut-ed .it{border:1px solid #EEE6D8;background:#fff;border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}#dmtut-ed .it.sel{border-color:#2F5D50;box-shadow:0 0 0 2px rgba(47,93,80,.18)}#dmtut-ed .top{display:flex;gap:8px;align-items:center;cursor:pointer}#dmtut-ed .num{flex:none;width:22px;height:22px;border-radius:50%;background:#F2EBDD;display:grid;place-items:center;font-size:11px;font-weight:700}#dmtut-ed .sum{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#dmtut-ed .pg{flex:none;font-size:11px;color:#8A7D6A;background:#F6F1E7;border-radius:6px;padding:2px 6px}#dmtut-ed textarea{width:100%;min-height:72px;border:1px solid #D9CDB8;border-radius:10px;padding:8px;font-size:13px;line-height:1.5;resize:vertical}#dmtut-ed .opt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#dmtut-ed .opt span{font-size:11px;color:#8A7D6A;width:52px}#dmtut-ed .seg{display:inline-flex;border:1px solid #D9CDB8;border-radius:8px;overflow:hidden}#dmtut-ed .seg button{border:none;background:#fff;padding:5px 8px;font-size:12px;cursor:pointer;color:#3D2A18}#dmtut-ed .seg button.on{background:#2F5D50;color:#fff}#dmtut-ed .row{display:flex;gap:6px;flex-wrap:wrap}#dmtut-ed .hint{font-size:12px;color:#8A7D6A;line-height:1.5}#dmtut-pick{position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:100003;background:#2F5D50;color:#fff;border-radius:12px;padding:10px 12px;font-size:13px;display:flex;gap:8px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}#dmtut-pick button{border:none;background:rgba(255,255,255,.2);color:#fff;border-radius:8px;padding:5px 10px;font-size:12px}.dmtut-hov{outline:3px dashed #2F5D50!important;outline-offset:2px}';
+      document.head.appendChild(css);
+      var fab = document.createElement('button'); fab.id = 'dmtut-fab'; fab.textContent = '✎ 编辑引导'; document.body.appendChild(fab);
+      var ed = null, tab = 'main', selI = -1, picking = null, hov = null;
+      var close = function () { if (ed) ed.remove(); ed = null; window.__dmEdOpen = false; fab.style.display = ''; A().redraw(); };
+      var seg = function (label, opts, val, on) { var d = document.createElement('div'); d.className = 'opt'; d.innerHTML = '<span>' + label + '</span>'; var s = document.createElement('div'); s.className = 'seg'; opts.forEach(function (o) { var b = document.createElement('button'); b.textContent = o[1]; if (o[0] === val) b.className = 'on'; b.onclick = function () { on(o[0]); }; s.appendChild(b); }); d.appendChild(s); return d; };
+      var btn = function (l, f, cls) { var b = document.createElement('button'); b.className = 'btn' + (cls ? ' ' + cls : ''); b.textContent = l; b.onclick = f; return b; };
+      var startPick = function (cb, tipText) { close(); picking = cb; var bar = document.createElement('div'); bar.id = 'dmtut-pick'; bar.innerHTML = '<span style="flex:1">' + tipText + '</span>'; var c = document.createElement('button'); c.textContent = '取消'; c.onclick = function (e) { e.stopPropagation(); stopPick(); open(); }; bar.appendChild(c); document.body.appendChild(bar); window.__dmEdOpen = true; fab.style.display = 'none'; };
+      var stopPick = function () { picking = null; var b = document.getElementById('dmtut-pick'); if (b) b.remove(); if (hov) hov.classList.remove('dmtut-hov'); hov = null; };
+      var target = function (t) { return t.closest('button,a,[role="button"],[aria-label],.wfopen,.stx-tag,.tlnode') || t; };
+      var mkSel = function (el) { var tag = el.tagName.toLowerCase(), cls = [].filter.call(el.classList || [], function (c) { return !/^dmtut|^on$|^sel$|^is-/.test(c); })[0], al = el.getAttribute('aria-label'); var sel = tag + (cls ? '.' + cls : '') + (al ? '[aria-label="' + al.replace(/"/g, '') + '"]' : ''); var txt = al ? '' : ((el.innerText || '').trim().split('\n')[0] || '').slice(0, 8); return { sel: sel, txt: txt || undefined }; };
+      document.addEventListener('mouseover', function (e) { if (!picking) return; if (e.target.closest('#dmtut-pick')) return; var t = target(e.target); if (hov && hov !== t) hov.classList.remove('dmtut-hov'); hov = t; t.classList.add('dmtut-hov'); }, true);
+      document.addEventListener('click', function (e) { if (!picking) return; if (e.target.closest('#dmtut-pick')) return; e.preventDefault(); e.stopPropagation(); var t = target(e.target); var cb = picking; stopPick(); cb(mkSel(t)); open(); }, true);
+      var render = function () { if (!ed) return; var c = get(); var bd = ed.querySelector('.bd'); bd.innerHTML = '';
+        [].forEach.call(ed.querySelectorAll('.tabs button'), function (b) { b.className = b.dataset.k === tab ? 'on' : ''; });
+        var list = tab === 'main' ? c.main : c.tips;
+        var hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = tab === 'main' ? '第一次打开时按顺序带用户走一遍。点一条展开修改；改完立刻生效。' : '用户第一次打开某个页面时，底部弹出一句说明。先切到那个页面，再点「在当前页面加提示」。'; bd.appendChild(hint);
+        list.forEach(function (it, i) { var d = document.createElement('div'); d.className = 'it' + (i === selI ? ' sel' : '');
+          var top = document.createElement('div'); top.className = 'top'; top.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="sum"></span><span class="pg"></span>'; top.querySelector('.sum').textContent = it.t; top.querySelector('.pg').textContent = wname(it.when); top.onclick = function () { selI = selI === i ? -1 : i; render(); }; d.appendChild(top);
+          if (i === selI) {
+            var ta = document.createElement('textarea'); ta.value = it.t; ta.oninput = function () { var c2 = get(); (tab === 'main' ? c2.main : c2.tips)[i].t = ta.value; save(c2); top.querySelector('.sum').textContent = ta.value; }; d.appendChild(ta);
+            var upd = function (f) { var c2 = get(); f((tab === 'main' ? c2.main : c2.tips)[i], c2); save(c2); render(); };
+            d.appendChild(seg('标题', [[false, '显示「小moo」'], [true, '不显示']], !!it.nh, function (v) { upd(function (x) { x.nh = v; }); }));
+            if (tab === 'main') {
+              d.appendChild(seg('高亮', [[false, '金色框'], [true, '发光+箭头']], !!it.glow, function (v) { upd(function (x) { x.glow = v; }); }));
+              d.appendChild(seg('气泡', [['auto', '自动'], ['above', '在上面'], ['below', '在下面']], it.pos === 'below-arrow' ? 'below' : (it.pos || 'auto'), function (v) { upd(function (x) { x.pos = v === 'auto' ? undefined : v; }); }));
+              d.appendChild(seg('下一步', [[false, '点高亮的东西'], [true, '点「知道了」']], !!it.info, function (v) { upd(function (x) { x.info = v; }); }));
+              var tg = document.createElement('div'); tg.className = 'hint'; tg.textContent = '指向：' + it.sel + (it.txt ? '（含「' + it.txt + '」）' : '') + ' · 出现在：' + wname(it.when) + (A().q(it.sel, it.txt) ? '' : ' · 当前页面找不到它'); d.appendChild(tg);
+            }
+            var row = document.createElement('div'); row.className = 'row';
+            if (tab === 'main') row.appendChild(btn('重新选目标', function () { startPick(function (p) { var c2 = get(); var x = c2.main[i]; x.sel = p.sel; x.txt = p.txt; x.when = curWhen(); save(c2); }, '去到要指引的页面，点一下那个按钮'); }));
+            else row.appendChild(btn('换成当前页面', function () { upd(function (x) { x.when = curWhen(); }); }));
+            row.appendChild(btn('上移', function () { if (i < 1) return; var c2 = get(), L2 = tab === 'main' ? c2.main : c2.tips; L2.splice(i - 1, 0, L2.splice(i, 1)[0]); selI = i - 1; save(c2); render(); }));
+            row.appendChild(btn('下移', function () { var c2 = get(), L2 = tab === 'main' ? c2.main : c2.tips; if (i >= L2.length - 1) return; L2.splice(i + 1, 0, L2.splice(i, 1)[0]); selI = i + 1; save(c2); render(); }));
+            if (tab === 'main') row.appendChild(btn('从这步预览', function () { A().set({ tutOff: false, tutStep: i }); close(); }));
+            else row.appendChild(btn('预览', function () { var tp = Object.assign({}, A().st().tips || {}); delete tp[it.k]; A().set({ tutOff: true, tips: tp }); close(); }));
+            row.appendChild(btn('删除', function () { var c2 = get(); (tab === 'main' ? c2.main : c2.tips).splice(i, 1); selI = -1; save(c2); render(); }, 'dng'));
+            d.appendChild(row);
+          }
+          bd.appendChild(d); });
+        var add = document.createElement('div'); add.className = 'row';
+        if (tab === 'main') add.appendChild(btn('＋ 加一步：去页面上点要指引的东西', function () { startPick(function (p) { var c2 = get(); c2.main.push({ sel: p.sel, txt: p.txt, when: curWhen(), t: '在这里写小moo要说的话' }); selI = c2.main.length - 1; save(c2); }, '去到要指引的页面，点一下那个按钮'); }, 'pri'));
+        else add.appendChild(btn('＋ 在当前页面（' + wname(curWhen()) + '）加提示', function () { var c2 = get(); c2.tips.push({ k: 'u' + Date.now().toString(36), when: curWhen(), t: '在这里写小moo要说的话' }); selI = c2.tips.length - 1; save(c2); render(); }, 'pri'));
+        bd.appendChild(add);
+        var foot = document.createElement('div'); foot.className = 'row'; foot.style.marginTop = '6px';
+        foot.appendChild(btn('从头预览整个引导', function () { A().set({ tutOff: false, tutStep: 0 }); close(); }));
+        foot.appendChild(btn('复制给 Claude', function () { var txt = 'DreaMoo 引导配置：' + JSON.stringify(get()); var done = function () { fab.textContent = '✓ 已复制'; setTimeout(function () { fab.textContent = '✎ 编辑引导'; }, 2000); }; try { navigator.clipboard.writeText(txt).then(done, function () { window.prompt('复制下面这段发给 Claude', txt); }); } catch (e) { window.prompt('复制下面这段发给 Claude', txt); } close(); }, 'pri'));
+        foot.appendChild(btn('恢复默认', function () { A().set({ tutCfg: null }); selI = -1; setTimeout(render, 50); }, 'dng'));
+        bd.appendChild(foot); };
+      var open = function () { if (ed) return; window.__dmEdOpen = true; fab.style.display = 'none'; ed = document.createElement('div'); ed.id = 'dmtut-ed'; ed.innerHTML = '<div class="hd"><b>新手引导编辑</b></div><div class="tabs"><button data-k="main">主线引导</button><button data-k="tips">页面提示</button></div><div class="bd"></div>'; var x = btn('收起', close); ed.querySelector('.hd').appendChild(x); [].forEach.call(ed.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { tab = b.dataset.k; selI = -1; render(); }; }); document.body.appendChild(ed); render(); };
+      fab.onclick = function (e) { e.stopPropagation(); open(); };
     })(); }
     if (typeof window !== 'undefined' && !window.__dmMapC && window.MutationObserver) { window.__dmMapC = 1; (function () {
       var fix = function () { var v = document.querySelector('.tmapview'); if (!v || v.__c) return; var over = v.scrollWidth - v.clientWidth; if (over <= 0 && v.scrollHeight <= v.clientHeight) return; v.__c = 1; v.scrollLeft = window.__dmMapX != null ? window.__dmMapX : over / 2; if (window.__dmMapY != null) v.scrollTop = window.__dmMapY; v.addEventListener('scroll', function () { window.__dmMapX = v.scrollLeft; window.__dmMapY = v.scrollTop; }, { passive: true }); };
