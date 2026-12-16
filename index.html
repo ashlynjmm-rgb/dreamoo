@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
+<html lang="zh-CN"><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&display=swap"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>/iP(hone|ad|od)/.test(navigator.userAgent)&&document.querySelector('meta[name=viewport]').setAttribute("content","width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover");</script>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FFF8EE"><title>DreaMoo</title>
@@ -12,6 +12,7 @@
 <style>html,body{margin:0;height:100%;background:#EFE6D6;overscroll-behavior:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #root{position:relative;max-width:480px;margin:0 auto;height:100vh;height:100dvh;overflow:hidden;background:#FFF8EE;font-family:'PingFang SC','Hiragino Sans GB','Noto Sans SC',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
 #root>div{padding-top:env(safe-area-inset-top)}
+
 
 
 
@@ -132,7 +133,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .letterpaper { position: relative; background: #FFFDF6; border: 1.5px solid #EADFCB; border-radius: 6px 6px 18px 6px; padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 8px; background-image: linear-gradient(#F3EADA 1px, transparent 1px); background-size: 100% 26px; background-position: 0 7px; box-shadow: 0 3px 0 #EFE4D2; }
 .lptext { font-size: 14px; line-height: 26px; color: #3D2A18; }
 .ink { font-family: 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'Songti SC', serif; }
-.ink.moofont { font-family: 'ZCOOL XiaoWei', 'Songti SC', 'STSong', serif; font-size: 16px; }
+.ink.moofont { font-family: 'Noto Serif SC', 'Songti SC', 'STSong', serif; font-size: 16px; }
 .rpaper { position: relative; background: #FFFDF6; border-radius: 4px 4px 14px 4px; padding: 22px 18px 18px; box-shadow: 0 1px 0 #EADFCB, 0 6px 18px rgba(120,90,50,0.10); background-image: linear-gradient(#F1E7D4 1px, transparent 1px); background-size: 100% 30px; background-position: 0 17px; display: flex; flex-direction: column; color: #3D2A18; font-size: 15px; line-height: 30px; }
 .rpaper::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 5px; border-radius: 4px 4px 0 0; background: repeating-linear-gradient(135deg, #D9726A 0 8px, #FFFDF6 8px 13px, #7E9CC4 13px 21px, #FFFDF6 21px 26px); }
 .rline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 4px; min-height: 30px; }
@@ -669,7 +670,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 @keyframes dmTipShake{0%,100%{transform:none}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 .obclosehint{display:block;visibility:hidden;opacity:0;text-align:center;margin-top:14px;cursor:pointer}
 .obclosehint.on{visibility:visible;opacity:1;animation:dmEFade .5s ease .2s both,dmHintBob 1.6s ease-in-out .7s infinite}
-.letterpaper{font-family:'ZCOOL XiaoWei','Songti SC','STSong',serif;font-size:16.5px}
+.letterpaper{font-family:'Noto Serif SC','Songti SC','STSong',serif;font-size:16.5px}
 .letterpaper .giftnote,.letterpaper .giftbtn,.letterpaper .obclosehint,.letterpaper button{font-family:-apple-system,'PingFang SC','Noto Sans SC',sans-serif}
 .obpaper.folding ~ .obclosehint{animation:dmEGone .2s ease both !important}
 .obpaper .giftnote{display:block}
@@ -697,7 +698,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .mbtxt{min-width:0;padding:10px 0}
 .mbov{font-size:10px;letter-spacing:2px;color:#B59A74;margin:0 0 3px;display:flex;align-items:center;gap:6px}
 .mbov i{display:inline-block;width:14px;height:1px;background:#D9C29C}
-.mbt{font-family:'ZCOOL XiaoWei','Songti SC','STSong',serif;font-size:17.5px;color:#3B2716;margin:0;display:flex;align-items:center;gap:7px;line-height:1.25}
+.mbt{font-family:'Noto Serif SC','Songti SC','STSong',serif;font-size:17.5px;color:#3B2716;margin:0;display:flex;align-items:center;gap:7px;line-height:1.25}
 .mbdot{width:7px;height:7px;border-radius:50%;background:#E0584B;box-shadow:0 0 0 3px rgba(224,88,75,.15);animation:dmMbDot 2.2s ease-in-out infinite}
 .mbs{font-size:11.5px;color:#9A8466;margin:4px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mbs b{font-weight:500;color:#B2561C}
@@ -754,7 +755,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 
 .waitfull{position:absolute;left:0;top:0;width:100%;height:100%;z-index:60;background:#FFF8EE;background-image:radial-gradient(#EADCC4 1px,transparent 1px);background-size:18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 32px;box-sizing:border-box;animation:dmWfIn .45s ease both}
 .waitsc.big{transform:scale(1.7);margin-bottom:36px}
-.wft{font-family:'ZCOOL XiaoWei','Songti SC',serif;font-size:22px;color:#3B2716;font-weight:400}
+.wft{font-family:'Noto Serif SC','Songti SC',serif;font-size:22px;color:#3B2716;font-weight:400}
 .waitfull .waitmsg span{font-size:14px}
 .wfskip{margin-top:18px;border:none;background:transparent;color:#9A8466;font-size:13px;text-decoration:underline;cursor:pointer;min-height:40px}
 .wfsub{font-size:13px;color:#8A6A44}
@@ -2657,7 +2658,7 @@ class Component extends DCLogic {
       var has = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? e : null; };
       var q = function (sel, txt) { var L = [].slice.call(document.querySelectorAll(sel)); for (var i = 0; i < L.length; i++) { if ((!txt || (L[i].innerText || L[i].getAttribute('aria-label') || '').indexOf(txt) >= 0) && has(L[i])) return L[i]; } return null; };
       var MAIN = [
-        { find: function () { return q('.wfopen'); }, t: '小moo的回信到了！点开看看它帮你排了什么。' },
+        { glow: true, find: function () { return q('.wfopen'); }, nh: true, t: '你收到了回信，这是根据你的需求为你安排的时间规划，打开看看它帮你安排的怎么样。' },
         { find: function () { return q('.annex button', '就这样'); }, t: '这是小moo按你的信排的计划：今天做什么、这周的目标、还有你的作息时间表。觉得可以就点「就这样，开始」；想改的话，直接回信跟它说。' },
         { find: function (S) { return S.tab === 'today' && !S.sheet ? q('button.tlnode') : null; }, t: '这是今天的第一件事。做完了就点这个圆圈打卡，点一下试试（点错了再点一次就能撤销）。长按卡片还能改时间、推迟或取消。' },
         { find: function (S) { return !S.sheet ? q('button.navb', '小镇') : null; }, t: '做完的事，会变成小镇里的收获。去小镇看看吧！' },
@@ -2676,7 +2677,7 @@ class Component extends DCLogic {
         { k: 'ware', on: function (S) { return S.sheet === 'ware'; }, t: '仓库里是收获的东西。选好要卖的，点上架就会摆到货架上。' },
         { k: 'store', on: function (S) { return S.sheet === 'store'; }, t: '每天 18:00 打烊，货架上的东西会自动卖掉换金币。点收银机能看今天预计卖多少。' }
       ];
-      var css = document.createElement('style'); css.textContent = '.dmtut-blk{position:fixed;z-index:9998;background:rgba(43,32,22,.62)}.dmtut-ring{position:fixed;z-index:9999;border-radius:14px;box-shadow:0 0 0 3px #F2B544,0 0 0 8px rgba(242,181,68,.35);pointer-events:none;animation:dmtutP 1.2s ease-in-out infinite}@keyframes dmtutP{50%{box-shadow:0 0 0 3px #F2B544,0 0 0 14px rgba(242,181,68,0)}}.dmtut-bub{position:fixed;z-index:10000;left:16px;right:16px;max-width:360px;margin:0 auto;background:#FFFDF6;border-radius:18px;box-shadow:0 10px 28px rgba(60,40,20,.28);padding:14px 16px 12px;font-size:14px;line-height:1.65;color:#3D2A18;animation:dmtutIn .25s ease both}@keyframes dmtutIn{from{opacity:0;transform:translateY(6px)}}.dmtut-bub b{display:block;font-size:13px;color:#B07A2A;margin-bottom:2px}.dmtut-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}.dmtut-row button{border:none;cursor:pointer;font-family:inherit;border-radius:999px}.dmtut-ok{background:#3D2A18;color:#FFF;font-size:13px;font-weight:600;padding:8px 18px}.dmtut-skip{background:none;color:#A8957E;font-size:12px;padding:6px 2px}.dmtut-n{font-size:12px;color:#A8957E}';
+      var css = document.createElement('style'); css.textContent = '.dmtut-blk{position:fixed;z-index:9998;background:rgba(43,32,22,.62)}.dmtut-ring{position:fixed;z-index:9999;border-radius:14px;box-shadow:0 0 0 3px #F2B544,0 0 0 8px rgba(242,181,68,.35);pointer-events:none;animation:dmtutP 1.2s ease-in-out infinite}@keyframes dmtutP{50%{box-shadow:0 0 0 3px #F2B544,0 0 0 14px rgba(242,181,68,0)}}.dmtut-bub{position:fixed;z-index:10000;left:16px;right:16px;max-width:360px;margin:0 auto;background:#FFFDF6;border-radius:18px;box-shadow:0 10px 28px rgba(60,40,20,.28);padding:14px 16px 12px;font-size:14px;line-height:1.65;color:#3D2A18;animation:dmtutIn .25s ease both}@keyframes dmtutIn{from{opacity:0;transform:translateY(6px)}}.dmtut-bub b{display:block;font-size:13px;color:#B07A2A;margin-bottom:2px}.dmtut-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}.dmtut-row button{border:none;cursor:pointer;font-family:inherit;border-radius:999px}.dmtut-ok{background:#3D2A18;color:#FFF;font-size:13px;font-weight:600;padding:8px 18px}.dmtut-skip{background:none;color:#A8957E;font-size:12px;padding:6px 2px}.dmtut-n{font-size:12px;color:#A8957E}.dmtut-glow{position:fixed;z-index:9998;pointer-events:none;box-shadow:0 0 14px 4px rgba(246,206,120,.9),0 0 0 9999px rgba(43,32,22,.62);animation:dmtutG 1.4s ease-in-out infinite}@keyframes dmtutG{50%{box-shadow:0 0 26px 10px rgba(246,206,120,.55),0 0 0 9999px rgba(43,32,22,.62)}}.dmtut-arr{position:fixed;z-index:10000;width:24px;height:28px;pointer-events:none;animation:dmtutA 1s ease-in-out infinite}@keyframes dmtutA{50%{transform:translateY(5px)}}@media (prefers-reduced-motion: reduce){.dmtut-glow,.dmtut-arr{animation:none}}';
       document.head.appendChild(css);
       var box = document.createElement('div'); document.body.appendChild(box);
       var cur = null, curEl = null, sig = '', scrolled = -1;
@@ -2684,8 +2685,8 @@ class Component extends DCLogic {
       var st = function () { var s = me(); return s && s.state ? s.state : null; };
       var set = function (o) { var s = me(); if (s) s.setState(o); };
       var clear = function () { if (sig) { box.innerHTML = ''; sig = ''; } cur = null; curEl = null; };
-      var bubble = function (r, html, btns) { var b = document.createElement('div'); b.className = 'dmtut-bub'; b.innerHTML = html; var row = document.createElement('div'); row.className = 'dmtut-row'; btns.forEach(function (x) { var e = document.createElement(x.tag || 'button'); e.className = x.c; e.textContent = x.l; if (x.f) e.onclick = function (ev) { ev.stopPropagation(); x.f(); }; row.appendChild(e); }); b.appendChild(row); box.appendChild(b);
-        var h = b.offsetHeight, H = window.innerHeight; if (!r) { b.style.bottom = 'calc(96px + env(safe-area-inset-bottom))'; return; } if (r.top > H / 2) b.style.top = Math.max(12, r.top - h - 16) + 'px'; else b.style.top = Math.min(H - h - 12, r.bottom + 16) + 'px'; };
+      var bubble = function (r, html, btns, below) { var b = document.createElement('div'); b.className = 'dmtut-bub'; b.innerHTML = html; var row = document.createElement('div'); row.className = 'dmtut-row'; btns.forEach(function (x) { var e = document.createElement(x.tag || 'button'); e.className = x.c; e.textContent = x.l; if (x.f) e.onclick = function (ev) { ev.stopPropagation(); x.f(); }; row.appendChild(e); }); b.appendChild(row); box.appendChild(b);
+        var h = b.offsetHeight, H = window.innerHeight; if (!r) { b.style.bottom = 'calc(96px + env(safe-area-inset-bottom))'; return; } if (below) { b.style.top = Math.min(H - h - 12, r.bottom + 50) + 'px'; return; } if (r.top > H / 2) b.style.top = Math.max(12, r.top - h - 16) + 'px'; else b.style.top = Math.min(H - h - 12, r.bottom + 16) + 'px'; };
       var tick = function () { var S = st(); if (!S) return;
         if (S.tutStep == null && !S.tutOff) { set(S.ob === 'done' ? { tutOff: true } : { tutStep: 0 }); return; }
         if (!S.tutOff && S.tutStep != null && S.tutStep < MAIN.length) { var i = S.tutStep, M = MAIN[i], el = M.find(S); if (!el) { clear(); return; }
@@ -2695,11 +2696,11 @@ class Component extends DCLogic {
           cur = M; curEl = el; if (key === sig) return; sig = key; box.innerHTML = '';
           var p = 6, L = r.left - p, T = r.top - p, R = r.right + p, B = r.bottom + p, W = window.innerWidth, H = window.innerHeight;
           [[0, 0, W, T], [0, B, W, H - B], [0, T, L, B - T], [R, T, W - R, B - T]].forEach(function (a) { var d = document.createElement('div'); d.className = 'dmtut-blk'; d.style.cssText = 'left:' + a[0] + 'px;top:' + a[1] + 'px;width:' + Math.max(0, a[2]) + 'px;height:' + Math.max(0, a[3]) + 'px'; d.onclick = function (e) { e.stopPropagation(); }; box.appendChild(d); });
-          var ring = document.createElement('div'); ring.className = 'dmtut-ring'; ring.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + (R - L) + 'px;height:' + (B - T) + 'px'; box.appendChild(ring);
+          if (M.glow) { [].forEach.call(box.querySelectorAll('.dmtut-blk'), function (d) { d.style.background = 'transparent'; }); var gl = document.createElement('div'); gl.className = 'dmtut-glow'; gl.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:' + (getComputedStyle(el).borderRadius || '14px'); box.appendChild(gl); var ar = document.createElement('div'); ar.className = 'dmtut-arr'; ar.style.cssText = 'left:' + (r.left + r.width / 2 - 12) + 'px;top:' + (r.bottom + 10) + 'px'; ar.innerHTML = '<svg width="24" height="28" viewBox="0 0 24 28" aria-hidden="true"><path d="M12 2L22 14H16V26H8V14H2Z" fill="#F6D58A" stroke="#8A5A12" stroke-width="1.5" stroke-linejoin="round"></path></svg>'; box.appendChild(ar); } else { var ring = document.createElement('div'); ring.className = 'dmtut-ring'; ring.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + (R - L) + 'px;height:' + (B - T) + 'px'; box.appendChild(ring); }
           var btns = [{ c: 'dmtut-skip', l: '跳过新手引导', f: function () { clear(); set({ tutOff: true }); } }];
           if (M.info) btns.push({ c: 'dmtut-ok', l: M.last ? '我明白了！' : '知道了', f: function () { clear(); set(M.last ? { tutOff: true, tutStep: MAIN.length, tips: Object.assign({}, st().tips || {}, { store: 1 }), toast: '新手引导完成！其他页面第一次打开时，小moo也会跟你讲讲。' } : { tutStep: i + 1 }); } });
           else btns.push({ c: 'dmtut-n', tag: 'span', l: (i + 1) + ' / ' + MAIN.length });
-          bubble(r, '<b>小moo</b>' + M.t, btns); return; }
+          bubble(r, (M.nh ? '' : '<b>小moo</b>') + M.t, btns, M.glow); return; }
         var tips = S.tips || {}, T0 = null; for (var j = 0; j < TIPS.length; j++) { if (!tips[TIPS[j].k] && TIPS[j].on(S)) { T0 = TIPS[j]; break; } }
         if (!T0 || !S.tutOff) { clear(); return; } var k2 = 't' + T0.k; if (sig === k2) return; box.innerHTML = ''; sig = k2;
         var bg = document.createElement('div'); bg.className = 'dmtut-blk'; bg.style.cssText = 'inset:0'; bg.onclick = function (e) { e.stopPropagation(); }; box.appendChild(bg);
