@@ -2650,6 +2650,61 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     if (typeof navigator !== 'undefined' && navigator.vibrate && !window.__dmVib) { window.__dmVib = 1; try { var ov0 = navigator.vibrate.bind(navigator); navigator.vibrate = function (p) { if (window.__dmMute) return false; var tn = Date.now(); if (tn - (window.__dmLastVib || 0) < 150) return false; window.__dmLastVib = tn; return ov0(p); }; } catch (e) {} }
+    if (typeof window !== 'undefined' && !window.__dmSelf) window.__dmSelf = this;
+    if (typeof window !== 'undefined' && !window.__dmTut && document.body) { window.__dmTut = 1; (function () {
+      var vis = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth ? r : null; };
+      var has = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? e : null; };
+      var q = function (sel, txt) { var L = [].slice.call(document.querySelectorAll(sel)); for (var i = 0; i < L.length; i++) { if ((!txt || (L[i].innerText || L[i].getAttribute('aria-label') || '').indexOf(txt) >= 0) && has(L[i])) return L[i]; } return null; };
+      var MAIN = [
+        { find: function () { return q('.wfopen'); }, t: '小moo的回信到了！点开看看它帮你排了什么。' },
+        { find: function () { return q('.annex button', '就这样'); }, t: '这是小moo按你的信排的计划：今天做什么、这周的目标、还有你的作息时间表。觉得可以就点「就这样，开始」；想改的话，直接回信跟它说。' },
+        { find: function (S) { return S.tab === 'today' && !S.sheet ? q('button.tlnode') : null; }, t: '这是今天的第一件事。做完了就点这个圆圈打卡，点一下试试（点错了再点一次就能撤销）。长按卡片还能改时间、推迟或取消。' },
+        { find: function (S) { return !S.sheet ? q('button.navb', '小镇') : null; }, t: '做完的事，会变成小镇里的收获。去小镇看看吧！' },
+        { find: function (S) { return S.tab === 'town' && !S.farmOpen && !S.sheet ? q('button.tspot[aria-label="农场"]') : null; }, t: '这是你的农场，点进去看看。' },
+        { info: true, find: function (S) { return S.tab === 'town' && S.farmOpen && !S.sheet ? q('button[aria-label="打开农田"]') : null; }, t: '工作、学习的事每做完一件，田里就长一棵作物；打卡的习惯会把小动物养大。每天夜里 12 点自动收获，收进仓库。' },
+        { find: function (S) { return S.farmOpen && !S.sheet ? q('button[aria-label="返回小镇"]') : null; }, t: '回小镇，再去杂货店看看。' },
+        { find: function (S) { return S.tab === 'town' && !S.farmOpen && !S.sheet ? q('button.tspot[aria-label="杂货店"]') : null; }, t: '收获可以拿到杂货店卖钱，点进去看看。' },
+        { info: true, last: true, find: function (S) { return S.sheet === 'store' ? q('.stx-tag', '仓库') : null; }, t: '点「仓库」把收获摆上货架。每天 18:00 打烊，货架上的东西会自动卖掉换成金币，金币可以去商店买种子和小动物。点柜台上的收银机，能看今天预计卖多少。' }
+      ];
+      var TIPS = [
+        { k: 'hcal', on: function (S) { return S.sheet === 'hcal'; }, t: '这里是这个月要养成的习惯。点今天的格子打卡，一个月集满会得到集点卡奖励。底下「管理习惯」可以删掉不要的。' },
+        { k: 'moo', on: function (S) { return S.tab === 'moo' && !S.sheet; }, t: '这里可以随时跟小moo说话：临时有事、想改计划、今天太累了，都直接跟它说。' },
+        { k: 'plan', on: function (S) { return S.tab === 'plan' && !S.sheet; }, t: '这里是你的周、月、年目标。周目标每推进一次，就点一下记进度。' },
+        { k: 'me', on: function (S) { return S.tab === 'me' && !S.sheet; }, t: '这里是设置：分类和作物、作息时间、睡眠功能开关、备份与搬家都在这里。' },
+        { k: 'home', on: function (S) { return S.sheet === 'home'; }, t: '这是你的牛奶盒小屋。信箱里是小moo的信，墙上的长尾夹日历是你的打卡习惯，家具都可以自己摆。' },
+        { k: 'ware', on: function (S) { return S.sheet === 'ware'; }, t: '仓库里是收获的东西。选好要卖的，点上架就会摆到货架上。' },
+        { k: 'store', on: function (S) { return S.sheet === 'store'; }, t: '每天 18:00 打烊，货架上的东西会自动卖掉换金币。点收银机能看今天预计卖多少。' }
+      ];
+      var css = document.createElement('style'); css.textContent = '.dmtut-blk{position:fixed;z-index:9998;background:rgba(43,32,22,.55)}.dmtut-ring{position:fixed;z-index:9999;border-radius:14px;box-shadow:0 0 0 3px #F2B544,0 0 0 8px rgba(242,181,68,.35);pointer-events:none;animation:dmtutP 1.2s ease-in-out infinite}@keyframes dmtutP{50%{box-shadow:0 0 0 3px #F2B544,0 0 0 14px rgba(242,181,68,0)}}.dmtut-bub{position:fixed;z-index:10000;left:16px;right:16px;max-width:360px;margin:0 auto;background:#FFFDF6;border-radius:18px;box-shadow:0 10px 28px rgba(60,40,20,.28);padding:14px 16px 12px;font-size:14px;line-height:1.65;color:#3D2A18;animation:dmtutIn .25s ease both}@keyframes dmtutIn{from{opacity:0;transform:translateY(6px)}}.dmtut-bub b{display:block;font-size:13px;color:#B07A2A;margin-bottom:2px}.dmtut-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}.dmtut-row button{border:none;cursor:pointer;font-family:inherit;border-radius:999px}.dmtut-ok{background:#3D2A18;color:#FFF;font-size:13px;font-weight:600;padding:8px 18px}.dmtut-skip{background:none;color:#A8957E;font-size:12px;padding:6px 2px}.dmtut-n{font-size:12px;color:#A8957E}';
+      document.head.appendChild(css);
+      var box = document.createElement('div'); document.body.appendChild(box);
+      var cur = null, curEl = null, sig = '', scrolled = -1;
+      var me = function () { return (typeof comp !== 'undefined' && comp && comp.setState) ? comp : window.__dmSelf; };
+      var st = function () { var s = me(); return s && s.state ? s.state : null; };
+      var set = function (o) { var s = me(); if (s) s.setState(o); };
+      var clear = function () { if (sig) { box.innerHTML = ''; sig = ''; } cur = null; curEl = null; };
+      var bubble = function (r, html, btns) { var b = document.createElement('div'); b.className = 'dmtut-bub'; b.innerHTML = html; var row = document.createElement('div'); row.className = 'dmtut-row'; btns.forEach(function (x) { var e = document.createElement(x.tag || 'button'); e.className = x.c; e.textContent = x.l; if (x.f) e.onclick = function (ev) { ev.stopPropagation(); x.f(); }; row.appendChild(e); }); b.appendChild(row); box.appendChild(b);
+        var h = b.offsetHeight, H = window.innerHeight; if (!r) { b.style.bottom = 'calc(96px + env(safe-area-inset-bottom))'; return; } if (r.top > H / 2) b.style.top = Math.max(12, r.top - h - 16) + 'px'; else b.style.top = Math.min(H - h - 12, r.bottom + 16) + 'px'; };
+      var tick = function () { var S = st(); if (!S) return;
+        if (S.tutStep == null && !S.tutOff) { set(S.ob === 'done' ? { tutOff: true } : { tutStep: 0 }); return; }
+        if (!S.tutOff && S.tutStep != null && S.tutStep < MAIN.length) { var i = S.tutStep, M = MAIN[i], el = M.find(S); if (!el) { clear(); return; }
+          if (scrolled !== i) { scrolled = i; if (!vis(el)) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} } }
+          var r = vis(el); if (!r) { clear(); return; }
+          var key = 'm' + i + ':' + [r.left, r.top, r.width, r.height].map(Math.round).join(',');
+          cur = M; curEl = el; if (key === sig) return; sig = key; box.innerHTML = '';
+          var p = 6, L = r.left - p, T = r.top - p, R = r.right + p, B = r.bottom + p, W = window.innerWidth, H = window.innerHeight;
+          [[0, 0, W, T], [0, B, W, H - B], [0, T, L, B - T], [R, T, W - R, B - T]].forEach(function (a) { var d = document.createElement('div'); d.className = 'dmtut-blk'; d.style.cssText = 'left:' + a[0] + 'px;top:' + a[1] + 'px;width:' + Math.max(0, a[2]) + 'px;height:' + Math.max(0, a[3]) + 'px'; d.onclick = function (e) { e.stopPropagation(); }; box.appendChild(d); });
+          var ring = document.createElement('div'); ring.className = 'dmtut-ring'; ring.style.cssText = 'left:' + L + 'px;top:' + T + 'px;width:' + (R - L) + 'px;height:' + (B - T) + 'px'; box.appendChild(ring);
+          var btns = [{ c: 'dmtut-skip', l: '跳过新手引导', f: function () { clear(); set({ tutOff: true }); } }];
+          if (M.info) btns.push({ c: 'dmtut-ok', l: M.last ? '我明白了！' : '知道了', f: function () { clear(); set(M.last ? { tutOff: true, tutStep: MAIN.length, tips: Object.assign({}, st().tips || {}, { store: 1 }), toast: '新手引导完成！其他页面第一次打开时，小moo也会跟你讲讲。' } : { tutStep: i + 1 }); } });
+          else btns.push({ c: 'dmtut-n', tag: 'span', l: (i + 1) + ' / ' + MAIN.length });
+          bubble(r, '<b>小moo</b>' + M.t, btns); return; }
+        var tips = S.tips || {}, T0 = null; for (var j = 0; j < TIPS.length; j++) { if (!tips[TIPS[j].k] && TIPS[j].on(S)) { T0 = TIPS[j]; break; } }
+        if (!T0 || !S.tutOff) { clear(); return; } var k2 = 't' + T0.k; if (sig === k2) return; box.innerHTML = ''; sig = k2;
+        bubble(null, '<b>小moo</b>' + T0.t, [{ c: 'dmtut-skip', l: '以后都不用提示', f: function () { clear(); var o = {}; TIPS.forEach(function (x) { o[x.k] = 1; }); set({ tips: o }); } }, { c: 'dmtut-ok', l: '知道了', f: function () { clear(); var o = Object.assign({}, st().tips || {}); o[T0.k] = 1; set({ tips: o }); } }]); };
+      document.addEventListener('click', function (e) { var S = st(); if (!S || S.tutOff || !cur || cur.info || !curEl) return; if (curEl.contains(e.target)) { var i = S.tutStep; clear(); setTimeout(function () { set({ tutStep: i + 1 }); }, 60); } }, true);
+      setInterval(function () { try { tick(); } catch (e) {} }, 300); window.addEventListener('resize', function () { sig = ''; });
+    })(); }
     if (typeof window !== 'undefined' && !window.__dmMapC && window.MutationObserver) { window.__dmMapC = 1; (function () {
       var fix = function () { var v = document.querySelector('.tmapview'); if (!v || v.__c) return; var over = v.scrollWidth - v.clientWidth; if (over <= 0 && v.scrollHeight <= v.clientHeight) return; v.__c = 1; v.scrollLeft = window.__dmMapX != null ? window.__dmMapX : over / 2; if (window.__dmMapY != null) v.scrollTop = window.__dmMapY; v.addEventListener('scroll', function () { window.__dmMapX = v.scrollLeft; window.__dmMapY = v.scrollTop; }, { passive: true }); };
       new MutationObserver(function () { try { fix(); } catch (e) {} }).observe(document.documentElement, { childList: true, subtree: true }); setTimeout(fix, 300);
@@ -2835,8 +2890,8 @@ class Component extends DCLogic {
     var genRoutine = function (wake, cats) {
       var mm = function (t) { var p = String(t || '09:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }, f = function (m) { m = m % 1440; return ('0' + Math.floor(m / 60)).slice(-2) + ':' + ('0' + m % 60).slice(-2); };
       cats = (cats || []).filter(function (c) { return C[c]; }); if (!cats.length) cats = ['life'];
-      var nm = function (c) { return (C[c][0] === '未分类' ? { job: '工作', jp: '学习', art: '创作', life: '生活', sport: '运动' }[c] : C[c][0]) + '块'; }, w = mm(wake), out = [], t = w;
-      [['早晨缓冲', 60, 'life'], [nm(cats[0]), 150, cats[0]], ['午饭休息', 60, 'life'], [nm(cats[1] || cats[0]), 150, cats[1] || cats[0]], ['运动', 60, 'sport'], ['晚饭自由', 90, 'life'], [cats[2] ? nm(cats[2]) : '读书放松', 90, cats[2] || 'life'], ['收尾复盘', 30, 'life']].forEach(function (b, i) {
+      var FREE = cats[0] === 'none', nm = function (c) { if (FREE) return '专注时间'; return (C[c][0] === '未分类' ? { job: '工作', jp: '学习', art: '创作', life: '生活', sport: '运动' }[c] : C[c][0]) + '块'; }, w = mm(wake), out = [], t = w;
+      (FREE ? [['早晨缓冲', 60], ['专注时间', 150], ['午饭休息', 60], ['专注时间 2', 150], ['活动一下', 60], ['晚饭自由', 90], ['自己的时间', 90], ['收尾复盘', 30]].map(function (b) { return [b[0], b[1], 'none']; }) : [['早晨缓冲', 60, 'life'], [nm(cats[0]), 150, cats[0]], ['午饭休息', 60, 'life'], [nm(cats[1] || cats[0]), 150, cats[1] || cats[0]], ['运动', 60, 'sport'], ['晚饭自由', 90, 'life'], [cats[2] ? nm(cats[2]) : '读书放松', 90, cats[2] || 'life'], ['收尾复盘', 30, 'life']]).forEach(function (b, i) {
         var lim = Math.max(23 * 60 + 30, w + 15 * 60); if (t + 30 > lim) return; var e = Math.min(lim, t + b[1]); out.push({ id: 'r' + Date.now() + i, name: b[0], start: f(t), end: f(e), cat: b[2] }); t = e; });
       return out;
     };
@@ -2884,6 +2939,7 @@ class Component extends DCLogic {
       var day = [{ name: '整理今天要做的事', cat: 'life', at: tFmt(wmin + 45), mins: 15, why: '起床后先花 15 分钟看看今天，心里有数。' }], slots = [wmin + 90, wmin + 330, wmin + 570];
       wk.filter(function (w) { return !/周[一二三四五六日天末]|医院|复查|约|吃饭|聚|上课/.test(w.name); }).slice(0, 2).forEach(function (w, i) { day.push({ name: w.name.replace(new RegExp('\\s*' + NUMS + '\\s*(次|个|篇|份|张)$'), '').slice(0, 20), cat: w.cat, at: tFmt(slots[i]), mins: w.cat === 'life' ? 30 : 45, why: i === 0 ? '这周你最想推进的事，先做一小块，放在刚醒来精神还不错的时候。' : '和上一件之间留了足够的空，不会排太满。' }); });
       var rtW = null; if (R.work) { var W = R.work, sl = (function () { var p = String(R.sleep || '23:30').split(':'), v = +p[0] * 60 + +p[1]; return v < wmin ? v + 1440 : v; })(), ev0 = W.end + W.comm; rtW = [{ name: '早晨缓冲', start: tFmt(wmin), end: tFmt(W.start - W.comm), cat: 'life' }].concat(W.comm ? [{ name: '通勤', start: tFmt(W.start - W.comm), end: tFmt(W.start), cat: 'life' }] : []).concat([{ name: '上班', start: tFmt(W.start), end: tFmt(W.end), cat: 'job' }]).concat(W.comm ? [{ name: '通勤', start: tFmt(W.end), end: tFmt(ev0), cat: 'life' }] : []).concat([{ name: '晚饭自由', start: tFmt(ev0), end: tFmt(ev0 + 60), cat: 'life' }]); var gc = (yg.filter(function (g) { return g.cat !== 'job'; })[0] || { cat: 'life' }).cat; if (sl - (ev0 + 60) >= 90) rtW.push({ name: { jp: '学习块', art: '创作块', sport: '运动', life: '自己的时间' }[gc] || '自己的时间', start: tFmt(ev0 + 60), end: tFmt(Math.min(ev0 + 120, sl - 45)), cat: gc }); rtW.push({ name: '收尾复盘', start: tFmt(sl - 30), end: tFmt(sl), cat: 'life' }); rtW = rtW.filter(function (b) { return b.start !== b.end; }); day = day.map(function (d0, i) { return i === 0 ? Object.assign({}, d0, { at: tFmt(Math.max(wmin + 15, W.start - W.comm - 20)) }) : Object.assign({}, d0, { at: tFmt(ev0 + 60 + (i - 1) * 50) }); }); }
+      yg.forEach(function (g) { g.cat = 'none'; g.label = ''; }); wk.forEach(function (w) { w.cat = 'none'; }); day.forEach(function (t) { t.cat = 'none'; }); if (rtW) rtW.forEach(function (b) { b.cat = 'none'; });
       return { habits: hb0, letter: '我收到啦！小moo，开始工作～\n下面是我的想法，你觉得怎么样？不满意的直接划掉，我们一起找到适合你的节奏。', wake: R.wake, sleep: R.sleep, routine: rtW || undefined, yearGoals: yg, weekGoals: wk, day: day, year: yg, week: wk };
     };
     var fitDay = function (d) { var R = d.routine || S.routine || []; if (!R.length) return d; var off = {}, skip = /缓冲|午饭|晚饭|收尾|通勤|上班|休息/, mm = function (t) { var p = String(t).split(':'); return +p[0] * 60 + +p[1]; }, len = function (b) { var a = mm(b.start), e = mm(b.end); if (e <= a) e += 1440; return e - a; };
@@ -3047,8 +3103,9 @@ class Component extends DCLogic {
     var coachReply = function (log, letter) {
       var put = function (extra) { var add = extra; if (!(extra.length === 1 && extra[0].t === '……') && self._after && self._after.length) { add = extra.concat(self._after); self._after = null; } self.setState({ chatLog: log.concat(add) }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
-        var d = obFallback(letter); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake, (d.yearGoals || []).map(function (g) { return g.cat; })); fitDay(d);
+        var d = obFallback(letter); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake, ['none']); fitDay(d);
         var q = /日语|英语|N\d|语言/.test(letter) ? '收到！那我想先了解一下：你现在的**日语大概是什么水平**？**每天准备花多少时间**学？我先按每天 30 分钟排了一版，不合适就说。' : '收到！我先按「每天不超过 3 件主要的事」给你排了一版，**第一周宁可少一点**。哪里不合适直接说。';
+        q += ' 分类我先没帮你分，都放在「未分类」里了；你可以在「我的 → 分类和作物」里自己建，再长按待办挪进去。';
         setTimeout(function () { put([{ r: 'm', t: q + '（示例模式：连上 AI 后我才能真的跟你聊）' }, { r: 'plan', plan: obClean(d), state: 'pending' }]); }, 900);
         put([{ r: 'm', t: '……' }]); return;
       }
@@ -3075,7 +3132,7 @@ class Component extends DCLogic {
         var log = (self.state.chatLog || []).filter(function (m) { return m.t !== '……'; }).map(function (m) { return m.r === 'plan' && m.state === 'pending' && c ? Object.assign({}, m, { state: 'old' }) : m; }).concat([{ r: 'mletter', t: body, mid: mid }]);
         self.setState({ mbox: M, chatLog: log }); };
       if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) {
-        var d = obFallback(letterTxt); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake || S.obWake || S.wakeT, (d.yearGoals || []).map(function (g) { return g.cat; })); fitDay(d);
+        var d = obFallback(letterTxt); if (!d.routine && !(S.routine || []).length) d.routine = genRoutine(d.wake || S.obWake || S.wakeT, ['none']); fitDay(d);
         if (kind === 'week') { d.yearGoals = []; d.routine = []; }
         var body = kind === 'week'
           ? '这周辛苦啦。\n' + (how ? '原来如此，小moo记下了！' : '没什么想法也没关系，从小moo定的计划里找找灵感吧。') + '\n那下周我们还按这个节奏来。根据你的想法，我草拟了几个**可以挑战一下的周目标**，有不喜欢的，点「我想改改」告诉我就行。' + (S.earned ? '\n这周地里收了不少，杂货店的货架也满了一点。' : '') + '\n（示例模式：连上 AI 后，我才能真的读懂你的信）'
