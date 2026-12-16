@@ -2774,6 +2774,7 @@ class Component extends DCLogic {
         else add.appendChild(btn('＋ 在当前页面（' + wname(curWhen()) + '）加提示', function () { var c2 = get(); c2.tips.push({ k: 'u' + Date.now().toString(36), when: curWhen(), t: '在这里写小moo要说的话' }); selI = c2.tips.length - 1; save(c2); render(); }, 'pri'));
         bd.appendChild(add);
         var foot = document.createElement('div'); foot.className = 'row'; foot.style.marginTop = '6px';
+        foot.appendChild(btn('🎬 回到开局动画', function () { var c = (typeof comp !== 'undefined' && comp && comp.setState) ? comp : window.__dmSelf; var keep = { tutCfg: c.state.tutCfg || null }; var fresh = new c.constructor({}).state; c.state = Object.assign({}, fresh, keep); close(); c.setState({}); setTimeout(function () { location.reload(); }, 400); }, 'pri'));
         foot.appendChild(btn('从头预览整个引导', function () { A().set({ tutOff: false, tutStep: 0 }); close(); }));
         foot.appendChild(btn('复制给 Claude', function () { var txt = 'DreaMoo 引导配置：' + JSON.stringify(get()); var done = function () { fab.textContent = '✓ 已复制'; setTimeout(function () { fab.textContent = '✎ 编辑引导'; }, 2000); }; try { navigator.clipboard.writeText(txt).then(done, function () { window.prompt('复制下面这段发给 Claude', txt); }); } catch (e) { window.prompt('复制下面这段发给 Claude', txt); } close(); }, 'pri'));
         foot.appendChild(btn('恢复默认', function () { A().set({ tutCfg: null }); selI = -1; setTimeout(render, 50); }, 'dng'));
