@@ -665,7 +665,11 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .shbox .obenv .envl{width:44px;height:31px}
 .obtop{margin-bottom:2px}
 .obtop > span{border-radius:14px 14px 14px 4px}
-.oblab{display:flex;align-items:center;gap:6px;text-indent:0;padding-left:.6em}
+.oblab{display:flex;align-items:center;justify-content:space-between;gap:8px;text-indent:0;padding-left:0;margin-top:0;height:30px;line-height:30px}
+.obtag{flex:none;font-size:11.5px;line-height:20px;padding:0 7px;border-radius:6px;background:rgba(242,198,109,.32);color:#8A5A12;font-style:normal;font-family:-apple-system,"PingFang SC",sans-serif}
+.obsub{margin:-6px 0 4px;font-size:13.5px;color:#8A7560;font-family:-apple-system,"PingFang SC",sans-serif}
+.obtip.quiet{display:none}
+.obfoot{align-self:center;margin-top:-4px;font-size:12px;color:#9A8466;font-family:-apple-system,"PingFang SC",sans-serif}
 .obn{flex:none;width:18px;height:18px;border-radius:50%;background:#E8893C;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-family:-apple-system,"PingFang SC",sans-serif;text-indent:0}
 .obhint{display:block;text-align:right;text-wrap:balance;font-size:12px;line-height:30px;color:#9A8466;padding-left:1em;margin-top:-2px;font-family:-apple-system,"PingFang SC",sans-serif}
 .obhint .hl{color:#B2561C}
@@ -2019,23 +2023,21 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
           <span class="obclosehint {{obCloseHintCls}}" aria-hidden="{{obCloseHintHid}}" onClick="{{tapObLetter}}">点一下，合上信吧</span>
           </sc-if>
           <sc-if value="{{obLetterFolded}}" hint-placeholder-val="{{false}}">
-          <div class="obtip obtop {{obReplyCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span>把你的目标、要做的事和生活习惯写给我。我会参考时间管理和习惯养成的方法，帮你排成<b class="hl">年计划</b>、<b class="hl">每周目标</b>和<b class="hl">每天的时间表</b>。</span></div>
+          <p class="obsub {{obReplyCls}}">你说想做什么，小moo 帮你排怎么做</p>
           <div class="rpaper rgreen ink {{obReplyCls}}">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
-            <span class="oblab"><i class="obn">1</i>今年我有几个目标：</span>
-            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：今年读完 12 本书；日语考过 N3；学会某种乐器" onChange="{{typeObYear}}" class="rta" aria-label="今年的目标"></textarea>
-            <span class="obhint" style="text-align: right">↳ 拆成<b class="hl">年计划</b>，再分到每个月</span>
-            <span class="oblab"><i class="obn">2</i>至于这周，我想先：</span>
-            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：我这周想学完4个单元的课程，还想做3-4次锻炼，周四要上钢琴课。对了，周五前要回客户的邮件。" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先做的事"></textarea>
-            <span class="obhint"><span style="white-space: nowrap">↳ 排进<b class="hl">每天的时间表</b>，</span><span style="white-space: nowrap">学习、工作、兴趣、约会都能写</span></span>
-            <span class="oblab"><i class="obn">3</i>补充一下：</span>
-            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：我起床晚，晚上效率比较高；白天9-5点要上班，一般每天晚上7点后才能开始做其他事情。" onChange="{{typeObMore}}" class="rta" aria-label="还想让小moo知道的事"></textarea>
-            <span class="obhint">↳ 按作息和精力，把难的事排在<b class="hl">状态最好</b>的时候</span>
+            <span class="oblab"><span>今年我想实现：</span><span class="obtag">→ 年计划</span></span>
+            <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="读完 12 本书；日语考过 N3；学会一种乐器" onChange="{{typeObYear}}" class="rta" aria-label="今年的目标"></textarea>
+            <span class="oblab"><span>这周我要做：</span><span class="obtag">→ 每日时间表</span></span>
+            <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="学完 4 个单元的课，运动 3 次，周四钢琴课，周五前回客户邮件……" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先做的事"></textarea>
+            <span class="oblab"><span>我的作息和习惯：</span><span class="obtag">→ 难事放在状态好时</span></span>
+            <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="起得晚，晚上效率高；9–5 上班，7 点后才有空" onChange="{{typeObMore}}" class="rta" aria-label="还想让小moo知道的事"></textarea>
           </div>
           <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿会自动保存</span>
           <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！排得不合适，随时在<b class="hl">聊天</b>里告诉我，我马上改。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给基础示例回复；想通过<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开订阅版。</sc-if></span></div>
           <button type="button" onClick="{{sendOb}}" style="border: none; background: {{obSendBg}}; color: {{obSendFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">寄给小moo</button>
+          <span class="obfoot" style="display: {{obFootDisp}}">排得不合适，随时回信改</span>
           </sc-if>
         </sc-if>
 
@@ -3914,7 +3916,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           setTimeout(function () { if (ov.parentNode) ov.parentNode.removeChild(ov); }, 1500); } catch (e) {}
         self._obFT = setTimeout(function () { self.setState({ obFolding: false, obFold: true, obFoldAnim: true }); self._obFT = setTimeout(function () { self.setState({ obFoldAnim: false }); }, 1300); }, 1330); },
       toggleObFold: function () { self.setState({ obFold: !S.obFold, obFoldAnim: false }); },
-      obWarnOn: !!S.obWarnTxt, obWarnSegs: HL(S.obWarnTxt || ''), obTipAi: !S.obWarnTxt && !!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipDemo: !S.obWarnTxt && !(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipCls: S.obWarnTxt ? 'warn' + (S.obWarnAnim ? ' shake' : '') : '', obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
+      obWarnOn: !!S.obWarnTxt, obWarnSegs: HL(S.obWarnTxt || ''), obTipAi: !S.obWarnTxt && !!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipDemo: !S.obWarnTxt && !(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)), obTipCls: S.obWarnTxt ? 'warn' + (S.obWarnAnim ? ' shake' : '') : ((S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) ? 'quiet' : ''), obFootDisp: (!S.obWarnTxt && S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use)) ? 'block' : 'none', obSignName: S.nick || '我', obDraftDisp: ((S.obYearT || '') + (S.obWeekT || '') + (S.obMoreT || '')).trim() ? 'block' : 'none', wlDraftDisp: ((S.wlHow || '') + (S.wlNext || '')).trim() ? 'block' : 'none', wlHowVal: S.wlHow || '', wlNextVal: S.wlNext || '',
       lvFontCls: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; return x && x.from === 'moo' ? (x.kind === 'first' ? 'moofont lvp' : 'stdfont lvp') : 'lvp'; })(), lvAnim: false, lvPaperAnim: 'none',
       lv: (function () { var x = (S.mbox || []).filter(function (m) { return m.id === S.mailOpen; })[0]; if (!x) return { hello: '', body: '', bodySegs: [], sign: '', date: '', hasQuote: false, hasPlan: false, secs: [], chat: function () {}, ok: function () {} };
         var d = new Date(x.at), mine = x.from === 'me', chat = function () { self.setState({ sheet: null, tab: 'moo' }); setTimeout(function () { var el = document.getElementById('coach-input'); if (el) { el.focus(); el.placeholder = '哪里想改？比如：日语每天只能 20 分钟'; } }, 350); };
