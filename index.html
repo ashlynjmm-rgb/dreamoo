@@ -667,7 +667,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .obtop > span{border-radius:14px 14px 14px 4px}
 .oblab{display:flex;align-items:center;gap:6px;text-indent:0;padding-left:.6em}
 .obn{flex:none;width:18px;height:18px;border-radius:50%;background:#E8893C;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-family:-apple-system,"PingFang SC",sans-serif;text-indent:0}
-.obhint{font-size:12px;line-height:30px;color:#9A8466;padding-left:2.4em;margin-top:-2px;font-family:-apple-system,"PingFang SC",sans-serif}
+.obhint{display:block;text-align:right;text-wrap:balance;font-size:12px;line-height:30px;color:#9A8466;padding-left:1em;margin-top:-2px;font-family:-apple-system,"PingFang SC",sans-serif}
 .obhint .hl{color:#B2561C}
 .obtip.warn > span{background:#FFF1E2;box-shadow:0 0 0 1.5px #E8893C,0 4px 12px rgba(232,137,60,.18);color:#5A3E26}
 .obtip.warn.shake > span{animation:dmTipShake .45s ease both}
@@ -2028,7 +2028,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
             <span class="obhint" style="text-align: right">↳ 拆成<b class="hl">年计划</b>，再分到每个月</span>
             <span class="oblab"><i class="obn">2</i>至于这周，我想先：</span>
             <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：我这周想学完4个单元的课程，还想做3-4次锻炼，周四要上钢琴课。对了，周五前要回客户的邮件。" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先做的事"></textarea>
-            <span class="obhint">↳ 排进<b class="hl">每天的时间表</b>，什么事都可以写</span>
+            <span class="obhint"><span style="white-space: nowrap">↳ 排进<b class="hl">每天的时间表</b>，</span><span style="white-space: nowrap">学习、工作、兴趣、约会都能写</span></span>
             <span class="oblab"><i class="obn">3</i>补充一下：</span>
             <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：我起床晚，晚上效率比较高；白天9-5点要上班，一般每天晚上7点后才能开始做其他事情。" onChange="{{typeObMore}}" class="rta" aria-label="还想让小moo知道的事"></textarea>
             <span class="obhint">↳ 按作息和精力，把难的事排在<b class="hl">状态最好</b>的时候</span>
