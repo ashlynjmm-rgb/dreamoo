@@ -140,7 +140,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 .blank { border: none; border-bottom: 1.5px dashed #CDBB98; background: transparent; font: inherit; font-size: 15px; color: #2D4C7C; padding: 0 2px; height: 28px; min-width: 0; outline: none; border-radius: 0; }
 .blank:focus { border-bottom-color: #8A6A44; border-bottom-style: solid; }
 .blank::placeholder, .rta::placeholder { color: #C4B396; font-style: italic; }
-.rta { display: block; width: 100%; box-sizing: border-box; border: none; background: transparent; font: inherit; font-size: 15px; line-height: 30px; color: #2D4C7C; padding: 0 2px; resize: none; outline: none; min-height: 60px; }
+.rta { field-sizing: content; overflow: hidden; display: block; width: 100%; box-sizing: border-box; border: none; background: transparent; font: inherit; font-size: 15px; line-height: 30px; color: #2D4C7C; padding: 0 2px; resize: none; outline: none; min-height: 60px; }
 .rtime { border: none; border-bottom: 1.5px dashed #CDBB98; background: transparent; font: inherit; font-size: 15px; color: #2D4C7C; height: 28px; padding: 0; width: 92px; }
 .rday { border: 1.5px dashed #CDBB98; background: transparent; color: #6B5A48; font-size: 13px; width: 30px; height: 26px; border-radius: 50%; cursor: pointer; padding: 0; }
 .rday[aria-pressed="true"] { border-style: solid; border-color: #C2594B; color: #C2594B; font-weight: 700; }
@@ -2019,22 +2019,22 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
           <span class="obclosehint {{obCloseHintCls}}" aria-hidden="{{obCloseHintHid}}" onClick="{{tapObLetter}}">点一下，合上信吧</span>
           </sc-if>
           <sc-if value="{{obLetterFolded}}" hint-placeholder-val="{{false}}">
-          <div class="obtip obtop {{obReplyCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span>现在来写给我的回信吧，我会根据内容帮你<b class="hl">确认年计划</b>，再<b class="hl">安排好这一周的行程</b>。你可以按照自己的思路，随便一点也没关系的。</span></div>
+          <div class="obtip obtop {{obReplyCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span>把你的目标、要做的事和生活习惯写给我。我会参考时间管理和习惯养成的方法，帮你排成<b class="hl">年计划</b>、<b class="hl">每周目标</b>和<b class="hl">每天的时间表</b>。</span></div>
           <div class="rpaper rgreen ink {{obReplyCls}}">
             <span>亲爱的小moo：</span>
             <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
             <span class="oblab"><i class="obn">1</i>今年我有几个目标：</span>
             <textarea id="ob-year" value="{{obYearVal}}" rows="2" placeholder="比如：今年读完 12 本书；日语考过 N3；学会某种乐器" onChange="{{typeObYear}}" class="rta" aria-label="今年的目标"></textarea>
-            <span class="obhint" style="text-align: right">↳ 制定<b class="hl">年计划</b></span>
+            <span class="obhint" style="text-align: right">↳ 拆成<b class="hl">年计划</b>，再分到每个月</span>
             <span class="oblab"><i class="obn">2</i>至于这周，我想先：</span>
             <textarea id="ob-week" value="{{obWeekVal}}" rows="2" placeholder="比如：我这周想学完4个单元的课程，还想做3-4次锻炼，周四要上钢琴课。对了，周五前要回客户的邮件。" onChange="{{typeObWeek}}" class="rta" aria-label="这周想先做的事"></textarea>
-            <span class="obhint">↳ <b class="hl">周目标和每日安排</b>；告诉我任何关于学习，工作，兴趣，重要事件的信息，我会帮你整理好。</span>
+            <span class="obhint">↳ 排进<b class="hl">每天的时间表</b>，什么事都可以写</span>
             <span class="oblab"><i class="obn">3</i>补充一下：</span>
             <textarea id="ob-more" value="{{obMoreVal}}" rows="2" placeholder="比如：我起床晚，晚上效率比较高；白天9-5点要上班，一般每天晚上7点后才能开始做其他事情。" onChange="{{typeObMore}}" class="rta" aria-label="还想让小moo知道的事"></textarea>
-            <span class="obhint">↳ 写下任何想让小moo 了解的，关于你的习惯</span>
+            <span class="obhint">↳ 按作息和精力，把难的事排在<b class="hl">状态最好</b>的时候</span>
           </div>
           <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿会自动保存</span>
-          <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！如果有哪里不合适或者要补充的，可以随时在<b class="hl">聊天</b>中告诉我。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给基础示例回复；想通过<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开订阅版。</sc-if></span></div>
+          <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！排得不合适，随时在<b class="hl">聊天</b>里告诉我，我马上改。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给基础示例回复；想通过<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开订阅版。</sc-if></span></div>
           <button type="button" onClick="{{sendOb}}" style="border: none; background: {{obSendBg}}; color: {{obSendFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">寄给小moo</button>
           </sc-if>
         </sc-if>
@@ -2657,6 +2657,11 @@ class Component extends DCLogic {
     super(props);
     if (typeof navigator !== 'undefined' && navigator.vibrate && !window.__dmVib) { window.__dmVib = 1; try { var ov0 = navigator.vibrate.bind(navigator); navigator.vibrate = function (p) { if (window.__dmMute) return false; var tn = Date.now(); if (tn - (window.__dmLastVib || 0) < 150) return false; window.__dmLastVib = tn; return ov0(p); }; } catch (e) {} }
     if (typeof window !== 'undefined' && !window.__dmSelf) window.__dmSelf = this;
+    if (typeof window !== 'undefined' && !window.__dmRta && document.body) { window.__dmRta = 1; (function () {
+      var fit = function (t) { var h = t.style.height; t.style.height = 'auto'; var n = Math.max(60, t.scrollHeight) + 'px'; t.style.height = n; };
+      document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rta')) fit(e.target); }, true);
+      setInterval(function () { [].forEach.call(document.querySelectorAll('textarea.rta'), function (t) { if (t.scrollHeight > t.clientHeight + 2) fit(t); }); }, 400);
+    })(); }
     if (typeof window !== 'undefined' && !window.__dmTut && document.body) { window.__dmTut = 1; (function () {
       var vis = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth ? r : null; };
       var has = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? e : null; };
