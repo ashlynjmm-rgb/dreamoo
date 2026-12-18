@@ -690,17 +690,18 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .nl-note b{font-size:11px;color:#8A5A12;font-weight:600}.nl-note b span{font-weight:400;color:#B5A48A;margin-left:6px}
 .nl-note p{margin:4px 0 0;font-family:"Songti SC","Noto Serif SC",serif;font-size:12.5px;line-height:1.7;color:#5A6E8E}
 @keyframes nlNote{from{opacity:0;transform:translateY(-10px) rotate(-1deg)}}
-.nl-bot{margin:4px 6px 0;font-family:-apple-system,"PingFang SC",sans-serif}
-.nl-bot h4{margin:6px 0 14px;text-align:center;font-size:11px;font-weight:500;color:#A8957E;letter-spacing:1px}
-.nl-row{display:flex;justify-content:center;gap:10px}
-.nl-it{display:flex;flex-direction:column;align-items:center;gap:7px;width:104px}
-.nl-cap{font-size:12px;color:#B5A48A;text-align:center;line-height:1.35}
+.nl-bot{margin:10px 22px 0 18px;font-family:-apple-system,"PingFang SC",sans-serif}
+.nl-bot h4{margin:4px 0 30px;text-align:center;font-size:11.5px;font-weight:500;color:#A8957E;letter-spacing:1px}
+.nl-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nl-it{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.nl-cap{font-size:11px;color:#B5A48A;text-align:center;line-height:1.4;letter-spacing:.3px}
 .nl-it.on .nl-cap{color:#6E4A12}
-.nl-pk{position:relative;width:62px;height:78px}
-.nl-bag{position:absolute;left:0;right:0;bottom:0;height:66px;border-radius:3px 3px 6px 6px;background-color:#E8D7B5;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .22 0'/></filter><rect width='80' height='80' filter='url(%23n)'/></svg>");box-shadow:inset 0 -1px 0 rgba(0,0,0,.08),0 1px 2px rgba(110,80,40,.25);display:flex;align-items:center;justify-content:center;transition:background-color .4s}
-.nl-bag::before{content:"";position:absolute;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 5px,transparent 5px 10px);border-bottom:1px dashed rgba(110,80,40,.25)}
-.nl-lab{margin-top:9px;width:44px;height:30px;border-radius:4px;background:#FFFAF0;display:grid;place-items:center;font-size:11px;font-weight:700;color:#B8A27E}
-.nl-spr{position:absolute;left:50%;top:-20px;width:34px;height:31px;margin-left:-17px;opacity:0;transform:translateY(8px) scale(.5);transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
+.nl-pk{position:relative;width:56px;height:74px;filter:drop-shadow(0 2px 2px rgba(110,80,40,.18))}
+.nl-bag{position:absolute;left:0;right:0;bottom:0;height:64px;border-radius:2px 2px 7px 7px;background-color:#E8D9BC;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .15  0 0 0 .22 0'/></filter><rect width='80' height='80' filter='url(%23n)'/></svg>"),linear-gradient(180deg,rgba(255,255,255,.18),rgba(0,0,0,.04));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding-top:8px;transition:background-color .4s;clip-path:polygon(0 4px,8.33% 0,16.66% 4px,25% 0,33.33% 4px,41.66% 0,50% 4px,58.33% 0,66.66% 4px,75% 0,83.33% 4px,91.66% 0,100% 4px,100% 100%,0 100%)}
+.nl-bag::before{content:"";position:absolute;top:9px;left:0;right:0;height:0;border-top:1.5px dashed rgba(90,60,25,.22)}
+.nl-bag::after{content:"";position:absolute;left:5px;right:5px;top:15px;bottom:5px;border:1px solid rgba(255,255,255,.55);border-radius:2px 2px 4px 4px;pointer-events:none}
+.nl-lab{position:relative;z-index:1;margin-top:4px;padding:3px 7px;border-radius:999px;background:#FFFAF0;font-size:10.5px;font-weight:700;letter-spacing:1px;color:#B8A27E;box-shadow:0 1px 0 rgba(90,60,25,.12)}
+.nl-spr{position:absolute;left:50%;top:-22px;width:30px;height:28px;margin-left:-15px;opacity:0;transform:translateY(10px) scale(.4);transition:opacity .3s,transform .45s cubic-bezier(.34,1.56,.64,1)}
 .nl-it.on .nl-spr{opacity:1;transform:none}
 .nl-it.on.c0 .nl-bag{background-color:#E3A86B}.nl-it.on.c1 .nl-bag{background-color:#9FB683}.nl-it.on.c2 .nl-bag{background-color:#93A3C6}
 .nl-it.on .nl-lab{color:#6E4A12}
