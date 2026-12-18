@@ -677,7 +677,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .nl-pen{position:absolute;left:0;top:0;pointer-events:none;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:#8FA2BF;line-height:30px;text-indent:2em;font-size:17px;white-space:nowrap}
 .nl-pw{display:inline-block;vertical-align:top;overflow:hidden;width:0;text-indent:0;animation:nlWrite .9s steps(13,end) .3s forwards}
 .nl-pen i{font-style:normal;color:#C0702E;display:inline-block;transform:rotate(25deg);margin-left:3px;font-family:-apple-system,sans-serif;text-indent:0;vertical-align:top}
-@keyframes nlWrite{to{width:13em}}
+@keyframes nlWrite{to{width:calc(var(--n) * 1em)}}
 .nl-ta:focus + .nl-pen{display:none!important}
 .nl-tabs{position:absolute;z-index:0;top:78px;right:-26px;display:flex;flex-direction:column;gap:7px;font-family:-apple-system,"PingFang SC",sans-serif}
 .nl-tabs em{position:relative;z-index:3;font-style:normal;writing-mode:vertical-rl;font-size:9.5px;color:#B5A48A;letter-spacing:3px;margin:0 0 4px 13px}
@@ -704,7 +704,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .nl-it.on .nl-spr{opacity:1;transform:none}
 .nl-it.on.c0 .nl-bag{background-color:#E3A86B}.nl-it.on.c1 .nl-bag{background-color:#9FB683}.nl-it.on.c2 .nl-bag{background-color:#93A3C6}
 .nl-it.on .nl-lab{color:#6E4A12}
-@media (prefers-reduced-motion: reduce){.nl-pw{animation:none;width:13em}.nl-note{animation:none}.nl-spr{transition:none}}
+@media (prefers-reduced-motion: reduce){.nl-pw{animation:none;width:calc(var(--n) * 1em)}.nl-note{animation:none}.nl-spr{transition:none}}
 
 .obn{flex:none;width:18px;height:18px;border-radius:50%;background:#E8893C;color:#fff;font-style:normal;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-family:-apple-system,"PingFang SC",sans-serif;text-indent:0}
 .obhint{display:block;text-align:right;text-wrap:balance;font-size:12px;line-height:30px;color:#9A8466;padding-left:1em;margin-top:-2px;font-family:-apple-system,"PingFang SC",sans-serif}
@@ -2081,12 +2081,12 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
             <div class="rpaper rgreen ink nl-paper {{obReplyCls}}">
               <span>亲爱的小moo：</span>
               <span class="rline" style="text-indent: 2em; display: block">你好！我是 <input id="ob-nick" value="{{obNickVal}}" placeholder="你的称呼" onChange="{{typeObNick}}" class="blank" style="width: 6.5em"> ，</span>
-              <div class="nl-tw"><textarea id="ob-free" value="{{obFreeVal}}" rows="9" onChange="{{typeObFree}}" class="rta nl-ta" aria-label="写给小moo的信"></textarea><span class="nl-pen" style="display: {{nlPenDisp}}" aria-hidden="true"><span class="nl-pw">今年，我最想做成的事是……</span><i>✎</i></span></div>
+              <div class="nl-tw"><textarea id="ob-free" value="{{obFreeVal}}" rows="9" onChange="{{typeObFree}}" class="rta nl-ta" aria-label="写给小moo的信"></textarea><span class="nl-pen" style="display: {{nlPenDisp}}" aria-hidden="true"><span class="nl-pw" style="--n: {{nlPenN}}">{{nlPenTxt}}</span><i>✎</i></span></div>
             </div>
             <div class="nl-tabs"><em>看看别人</em><sc-for list="{{nlTabs}}" as="tb" hint-placeholder-count="3"><button type="button" class="nl-tab {{tb.cls}}" onClick="{{tb.go}}" aria-pressed="{{tb.on}}">{{tb.l}}</button></sc-for></div>
           </div>
           <sc-if value="{{nlNoteOn}}" hint-placeholder-val="{{false}}"><div class="nl-note"><b>{{nlNoteT}}<span>示范</span></b><p>{{nlNoteP}}</p></div></sc-if>
-          <div class="nl-bot"><h4>小moo 读到什么，种子就发芽</h4><div class="nl-row"><sc-for list="{{nlSeeds}}" as="sd" hint-placeholder-count="3"><div class="nl-it {{sd.cls}}"><div class="nl-pk"><svg class="nl-spr" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 22V10" stroke="#5E8A3A" stroke-width="2" stroke-linecap="round"></path><path d="M12 12C12 6 7 4 3 5c0 5 4 8 9 7z" fill="#8DBA5A"></path><path d="M12 10c0-5 4-8 9-7 0 5-4 8-9 7z" fill="#A6CC6C"></path></svg><div class="nl-bag"><span class="nl-lab">{{sd.n}}</span></div></div><span class="nl-cap">{{sd.cap}}</span></div></sc-for></div></div>
+          <div class="nl-bot"><h4>{{nlHead}}</h4><div class="nl-row"><sc-for list="{{nlSeeds}}" as="sd" hint-placeholder-count="3"><div class="nl-it {{sd.cls}}"><div class="nl-pk"><svg class="nl-spr" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 22V10" stroke="#5E8A3A" stroke-width="2" stroke-linecap="round"></path><path d="M12 12C12 6 7 4 3 5c0 5 4 8 9 7z" fill="#8DBA5A"></path><path d="M12 10c0-5 4-8 9-7 0 5-4 8-9 7z" fill="#A6CC6C"></path></svg><div class="nl-bag"><span class="nl-lab">{{sd.n}}</span></div></div><span class="nl-cap">{{sd.cap}}</span></div></sc-for></div></div>
           </sc-if>
           <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿会自动保存</span>
           <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！排得不合适，随时在<b class="hl">聊天</b>里告诉我，我马上改。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给基础示例回复；想通过<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开订阅版。</sc-if></span></div>
@@ -2712,6 +2712,7 @@ class Component extends DCLogic {
     super(props);
     if (typeof navigator !== 'undefined' && navigator.vibrate && !window.__dmVib) { window.__dmVib = 1; try { var ov0 = navigator.vibrate.bind(navigator); navigator.vibrate = function (p) { if (window.__dmMute) return false; var tn = Date.now(); if (tn - (window.__dmLastVib || 0) < 150) return false; window.__dmLastVib = tn; return ov0(p); }; } catch (e) {} }
     if (typeof window !== 'undefined' && !window.__dmSelf) window.__dmSelf = this;
+    if (typeof window !== 'undefined' && !window.NT) { window.NT = function (k) { var S0 = (typeof comp !== 'undefined' && comp && comp.state) ? comp.state : ((window.__dmSelf && window.__dmSelf.state) || {}); var o = S0.nlTxt || {}; return (o[k] != null && o[k] !== '') ? o[k] : ((window.__dmNLDEF || {})[k] || ''); }; }
     if (typeof window !== 'undefined' && !window.__dmNl && document.body) { window.__dmNl = 1; document.addEventListener('input', function (e) {
       var t = e.target; if (!t || t.id !== 'ob-free') return; var v = t.value || '', y = false, w = false;
       v.split(/(?<=[。！？!?；;\n])/).forEach(function (seg) { var x = seg.trim(); if (!x) return; if (/今年|目标|这一年|想(把|学|考|存|养成|做成|学会|读完)/.test(x)) y = true; else if (/这周|本周|周[一二三四五六日天末]|明天|后天|下周|要交|报告|考试|课|开会|约/.test(x)) w = true; });
@@ -2814,6 +2815,17 @@ class Component extends DCLogic {
       document.addEventListener('click', function (e) { if (!picking) return; if (e.target.closest('#dmtut-pick')) return; e.preventDefault(); e.stopPropagation(); var t = target(e.target); var cb = picking; stopPick(); cb(mkSel(t)); open(); }, true);
       var render = function () { if (!ed) return; var c = get(); var bd = ed.querySelector('.bd'); bd.innerHTML = '';
         [].forEach.call(ed.querySelectorAll('.tabs button'), function (b) { b.className = b.dataset.k === tab ? 'on' : ''; });
+        if (tab === 'txt') { var S1 = A().st(), cur = Object.assign({}, S1.nlTxt || {}), D = window.__dmNLDEF || {};
+          var h0 = document.createElement('div'); h0.className = 'hint'; h0.textContent = '新版写信页上的文字，改了马上生效（输入框失焦后刷新）。留空就用默认文字。'; bd.appendChild(h0);
+          [['pen', '铅笔起头那句'], ['head', '种子上方那行字'], ['t0', '索引贴 1'], ['ex0', '索引贴 1 的示范信'], ['t1', '索引贴 2'], ['ex1', '索引贴 2 的示范信'], ['t2', '索引贴 3'], ['ex2', '索引贴 3 的示范信'], ['s0', '种子袋 1 标签'], ['c0', '种子袋 1 说明'], ['s1', '种子袋 2 标签'], ['c1', '种子袋 2 说明'], ['s2', '种子袋 3 标签'], ['c2', '种子袋 3 说明']].forEach(function (f) {
+            var d = document.createElement('div'); d.className = 'it'; var lb = document.createElement('div'); lb.className = 'hint'; lb.style.color = '#3D2A18'; lb.textContent = f[1]; d.appendChild(lb);
+            var ta = document.createElement('textarea'); ta.style.minHeight = /^ex/.test(f[0]) ? '72px' : '36px'; ta.value = cur[f[0]] != null ? cur[f[0]] : (D[f[0]] || '');
+            ta.oninput = function () { var o = Object.assign({}, A().st().nlTxt || {}); if (ta.value === (D[f[0]] || '')) delete o[f[0]]; else o[f[0]] = ta.value; A().set({ nlTxt: o }); };
+            d.appendChild(ta); bd.appendChild(d); });
+          var ft = document.createElement('div'); ft.className = 'row'; ft.style.marginTop = '6px';
+          ft.appendChild(btn('复制给 Claude', function () { var txt = 'DreaMoo 写信页文字：' + JSON.stringify(A().st().nlTxt || {}); try { navigator.clipboard.writeText(txt).then(function () { fab.textContent = '✓ 已复制'; setTimeout(function () { fab.textContent = '✎ 编辑引导'; }, 2000); }, function () { window.prompt('复制下面这段发给 Claude', txt); }); } catch (e) { window.prompt('复制下面这段发给 Claude', txt); } close(); }, 'pri'));
+          ft.appendChild(btn('恢复默认文字', function () { A().set({ nlTxt: null }); setTimeout(render, 50); }, 'dng'));
+          bd.appendChild(ft); return; }
         var list = tab === 'main' ? c.main : c.tips;
         var hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = tab === 'main' ? '第一次打开时按顺序带用户走一遍。点一条展开修改；改完立刻生效。' : '用户第一次打开某个页面时，底部弹出一句说明。先切到那个页面，再点「在当前页面加提示」。'; bd.appendChild(hint);
         list.forEach(function (it, i) { var d = document.createElement('div'); d.className = 'it' + (i === selI ? ' sel' : '');
@@ -2849,7 +2861,7 @@ class Component extends DCLogic {
         foot.appendChild(btn('复制给 Claude', function () { var txt = 'DreaMoo 引导配置：' + JSON.stringify(get()); var done = function () { fab.textContent = '✓ 已复制'; setTimeout(function () { fab.textContent = '✎ 编辑引导'; }, 2000); }; try { navigator.clipboard.writeText(txt).then(done, function () { window.prompt('复制下面这段发给 Claude', txt); }); } catch (e) { window.prompt('复制下面这段发给 Claude', txt); } close(); }, 'pri'));
         foot.appendChild(btn('恢复默认', function () { A().set({ tutCfg: null }); selI = -1; setTimeout(render, 50); }, 'dng'));
         bd.appendChild(foot); };
-      var open = function () { if (ed) return; window.__dmEdOpen = true; fab.style.display = 'none'; ed = document.createElement('div'); ed.id = 'dmtut-ed'; ed.innerHTML = '<div class="hd"><b>新手引导编辑</b></div><div class="tabs"><button data-k="main">主线引导</button><button data-k="tips">页面提示</button></div><div class="bd"></div>'; var x = btn('收起', close); ed.querySelector('.hd').appendChild(x); [].forEach.call(ed.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { tab = b.dataset.k; selI = -1; render(); }; }); document.body.appendChild(ed); render(); };
+      var open = function () { if (ed) return; window.__dmEdOpen = true; fab.style.display = 'none'; ed = document.createElement('div'); ed.id = 'dmtut-ed'; ed.innerHTML = '<div class="hd"><b>新手引导编辑</b></div><div class="tabs"><button data-k="main">主线引导</button><button data-k="tips">页面提示</button><button data-k="txt">写信页文字</button></div><div class="bd"></div>'; var x = btn('收起', close); ed.querySelector('.hd').appendChild(x); [].forEach.call(ed.querySelectorAll('.tabs button'), function (b) { b.onclick = function () { tab = b.dataset.k; selI = -1; render(); }; }); document.body.appendChild(ed); render(); };
       fab.onclick = function (e) { e.stopPropagation(); open(); };
     })(); }
     if (typeof window !== 'undefined' && !window.__dmMapC && window.MutationObserver) { window.__dmMapC = 1; (function () {
@@ -4203,14 +4215,15 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         if (!(S.tier !== 'free' && !!(typeof window !== 'undefined' && window.claude && window.claude.use))) { var mfR = S.tier !== 'free' ? memoFrom(t) : []; if (S.tier !== 'free' && /停了|不上了|结束了|上完了|取消了|不去了|不做了/.test(t)) { var gone1 = forgetMemo(String(t).split(/[，。,.!！]/).filter(function (c) { return /停了|不上了|结束了|上完了|取消了|不去了|不做了/.test(c); }).map(function (c) { return c.replace(/停了|不上了|结束了|上完了|取消了|不去了|不做了|这一?期|已经|我|了|的/g, ''); })); if (gone1.length) { clearTimeout(self._mtT); setTimeout(function () { self.setState({ memoToast: { id: 'mt' + Date.now(), t: gone1.join('、'), del: true } }); self._mtT = setTimeout(function () { self.setState({ memoToast: null }); }, 4500); }, 40); } } setTimeout(function () { var af = self._after || []; self._after = null; if (mfR.length) setTimeout(function () { addMemo(mfR, 'chat'); }, 30); self.setState({ chatLog: log.concat(af.length ? [{ r: 'm', t: '收到～' }] : [{ r: 'm', t: fbReply(t) }]).concat(af) }); }, 500); return; }
         coachReply(log, S.obLetterTxt || ('用户今天的安排：' + tasks.map(function (x) { return x.at + ' ' + x.name; }).join('；')));
       },
-      typeObFree: function (e) { var t = e.target.value || '', y = [], w = [], m = [];
+      typeObFree: (window.__dmNLDEF = { pen: '今年，我最想做成的事是……', head: '小moo 读到什么，种子就发芽', ex0: '今年想把日语考过 N3，再读完 12 本书。这周三要交小组作业，周五考试。我晚上效率比较高，早上总起不来……', ex1: '今年想存够去旅行的钱，养成跑步的习惯。周五前要交季度报告。平时 9 点到 6 点上班，下班后大概有两个小时……', ex2: '今年想接满 10 个插画单子。这周要改完两张稿，周四跟客户开会。我一般下午才开始有灵感，晚上画得最顺……', t0: '学生', t1: '上班族', t2: '自由职业', s0: '目标', s1: '本周', s2: '作息', c0: '拆成年计划', c1: '排进每日时间表', c2: '难事放在状态好时' }, function (e) { var t = e.target.value || '', y = [], w = [], m = [];
         t.split(/(?<=[。！？!?；;\n])/).forEach(function (seg) { var x = seg.trim(); if (!x) return; if (/今年|目标|这一年|想(把|学|考|存|养成|做成|学会|读完)/.test(x)) y.push(x); else if (/这周|本周|周[一二三四五六日天末]|明天|后天|下周|要交|报告|考试|课|开会|约/.test(x)) w.push(x); else m.push(x); });
-        self.setState({ obFreeT: t, obYearT: y.join(''), obWeekT: w.join(''), obMoreT: m.join(''), obWarnTxt: '' }); },
+        self.setState({ obFreeT: t, obYearT: y.join(''), obWeekT: w.join(''), obMoreT: m.join(''), obWarnTxt: '' }); }),
       obVerOld: function () { self.setState({ obNew: false }); }, obVerNew: function () { self.setState({ obNew: true }); },
-      nlTabs: ['学生', '上班族', '自由职业'].map(function (l, i) { var on = S.obEx === i; return { l: l, cls: 't' + i + (on ? ' on' : ''), on: on ? 'true' : 'false', go: function () { self.setState({ obEx: on ? null : i }); } }; }),
-      nlNoteOn: S.obEx != null && S.obEx >= 0, nlNoteT: ['学生的信', '上班族的信', '自由职业的信'][S.obEx] || '',
-      nlNoteP: ['今年想把日语考过 N3，再读完 12 本书。这周三要交小组作业，周五考试。我晚上效率比较高，早上总起不来……', '今年想存够去旅行的钱，养成跑步的习惯。周五前要交季度报告。平时 9 点到 6 点上班，下班后大概有两个小时……', '今年想接满 10 个插画单子。这周要改完两张稿，周四跟客户开会。我一般下午才开始有灵感，晚上画得最顺……'][S.obEx] || '',
-      nlSeeds: (function () { var y = !!(S.obYearT || '').trim(), w = !!(S.obWeekT || '').trim(), m = /起床|点起|睡|作息|效率|状态|上班|下班|下午|晚上|早上|习惯|精力/.test((S.obFreeT != null ? S.obFreeT : (S.obMoreT || ''))); return [['目标', '拆成年计划', y], ['本周', '排进每日时间表', w], ['作息', '难事放在状态好时', m]].map(function (a, i) { return { n: a[0], cap: a[1], cls: 'c' + i + (a[2] ? ' on' : '') }; }); })(),
+      nlTabs: [NT('t0'), NT('t1'), NT('t2')].map(function (l, i) { var on = S.obEx === i; return { l: l, cls: 't' + i + (on ? ' on' : ''), on: on ? 'true' : 'false', go: function () { self.setState({ obEx: on ? null : i }); } }; }),
+      nlNoteOn: S.obEx != null && S.obEx >= 0, nlNoteT: S.obEx != null && S.obEx >= 0 ? NT('t' + S.obEx) + '的信' : '',
+      nlNoteP: S.obEx != null && S.obEx >= 0 ? NT('ex' + S.obEx) : '',
+      nlSeeds: (function () { var y = !!(S.obYearT || '').trim(), w = !!(S.obWeekT || '').trim(), m = /起床|点起|睡|作息|效率|状态|上班|下班|下午|晚上|早上|习惯|精力/.test((S.obFreeT != null ? S.obFreeT : (S.obMoreT || ''))); return [[NT('s0'), NT('c0'), y], [NT('s1'), NT('c1'), w], [NT('s2'), NT('c2'), m]].map(function (a, i) { return { n: a[0], cap: a[1], cls: 'c' + i + (a[2] ? ' on' : '') }; }); })(),
+      nlPenTxt: NT('pen'), nlPenN: Math.max(1, NT('pen').length), nlHead: NT('head'),
       obFreeVal: S.obFreeT != null ? S.obFreeT : [S.obYearT, S.obWeekT, S.obMoreT].filter(function (x) { return x; }).join(''),
       nlPenDisp: (S.obFreeT != null ? S.obFreeT : [S.obYearT, S.obWeekT, S.obMoreT].join('')).trim() ? 'none' : 'block',
       obOldOn: !(S.obNew != null ? S.obNew : !!(typeof window !== 'undefined' && window.__dmEditor)), obNewOn: (S.obNew != null ? S.obNew : !!(typeof window !== 'undefined' && window.__dmEditor)),
