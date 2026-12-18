@@ -376,7 +376,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
     @keyframes dmFold { 0% { transform: scaleY(1) translateY(0); opacity: 1; } 35% { transform: scaleY(.34) translateY(0); opacity: 1; } 55% { transform: scaleY(.34) translateY(0); } 100% { transform: scaleY(.34) translate(0,0); opacity: 0; } }
 @keyframes dmEnvIn { 0% { opacity: 0; transform: scale(.9); } 30% { opacity: 0; } 45% { opacity: 1; transform: scale(1); } 75% { opacity: 1; transform: translate(0,0) rotate(0); } 100% { opacity: 0; transform: translate(150px,-260px) rotate(18deg) scale(.5); } }
 @keyframes dmPost { 0%,45% { opacity: 0; transform: scale(2) rotate(-24deg); } 55% { opacity: 1; transform: scale(.94) rotate(-14deg); } 60%,100% { opacity: 1; transform: scale(1) rotate(-14deg); } }
-@keyframes dmSendBg { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dmSendBg { 0% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes dmFlap { 0%,15% { transform: rotateX(0deg); } 45%,100% { transform: rotateX(180deg); } }
 @keyframes dmSlideUp { 0%,35% { transform: translateY(0); } 75% { transform: translateY(-70px); } 100% { transform: translateY(-70px); } }
 @keyframes dmOpenOut { 0%,78% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
@@ -1489,7 +1489,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
       </div>
     </sc-if>
     <sc-if value="{{sendFxOn}}" hint-placeholder-val="{{false}}">
-      <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 92; pointer-events: none; background: rgba(255,248,238,0.94); display: flex; align-items: center; justify-content: center; animation: dmSendBg 2s ease forwards">
+      <div aria-hidden="true" style="position: fixed; inset: 0; z-index: 92; pointer-events: none; background: #FFF8EE; display: flex; align-items: center; justify-content: center; animation: dmSendBg 2s ease forwards">
         <div style="position: relative; width: 200px; height: 260px; display: flex; align-items: center; justify-content: center">
           <div style="position: absolute; width: 170px; height: 230px; background: #FFFDF6; border: 1px solid #EADFCB; border-radius: 4px; background-image: linear-gradient(#F1E7D4 1px, transparent 1px); background-size: 100% 16px; animation: dmFold 2s ease forwards"></div>
           <div style="position: absolute; width: 190px; height: 118px; animation: dmEnvIn 2s ease forwards">
