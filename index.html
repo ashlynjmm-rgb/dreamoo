@@ -2089,9 +2089,9 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
           <sc-if value="{{nlNoteOn}}" hint-placeholder-val="{{false}}"><div class="nl-note"><b>{{nlNoteT}}<span>示范</span></b><p>{{nlNoteP}}</p></div></sc-if>
           <div class="nl-bot"><h4>{{nlHead}}</h4><div class="nl-row"><sc-for list="{{nlSeeds}}" as="sd" hint-placeholder-count="3"><div class="nl-it {{sd.cls}}"><div class="nl-pk"><svg class="nl-spr" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 22V10" stroke="#5E8A3A" stroke-width="2" stroke-linecap="round"></path><path d="M12 12C12 6 7 4 3 5c0 5 4 8 9 7z" fill="#8DBA5A"></path><path d="M12 10c0-5 4-8 9-7 0 5-4 8-9 7z" fill="#A6CC6C"></path></svg><div class="nl-bag"><span class="nl-lab">{{sd.n}}</span></div></div><span class="nl-cap">{{sd.cap}}</span></div></sc-for></div></div>
           </sc-if>
-          <span style="display: {{obDraftDisp}}; align-self: center; font-size: 11px; color: #A39684">✎ 草稿会自动保存</span>
           <div class="obtip {{obTipCls}}"><img src="{{mooAva}}" alt="" aria-hidden="true"><span><sc-if value="{{obWarnOn}}" hint-placeholder-val="{{false}}"><sc-for list="{{obWarnSegs}}" as="sg" hint-placeholder-count="1"><span class="{{sg.c}}">{{sg.t}}</span></sc-for></sc-if><sc-if value="{{obTipAi}}" hint-placeholder-val="{{true}}">写好就寄给我吧！排得不合适，随时在<b class="hl">聊天</b>里告诉我，我马上改。</sc-if><sc-if value="{{obTipDemo}}" hint-placeholder-val="{{false}}">写好就寄给我吧！现在是示例模式，我只能给基础示例回复；想通过<b class="hl">聊天定计划</b>，去「<b class="hl">我的 → 设置</b>」打开订阅版。</sc-if></span></div>
           <button type="button" onClick="{{sendOb}}" style="border: none; background: {{obSendBg}}; color: {{obSendFg}}; font-size: 15px; font-weight: 700; min-height: 48px; border-radius: 12px; cursor: pointer">寄给小moo</button>
+          <span style="display: {{obDraftDisp}}; align-self: center; margin-top: -4px; font-size: 11px; color: #A39684">✎ 草稿会自动保存</span>
           </sc-if>
         </sc-if>
 
