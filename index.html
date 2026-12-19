@@ -1186,18 +1186,18 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
       <div style="display: flex; flex-direction: column; gap: 14px; margin: -16px -16px -100px">
         <div style="position: relative; flex: none; width: 100%">
           <div class="tmapview" style="height: calc(100dvh - 126px - env(safe-area-inset-top) - env(safe-area-inset-bottom))">
-            <div style="position: relative; width: max({{mapZoomPct}}%, calc((100dvh - 126px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.7022))">
-              <img src="43cfa8888f4441557790a1fdef6be36d.jpg" alt="{{townName}}地图" style="display: block; width: 100%; height: auto">
+            <div style="position: relative; width: max({{mapZoomPct}}%, calc((100dvh - 126px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 0.54315))">
+              <img src="bf604d52f3ad6051356c1fc622abd986.jpg" alt="{{townName}}地图" style="display: block; width: 100%; height: auto">
               <sc-if value="{{restMapOn}}" hint-placeholder-val="{{false}}">
                 <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46,53,80,0.20), rgba(46,53,80,0.06)); pointer-events: none"></div>
-                <span aria-hidden="true" style="position: absolute; left: 44%; top: 30%; font-size: 15px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out infinite">z z</span>
-                <span aria-hidden="true" style="position: absolute; left: 84%; top: 14%; font-size: 13px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out .9s infinite">z</span>
-                <span aria-hidden="true" style="position: absolute; left: 30%; top: 58%; font-size: 13px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out 1.6s infinite">z</span>
+                <span aria-hidden="true" style="position: absolute; left: 44%; top: 34.52%; font-size: 15px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out infinite">z z</span>
+                <span aria-hidden="true" style="position: absolute; left: 84%; top: 22.14%; font-size: 13px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out .9s infinite">z</span>
+                <span aria-hidden="true" style="position: absolute; left: 30%; top: 56.17%; font-size: 13px; font-weight: 700; color: #3E4A6E; pointer-events: none; animation: dmFloatZ 2.6s ease-out 1.6s infinite">z</span>
               </sc-if>
-              <button type="button" onClick="{{openFarm}}" aria-label="农场" class="tspot" style="left: 1.81%; top: 23.99%; width: 56.22%; height: 34.07%"><span class="tsign">农场</span></button>
-              <button type="button" onClick="{{openMill}}" aria-label="磨坊 · 加工" class="tspot" style="left: 59.62%; top: 63.13%; width: 38.26%; height: 27.65%"><span class="tsign">磨坊</span></button>
-              <button type="button" onClick="{{open.store}}" aria-label="杂货店" class="tspot" style="left: 51.17%; top: 12.72%; width: 41.6%; height: 26.57%"><span class="tsign">{{storeSign}}</span><span style="display: {{storeLockDisp}}; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: rgba(255,253,246,0.95); color: #6E4A12; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.15)">定好年计划后开张</span></button>
-              <button type="button" onClick="{{open.home}}" aria-label="牛奶盒小屋" class="tspot" style="left: 12.96%; top: 78.99%; width: 17.0%; height: 10.71%"><span class="tsign">牛奶盒小屋</span><span aria-hidden="true" class="tping" style="display: {{pingDisp}}"></span><span aria-hidden="true" class="tmail" style="display: {{townMailDisp}}; top: 6%; left: 86%"></span></button>
+              <button type="button" onClick="{{openFarm}}" aria-label="农场" class="tspot" style="left: 1.81%; top: 29.87%; width: 56.22%; height: 26.35%"><span class="tsign">农场</span></button>
+              <button type="button" onClick="{{openMill}}" aria-label="磨坊 · 加工" class="tspot" style="left: 59.62%; top: 60.14%; width: 38.26%; height: 21.39%"><span class="tsign">磨坊</span></button>
+              <button type="button" onClick="{{open.store}}" aria-label="杂货店" class="tspot" style="left: 51.17%; top: 21.15%; width: 41.6%; height: 20.55%"><span class="tsign">{{storeSign}}</span><span style="display: {{storeLockDisp}}; position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 10px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: rgba(255,253,246,0.95); color: #6E4A12; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.15)">定好年计划后开张</span></button>
+              <button type="button" onClick="{{open.home}}" aria-label="牛奶盒小屋" class="tspot" style="left: 12.96%; top: 72.41%; width: 17.0%; height: 8.28%"><span class="tsign">牛奶盒小屋</span><span aria-hidden="true" class="tping" style="display: {{pingDisp}}"></span><span aria-hidden="true" class="tmail" style="display: {{townMailDisp}}; top: 6%; left: 86%"></span></button>
             </div>
           </div>
           <div style="position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px">
