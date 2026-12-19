@@ -401,7 +401,7 @@ button:focus-visible { outline: 2px solid #C9962E; outline-offset: 2px; }
 div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; height: 100% !important; padding: 0 !important; gap: 0 !important; border-radius: 0 !important; overflow: hidden !important; position: relative; }
 .shbox:has(.stx) > div:first-child { display: none !important; }
 .stx { position: relative; flex: 1; height: 100%; min-height: 0; display: flex; flex-direction: column; background: #FCC499; overflow: hidden; color: #4A3424; }
-.stx-wall { position: absolute; left: 0; right: 0; top: 0; height: 160px; background: center top / cover no-repeat; }
+.stx-wall { position: absolute; left: 0; right: 0; top: 0; height: 160px; background: center top / min(100cqh * 0.9571, 100cqw * 1.6998) 100% repeat-x; }
 .stx-awn { position: relative; z-index: 5; height: 46px; margin: 0 -8px; background: center bottom / 104% auto no-repeat; flex: none; }
 .stx-x { position: absolute; z-index: 6; top: 8px; right: 10px; width: 36px; height: 36px; border: none; padding: 0; background: center / contain no-repeat transparent; cursor: pointer; }
 .stx-hd { position: relative; z-index: 4; height: 108px; margin-top: -30px; flex: none; }
@@ -418,7 +418,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .stx-rc em { display: block; font-style: normal; font-size: 8px; white-space: nowrap; color: #8A7560; border-top: 1px dashed #D3C5AE; margin: 4px 2px 0; padding-top: 3px; }
 .stx-room { position: relative; z-index: 2; flex: 1; min-height: 0; container-type: size; margin-top: -26px; overflow: hidden; }
 .stx-rb { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: min(100cqh, calc(100cqw * 1.776)); aspect-ratio: 1227 / 1282; background: bottom / 100% 100% no-repeat; }
-.stx-ext { position: absolute; left: 0; right: 0; bottom: 99.5%; height: 700px; background: bottom / cover no-repeat; }
+.stx-ext { position: absolute; left: 0; right: 0; bottom: 99.5%; height: 700px; background: bottom / 100% 100% no-repeat; }
 .stx-toast { position: absolute; z-index: 7; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 300px; font-size: 12.5px; line-height: 1.5; padding: 7px 14px; border-radius: 14px; background: rgba(74,52,36,.92); color: #FFF6E6; text-align: center; }
 .stx-demo { position: absolute; z-index: 7; left: 10px; bottom: 96px; border: 1px dashed #8A7560; background: rgba(255,250,240,.9); color: #6E4A12; font-size: 11px; padding: 4px 10px; border-radius: 10px; cursor: pointer; }
 .stx-dock { position: relative; z-index: 5; height: calc(84px + env(safe-area-inset-bottom)); margin-top: -18px; flex: none; }
@@ -2492,7 +2492,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 
         <sc-if value="{{sh.store}}" hint-placeholder-val="{{false}}">
           <div class="stx">
-            <div class="stx-wall" style="background-image: url('c39d454ccbb52437513791ad0b3243a6.jpg')"></div>
+            <div class="stx-wall" style="background-image: url('10a936d94d45220317ccbf9c8493c534.jpg')"></div>
             <div class="stx-awn" style="background-image: url('8a48b3207c671aea2f3232b1691344ef.png')"></div>
             <button type="button" onClick="{{close}}" aria-label="关闭" class="stx-x" style="background-image: url('78d7d83c3e12c39e28ed26579b9251d1.png')"></button>
             <div class="stx-hd">
@@ -2502,7 +2502,7 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
             </div>
             <div class="stx-room">
               <div class="stx-rb" style="background-image: url('8bc641504c99e5b81891a748a9353536.jpg')">
-                <div class="stx-ext" style="background-image: url('c39d454ccbb52437513791ad0b3243a6.jpg')"></div>
+                <div class="stx-ext" style="background-image: url('10a936d94d45220317ccbf9c8493c534.jpg')"></div>
                 <button type="button" onClick="{{regTap}}" aria-label="收银机，点一下看今日收益" class="stx-reg {{regCls}}"><em class="stx-slip"><span class="stx-tp"><small class="stx-tc">梦哞杂货店</small><small class="stx-tc">{{regDate}}</small><i class="stx-hr"></i><sc-for list="{{regLines}}" as="ln" hint-placeholder-count="3"><i class="stx-ln"><span>{{ln.n}} ×{{ln.q}}</span><span>{{ln.g}}</span></i></sc-for><i class="stx-hr"></i><i class="stx-ln stx-tot"><span>{{regSlipHead}}</span></i><b>{{regSlipBig}}</b><i class="stx-hr"></i><small class="stx-tc">{{regSlipL2}}</small><sc-if value="{{regYestOn}}" hint-placeholder-val="{{false}}"><i class="stx-hr"></i><small class="stx-tc">{{regYest}}</small></sc-if><small class="stx-tc">* 谢谢惠顾 *</small><i class="stx-bc"></i></span></em><i style="background-image: url('7f10d8f680712120e6bccd755c50f88c.png')"></i><span>{{stRegNum}}</span></button>
             <sc-for list="{{storeFridge}}" as="sf" hint-placeholder-count="4">
               <img src="{{sf.img}}" alt="{{sf.alt}}" style="position: absolute; left: {{sf.l}}%; top: {{sf.t}}%; width: {{sf.w}}%; height: {{sf.h}}%; object-fit: fill; pointer-events: none">
