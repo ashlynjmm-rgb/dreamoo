@@ -2745,7 +2745,7 @@ class Component extends DCLogic {
       var vis = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && r.bottom > 0 && r.top < window.innerHeight && r.right > 0 && r.left < window.innerWidth ? r : null; };
       var has = function (e) { if (!e) return null; var r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 ? e : null; };
       var q = function (sel, txt) { var L; try { L = [].slice.call(document.querySelectorAll(sel)); } catch (e) { return null; } for (var i = 0; i < L.length; i++) { if (L[i].closest && L[i].closest('#dmtut-ed')) continue; if ((!txt || ((L[i].innerText || '') + (L[i].getAttribute('aria-label') || '')).indexOf(txt) >= 0) && has(L[i])) return L[i]; } return null; };
-      var DEF = {"main": [{"sel": ".wfopen", "when": {}, "glow": true, "pos": "below", "nh": true, "t": "你收到了小moo的回信，里面是Ta做的时间规划，打开看看吧。"}, {"sel": "div.rpaper", "txt": "你：", "when": {"sheet": "letter"}, "t": "今天做什么、这周的目标、还有你的作息时间表都安排好了。如果觉得安排合理，就直接点**「就这样，开始」**；或者有什么想改的话，稍后和小moo对话修改。", "nh": true, "pos": "above", "glow": false, "any": true}, {"sel": "div.tlrow", "when": {"tab": "today", "sheet": null}, "t": "这是今天要做的第一件事。完成后请点击**圆圈打卡**，点一下试试（点错了的话，再点一次就能撤销）。**长按卡片**可以改时间、推迟或取消。"}, {"sel": "button.navb", "txt": "小moo", "when": {"sheet": null}, "t": "计划有哪里不满意，或者临时计划有变，点**「小moo」**和Ta聊聊。", "nh": true, "glow": true, "w": 350}, {"sel": "div.chatin", "when": {"tab": "moo", "sheet": null}, "info": false, "t": "在这里可以直接和小moo对话：哪里不满意、想补充什么、临时加了计划，Ta都会帮你调整今天和这周的安排。", "w": 397, "glow": false, "nh": true, "any": true}, {"sel": "button.mbox", "when": {"tab": "moo", "sheet": null}, "info": true, "t": "往来的信都收在这里。每周日结算后，可以从这里给小moo寄出**关于下周要做的事**，Ta会帮你安排新的计划。", "nh": true, "glow": true, "w": 338, "gp": [-9, 0, 8, 9]}, {"sel": "button.navb[aria-label=\"小镇\"]", "when": {"tab": "moo", "sheet": null}, "t": "去小镇看看吧", "nh": true, "glow": true, "info": false, "gp": [30, 0, 5, 0]}, {"sel": "button.tspot[aria-label=\"农场\"]", "when": {"tab": "town", "farm": false, "sheet": null}, "t": "这是你的农场，点进去看看吧。", "dy": -4, "glow": true, "gp": [0, 0, 7, 0], "nh": true}, {"sel": "button[aria-label=\"打开农田\"]", "info": true, "when": {"tab": "town", "farm": true, "sheet": null}, "t": "每完成一件**代办事项**，就会有对应的作物产出（可以在「我的-设置-分类」中设定对应作物；每天夜里 12 点自动收获并收进仓库。", "nh": true, "gp": [6, 0, 6, 1], "dy": -342}, {"sel": "button[aria-label=\"打开大动物牧场\"]", "when": {"tab": "town", "farm": true, "sheet": null}, "t": "如果打开了**睡眠功能**，每晚按时睡觉就可以收获「牛奶」", "info": true, "nh": true, "w": 260}, {"sel": "button.tspot[aria-label=\"杂货店\"]", "when": {"tab": "town", "farm": false, "sheet": null}, "t": "收获可以拿到杂货店卖钱，点进去看看。"}, {"sel": ".stx-tag", "txt": "仓库", "info": true, "when": {"sheet": "store"}, "t": "点「仓库」把收获摆上货架。每天 18:00 打烊，货架上的东西会自动卖掉换成金币，金币可以去商店买种子和小动物。点柜台上的收银机，能看今天预计卖多少。"}], "tips": [{"k": "hcal", "when": {"sheet": "hcal"}, "t": "这里是这个月要养成的习惯。点今天的格子打卡，一个月集满会得到集点卡奖励。底下「管理习惯」可以删掉不要的。"}, {"k": "plan", "when": {"tab": "plan", "sheet": null}, "t": "这里是你的周、月、年目标。周目标每推进一次，就点一下记进度。"}, {"k": "me", "when": {"tab": "me", "sheet": null}, "t": "这里是设置：分类和作物、作息时间、睡眠功能开关、备份与搬家都在这里。"}, {"k": "home", "when": {"sheet": "home"}, "t": "这是你的牛奶盒小屋。信箱里是小moo的信，墙上的长尾夹日历是你的打卡习惯，家具都可以自己摆。"}, {"k": "ware", "when": {"sheet": "ware"}, "t": "仓库里是收获的东西。选好要卖的，点上架就会摆到货架上。"}, {"k": "store", "when": {"sheet": "store"}, "tour": [{"t": "这里是杂货店，你可以通过出售作物与配方产品获得金币。", "nh": true}, {"t": "每天 18:00 打烊，货架上的东西会自动卖掉换金币。点收银机能看今天预计卖多少。"}]}], "v": 8};
+      var DEF = {"main": [{"sel": ".wfopen", "when": {}, "glow": true, "pos": "below", "nh": true, "t": "你收到了小moo的回信，里面是Ta做的时间规划，打开看看吧。"}, {"sel": "div.rpaper", "txt": "你：", "when": {"sheet": "letter"}, "t": "今天做什么、这周的目标、还有你的作息时间表都安排好了。如果觉得安排合理，就直接点**「就这样，开始」**；或者有什么想改的话，稍后和小moo对话修改。", "nh": true, "pos": "above", "glow": false, "any": true}, {"sel": "div.tlrow", "when": {"tab": "today", "sheet": null}, "t": "这是今天要做的第一件事。完成后请点击**圆圈打卡**，点一下试试（点错了的话，再点一次就能撤销）。**长按卡片**可以改时间、推迟或取消。"}, {"sel": "button.navb", "txt": "小moo", "when": {"sheet": null}, "t": "计划有哪里不满意，或者临时计划有变，点**「小moo」**和Ta聊聊。", "nh": true, "glow": true, "w": 350}, {"sel": "div.chatin", "when": {"tab": "moo", "sheet": null}, "info": false, "t": "在这里可以直接和小moo对话：哪里不满意、想补充什么、临时加了计划，Ta都会帮你调整今天和这周的安排。", "w": 397, "glow": false, "nh": true, "any": true}, {"sel": "button.mbox", "when": {"tab": "moo", "sheet": null}, "info": true, "t": "往来的信都收在这里。每周日结算后，可以从这里给小moo寄出**关于下周要做的事**，Ta会帮你安排新的计划。", "nh": true, "glow": true, "w": 338, "gp": [-9, 0, 8, 9]}, {"sel": "button.navb[aria-label=\"小镇\"]", "when": {"tab": "moo", "sheet": null}, "t": "去小镇看看吧", "nh": true, "glow": true, "info": false, "gp": [30, 0, 5, 0]}, {"sel": "button.tspot[aria-label=\"农场\"]", "when": {"tab": "town", "farm": false, "sheet": null}, "t": "这是你的农场，点进去看看吧。", "dy": -4, "glow": true, "gp": [0, 0, 7, 0], "nh": true}, {"sel": "button[aria-label=\"打开农田\"]", "info": true, "when": {"tab": "town", "farm": true, "sheet": null}, "t": "每完成一件**代办事项**，就会有对应的作物产出（可以在「我的-设置-分类」中设定对应作物；每天夜里 12 点自动收获并收进仓库。", "nh": true, "gp": [6, 0, 6, 1], "dy": -342}, {"sel": "button[aria-label=\"打开大动物牧场\"]", "when": {"tab": "town", "farm": true, "sheet": null}, "t": "如果打开了**睡眠功能**，每晚按时睡觉就可以收获「牛奶」", "info": true, "nh": true, "w": 260}, {"sel": "button.tspot[aria-label=\"杂货店\"]", "when": {"tab": "town", "farm": false, "sheet": null}, "t": "收获作物后，可以拿到杂货店出售，点进去看看。"}, {"sel": ".stx-tag", "txt": "仓库", "info": true, "when": {"sheet": "store"}, "t": "点「仓库」把收获摆上货架。每天 18:00 打烊，货架上的东西会自动卖掉换成金币，金币可以去商店买种子和小动物。点柜台上的收银机，能看今天预计卖多少。"}], "tips": [{"k": "hcal", "when": {"sheet": "hcal"}, "tour": [{"t": "这里是这个月要养成的习惯。点今天的格子打卡，一个月集满会得到集点卡奖励。底下「管理习惯」可以删掉不要的。"}]}, {"k": "plan", "when": {"tab": "plan", "sheet": null}, "tour": [{"t": "这里是你的周、月、年目标。周目标每推进一次，就点一下记进度。"}]}, {"k": "me", "when": {"tab": "me", "sheet": null}, "tour": [{"t": "这里是设置：分类和作物、作息时间、睡眠功能开关、备份与搬家都在这里。"}]}, {"k": "home", "when": {"sheet": "home"}, "tour": [{"t": "这是你的牛奶盒小屋。信箱里是小moo的信，墙上的长尾夹日历是你的打卡习惯，家具都可以自己摆。"}]}, {"k": "ware", "when": {"sheet": "ware"}, "tour": [{"t": "仓库里是收获的东西。选好要卖的，点上架就会摆到货架上。"}]}, {"k": "store", "when": {"sheet": "store"}, "tour": [{"t": "这里是杂货店，你可以通过出售作物与配方产品获得金币。", "nh": true}, {"t": "点击**货架**可以上架不同的商品。", "nh": true, "dy": -644}, {"sel": "button.stx-reg[aria-label=\"收银机，点一下看今日收益\"]", "t": "每天 18:00 打烊，货架上的东西会自动卖掉换金币。点**收银机**能看今天预计收获金额。", "nh": true, "glow": true}, {"sel": "button.stx-tag", "txt": "配方", "t": "金币可以购买不同配方，来制作更多商品吧！", "nh": true}, {"sel": "button.stx-tag", "txt": "店休", "t": "如果不想开店的话，就休息一天吧。", "nh": true}]}, {"k": "umxu029p5", "when": {"tab": "town", "farm": true, "sheet": null}, "tour": [{"t": "在这里写小moo要说的话"}]}], "v": 9};
       var me = function () { return (typeof comp !== 'undefined' && comp && comp.setState) ? comp : window.__dmSelf; };
       var st = function () { var s = me(); return s && s.state ? s.state : null; };
       var set = function (o) { var s = me(); if (s) s.setState(o); };
@@ -2784,11 +2784,30 @@ class Component extends DCLogic {
             place(E); var calc = function (k, dx, dy) { var n = E.slice(); if (k === 0) n[0] = E[0] - dy; else if (k === 1) n[1] = E[1] + dx; else if (k === 2) n[2] = E[2] + dy; else if (k === 3) n[3] = E[3] - dx; else { var d2 = (dx + dy) / 2; n = E.map(function (v) { return v + d2; }); } return n.map(lim); };
             hs.forEach(function (h0, k) { edDrag(h0, function (dx, dy) { place(calc(k, dx, dy)); }, function (dx, dy) { if (Math.abs(dx) + Math.abs(dy) > 3) { var n = calc(k, dx, dy); sv({ gp: n[0] === n[1] && n[1] === n[2] && n[2] === n[3] ? n[0] : n }); } }); }); }
           return { L: L, T: T, R: R, B: B }; };
+      var runTour = function (steps, key, o) { var tn = tourI[key] || 0, TS = steps[tn], tel = TS && TS.sel ? q(TS.sel, TS.txt) : null, tr = tel ? vis(tel) : null;
+        if (!TS) { clear(); return; }
+        if (TS.sel) { if (!tr && tel && scrolledT !== key + tn) { scrolledT = key + tn; try { tel.scrollIntoView({ block: 'center' }); } catch (e) {} return; }
+          if (!tr) { if (tn < steps.length - 1) { tourI[key] = tn + 1; return; } clear(); return; } }
+        var kt = 'u' + key + tn + ':' + (tr ? [tr.left, tr.top, tr.width, tr.height].map(function (v) { return Math.round(v / 10); }).join(',') : 'c') + TS.t + ':' + (TS.dy || 0) + ',' + (TS.w || 0) + ',' + TS.gp + (TS.pos || '') + (TS.glow ? 'g' : '') + (TS.nh ? 'n' : '') + (o.tag || '');
+        cur = null; curEl = null; if (sig === kt) return; sig = kt; box.innerHTML = '';
+        var svT = function (ch) { o.save(tn, ch); sig = ''; };
+        var rect2 = null; if (tr) { var SP2 = spot(tel, tr, TS, svT); rect2 = { left: SP2.L, top: SP2.T, right: SP2.R, bottom: SP2.B, width: SP2.R - SP2.L, height: SP2.B - SP2.T }; }
+        else { var bg0 = document.createElement('div'); bg0.className = 'dmtut-blk'; bg0.style.cssText = 'inset:0'; bg0.onclick = function (e) { e.stopPropagation(); }; box.appendChild(bg0); }
+        var lastT = tn === steps.length - 1;
+        bubble(rect2, (TS.nh ? '' : '<b>小moo</b>') + esc(TS.t), [{ c: 'dmtut-skip', l: o.skipLabel, f: o.onSkip }, { c: 'dmtut-ok', l: lastT ? o.doneLabel : '下一个 ' + (tn + 1) + '/' + steps.length, f: lastT ? function () { delete tourI[key]; o.onDone(); } : function () { tourI[key] = tn + 1; sig = ''; } }], TS.pos || (TS.glow ? 'below' : 'auto'), !!(tr && TS.glow), { dy: TS.dy, w: TS.w, save: svT });
+      };
       var tick = function () { var S = st(); if (!S) return;
         if (window.__dmEdOpen) { clear(); return; }
         var MAIN = CFG().main, TIPS = CFG().tips || [];
         if (S.tutStep == null && !S.tutOff) { set(S.ob === 'done' ? { tutOff: true } : { tutStep: 0 }); return; }
-        if (!S.tutOff && S.tutStep != null && S.tutStep < MAIN.length) { var i = S.tutStep, M = MAIN[i], el = match(M.when, S) ? q(M.sel, M.txt) : null; if (!el) { for (var jj = i + 1; jj <= Math.min(i + 2, MAIN.length - 1); jj++) { var Mj = MAIN[jj]; if (match(Mj.when, S) && vis(q(Mj.sel, Mj.txt))) { clear(); set({ tutStep: jj }); return; } } }
+        if (!S.tutOff && S.tutStep != null && S.tutStep < MAIN.length) { var i = S.tutStep, M = MAIN[i];
+          if (M.tour && M.tour.length) { if (!match(M.when, S)) { for (var jt = i + 1; jt <= Math.min(i + 2, MAIN.length - 1); jt++) { var Mt = MAIN[jt]; if (match(Mt.when, S) && !Mt.tour && vis(q(Mt.sel, Mt.txt))) { clear(); set({ tutStep: jt }); return; } } clear(); return; }
+            var lastM = i === MAIN.length - 1;
+            runTour(M.tour, 'm' + i, { tag: 'M', skipLabel: '跳过新手引导', onSkip: function () { clear(); set({ tutOff: true }); }, doneLabel: lastM ? '我明白了！' : '知道了',
+              onDone: function () { clear(); set(lastM ? { tutOff: true, tutStep: MAIN.length, tips: Object.assign({}, st().tips || {}, { store: 1, moo: 1 }), toast: '新手引导完成！其他页面第一次打开时，小moo也会跟你讲讲。' } : { tutStep: i + 1 }); },
+              save: function (tn, ch) { var c = JSON.parse(JSON.stringify(CFG())); if (c.main[i] && c.main[i].tour && c.main[i].tour[tn]) Object.assign(c.main[i].tour[tn], ch); set({ tutCfg: c }); } });
+            return; }
+          var el = match(M.when, S) ? q(M.sel, M.txt) : null; if (!el) { for (var jj = i + 1; jj <= Math.min(i + 2, MAIN.length - 1); jj++) { var Mj = MAIN[jj]; if (match(Mj.when, S) && (Mj.tour ? (Mj.tour[0] && Mj.tour[0].sel ? vis(q(Mj.tour[0].sel, Mj.tour[0].txt)) : true) : vis(q(Mj.sel, Mj.txt)))) { clear(); set({ tutStep: jj }); return; } } }
           if (el) {
           if (scrolled !== i) { scrolled = i; if (!vis(el)) { try { el.scrollIntoView({ block: 'center' }); } catch (e) {} } }
           var r = vis(el); if (!r) { clear(); return; }
@@ -2803,17 +2822,9 @@ class Component extends DCLogic {
           bubble({ left: L, top: T, right: R, bottom: B, width: R - L, height: B - T }, (M.nh ? '' : '<b>小moo</b>') + esc(M.t), btns, M.pos || (M.glow ? 'below' : 'auto'), M.glow, { dy: M.dy, w: M.w, save: function (ch) { saveM(i, ch); } }); return; } }
         var tips = S.tips || {}, T0 = null; for (var j = 0; j < TIPS.length; j++) { if (!tips[TIPS[j].k] && match(TIPS[j].when, S)) { T0 = TIPS[j]; break; } }
         if (!T0) { clear(); return; }
-        if (T0.tour && T0.tour.length) { var tn = tourI[T0.k] || 0, TS = T0.tour[tn], tel = TS && TS.sel ? q(TS.sel, TS.txt) : null, tr = tel ? vis(tel) : null;
-          if (TS && TS.sel) { if (!tr && tel && scrolledT !== T0.k + tn) { scrolledT = T0.k + tn; try { tel.scrollIntoView({ block: 'center' }); } catch (e) {} return; }
-            if (!tr) { if (tn < T0.tour.length - 1) { tourI[T0.k] = tn + 1; return; } clear(); return; } }
-          var kt = 'u' + T0.k + tn + ':' + (tr ? [tr.left, tr.top, tr.width, tr.height].map(function (v) { return Math.round(v / 10); }).join(',') : 'c') + TS.t + ':' + (TS.dy || 0) + ',' + (TS.w || 0) + ',' + TS.gp + (TS.pos || '') + (TS.glow ? 'g' : '') + (TS.nh ? 'n' : '');
-          cur = null; curEl = null; if (sig === kt) return; sig = kt; box.innerHTML = '';
-          var svT = function (ch) { var c = JSON.parse(JSON.stringify(CFG())); var g = c.tips.filter(function (x) { return x.k === T0.k; })[0]; if (g && g.tour[tn]) Object.assign(g.tour[tn], ch); set({ tutCfg: c }); sig = ''; };
-          var rect2 = null; if (tr) { var SP2 = spot(tel, tr, TS, svT); rect2 = { left: SP2.L, top: SP2.T, right: SP2.R, bottom: SP2.B, width: SP2.R - SP2.L, height: SP2.B - SP2.T }; }
-          else { var bg0 = document.createElement('div'); bg0.className = 'dmtut-blk'; bg0.style.cssText = 'inset:0'; bg0.onclick = function (e) { e.stopPropagation(); }; box.appendChild(bg0); }
-          var lastT = tn === T0.tour.length - 1, doneT = function () { clear(); var o = Object.assign({}, st().tips || {}); o[T0.k] = 1; delete tourI[T0.k]; set({ tips: o }); };
-          var one = T0.tour.length === 1, skipB = one ? { c: 'dmtut-skip', l: '以后都不用提示', f: function () { clear(); var o = {}; TIPS.forEach(function (x) { o[x.k] = 1; }); set({ tips: o }); } } : { c: 'dmtut-skip', l: '跳过', f: doneT };
-          bubble(rect2, (TS.nh ? '' : '<b>小moo</b>') + esc(TS.t), [skipB, { c: 'dmtut-ok', l: lastT ? '知道了' : '下一个 ' + (tn + 1) + '/' + T0.tour.length, f: lastT ? doneT : function () { tourI[T0.k] = tn + 1; sig = ''; } }], TS.pos || (TS.glow ? 'below' : 'auto'), !!(tr && TS.glow), { dy: TS.dy, w: TS.w, save: svT });
+        if (T0.tour && T0.tour.length) { var doneT = function () { clear(); var o = Object.assign({}, st().tips || {}); o[T0.k] = 1; set({ tips: o }); };
+          runTour(T0.tour, T0.k, { skipLabel: T0.tour.length === 1 ? '以后都不用提示' : '跳过', onSkip: T0.tour.length === 1 ? function () { clear(); var o = {}; TIPS.forEach(function (x) { o[x.k] = 1; }); set({ tips: o }); } : function () { delete tourI[T0.k]; doneT(); }, doneLabel: '知道了', onDone: doneT,
+            save: function (tn, ch) { var c = JSON.parse(JSON.stringify(CFG())); var g = c.tips.filter(function (x) { return x.k === T0.k; })[0]; if (g && g.tour[tn]) Object.assign(g.tour[tn], ch); set({ tutCfg: c }); } });
           return;
         }
         var k2 = 't' + T0.k + T0.t; if (sig === k2) return; box.innerHTML = ''; sig = k2;
@@ -2849,56 +2860,59 @@ class Component extends DCLogic {
       document.addEventListener('click', function (e) { if (!picking) return; if (e.target.closest('#dmtut-pick')) return; e.preventDefault(); e.stopPropagation(); var t = target(e.target); var cb = picking; stopPick(); cb(mkSel(t)); open(); }, true);
 
       var selG = -1, openS = -1;
-      var renderTips = function (bd, c) {
-        var G = c.tips || [];
-        var updT = function (gi, n, f) { var c2 = get(); var g = c2.tips[gi]; f(n == null ? g : g.tour[n], g, c2); save(c2); render(); };
+      var gsum = function (g) { return (g.tour.length > 1 ? '（' + g.tour.length + ' 个介绍点）' : '') + (g.tour[0] ? g.tour[0].t : ''); };
+      var groupBody = function (d, top, g, acc, whereName) {
+        var updS = function (n, f) { var c2 = get(); var gg = acc(c2); f(n == null ? gg : gg.tour[n], gg, c2); save(c2); render(); };
         var desc = function (ts) { return ts.sel ? ('指向：' + ts.sel + (ts.txt ? '（含「' + ts.txt + '」）' : '') + (A().q(ts.sel, ts.txt) ? '' : ' · 当前页面找不到它')) : '不指向东西，在下方弹出一段说明'; };
-        G.forEach(function (g, gi) {
+        var pickTip = '去到「' + whereName + '」，点一下要介绍的东西';
+        g.tour.forEach(function (ts, n) {
+          var sd = document.createElement('div'); sd.className = 'dme-stp' + (n === openS ? ' on' : '');
+          var sh = document.createElement('div'); sh.className = 'dme-stph';
+          sh.innerHTML = '<span class="dme-sn">' + (n + 1) + '</span><span class="dme-st"></span>';
+          sh.querySelector('.dme-st').textContent = ts.t; sh.onclick = function () { openS = openS === n ? -1 : n; render(); };
+          sd.appendChild(sh);
+          if (n === openS) {
+            var ta = document.createElement('textarea'); ta.value = ts.t;
+            ta.oninput = function () { var c2 = get(); acc(c2).tour[n].t = ta.value; save(c2); sh.querySelector('.dme-st').textContent = ta.value; top.querySelector('.sum').textContent = gsum(acc(c2)); };
+            sd.appendChild(ta);
+            sd.appendChild(seg('标题', [[false, '显示「小moo」'], [true, '不显示']], !!ts.nh, function (v) { updS(n, function (x) { x.nh = v; }); }));
+            var hv = !ts.sel ? 'none' : (ts.glow ? 'glow' : 'ring');
+            sd.appendChild(seg('指向', [['none', '不指向'], ['ring', '金色框'], ['glow', '发光+箭头']], hv, function (v) {
+              if (v === 'none') { updS(n, function (x) { delete x.sel; delete x.txt; delete x.glow; delete x.gp; }); return; }
+              if (!ts.sel) { startPick(function (pk) { var c2 = get(); var x = acc(c2).tour[n]; x.sel = pk.sel; x.txt = pk.txt; x.glow = v === 'glow'; save(c2); }, pickTip); return; }
+              updS(n, function (x) { x.glow = v === 'glow'; });
+            }));
+            if (ts.sel) sd.appendChild(seg('气泡', [['auto', '自动'], ['above', '在上面'], ['below', '在下面']], ts.pos || 'auto', function (v) { updS(n, function (x) { x.pos = v === 'auto' ? undefined : v; }); }));
+            if (ts.dy || ts.w || ts.gp != null) sd.appendChild(seg('大小位置', [['k', '已手动调整'], ['r', '恢复默认']], 'k', function (v) { if (v === 'r') updS(n, function (x) { delete x.dy; delete x.w; delete x.gp; }); }));
+            var tg = document.createElement('div'); tg.className = 'hint'; tg.textContent = desc(ts); sd.appendChild(tg);
+            var r1 = document.createElement('div'); r1.className = 'row';
+            if (ts.sel) r1.appendChild(btn('重新选目标', function () { startPick(function (pk) { var c2 = get(); var x = acc(c2).tour[n]; x.sel = pk.sel; x.txt = pk.txt; save(c2); }, pickTip); }));
+            r1.appendChild(btn('上移', function () { if (n < 1) return; openS = n - 1; updS(null, function (gg) { gg.tour.splice(n - 1, 0, gg.tour.splice(n, 1)[0]); }); }));
+            r1.appendChild(btn('下移', function () { if (n >= g.tour.length - 1) return; openS = n + 1; updS(null, function (gg) { gg.tour.splice(n + 1, 0, gg.tour.splice(n, 1)[0]); }); }));
+            r1.appendChild(btn('删除这个', function () { if (g.tour.length < 2) return; openS = -1; updS(null, function (gg) { gg.tour.splice(n, 1); }); }, 'dng'));
+            sd.appendChild(r1);
+          }
+          d.appendChild(sd);
+        });
+        var r2 = document.createElement('div'); r2.className = 'row';
+        r2.appendChild(btn('＋ 介绍页面上的一个东西', function () { startPick(function (pk) { var c2 = get(); var gg = acc(c2); gg.tour.push({ sel: pk.sel, txt: pk.txt, t: '在这里写小moo要说的话' }); openS = gg.tour.length - 1; save(c2); }, pickTip); }, 'pri'));
+        r2.appendChild(btn('＋ 加一段说明（不指向）', function () { var c2 = get(); var gg = acc(c2); gg.tour.push({ t: '在这里写小moo要说的话' }); openS = gg.tour.length - 1; save(c2); render(); }));
+        d.appendChild(r2);
+      };
+      var renderTips = function (bd, c) {
+        (c.tips || []).forEach(function (g, gi) {
           var d = document.createElement('div'); d.className = 'it' + (gi === selG ? ' sel' : '');
           var top = document.createElement('div'); top.className = 'top';
           top.innerHTML = '<span class="num">' + (gi + 1) + '</span><span class="sum"></span><span class="pg"></span>';
-          top.querySelector('.sum').textContent = (g.tour.length > 1 ? '（' + g.tour.length + ' 个介绍点）' : '') + (g.tour[0] ? g.tour[0].t : '');
-          top.querySelector('.pg').textContent = wname(g.when);
+          top.querySelector('.sum').textContent = gsum(g); top.querySelector('.pg').textContent = wname(g.when);
           top.onclick = function () { selG = selG === gi ? -1 : gi; openS = -1; render(); };
           d.appendChild(top);
           if (gi === selG) {
-            g.tour.forEach(function (ts, n) {
-              var sd = document.createElement('div'); sd.className = 'dme-stp' + (n === openS ? ' on' : '');
-              var sh = document.createElement('div'); sh.className = 'dme-stph';
-              sh.innerHTML = '<span class="dme-sn">' + (n + 1) + '</span><span class="dme-st"></span>';
-              sh.querySelector('.dme-st').textContent = ts.t; sh.onclick = function () { openS = openS === n ? -1 : n; render(); };
-              sd.appendChild(sh);
-              if (n === openS) {
-                var ta = document.createElement('textarea'); ta.value = ts.t;
-                ta.oninput = function () { var c2 = get(); c2.tips[gi].tour[n].t = ta.value; save(c2); sh.querySelector('.dme-st').textContent = ta.value; if (!n) top.querySelector('.sum').textContent = (g.tour.length > 1 ? '（' + g.tour.length + ' 个介绍点）' : '') + ta.value; };
-                sd.appendChild(ta);
-                sd.appendChild(seg('标题', [[false, '显示「小moo」'], [true, '不显示']], !!ts.nh, function (v) { updT(gi, n, function (x) { x.nh = v; }); }));
-                var hv = !ts.sel ? 'none' : (ts.glow ? 'glow' : 'ring');
-                sd.appendChild(seg('指向', [['none', '不指向'], ['ring', '金色框'], ['glow', '发光+箭头']], hv, function (v) {
-                  if (v === 'none') { updT(gi, n, function (x) { delete x.sel; delete x.txt; delete x.glow; delete x.gp; }); return; }
-                  if (!ts.sel) { startPick(function (pk) { var c2 = get(); var x = c2.tips[gi].tour[n]; x.sel = pk.sel; x.txt = pk.txt; x.glow = v === 'glow'; save(c2); }, '在这个页面上点一下要介绍的东西'); return; }
-                  updT(gi, n, function (x) { x.glow = v === 'glow'; });
-                }));
-                if (ts.sel) sd.appendChild(seg('气泡', [['auto', '自动'], ['above', '在上面'], ['below', '在下面']], ts.pos || 'auto', function (v) { updT(gi, n, function (x) { x.pos = v === 'auto' ? undefined : v; }); }));
-                if (ts.dy || ts.w || ts.gp != null) sd.appendChild(seg('大小位置', [['k', '已手动调整'], ['r', '恢复默认']], 'k', function (v) { if (v === 'r') updT(gi, n, function (x) { delete x.dy; delete x.w; delete x.gp; }); }));
-                var tg = document.createElement('div'); tg.className = 'hint'; tg.textContent = desc(ts); sd.appendChild(tg);
-                var r1 = document.createElement('div'); r1.className = 'row';
-                if (ts.sel) r1.appendChild(btn('重新选目标', function () { startPick(function (pk) { var c2 = get(); var x = c2.tips[gi].tour[n]; x.sel = pk.sel; x.txt = pk.txt; save(c2); }, '在这个页面上点一下要介绍的东西'); }));
-                r1.appendChild(btn('上移', function () { if (n < 1) return; updT(gi, null, function (gg) { gg.tour.splice(n - 1, 0, gg.tour.splice(n, 1)[0]); }); openS = n - 1; render(); }));
-                r1.appendChild(btn('下移', function () { if (n >= g.tour.length - 1) return; updT(gi, null, function (gg) { gg.tour.splice(n + 1, 0, gg.tour.splice(n, 1)[0]); }); openS = n + 1; render(); }));
-                r1.appendChild(btn('从这个预览', function () { var tp = Object.assign({}, A().st().tips || {}); delete tp[g.k]; A().set({ tutOff: true, tips: tp }); A().tourAt(g.k, n); close(); }));
-                r1.appendChild(btn('删除这个', function () { if (g.tour.length < 2) { updT(gi, null, function (gg, x, c2) { c2.tips.splice(gi, 1); }); selG = -1; } else { updT(gi, null, function (gg) { gg.tour.splice(n, 1); }); } openS = -1; render(); }, 'dng'));
-                sd.appendChild(r1);
-              }
-              d.appendChild(sd);
-            });
-            var r2 = document.createElement('div'); r2.className = 'row';
-            r2.appendChild(btn('＋ 介绍页面上的一个东西', function () { startPick(function (pk) { var c2 = get(); c2.tips[gi].tour.push({ sel: pk.sel, txt: pk.txt, t: '在这里写小moo要说的话' }); openS = c2.tips[gi].tour.length - 1; save(c2); }, '去到「' + wname(g.when) + '」，点一下要介绍的东西'); }, 'pri'));
-            r2.appendChild(btn('＋ 加一段说明（不指向）', function () { var c2 = get(); c2.tips[gi].tour.push({ t: '在这里写小moo要说的话' }); openS = c2.tips[gi].tour.length - 1; save(c2); render(); }));
-            d.appendChild(r2);
+            groupBody(d, top, g, function (c2) { return c2.tips[gi]; }, wname(g.when));
             var r3 = document.createElement('div'); r3.className = 'row';
             r3.appendChild(btn('预览这一页', function () { var tp = Object.assign({}, A().st().tips || {}); delete tp[g.k]; A().set({ tutOff: true, tips: tp }); A().tourAt(g.k, 0); close(); }));
-            r3.appendChild(btn('换成当前页面', function () { updT(gi, null, function (gg) { gg.when = curWhen(); }); }));
+            r3.appendChild(btn('换成当前页面', function () { var c2 = get(); c2.tips[gi].when = curWhen(); save(c2); render(); }));
+            r3.appendChild(btn('移到主线 →', function () { var c2 = get(); var gg = c2.tips.splice(gi, 1)[0]; c2.main.push({ when: gg.when, tour: gg.tour }); save(c2); selG = -1; tab = 'main'; selI = c2.main.length - 1; openS = -1; render(); }));
             r3.appendChild(btn('删除整页', function () { var c2 = get(); c2.tips.splice(gi, 1); selG = -1; save(c2); render(); }, 'dng'));
             d.appendChild(r3);
           }
@@ -2927,29 +2941,31 @@ class Component extends DCLogic {
         var list = tab === 'main' ? c.main : [];
         var hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = tab === 'main' ? '第一次打开时按顺序带用户走一遍。点一条展开修改；改完立刻生效。' : '用户第一次打开某个页面时，按顺序介绍这一页。同一个页面的介绍都归在一起；每个介绍可以指向页面上的东西，也可以只是一段说明。'; bd.appendChild(hint); if (tab === 'tips') renderTips(bd, c);
         list.forEach(function (it, i) { var d = document.createElement('div'); d.className = 'it' + (i === selI ? ' sel' : '');
-          var top = document.createElement('div'); top.className = 'top'; top.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="sum"></span><span class="pg"></span>'; top.querySelector('.sum').textContent = it.tour ? ('（' + it.tour.length + ' 步）' + it.tour[0].t) : it.t; top.querySelector('.pg').textContent = wname(it.when); top.onclick = function () { selI = selI === i ? -1 : i; render(); }; d.appendChild(top);
+          var top = document.createElement('div'); top.className = 'top'; top.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="sum"></span><span class="pg"></span>'; top.querySelector('.sum').textContent = it.tour ? gsum(it) : it.t; top.querySelector('.pg').textContent = wname(it.when); top.onclick = function () { selI = selI === i ? -1 : i; openS = -1; render(); }; d.appendChild(top);
           if (i === selI) {
-            if (it.tour) { it.tour.forEach(function (ts, n) { var lb = document.createElement('div'); lb.className = 'hint'; lb.textContent = '第 ' + (n + 1) + ' 个（指向：' + ts.sel + '）'; d.appendChild(lb); var tt = document.createElement('textarea'); tt.value = ts.t; tt.oninput = function () { var c2 = get(); c2.tips[i].tour[n].t = tt.value; save(c2); if (!n) top.querySelector('.sum').textContent = tt.value; }; d.appendChild(tt); }); } else { var ta = document.createElement('textarea'); ta.value = it.t; ta.oninput = function () { var c2 = get(); (tab === 'main' ? c2.main : c2.tips)[i].t = ta.value; save(c2); top.querySelector('.sum').textContent = ta.value; }; d.appendChild(ta); }
+            if (it.tour) { groupBody(d, top, it, function (c2) { return c2.main[i]; }, wname(it.when)); } else { var ta = document.createElement('textarea'); ta.value = it.t; ta.oninput = function () { var c2 = get(); (tab === 'main' ? c2.main : c2.tips)[i].t = ta.value; save(c2); top.querySelector('.sum').textContent = ta.value; }; d.appendChild(ta); }
             var upd = function (f) { var c2 = get(); f((tab === 'main' ? c2.main : c2.tips)[i], c2); save(c2); render(); };
-            d.appendChild(seg('标题', [[false, '显示「小moo」'], [true, '不显示']], !!it.nh, function (v) { upd(function (x) { x.nh = v; }); }));
-            if (tab === 'main') {
+            if (!it.tour) d.appendChild(seg('标题', [[false, '显示「小moo」'], [true, '不显示']], !!it.nh, function (v) { upd(function (x) { x.nh = v; }); }));
+            if (tab === 'main' && !it.tour) {
               d.appendChild(seg('高亮', [[false, '金色框'], [true, '发光+箭头']], !!it.glow, function (v) { upd(function (x) { x.glow = v; }); }));
               d.appendChild(seg('气泡', [['auto', '自动'], ['above', '在上面'], ['below', '在下面']], it.pos === 'below-arrow' ? 'below' : (it.pos || 'auto'), function (v) { upd(function (x) { x.pos = v === 'auto' ? undefined : v; }); })); if (it.dy || it.w || it.gp != null) d.appendChild(seg('大小位置', [['k', '已手动调整（' + [it.dy ? '上下 ' + (it.dy > 0 ? '+' : '') + it.dy : '', it.w ? '宽 ' + it.w : '', it.gp != null ? '光圈 ' + (Array.isArray(it.gp) ? '上' + it.gp[0] + ' 右' + it.gp[1] + ' 下' + it.gp[2] + ' 左' + it.gp[3] : it.gp) : ''].filter(Boolean).join(' ') + '）'], ['r', '恢复默认']], 'k', function (v) { if (v === 'r') upd(function (x) { delete x.dy; delete x.w; delete x.gp; }); }));
               d.appendChild(seg('下一步', [['tap', '点高亮的东西'], ['info', '点「知道了」'], ['any', '点任意处']], it.any ? 'any' : (it.info ? 'info' : 'tap'), function (v) { upd(function (x) { x.info = v === 'info'; if (v === 'any') x.any = true; else delete x.any; }); }));
               var tg = document.createElement('div'); tg.className = 'hint'; tg.textContent = '指向：' + it.sel + (it.txt ? '（含「' + it.txt + '」）' : '') + ' · 出现在：' + wname(it.when) + (A().q(it.sel, it.txt) ? '' : ' · 当前页面找不到它'); d.appendChild(tg);
             }
             var row = document.createElement('div'); row.className = 'row';
-            if (tab === 'main') row.appendChild(btn('重新选目标', function () { startPick(function (p) { var c2 = get(); var x = c2.main[i]; x.sel = p.sel; x.txt = p.txt; x.when = curWhen(); save(c2); }, '去到要指引的页面，点一下那个按钮'); }));
+            if (tab === 'main' && !it.tour) row.appendChild(btn('改成多点介绍', function () { var c2 = get(); var x = c2.main[i]; var one = { sel: x.sel, txt: x.txt, t: x.t }; ['nh', 'glow', 'gp', 'dy', 'w', 'pos'].forEach(function (k) { if (x[k] != null) one[k] = x[k]; }); c2.main[i] = { when: x.when, tour: [one] }; openS = 0; save(c2); render(); }));
+            if (tab === 'main' && !it.tour) row.appendChild(btn('重新选目标', function () { startPick(function (p) { var c2 = get(); var x = c2.main[i]; x.sel = p.sel; x.txt = p.txt; x.when = curWhen(); save(c2); }, '去到要指引的页面，点一下那个按钮'); }));
             else row.appendChild(btn('换成当前页面', function () { upd(function (x) { x.when = curWhen(); }); }));
             row.appendChild(btn('上移', function () { if (i < 1) return; var c2 = get(), L2 = tab === 'main' ? c2.main : c2.tips; L2.splice(i - 1, 0, L2.splice(i, 1)[0]); selI = i - 1; save(c2); render(); }));
             row.appendChild(btn('下移', function () { var c2 = get(), L2 = tab === 'main' ? c2.main : c2.tips; if (i >= L2.length - 1) return; L2.splice(i + 1, 0, L2.splice(i, 1)[0]); selI = i + 1; save(c2); render(); }));
-            if (tab === 'main') row.appendChild(btn('从这步预览', function () { A().set({ tutOff: false, tutStep: i }); close(); }));
+            if (tab === 'main') row.appendChild(btn('从这步预览', function () { A().tourAt('m' + i, 0); A().set({ tutOff: false, tutStep: i }); close(); }));
             else row.appendChild(btn('预览', function () { var tp = Object.assign({}, A().st().tips || {}); delete tp[it.k]; A().set({ tutOff: true, tips: tp }); close(); }));
             row.appendChild(btn('删除', function () { var c2 = get(); (tab === 'main' ? c2.main : c2.tips).splice(i, 1); selI = -1; save(c2); render(); }, 'dng'));
             d.appendChild(row);
           }
           bd.appendChild(d); });
         var add = document.createElement('div'); add.className = 'row';
+        if (tab === 'main') add.appendChild(btn('＋ 加一组介绍（当前页面：' + wname(curWhen()) + '）', function () { var c2 = get(); c2.main.push({ when: curWhen(), tour: [{ t: '在这里写小moo要说的话' }] }); selI = c2.main.length - 1; openS = 0; save(c2); render(); }));
         if (tab === 'main') add.appendChild(btn('＋ 加一步：去页面上点要指引的东西', function () { startPick(function (p) { var c2 = get(); c2.main.push({ sel: p.sel, txt: p.txt, when: curWhen(), t: '在这里写小moo要说的话' }); selI = c2.main.length - 1; save(c2); }, '去到要指引的页面，点一下那个按钮'); }, 'pri'));
 
         bd.appendChild(add);
