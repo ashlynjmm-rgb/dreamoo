@@ -2721,6 +2721,21 @@ class Component extends DCLogic {
       var m = /起床|点起|睡|作息|效率|状态|上班|下班|下午|晚上|早上|习惯|精力/.test(v), on = [y, w, m];
       [].forEach.call(document.querySelectorAll('.nl-it'), function (el, i) { el.classList.toggle('on', !!on[i]); });
       var pen = document.querySelector('.nl-pen'); if (pen) pen.style.display = v.trim() ? 'none' : 'block'; }, true); }
+    if (typeof window !== 'undefined' && !window.__dmBold && document.body) { window.__dmBold = 1; (function () {
+      var RX = /\*\*([^*\n]+?)\*\*/g, SKIP = /^(TEXTAREA|INPUT|SCRIPT|STYLE|SVG)$/i;
+      var css = document.createElement('style'); css.textContent = 'b.dmk{font-weight:700;color:#B2561C}.dmb-row{display:flex;align-items:center;gap:6px;margin-bottom:-2px}.dmb-btn{border:1px solid #D9CDB8;background:#fff;color:#3D2A18;border-radius:8px;padding:3px 10px;font-size:12px;cursor:pointer;font-weight:800}.dmb-row span{font-size:11px;color:#8A7D6A}'; document.head.appendChild(css);
+      var fix = function (root) { if (!root) return; var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { if (n.nodeValue.indexOf('**') < 0) return 2; for (var p = n.parentNode; p && p !== document.body; p = p.parentNode) { if (SKIP.test(p.nodeName) || p.id === 'dmtut-ed') return 2; } return 1; } }), list = []; while (w.nextNode()) list.push(w.currentNode);
+        list.forEach(function (n) { var v = n.nodeValue; if (!RX.test(v)) return; RX.lastIndex = 0; var fr = document.createDocumentFragment(), last = 0, m; while ((m = RX.exec(v))) { if (m.index > last) fr.appendChild(document.createTextNode(v.slice(last, m.index))); var b = document.createElement('b'); b.className = 'dmk'; b.textContent = m[1]; fr.appendChild(b); last = RX.lastIndex; } if (last < v.length) fr.appendChild(document.createTextNode(v.slice(last))); n.parentNode.replaceChild(fr, n); }); };
+      var addBtn = function (ta) { if (ta.__dmb) return; ta.__dmb = 1; var row = document.createElement('div'); row.className = 'dmb-row'; var b = document.createElement('button'); b.type = 'button'; b.className = 'dmb-btn'; b.textContent = 'B 加粗'; var h = document.createElement('span'); h.textContent = '先选中文字，再点它；再点一次取消'; row.appendChild(b); row.appendChild(h); ta.parentNode.insertBefore(row, ta);
+        var keep = function (e) { e.preventDefault(); }; b.addEventListener('mousedown', keep); b.addEventListener('pointerdown', keep); b.addEventListener('touchstart', keep, { passive: false });
+        b.addEventListener('click', function (e) { e.preventDefault(); var v = ta.value, a = ta.selectionStart, z = ta.selectionEnd; if (a === z) { h.textContent = '要先选中（长按/拖选）想加粗的字哦'; return; } var sel = v.slice(a, z), out, na, nz;
+          if (v.slice(a - 2, a) === '**' && v.slice(z, z + 2) === '**') { out = v.slice(0, a - 2) + sel + v.slice(z + 2); na = a - 2; nz = z - 2; }
+          else if (/^\*\*[\s\S]+\*\*$/.test(sel)) { out = v.slice(0, a) + sel.slice(2, -2) + v.slice(z); na = a; nz = z - 4; }
+          else { var clean = sel.replace(/\*\*/g, ''); out = v.slice(0, a) + '**' + clean + '**' + v.slice(z); na = a + 2; nz = na + clean.length; }
+          ta.value = out; ta.focus(); try { ta.setSelectionRange(na, nz); } catch (e2) {} ta.dispatchEvent(new Event('input', { bubbles: true })); h.textContent = '先选中文字，再点它；再点一次取消'; }); };
+      var scan = function () { var ed = document.getElementById('dmtut-ed'); if (ed) [].forEach.call(ed.querySelectorAll('textarea'), addBtn); };
+      var pend = 0; new MutationObserver(function () { if (pend) return; pend = 1; Promise.resolve().then(function () { pend = 0; fix(document.body); scan(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+      fix(document.body); })(); }
     if (typeof window !== 'undefined' && !window.__dmRta && document.body) { window.__dmRta = 1; (function () {
       var fit = function (t) { var h = t.style.height; t.style.height = 'auto'; var n = Math.max(60, t.scrollHeight) + 'px'; t.style.height = n; };
       document.addEventListener('input', function (e) { if (e.target && e.target.classList && e.target.classList.contains('rta')) fit(e.target); }, true);
@@ -4219,7 +4234,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       nlNoteOn: S.obEx != null && S.obEx >= 0, nlNoteT: S.obEx != null && S.obEx >= 0 ? NT('t' + S.obEx) + '的信' : '',
       nlNoteP: S.obEx != null && S.obEx >= 0 ? NT('ex' + S.obEx) : '',
       nlSeeds: (function () { var y = !!(S.obYearT || '').trim(), w = !!(S.obWeekT || '').trim(), m = /起床|点起|睡|作息|效率|状态|上班|下班|下午|晚上|早上|习惯|精力/.test((S.obFreeT != null ? S.obFreeT : (S.obMoreT || ''))); return [[NT('s0'), NT('c0'), y], [NT('s1'), NT('c1'), w], [NT('s2'), NT('c2'), m]].map(function (a, i) { return { n: a[0], cap: a[1], cls: 'c' + i + (a[2] ? ' on' : '') }; }); })(),
-      nlPenTxt: NT('pen'), nlPenN: Math.max(1, NT('pen').length), nlHead: NT('head'),
+      nlPenTxt: NT('pen').replace(/\*\*/g, ''), nlPenN: Math.max(1, NT('pen').replace(/\*\*/g, '').length), nlHead: NT('head'),
       obFreeVal: S.obFreeT != null ? S.obFreeT : [S.obYearT, S.obWeekT, S.obMoreT].filter(function (x) { return x; }).join(''),
       nlPenDisp: (S.obFreeT != null ? S.obFreeT : [S.obYearT, S.obWeekT, S.obMoreT].join('')).trim() ? 'none' : 'block',
       obOldOn: !(S.obNew != null ? S.obNew : !!(typeof window !== 'undefined' && window.__dmEditor)), obNewOn: (S.obNew != null ? S.obNew : !!(typeof window !== 'undefined' && window.__dmEditor)),
