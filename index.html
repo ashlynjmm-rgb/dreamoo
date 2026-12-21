@@ -842,8 +842,8 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
 .shbox.wood>*:not(sc-if):not(.wsign):not(.wstamp){margin-left:20px!important;margin-right:20px!important}
 .shbox.wood>sc-if>*{margin-left:20px;margin-right:20px}
 .shbox.wood>sc-if:first-of-type>.wsign{margin:0!important}
-.wsign{position:sticky;top:0;z-index:3;height:64px;flex:none;border-radius:18px 18px 10px 10px;display:flex;align-items:center;gap:10px;padding:0 16px 0 14px;margin:0 0 2px!important;
- background:linear-gradient(180deg,rgba(255,232,195,.45) 0 1.5px,transparent 1.5px 31px,rgba(70,38,12,.5) 31px 32.5px,rgba(255,226,186,.28) 32.5px 34px,transparent 34px calc(100% - 6px),rgba(70,38,12,.45) calc(100% - 6px)),radial-gradient(120% 140% at 50% 0,transparent 55%,rgba(70,38,12,.28)),#A8703C url(10a936d94d45220317ccbf9c8493c534.jpg) center/auto 100%;
+.wsign{position:sticky;top:0;z-index:3;height:64px;flex:none;border-radius:18px 18px 10px 10px;display:flex;align-items:center;gap:10px;padding:0 14px 0 24px;margin:0 0 2px!important;
+ background:linear-gradient(180deg,rgba(255,232,195,.45) 0 1.5px,transparent 1.5px calc(100% - 6px),rgba(70,38,12,.45) calc(100% - 6px)),radial-gradient(120% 140% at 50% 0,transparent 55%,rgba(70,38,12,.28)),#A8703C url(10a936d94d45220317ccbf9c8493c534.jpg) center/auto 100%;
  background-blend-mode:normal,normal,multiply;box-shadow:inset 0 0 0 1.5px rgba(80,45,15,.55),0 5px 8px rgba(60,35,15,.35)}
 .wsign::before,.wsign::after{content:"";position:absolute;top:28px;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1C8 0 18%,#D9A94E 40%,#7A5420 85%);box-shadow:0 1px 1px rgba(40,20,5,.5)}
 .wsign::before{left:6px}.wsign::after{right:6px}
@@ -864,7 +864,35 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
 .wn{position:absolute;top:4px;right:2px;background:#F6D58A;color:#3D2A08;font-size:11px;font-weight:700;padding:0 6px;border-radius:999px;box-shadow:0 1px 0 #C9A24E}
 .wstk{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);max-width:104%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:#F6E2BE;color:#5B3D22;font-size:10.5px;font-weight:600;padding:1px 6px;border-radius:4px;box-shadow:0 1px 0 #B88A52}
 .wplot.empty .wstk{background:transparent;box-shadow:none;color:#FFF5E2;bottom:40%;font-weight:500;text-shadow:0 1px 1px rgba(60,30,10,.55)}
-.shbox.wood>div[style*="background: #FFFFFF"]{background:transparent!important;box-shadow:none!important;border-radius:0!important;padding:10px 0!important;border-bottom:1.5px dotted #D6BE98}
+.shbox.wood>div[style*="background: #FFFFFF"],.shbox.wood>.stall{background:#FFFBF3!important;border-radius:16px!important;padding:14px!important;box-shadow:0 0 0 1px #EBDCC0,0 3px 0 #E4D2B2!important;border:0!important}
+.stall{display:flex;flex-direction:column}
+.stop{display:flex;gap:12px;align-items:center}
+.snm{font-size:16px;font-weight:700;display:flex;align-items:center;gap:6px}
+.schip{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#E4EED3;color:#3F5B2E}
+.srule{margin:3px 0 0;font-size:12.5px;color:#8E7558;line-height:1.5}
+.stogs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.stog{display:flex;align-items:center;gap:6px;border:0;cursor:pointer;border-radius:14px;padding:10px 10px;font:inherit;text-align:left;background:#F3E9D7;box-shadow:inset 0 0 0 1.5px #E2D2B4;color:#6B5640;min-height:48px}
+.stog b{font-size:13px;flex:1;white-space:nowrap}
+.sic{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:#E3D6BE;font-size:13px}
+.sck{width:22px;height:22px;border-radius:50%;flex:none;border:2px solid #CDB894;display:flex;align-items:center;justify-content:center;color:transparent;font-weight:900;font-size:12px;box-sizing:border-box}
+.stog.on{background:#E3F0D4;box-shadow:inset 0 0 0 1.5px #BFD9A3;color:#3B5A2C}
+.stog.on .sic{background:#CFE3B8}
+.stog.on .sck{background:#6FA552;border-color:#6FA552;color:#fff}
+.sweek{margin-top:12px;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.sweek span{font-size:11px;color:#9C8669}
+.sweek i{display:block;height:34px;margin-top:3px;background:url(a12952d39fce14a657d3a55fed1fcb99.png) center bottom/auto 30px no-repeat;opacity:.22;filter:grayscale(1)}
+.sweek i.full{opacity:1;filter:none}
+.sweek i.half{opacity:1;filter:none;background-image:url(21a3d708508a67307c78ba04632ad486.png)}
+.sweek .td i{border-radius:8px;box-shadow:inset 0 0 0 1.5px rgba(178,86,28,.45)}
+.ssum{display:flex;justify-content:space-between;margin-top:8px;font-size:12px;color:#8E7558}
+.ssum b{color:#4E3622}
+.ssec{margin:4px 0 0;font-size:13px;font-weight:700;color:#8E7558;display:flex;align-items:center;gap:8px}
+.ssec::after{content:"";flex:1;height:1.5px;background:repeating-linear-gradient(90deg,#D9C49F 0 4px,transparent 4px 8px)}
+.ssoon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ssoon>div{background:rgba(255,251,243,.6);border-radius:14px;padding:10px 4px 9px;text-align:center;box-shadow:0 0 0 1px #EBDCC0;display:flex;flex-direction:column;align-items:center}
+.ssoon img{width:46px;height:46px;border-radius:50%;filter:grayscale(.85);opacity:.55;box-shadow:0 0 0 2px #E2CCA6}
+.ssoon b{font-size:13px;margin-top:5px}
+.ssoon small{font-size:10.5px;color:#9C8669}
 .shbox.wood>div[style*="grid-template-columns: repeat(2"]>div{background:rgba(255,255,255,.45)!important}
 .wav{flex:none;width:58px;height:58px;border-radius:50%;box-shadow:0 0 0 2px #E2CCA6,0 2px 4px rgba(80,50,20,.15)}
 .wav.lk{filter:grayscale(.85) brightness(1.05);opacity:.55}
@@ -1352,8 +1380,8 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
               <button type="button" onClick="{{open.coop}}" aria-label="打开小动物区" style="position: absolute; left: 218px; top: 83px; width: 156px; height: 173px; border: none; background: transparent; cursor: pointer; padding: 0"></button>
               <button type="button" onClick="{{open.barn}}" aria-label="打开大动物牧场" style="position: absolute; left: 94px; top: 322.6px; width: 280px; height: 274.4px; border: none; background: transparent; cursor: pointer; padding: 0"></button>
               <span style="position: absolute; left: 94px; top: 260.4px; transform: translateX(-50%); pointer-events: none; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.92); color: #2B2622; padding: 3px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">农田 · 工作学习</span>
-              <span style="position: absolute; left: 296px; top: 258.5px; transform: translateX(-50%); pointer-events: none; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.92); color: #2B2622; padding: 3px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">小动物 · 习惯</span>
-              <span style="position: absolute; left: 234px; top: 603.6px; transform: translateX(-50%); pointer-events: none; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.92); color: #2B2622; padding: 3px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">大动物 · 习惯</span>
+              <span style="position: absolute; left: 296px; top: 258.5px; transform: translateX(-50%); pointer-events: none; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.92); color: #2B2622; padding: 3px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">咯咯嘎小院</span>
+              <span style="position: absolute; left: 234px; top: 603.6px; transform: translateX(-50%); pointer-events: none; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.92); color: #2B2622; padding: 3px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 1px 3px rgba(0,0,0,0.12)">哞咩哼牧场</span>
               <sc-if value="{{cropTonightOn}}" hint-placeholder-val="{{true}}">
                 <div style="position: absolute; left: 94px; top: 70px; padding: 3px 10px; animation: dmBobC 1.8s ease-in-out infinite; pointer-events: none; display: flex; align-items: center; gap: 3px; background: #FFFFFF; border: 2px solid #E3A33B; color: #6E4A12; font-size: 12px; font-weight: 700; border-radius: 999px">今晚收 {{cropTonight}}</div>
               </sc-if>
@@ -1361,7 +1389,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
                 <div style="position: absolute; left: 292px; top: 160px; padding: 2px 8px 2px 4px; animation: dmBob 1.8s ease-in-out infinite; pointer-events: none; display: flex; align-items: center; gap: 3px; background: #FFFFFF; border: 2px solid #E3A33B; color: #6E4A12; font-size: 12px; font-weight: 700; border-radius: 999px"><img src="02bf6407c3f857fff7610f72ae1088e7.png" alt="" style="width: 18px; height: 18px; object-fit: contain">×{{eggTonight}}</div>
               </sc-if>
               <sc-if value="{{milkTonightOn}}" hint-placeholder-val="{{true}}">
-                <div style="position: absolute; left: 282px; top: 379.2px; padding: 2px 8px 2px 4px; animation: dmBob 1.8s ease-in-out infinite; pointer-events: none; display: flex; align-items: center; gap: 3px; background: #FFFFFF; border: 2px solid #E3A33B; color: #6E4A12; font-size: 12px; font-weight: 700; border-radius: 999px"><img src="a12952d39fce14a657d3a55fed1fcb99.png" alt="" style="width: 18px; height: 20px; object-fit: contain">×{{milkTonight}}</div>
+                <div style="position: absolute; left: 282px; top: 379.2px; padding: 2px 8px 2px 4px; animation: dmBob 1.8s ease-in-out infinite; pointer-events: none; display: flex; align-items: center; gap: 3px; background: #FFFFFF; border: 2px solid #E3A33B; color: #6E4A12; font-size: 12px; font-weight: 700; border-radius: 999px"><img src="{{milkIc}}" alt="" style="width: 18px; height: 20px; object-fit: contain">×{{milkTonight}}</div>
               </sc-if>
             </div>
             <div style="position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 5; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none">
@@ -1711,7 +1739,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
           <button type="button" onClick="{{close}}" aria-label="关闭" style="display: {{shCloseDisp}}; width: 40px; height: 40px; border-radius: 50%; border: none; background: #F0E6D6; color: #2B2622; font-size: 18px; cursor: pointer">×</button>
         </div>
         <sc-if value="{{woodOn}}" hint-placeholder-val="{{false}}">
-          <div class="wsign"><span class="wbadge"><img src="{{woodIc}}" alt=""></span><h2 class="wttl">{{sheetTitle}}</h2><span class="wtag">{{woodTag}}</span><button type="button" onClick="{{close}}" aria-label="关闭" class="wx">✕</button></div>
+          <div class="wsign"><h2 class="wttl">{{sheetTitle}}</h2><button type="button" onClick="{{close}}" aria-label="关闭" class="wx">✕</button></div>
         </sc-if>
 
         <sc-if value="{{sh.add}}" hint-placeholder-val="{{false}}">
@@ -2524,18 +2552,17 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
         </sc-if>
 
         <sc-if value="{{sh.barn}}" hint-placeholder-val="{{false}}">
-          <span style="font-size: 12px; color: #6B625A; line-height: 1.6; margin-top: -6px">奶牛是唯一可以有两头的动物：黑白奶牛管睡眠，棕色奶牛对应一个你自己选的习惯。</span>
           <sc-if value="{{sleepCowOn}}" hint-placeholder-val="{{true}}">
-            <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; flex-direction: column; gap: 10px">
-              <div style="display: flex; gap: 12px; align-items: center">
-                <img src="1274e5bd2efc9f6d086e8e3a498f5ce8.png" alt="" class="wav">
-                <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700">黑白奶牛 · 睡眠</span><span style="font-size: 12px; color: #6B625A; line-height: 1.6">按时睡觉一晚 1 瓶牛奶，按时起床再 1 瓶。一周 7 天全做到，周日多一大罐。</span></div>
+            <div class="stall">
+              <div class="stop"><img src="1274e5bd2efc9f6d086e8e3a498f5ce8.png" alt="" class="wav"><div><div class="snm">黑白奶牛<span class="schip">睡眠</span></div><p class="srule">按时睡 + 按时起 = 1 瓶牛奶；只做到一样，收半瓶</p></div></div>
+              <div class="stogs">
+                <button type="button" onClick="{{toggleSlept}}" class="stog {{sleptCls}}" aria-pressed="{{slept}}"><span class="sic">🌙</span><b>昨晚按时睡</b><span class="sck">✓</span></button>
+                <button type="button" onClick="{{toggleWoke}}" class="stog {{wokeCls}}" aria-pressed="{{woke}}"><span class="sic">☀️</span><b>今早按时起</b><span class="sck">✓</span></button>
               </div>
-              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-                <button type="button" onClick="{{toggleSlept}}" style="border: none; background: {{sleptBg}}; color: #2B2622; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer">昨晚按时睡 {{sleptMark}}</button>
-                <button type="button" onClick="{{toggleWoke}}" style="border: none; background: {{wokeBg}}; color: #2B2622; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer">今早按时起 {{wokeMark}}</button>
+              <div class="sweek">
+                <sc-for list="{{milkWeek}}" as="mw" hint-placeholder-count="7"><div class="{{mw.td}}"><span>{{mw.d}}</span><i class="{{mw.c}}"></i></div></sc-for>
               </div>
-              <div class="wweek" aria-label="本周 睡 5 / 7，起 4 / 7"><span></span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span><span>睡</span><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="t"></i><i></i><span>起</span><i class="y"></i><i class="y"></i><i class="y"></i><i class="y"></i><i class="t"></i><i></i><i></i></div><div class="wrew"><img src="a12952d39fce14a657d3a55fed1fcb99.png" alt="">7 天全满，周日多一大罐牛奶</div>
+              <div class="ssum"><span>本周已收 <b>{{milkWeekN}}</b> 瓶牛奶</span><span>{{milkTodayTxt}}</span></div>
             </div>
           </sc-if>
           <sc-if value="{{sleepOff}}" hint-placeholder-val="{{false}}">
@@ -2569,12 +2596,10 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
               </div>
             </div>
           </sc-if>
-          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-            <sc-for list="{{barnLocked}}" as="bs" hint-placeholder-count="2">
-              <div style="background: #FFFFFF; border-radius: 14px; padding: 10px; display: flex; align-items: center; gap: 8px; opacity: 0.8">
-                <img src="{{bs.av}}" alt="" class="wav lk sm">
-                <div style="display: flex; flex-direction: column"><span style="font-size: 13px; font-weight: 700">{{bs.name}}</span><span style="font-size: 11px; color: #6B625A">周任务或商店解锁</span></div>
-              </div>
+          <p class="ssec">还没来的小伙伴</p>
+          <div class="ssoon">
+            <sc-for list="{{barnLocked}}" as="bs" hint-placeholder-count="3">
+              <div><img src="{{bs.av}}" alt=""><b>{{bs.name}}</b><small>周任务或商店</small></div>
             </sc-for>
           </div>
         </sc-if>
@@ -3158,7 +3183,7 @@ class Component extends DCLogic {
       if (s2 === 'later' || s2 === 'part' || (s2 === 'todo' && ((S.restDays || {})[S.dayKey] || (S.routine || []).length))) carry.push({ rb: x.rb || '', at: (S.routine || []).length ? x.at : undefined, cat: x.cat, name: x.name, mins: s2 === 'part' ? Math.max(15, Math.round(x.mins / 2)) : x.mins, why: s2 === 'part' ? '昨天做了一半，剩下的接着做。' : s2 === 'todo' ? ((S.restDays || {})[S.dayKey] ? '昨天休息，挪到今天的。' : '昨天没做完，接着做。') : '昨天推迟到今天的。' });
       return { name: x.name, cat: x.cat, mins: x.mins, s: s2, gid: x.gid }; });
     var saleUp = {}; if (S.soldDay !== S.dayKey && !S.winter && !(S.restDays || {})[S.dayKey]) { var r1 = sell(S.dayKey); earned += r1.g; saleUp = { shelf: r1.shelf, soldDay: S.dayKey, lastSale: r1.sale }; }
-    if (S.sleepOn && S.cowbw) { var mk2 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); if (mk2) stock.milk = (stock.milk || 0) + mk2; } var dN = +String(S.dayKey || '').slice(8), hDone = function (nm) { return !!nm && (S.habs || []).some(function (h) { return h.name === nm && (h.done || []).indexOf(dN) >= 0; }); }; if (S.duck && hDone(S.duckHabit)) stock.duckegg = (stock.duckegg || 0) + 1; if (S.goat && hDone(S.goatHabit)) stock.goatmilk = (stock.goatmilk || 0) + 1; if (S.sheep && hDone(S.sheepHabit)) { var swl = (S.sheepWool || 0) + 1; if (swl >= 3) { stock.wool = (stock.wool || 0) + 1; swl = 0; } up.sheepWool = swl; }
+    if (S.sleepOn && S.cowbw) { var mk2 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); if (mk2 === 2) stock.milk = (stock.milk || 0) + 1; else if (mk2 === 1) { stock.halfmilk = (stock.halfmilk || 0) + 1; if (stock.halfmilk >= 2) { stock.milk = (stock.milk || 0) + Math.floor(stock.halfmilk / 2); stock.halfmilk = stock.halfmilk % 2; } } } var dN = +String(S.dayKey || '').slice(8), hDone = function (nm) { return !!nm && (S.habs || []).some(function (h) { return h.name === nm && (h.done || []).indexOf(dN) >= 0; }); }; if (S.duck && hDone(S.duckHabit)) stock.duckegg = (stock.duckegg || 0) + 1; if (S.goat && hDone(S.goatHabit)) stock.goatmilk = (stock.goatmilk || 0) + 1; if (S.sheep && hDone(S.sheepHabit)) { var swl = (S.sheepWool || 0) + 1; if (swl >= 3) { stock.wool = (stock.wool || 0) + 1; swl = 0; } up.sheepWool = swl; }
     var fe = S.futureEvents || [], dueEv = fe.filter(function (e) { return e.date <= k; }).map(function (e) { var c = Object.assign({}, e); delete c.date; return c; });
     hist[S.dayKey] = { tasks: tasks, done: nDone, total: tasks.filter(function (t) { return t.s !== 'cancel'; }).length, events: (S.events || []).length };
     try { if (S.tier !== 'free' && S.dayKey) { var wdOf = function (kk) { var p = kk.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }, wd0 = wdOf(S.dayKey), smp = Object.keys(hist).filter(function (kk) { return wdOf(kk) === wd0 && hist[kk].total >= 2; }).sort().slice(-3);
@@ -3746,7 +3771,7 @@ class Component extends DCLogic {
     var urgBtn = function (cur, l, go) { var on = cur === l[0]; return { label: l[1], bd: on ? (l[0] === 2 ? '#C2594B' : l[0] === 1 ? '#D99A55' : '#4A3424') : '#EADFCB', bg: on ? (l[0] === 2 ? '#FBE9E4' : l[0] === 1 ? '#FBEBDC' : '#F6F0E6') : '#FFFFFF', fg: on && l[0] === 2 ? '#B5543F' : '#2B2622', go: go }; };
     var HL = function (t) { return String(t == null ? '' : t).split('**').map(function (p, i) { return { t: p, c: i % 2 ? 'hl' : '' }; }).filter(function (x) { return x.t; }); };
     var coins = (S.gift ? 10 : 0) - S.spent + (S.earned || 0);
-    var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', scedit: '编辑集点卡', move: '备份与搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '小动物区', barn: '大动物牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo', memo: '小moo 的 memory' };
+    var titles = { rep: '报告', cats: '分类和作物', dayend: '一天在几点结束', profile: '小镇居民证', letter: '一封信', letters: '往来信件', routine: '我的时间表', unlock: '获得新种子', task: '更多操作', schedule: '今日推荐时间表', add: '加一件事', ev: '日程', wg: '编辑本周目标', method: '规划方法', cat: '分类设置', night: '今日报告', mail: '本周信箱', home: '牛奶盒小屋', hfurn: '小屋家具', hstore: '家具仓库', hlog: '记录', stamps: '集邮册', hcal: '计划打卡', scedit: '编辑集点卡', move: '备份与搬家', quick: '', paper: '', logadd: '记一笔', ob: '小moo的来信', wl: '本周的信', farm: '仓库', field: '农田', coop: '咯咯嘎小院', barn: '哞咩哼牧场', store: '杂货店', w1: '第一周任务', furn: '上货', ware: '仓库', recipe: '配方', shop: '商店', chat: '小moo', memo: '小moo 的 memory' };
     var sh = {}; Object.keys(titles).forEach(function (k) { sh[k] = S.sheet === k; });
     var open = {}; Object.keys(titles).forEach(function (k) { open[k] = function () { self.setState({ sheet: k, sowing: null, info: null, toast: '', fromMill: false, fromHome: k === 'hstore' && (S.sheet === 'hlog' || S.sheet === 'hfurn' || S.sheet === 'home') }); }; });
     open.chat = function () { self.setState({ tab: 'moo', sheet: null, farmOpen: false, info: null, toast: '', gift: true, giftNew: !S.gift }); };
@@ -3813,7 +3838,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
     var goTab = function (t, extra) { return function () { self.setState(Object.assign({ tab: t, sheet: null, farmOpen: false }, t === 'moo' ? { mooUnread: false } : {}, extra || {})); }; };
     var menuTask = '', menuIsWork = true, menuWhy = (META[S.menu] || {}).why || '';
     list.forEach(function (r) { if (r[0] === S.menu) { menuTask = r[2]; menuIsWork = r[1] !== 'life' && r[1] !== 'sport'; } });
-    var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 求职任务'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 日语任务'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 创作任务'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周按时睡觉的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作']];
+    var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 求职任务'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 日语任务'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 创作任务'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['halfmilk', '半瓶牛奶', 'dairy', '21a3d708508a67307c78ba04632ad486.png', null, '黑白奶牛 · 只按时睡了或只按时起了'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周按时睡觉的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作']];
     var SHELF_ICON = { tomato: IMG.tomato, potato: IMG.sack, wheat: IMG.wheat, egg: IMG.eggbox, duckegg: IMG.duckbox, milk: IMG.milk, bigmilk: IMG.tokuno, pudding: IMG.pudding, tpudding: IMG.tpudding, saltegg: IMG.saltegg, goatmilk: IMG.goatmilk, wool: IMG.wool, cheese: IMG.cheese, gcheese: IMG.gcheese, butter: IMG.butter };
     var FRIDGE_N = {"milk": ["18ee353298d17bb3c87f71b6649cd889.png", "18ee353298d17bb3c87f71b6649cd889.png"], "bigmilk": ["722135b7db6df06763fc5c770275e133.png", "722135b7db6df06763fc5c770275e133.png"], "goatmilk": ["a64e8f0067d6137ca8c1298e35643902.png", "a64e8f0067d6137ca8c1298e35643902.png"], "pudding": ["301c50288f4364ffd9bbde20ff853ba8.png", "301c50288f4364ffd9bbde20ff853ba8.png"], "tpudding": ["01b32560f61d3e5d831ee2cfb22cd70c.png", "01b32560f61d3e5d831ee2cfb22cd70c.png"], "cheese": ["726f7a18b510a4cc4c872f25de0b1c69.png", "726f7a18b510a4cc4c872f25de0b1c69.png"], "gcheese": ["be96ad865ed741e23006ff4a7471e84f.png", "be96ad865ed741e23006ff4a7471e84f.png"], "butter": ["7398453df22c52883b55da1bab000943.png", "7398453df22c52883b55da1bab000943.png"]};
     var FRIDGE_CELLS = {"milk": ["2f25e3f88aea5f82c39bad05cf7d5582.png", 11.173, 8.112, 11.358, 4.732], "bigmilk": ["b45096904c20d1ab1e0740277e5ae84f.png", 21.977, 8.112, 10.711, 4.732], "goatmilk": ["d8de8f9ad7812b5f6857f55bdbfb144e.png", 32.227, 8.112, 11.081, 4.732], "pudding": ["755ee874108b2addb3e936897a2d2ace.png", 11.173, 13.261, 11.358, 3.588], "tpudding": ["1fc4d6f43942bb21bc28f0d090bc5bcf.png", 21.977, 13.261, 10.711, 3.588], "cheese": ["9ae1da358b9ec009007f67fb656318bb.png", 11.173, 16.979, 11.358, 4.004], "gcheese": ["056e1d8359549989ccff29da8069c55d.png", 21.977, 16.979, 10.711, 4.004], "butter": ["5f4def45f98cedbb8df835f18d3dece3.png", 32.227, 16.979, 11.081, 4.004]};
@@ -3956,7 +3981,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       var lifeDone = S.chick ? Math.floor(doneBy.life || 0) : 0, sportDone = S.cowbrown ? Math.floor(doneBy.sport || 0) : 0;
       var duckDone = 0;
       var tdN = (S.logBlank && S.dayKey) ? +String(S.dayKey).slice(8) : 25, hOn = function (nm) { return !!nm && S.habs.some(function (h) { return h.name === nm && h.done.indexOf(tdN) >= 0; }); };       if (S.duck && hOn(S.duckHabit)) duckDone = 1;       var goatDone = S.goat && hOn(S.goatHabit) ? 1 : 0, sheepDone = S.sheep && hOn(S.sheepHabit) ? 1 : 0;
-      var sleepMilk = S.sleepOn && S.cowbw ? (S.slept ? 1 : 0) + (S.woke ? 1 : 0) : 0;
+      var sw2 = S.sleepOn && S.cowbw ? (S.slept ? 1 : 0) + (S.woke ? 1 : 0) : 0, sleepMilk = sw2 === 2 ? 1 : 0, sleepHalf = sw2 === 1 ? 1 : 0;
       var milkTonight = sportDone + sleepMilk;
       var stat = function (n, what) { return n > 0 ? { t: '今天完成了 → 今晚收 ' + n + ' ' + what, c: '#2F6B2E' } : { t: '今天还没完成，今晚没有产出', c: '#8A8178' }; };
       var ce = stat(lifeDone, '个鸡蛋'), cb = stat(sportDone, '瓶牛奶'), cd = stat(duckDone, '个鸭蛋');
@@ -3968,7 +3993,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         townHome: !S.farmOpen, farmOpen: S.farmOpen,
         openFarm: function () { self.setState({ farmOpen: true, toast: '', info: null }); }, closeFarm: function () { self.setState({ farmOpen: false, toast: '' }); },
         plots: tiles, mapCrops: crops, cropTonight: tonight, cropTonightOn: tonight > 0 && !S.winter,
-        eggTonight: lifeDone + duckDone, eggTonightOn: lifeDone + duckDone > 0 && !S.winter, milkTonight: milkTonight, milkTonightOn: milkTonight > 0 && !S.winter,
+        eggTonight: lifeDone + duckDone, eggTonightOn: lifeDone + duckDone > 0 && !S.winter, milkTonight: (milkTonight || '') + (sleepHalf ? '½' : ''), milkIc: milkTonight ? 'a12952d39fce14a657d3a55fed1fcb99.png' : '21a3d708508a67307c78ba04632ad486.png', milkTonightOn: (milkTonight > 0 || sleepHalf > 0) && !S.winter,
         infoOn: !!S.info, infoTitle: S.info ? S.info.t : '', infoText: S.info ? S.info.x : '',
         toastOn: !!S.toast, toast: S.toast,
         introOn: (S.ob !== 'done' && !S.introSeen && !S.demo) || !!S.introLand, introCls: (S.introOp ? 'op' : '') + (S.introLand ? ' land' : ''), lpInCls: S.introLand ? 'lpHide' : S.lpAnim ? 'lpIn' : '', introDate: CAL.m + '.' + CAL.d,
@@ -4061,16 +4086,21 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         duckChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ duckHabit: h.name, toast: '鸭子对应「' + h.name + '」了，每天打卡它就下一个鸭蛋' }); } }; }),
         sleepCowOn: S.sleepOn && S.cowbw, chickOn: S.chick, cowBrownOn: S.cowbrown, sleepOn: S.sleepOn, sleepOff: !S.sleepOn, sleepOnStr: S.sleepOn ? 'true' : 'false', sleepTrack: S.sleepOn ? '#2F6B2E' : '#D9CFC0', sleepKnob: S.sleepOn ? 21 : 3,
         toggleSleep: function () { self.setState({ sleepOn: !S.sleepOn }); },
+        sleptCls: S.slept ? 'on' : '', wokeCls: S.woke ? 'on' : '',
+        milkWeek: (function () { var lg = S.sleepLog || {}, wdT = CAL.wd, out = [], demo = ['full', 'full', 'half', 'full', 'half', 'full', 'half'];
+          for (var i = 0; i < 7; i++) { var c = ''; if (i < wdT) { if (CAL.real) { var dd = new Date(CAL.y, CAL.m - 1, CAL.d - (wdT - i)), kk = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2), e = lg[kk] || {}, n2 = (e.sleptOk ? 1 : 0) + (e.wokeOk ? 1 : 0); c = n2 === 2 ? 'full' : n2 === 1 ? 'half' : ''; } else c = demo[i]; } else if (i === wdT) { var n3 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); c = n3 === 2 ? 'full' : n3 === 1 ? 'half' : ''; }
+            out.push({ d: '一二三四五六日'.charAt(i), c: c, td: i === wdT ? 'td' : '' }); } return out; })(),
+        milkWeekN: (function () { var lg = S.sleepLog || {}, demo = [1, 1, 0.5, 1, 0.5, 1, 0.5], n = 0; for (var i = 0; i < CAL.wd; i++) { if (CAL.real) { var dd = new Date(CAL.y, CAL.m - 1, CAL.d - (CAL.wd - i)), kk = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2), e = lg[kk] || {}, n2 = (e.sleptOk ? 1 : 0) + (e.wokeOk ? 1 : 0); n += n2 === 2 ? 1 : n2 === 1 ? 0.5 : 0; } else n += demo[i]; } var w = Math.floor(n); return (w || (n % 1 ? '' : '0')) + (n % 1 ? '½' : ''); })(), milkTodayTxt: S.slept && S.woke ? '今晚收 1 瓶牛奶' : S.slept || S.woke ? '今晚收半瓶牛奶' : '今晚还没有牛奶',
         sleptBg: S.slept ? '#DFF0D8' : '#F4EDE2', sleptMark: S.slept ? '✓' : '✗', wokeBg: S.woke ? '#DFF0D8' : '#F4EDE2', wokeMark: S.woke ? '✓' : '✗',
         toggleSlept: function () { self.setState({ slept: !S.slept }); }, toggleWoke: function () { self.setState({ woke: !S.woke }); },
-        barnAnimals: (S.cowbrown ? [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: '', name: '棕色奶牛 · 自选习惯', rule: '对应习惯：「' + (taskName.sport || '运动') + '」。不想打卡睡眠的人，也能靠它拿到牛奶。', status: cb.t, sc: cb.c }] : [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: 'lk', name: '棕色奶牛 · 未解锁', rule: '在商店「动物」里买，对应一个你自己选的习惯。', status: '还没解锁', sc: '#8A8178' }]).concat(S.goat && S.goatHabit ? [{ img: IMG.goat, av: '3841b6a27b5d285ac61bf1cc0913bd33.png', lk: '', name: '山羊 · 羊奶', rule: '对应习惯：「' + S.goatHabit + '」', status: goatDone ? '今天打卡了 → 明早收 1 瓶羊奶' : '今天还没打卡，明早没有羊奶', sc: goatDone ? '#2F6B2E' : '#8A8178' }] : []).concat(S.sheep && S.sheepHabit ? [{ img: IMG.sheep, av: 'a0d577d3147a19725a633e0c61b83ba4.png', lk: '', name: '绵羊 · 毛线', rule: '对应习惯：「' + S.sheepHabit + '」，打卡 3 次产 1 团毛线', status: '毛长了 ' + Math.min(3, (S.sheepWool || 0) + sheepDone) + ' / 3' + (sheepDone ? '（今天已打卡）' : ''), sc: sheepDone ? '#2F6B2E' : '#8A8178' }] : []),
+        barnAnimals: (S.cowbrown ? [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: '', name: '棕色奶牛 · 自选习惯', rule: '对应习惯：「' + (taskName.sport || '运动') + '」。不想打卡睡眠的人，也能靠它拿到牛奶。', status: cb.t, sc: cb.c }] : [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: 'lk', name: '棕色奶牛 · 未解锁', rule: '领养后，选一个你想坚持的习惯给它。', status: '在商店「动物」里领养', sc: '#8A5A2B' }]).concat(S.goat && S.goatHabit ? [{ img: IMG.goat, av: '3841b6a27b5d285ac61bf1cc0913bd33.png', lk: '', name: '山羊 · 羊奶', rule: '对应习惯：「' + S.goatHabit + '」', status: goatDone ? '今天打卡了 → 明早收 1 瓶羊奶' : '今天还没打卡，明早没有羊奶', sc: goatDone ? '#2F6B2E' : '#8A8178' }] : []).concat(S.sheep && S.sheepHabit ? [{ img: IMG.sheep, av: 'a0d577d3147a19725a633e0c61b83ba4.png', lk: '', name: '绵羊 · 毛线', rule: '对应习惯：「' + S.sheepHabit + '」，打卡 3 次产 1 团毛线', status: '毛长了 ' + Math.min(3, (S.sheepWool || 0) + sheepDone) + ' / 3' + (sheepDone ? '（今天已打卡）' : ''), sc: sheepDone ? '#2F6B2E' : '#8A8178' }] : []),
         barnLocked: (S.goat ? [] : [{ name: '山羊', av: '3841b6a27b5d285ac61bf1cc0913bd33.png' }]).concat(S.sheep ? [] : [{ name: '绵羊', av: 'a0d577d3147a19725a633e0c61b83ba4.png' }]).concat([{ name: '小猪', av: '2c813a975c17a22f0e4698c7e3a18f61.png' }]),         noHabs: !(S.habs || []).length, goatPicking: S.goat && !S.goatHabit, sheepPicking: S.sheep && !S.sheepHabit, goatMapOn: !!S.goat, sheepMapOn: !!S.sheep,         goatChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ goatHabit: h.name, toast: '山羊对应「' + h.name + '」了，每天打卡它就产一瓶羊奶' }); } }; }),         sheepChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ sheepHabit: h.name, toast: '绵羊对应「' + h.name + '」了，打卡 3 次产一团毛线' }); } }; }),
         settle: function () {
           var st = Object.assign({}, S.stock), got = [];
           Object.keys(harvestCrops).forEach(function (c) { if (harvestCrops[c]) { st[c] += harvestCrops[c]; got.push(CN[c] + ' ×' + harvestCrops[c]); } });
           if (lifeDone) { st.egg += lifeDone; got.push('鸡蛋 ×' + lifeDone); }
           if (duckDone) { st.duckegg += duckDone; got.push('鸭蛋 ×' + duckDone); }           if (goatDone) { st.goatmilk = (st.goatmilk || 0) + 1; got.push('羊奶 ×1'); }
-          if (milkTonight) { st.milk += milkTonight; got.push('牛奶 ×' + milkTonight); }
+          if (milkTonight) { st.milk += milkTonight; got.push('牛奶 ×' + milkTonight); } if (sleepHalf) { st.halfmilk = (st.halfmilk || 0) + 1; got.push('半瓶牛奶 ×1'); if (st.halfmilk >= 2) { st.milk += Math.floor(st.halfmilk / 2); st.halfmilk = st.halfmilk % 2; got.push('两个半瓶合成了 1 瓶牛奶'); } }
           self.setState({ stock: st, carry: newCarry, st: {}, slept: false, woke: false, info: null,
             toast: S.winter ? '冬眠中，今晚不结算。' : got.length ? '新的一天！昨晚收获：' + got.join('、') + '，已放进杂货店库存。作物回到幼苗，今日任务也刷新了。' : '昨天没有完成相关任务，今晚没有收获。作物还是幼苗。' });
         },
@@ -4557,9 +4587,9 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       nightCtaBorder: CAL.real ? 'none' : '1px dashed #C9B999', nightCtaBg: CAL.real ? '#2E3550' : 'transparent', nightCtaFg: CAL.real ? '#FFFFFF' : '#6E4A12',
       nightHead: CAL.real ? (('0' + Math.floor(CAL.nowMin / 60)).slice(-2) + ':' + ('0' + CAL.nowMin % 60).slice(-2)) + ' · 建议 ' + (S.sleepT || '00:00') + ' 睡' : '00:15 · 到了建议入睡时间',
       nightRows: tasks.filter(function (t) { return ((S.st[t.id] || {}).s || 'todo') !== 'cancel'; }).slice(0, 8).map(function (t) { var st2 = (S.st[t.id] || {}).s || 'todo'; return { name: t.name, plan: t.mins + '′', real: st2 === 'done' ? '完成' : st2 === 'part' ? '做了一半' : st2 === 'later' ? '推迟了' : '没做', fg: st2 === 'done' ? '#2F6B2E' : st2 === 'part' ? '#A0721A' : '#8A8178' }; }),
-      sleptMsg: CAL.real ? (S.sleptOnTime ? '晚安！按时睡的，明早睡眠奶牛会多产一瓶牛奶。' : '晚安。今天比计划睡得晚一点，明天早点休息吧。') : '晚安！明天早上奶牛会产一瓶牛奶。',
+      sleptMsg: CAL.real ? (S.sleptOnTime ? '晚安！按时睡了。明早再按时起床，就能收 1 瓶牛奶。' : '晚安。今天比计划睡得晚一点，明天早点休息吧。') : '晚安！明天早上奶牛会产一瓶牛奶。',
       wakeOn: CAL.real && OBS === 'done' && !S.wokeToday && CAL.nowMin >= 4 * 60 && CAL.nowMin < 14 * 60 && S.sleepOn,
-      wakeSub: '目标 ' + (S.wakeT || '09:00') + ' · 按时起床，睡眠奶牛多产一瓶牛奶',
+      wakeSub: '目标 ' + (S.wakeT || '09:00') + ' · 按时睡 + 按时起，奶牛产 1 瓶牛奶',
       wakeUp: function () { var t = S.wakeT || '09:00', target = +t.slice(0, 2) * 60 + +t.slice(3), ok = CAL.nowMin <= target + 30; var lg = Object.assign({}, S.sleepLog || {}); lg[CAL.key] = Object.assign({}, lg[CAL.key] || {}, { woke: CAL.nowMin, wokeOk: ok });
         self.setState({ wokeToday: true, woke: ok, sleepLog: lg, toast: '' }); },
       restOn: !!(S.restDays || {})[CAL.key], restMapOn: !!(S.restDays || {})[CAL.key] && !S.winter, restFxOn: !!S.restFx,
@@ -4720,7 +4750,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
           function (pr) { var sd = Object.assign({}, S.seeds); sd[k] = true; var up = { seeds: sd, spent: S.spent + pr, toast: '买到' + nm + '种子，已经种在农田里了。' }; if (k === 'tomato') up.tomato = true; self.setState(up); }); };
         if (S.shopTab === 'seed') return [seed('wheat', '小麦', 5), seed('tomato', '番茄', 8), seed('potato', '土豆', 8)];
         if (S.shopTab === 'animal') return [
-          mk('鸭子', 25, '住小动物区，打卡对应习惯下鸭蛋', IMG.mallard, !!S.duck, function (pr) { self.setState({ duck: true, spent: S.spent + pr, toast: '鸭子来了！去小动物区给它选一个习惯。' }); }),
+          mk('鸭子', 25, '住咯咯嘎小院，打卡对应习惯下鸭蛋', IMG.mallard, !!S.duck, function (pr) { self.setState({ duck: true, spent: S.spent + pr, toast: '鸭子来了！去咯咯嘎小院给它选一个习惯。' }); }),
           mk('棕色奶牛', 30, '住牧场，对应一个自选习惯产牛奶', '41b29b4b07a2aef71cde6eb5df9dfd70.png', !!S.cowbrown, function (pr) { self.setState({ cowbrown: true, spent: S.spent + pr, toast: '棕色奶牛到牧场了！' }); }),
           mk('山羊', 35, '住牧场，打卡对应习惯产羊奶', IMG.goat, !!S.goat, function (pr) { self.setState({ goat: true, spent: S.spent + pr, toast: '山羊到牧场了！去牧场给它选一个习惯。' }); }), mk('绵羊', 45, '住牧场，对应习惯打卡 3 次产 1 团毛线', IMG.sheep, !!S.sheep, function (pr) { self.setState({ sheep: true, spent: S.spent + pr, toast: '绵羊到牧场了！去牧场给它选一个习惯。' }); })];
         if (S.shopTab === 'furn') return [soon('格子桌布', '小屋家具'), soon('小冰箱', '小屋家具'), soon('奶牛抱枕', '小屋家具'), soon('落地台灯', '小屋家具')];
@@ -4819,6 +4849,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var w = WARE.filter(function (x) { return x[0] === S.wSel; })[0];
         if (!w) return { t: '点一格看详情', x: '农场每天清晨 6:00 收获的东西都在这里。同一种满 6 个自动装箱；上货时从这里拿。' };
         var n = S.stock[w[0]] || 0, uses = RECIPES.filter(function (r) { return r.ings.some(function (g) { return g[0] === w[0]; }); }).map(function (r) { return r.name; });
+        if (w[0] === 'halfmilk') return { t: '半瓶牛奶 ×' + n, x: '只按时睡了，或只按时起了，就收半瓶。半瓶不能卖，攒够 2 个会自动合成 1 瓶牛奶。' };
         return { t: w[1] + ' ×' + n + (n >= 6 && w[4] ? '（' + Math.floor(n / 6) + ' 箱 + ' + (n % 6) + ' 个）' : ''), x: '来源：' + w[5] + '。架上还有 ' + (S.shelf[w[0]] || 0) + ' 个。' + (uses.length ? '可以做：' + uses.join('、') + '。' : '') };
       })(),
       wareSummary: (function () { var n = 0, k = 0; WARE.forEach(function (w) { var c = S.stock[w[0]] || 0; n += c; if (c) k += 1; }); return n + ' 件 · ' + k + ' 种'; })(),
