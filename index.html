@@ -912,20 +912,20 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
 /* farm animal idle + tap */
 .mtap{position:absolute;border:0;padding:0;background:transparent;cursor:pointer;z-index:2}
 .ma{transform-origin:50% 100%}
-.ma-hen{transform-origin:42% 96%;animation:dmHenPeck 4.6s infinite}
-@keyframes dmHenPeck{0%,62%{transform:rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}68%{transform:rotate(-11deg) translate(-1px,1px)}71%{transform:rotate(-7deg)}74%{transform:rotate(-12deg) translate(-1px,1px);animation-timing-function:cubic-bezier(.45,0,.55,1)}82%{transform:rotate(1.5deg)}88%,100%{transform:rotate(0)}}
-.ma-walk{animation:dmStroll 9s infinite}
-@keyframes dmStroll{0%{transform:translateX(6px) scaleX(1);animation-timing-function:linear}28%{transform:translateX(-8px) scaleX(1)}42%{transform:translateX(-8px) scaleX(1)}46%{transform:translateX(-8px) scaleX(-1);animation-timing-function:linear}74%{transform:translateX(6px) scaleX(-1)}88%{transform:translateX(6px) scaleX(-1)}92%,100%{transform:translateX(6px) scaleX(1)}}
-.ma-duck{animation:dmWaddle 9s infinite}
-@keyframes dmWaddle{0%{transform:rotate(-4deg)}3.5%{transform:rotate(4deg) translateY(-1px)}7%{transform:rotate(-4deg)}10.5%{transform:rotate(4deg) translateY(-1px)}14%{transform:rotate(-4deg)}17.5%{transform:rotate(4deg) translateY(-1px)}21%{transform:rotate(-4deg)}24.5%{transform:rotate(4deg) translateY(-1px)}28%,46%{transform:rotate(0)}49.5%{transform:rotate(-4deg)}53%{transform:rotate(4deg) translateY(-1px)}56.5%{transform:rotate(-4deg)}60%{transform:rotate(4deg) translateY(-1px)}63.5%{transform:rotate(-4deg)}67%{transform:rotate(4deg) translateY(-1px)}70.5%{transform:rotate(-4deg)}74%,100%{transform:rotate(0)}}
-.ma-cow{animation:dmBreathe 3.6s ease-in-out infinite}
+.ma-hen{transform-origin:42% 96%;animation:dmHenPeck 11s infinite}
+@keyframes dmHenPeck{0%,84%{transform:rotate(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}86.5%{transform:rotate(-11deg) translate(-1px,1px)}88%{transform:rotate(-7deg)}89.5%{transform:rotate(-12deg) translate(-1px,1px);animation-timing-function:cubic-bezier(.45,0,.55,1)}93%{transform:rotate(1.5deg)}96%,100%{transform:rotate(0)}}
+.ma-walk{animation:dmStroll 24s infinite}
+@keyframes dmStroll{0%,8%{transform:translateX(6px) scaleX(1);animation-timing-function:linear}20%,50%{transform:translateX(-8px) scaleX(1)}52%{transform:translateX(-8px) scaleX(-1);animation-timing-function:linear}64%,94%{transform:translateX(6px) scaleX(-1)}96%,100%{transform:translateX(6px) scaleX(1)}}
+.ma-duck{animation:dmWaddle 24s infinite}
+@keyframes dmWaddle{0%,8%{transform:rotate(0)}8.01%{transform:rotate(-4deg)}9.51%{transform:rotate(4deg) translateY(-1px)}11.01%{transform:rotate(-4deg)}12.51%{transform:rotate(4deg) translateY(-1px)}14.00%{transform:rotate(-4deg)}15.50%{transform:rotate(4deg) translateY(-1px)}17.00%{transform:rotate(-4deg)}18.50%{transform:rotate(4deg) translateY(-1px)}20.00%{transform:rotate(0)}52%{transform:rotate(0)}52.01%{transform:rotate(-4deg)}53.51%{transform:rotate(4deg) translateY(-1px)}55.01%{transform:rotate(-4deg)}56.51%{transform:rotate(4deg) translateY(-1px)}58.00%{transform:rotate(-4deg)}59.50%{transform:rotate(4deg) translateY(-1px)}61.00%{transform:rotate(-4deg)}62.50%{transform:rotate(4deg) translateY(-1px)}64.00%{transform:rotate(0)}100%{transform:rotate(0)}}
+.ma-cow{animation:dmBreathe 6s ease-in-out infinite}
 @keyframes dmBreathe{50%{transform:scaleY(1.012)}}
-.ma-cow .ma-tail{transform-origin:90% 26%;animation:dmSwish 3s ease-in-out infinite}
-.ma-cow.br .ma-tail{transform-origin:90.5% 25%;animation-delay:-1.3s;animation-duration:3.6s}
-@keyframes dmSwish{0%,40%,100%{transform:rotate(0)}52%{transform:rotate(14deg)}64%{transform:rotate(-8deg)}76%{transform:rotate(6deg)}88%{transform:rotate(0)}}
-.ma-goat{animation:dmGoatHop 5.5s ease-in-out infinite}
-@keyframes dmGoatHop{0%,78%,100%{transform:translateY(0) scale(1)}81%{transform:scale(1.05,.92)}86%{transform:translateY(-12px) rotate(-5deg) scale(.97,1.04)}91%{transform:scale(1.06,.92)}95%{transform:none}}
-.ma-sheep{animation:dmFluff 3.2s ease-in-out infinite}
+.ma-cow .ma-tail{transform-origin:90% 26%;animation:dmSwish 8s ease-in-out infinite}
+.ma-cow.br .ma-tail{transform-origin:90.5% 25%;animation-delay:-3.5s;animation-duration:10s}
+@keyframes dmSwish{0%,76%,100%{transform:rotate(0)}81%{transform:rotate(14deg)}86%{transform:rotate(-8deg)}91%{transform:rotate(6deg)}96%{transform:rotate(0)}}
+.ma-goat{animation:dmGoatHop 14s ease-in-out infinite}
+@keyframes dmGoatHop{0%,91%,100%{transform:translateY(0) scale(1)}92.5%{transform:scale(1.05,.92)}94.5%{transform:translateY(-12px) rotate(-5deg) scale(.97,1.04)}96.5%{transform:scale(1.06,.92)}98%{transform:none}}
+.ma-sheep{animation:dmFluff 6s ease-in-out infinite}
 @keyframes dmFluff{50%{transform:scale(1.035,.97)}}
 .ma.off,.ma-walk.off,.ma.off .ma-tail{animation:none!important}
 .ma-hen.react{animation:dmFlap .45s ease-in-out 2}
@@ -959,6 +959,37 @@ body.dmtxted{cursor:text}
 #dmtxt-fab{position:fixed;left:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:9998;border:0;border-radius:999px;background:#F6D58A;color:#3D2A08;font:600 13px -apple-system,'PingFang SC',sans-serif;padding:9px 14px;box-shadow:0 4px 12px rgba(60,40,10,.25);cursor:pointer}
 .srew{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#8E7558}
 .srew img{height:24px}
+
+/* unify drawer texture with app */
+div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!important;background-image:none!important}
+.shbox.wood>div[style*="background: #FFFFFF"],.shbox.wood>.stall{background:#FFFFFF!important;border-radius:16px!important;box-shadow:0 1px 0 #EFE5D4,0 3px 10px rgba(120,90,50,0.05)!important}
+.wav{box-shadow:0 0 0 2px #F4EDE2!important}
+.ssoon>div{background:#FFFFFF!important;box-shadow:0 1px 0 #EFE5D4,0 3px 10px rgba(120,90,50,0.05)!important}
+.stog{background:#F4EDE2!important;box-shadow:none!important;color:#2B2622!important}
+.stog.on{background:#DFF0D8!important;color:#2F6B2E!important}
+.sic{background:#FFFFFF!important}
+.schip{background:#F4EDE2!important;color:#6B625A!important}
+.srule,.ssum,.srew{color:#6B625A!important}
+.ssec{color:#6B625A!important}
+/* category products picker */
+.cprods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cprod{position:relative;display:flex;align-items:center;gap:8px;border:1px solid #E6DCCB;background:#FFFFFF;border-radius:12px;min-height:46px;padding:6px 10px;font-size:13px;color:#2B2622;cursor:pointer;text-align:left}
+.cprod img{width:30px;height:30px;object-fit:contain;border-radius:50%;flex:none}
+.cprod i{margin-left:auto;width:20px;height:20px;border-radius:50%;border:1.5px solid #D8CBB6;font-style:normal;font-size:11px;font-weight:900;color:transparent;display:flex;align-items:center;justify-content:center;flex:none}
+.cprod.on{border-color:#7FAF5F;background:#F1F8EA}
+.cprod.on i{background:#6FA552;border-color:#6FA552;color:#fff}
+.cprod.lk{opacity:.5}
+/* new animal guide */
+.anew{position:absolute;z-index:60;inset:0;background:rgba(43,38,34,0.45);display:flex;align-items:center;justify-content:center;padding:24px}
+.anew-card{width:100%;max-width:320px;background:#FFF8EE;border-radius:24px;padding:24px 20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 12px 32px rgba(40,25,10,.3);animation:dmWoodUp .4s cubic-bezier(.3,1.3,.5,1)}
+.anew-av{width:86px;height:86px;border-radius:50%;box-shadow:0 0 0 4px #FFFFFF,0 0 0 6px #F0E3CC}
+.anew-t{font-size:19px;color:#2B2622}
+.anew-p{margin:0;font-size:13.5px;line-height:1.7;color:#6B625A}
+.anew-steps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;font-size:12px;color:#6E4A12}
+.anew-steps span{background:#F6E7C4;border-radius:999px;padding:2px 9px}
+.anew-steps i{font-style:normal;color:#B9AE9E}
+.anew-go{width:100%;border:none;background:#F6D58A;color:#3D2A08;font-size:15px;font-weight:700;min-height:46px;border-radius:14px;cursor:pointer;margin-top:4px}
+.anew-later{border:none;background:transparent;color:#8A8178;font-size:13px;min-height:36px;cursor:pointer}
 </style>
 </head><body><div id="root"></div>
 <template id="tpl">
@@ -1746,6 +1777,18 @@ body.dmtxted{cursor:text}
     </div>
   </sc-if>
 
+  <sc-if value="{{aniNewOn}}" hint-placeholder-val="{{false}}">
+    <div class="anew" role="dialog" aria-label="新动物到了">
+      <div class="anew-card">
+        <img src="{{aniNew.av}}" alt="" class="anew-av">
+        <b class="anew-t">{{aniNew.title}}</b>
+        <p class="anew-p">{{aniNew.text}}</p>
+        <div class="anew-steps"><span>我的</span><i>›</i><span>设置</span><i>›</i><span>分类</span><i>›</i><span>勾选{{aniNew.short}}</span></div>
+        <button type="button" onClick="{{aniNew.go}}" class="anew-go">去分类里设置</button>
+        <button type="button" onClick="{{aniNew.later}}" class="anew-later">等一下再说</button>
+      </div>
+    </div>
+  </sc-if>
   <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
     <div class="shov {{shSkin}}" style="position: absolute; z-index: 50; left: 0; top: 0; width: 100%; height: 100%; background: rgba(43,38,34,0.4); background-image: {{ovImg}}; background-repeat: no-repeat; background-size: 100% 100%, 92% auto, 100% 100%; background-position: 0 0, center 72px, 0 0; display: flex; flex-direction: column; justify-content: flex-end">
       <div class="shbox {{shSkin}}" style="background: #FFF8EE; border-radius: 24px 24px 0 0; max-height: 680px; overflow-y: auto; padding: 18px 16px 28px; display: flex; flex-direction: column; gap: 12px">
@@ -1884,7 +1927,11 @@ body.dmtxted{cursor:text}
             <input id="cat-hex" placeholder="#A8B59A" onChange="{{typeHex}}" style="flex: 1; min-width: 0; border: 1px solid #E6DCCB; border-radius: 10px; min-height: 42px; padding: 0 10px; font-size: 14px; background: #FFFFFF; color: #2B2622; font-family: ui-monospace, monospace">
             <button type="button" onClick="{{applyHex}}" style="border: none; background: {{hexBtnBg}}; color: {{hexBtnFg}}; font-size: 14px; min-height: 42px; padding: 0 14px; border-radius: 10px; cursor: pointer">用这个</button>
           </div>
-          <span style="font-size: 12px; color: #8A8178">想换对应的作物或动物，去农场点那块田就可以。</span>
+          <span style="font-size: 13px; font-weight: 700">对应农场（可以多选）</span>
+          <div class="cprods">
+            <sc-for list="{{catProds}}" as="cp" hint-placeholder-count="8"><button type="button" onClick="{{cp.go}}" class="cprod {{cp.cls}}" aria-pressed="{{cp.on}}"><img src="{{cp.img}}" alt=""><span>{{cp.name}}</span><i>✓</i></button></sc-for>
+          </div>
+          <span style="font-size: 12px; color: #8A8178; line-height: 1.6">一个分类可以对应好几样，完成一个任务，每样各产 1 份；同一样东西也可以由几个分类一起产出。</span>
           <div style="display: {{catEditMode}}; flex-direction: column; gap: 8px">
             <label for="cat-rename" style="font-size: 13px; font-weight: 700">名字</label>
             <input id="cat-rename" value="{{catNameVal}}" maxlength="8" onChange="{{typeCatName}}" style="border: 1px solid #E6DCCB; border-radius: 10px; min-height: 42px; padding: 0 10px; font-size: 14px; background: #FFFFFF; color: #2B2622">
@@ -2557,12 +2604,11 @@ body.dmtxted{cursor:text}
             </div>
           </sc-if>
           <sc-if value="{{duckLocked}}" hint-placeholder-val="{{true}}">
-            <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; gap: 12px; align-items: center; opacity: 0.8">
+            <div onClick="{{goShopAnimals}}" style="cursor: pointer; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; gap: 12px; align-items: center; opacity: 0.8">
               <img src="cd1d70c7467e57c6adaa09649756ab9c.png" alt="" class="wav lk">
               <div style="display: flex; flex-direction: column; gap: 3px"><span data-tk="c_duck" style="font-size: 15px; font-weight: 700">{{tx.c_duck}}</span><span data-tk="c_duck2" style="font-size: 12px; color: #6B625A; line-height: 1.6">{{tx.c_duck2}}</span></div>
             </div>
-            <button type="button" onClick="{{goShopAnimals}}" style="border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer"><span data-tk="c_shop">{{tx.c_shop}}</span></button>
-          </sc-if>
+                    </sc-if>
           <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #2F6B2E; font-weight: 500">{{toast}}</span></sc-if>
         </sc-if>
 
@@ -2585,7 +2631,7 @@ body.dmtxted{cursor:text}
             <div style="background: #F4EDE2; border-radius: 14px; padding: 12px 14px"><span style="font-size: 12px; color: #6B625A; line-height: 1.6">睡眠打卡已在「我的 · 设置」里关闭，黑白奶牛不在牧场。棕色奶牛照样可以产奶。</span></div>
           </sc-if>
           <sc-for list="{{barnAnimals}}" as="a" hint-placeholder-count="1">
-            <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; gap: 12px; align-items: center">
+            <div onClick="{{a.go}}" style="cursor: pointer; background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; gap: 12px; align-items: center">
               <img src="{{a.av}}" alt="" class="wav {{a.lk}}">
               <div style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700">{{a.name}}</span><span style="font-size: 12px; color: #6B625A; line-height: 1.6">{{a.rule}}</span><span style="font-size: 13px; font-weight: 500; color: {{a.sc}}">{{a.status}}</span></div>
             </div>
@@ -2615,7 +2661,7 @@ body.dmtxted{cursor:text}
           <p class="ssec"><span data-tk="b_soon">{{tx.b_soon}}</span></p>
           <div class="ssoon">
             <sc-for list="{{barnLocked}}" as="bs" hint-placeholder-count="3">
-              <div><img src="{{bs.av}}" alt=""><b>{{bs.name}}</b><small data-tk="b_soon2">{{tx.b_soon2}}</small></div>
+              <div onClick="{{bs.go}}" style="cursor: pointer"><img src="{{bs.av}}" alt=""><b>{{bs.name}}</b><small data-tk="b_soon2">{{tx.b_soon2}}</small></div>
             </sc-for>
           </div>
         </sc-if>
@@ -3238,12 +3284,12 @@ class Component extends DCLogic {
     var sell = function (dateK, base) { var sh = (base && base.shelf) || S.shelf || {}, n = 0, g = 0, sh2 = {}; Object.keys(sh).forEach(function (it) { n += sh[it] || 0; g += (sh[it] || 0) * (PRICE[it] || 1); sh2[it] = 0; }); return { shelf: sh2, n: n, g: g, sale: { date: dateK.slice(5).replace('-', '/'), n: n, g: g } }; };
     if (S.dayKey === k) { if (seenUp !== S.lastSeen || !S.rollV) this.setState({ lastSeen: seenUp, rollV: 2 }); if (realNow.getHours() >= 18 && S.soldDay !== k && !S.winter && !(S.restDays || {})[k]) { var r0 = sell(k); this.setState({ shelf: r0.shelf, earned: (S.earned || 0) + r0.g, soldDay: k, lastSale: r0.sale }); } return; }
     var up = {}, list = S.extra || [], st = S.st || {}, hist = Object.assign({}, S.history || {}), carry = [], stock = {}, earned = S.earned || 0, nDone = 0, nHarv = 0;
-    var PROD = { wheat: 'wheat', tomato: 'tomato', potato: 'potato', egg: 'egg', milk: 'milk', duck: 'duckegg' };
-    var tasks = list.map(function (x) { var s2 = (st[x.id] || {}).s || 'todo'; if (s2 === 'done' || s2 === 'part') { var p = PROD[(S.map || {})[x.cat]]; if (p) { stock[p] = (stock[p] || 0) + 1; nHarv += 1; } earned += s2 === 'done' ? 10 : 5; if (s2 === 'done') nDone += 1; }
+    var PROD = { wheat: 'wheat', tomato: 'tomato', potato: 'potato', egg: 'egg', milk: 'milk', duck: 'duckegg', goat: 'goatmilk' };
+    var tasks = list.map(function (x) { var s2 = (st[x.id] || {}).s || 'todo'; if (s2 === 'done' || s2 === 'part') { var OWN = { egg: S.chick, duck: S.duck, milk: S.cowbrown, goat: S.goat, sheep: S.sheep }; (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })((S.map || {})[x.cat]).forEach(function (pr) { if (pr in OWN && !OWN[pr]) return; if (pr === 'sheep') return; var p = PROD[pr]; if (p) { stock[p] = (stock[p] || 0) + 1; nHarv += 1; } }); earned += s2 === 'done' ? 10 : 5; if (s2 === 'done') nDone += 1; }
       if (s2 === 'later' || s2 === 'part' || (s2 === 'todo' && ((S.restDays || {})[S.dayKey] || (S.routine || []).length))) carry.push({ rb: x.rb || '', at: (S.routine || []).length ? x.at : undefined, cat: x.cat, name: x.name, mins: s2 === 'part' ? Math.max(15, Math.round(x.mins / 2)) : x.mins, why: s2 === 'part' ? '昨天做了一半，剩下的接着做。' : s2 === 'todo' ? ((S.restDays || {})[S.dayKey] ? '昨天休息，挪到今天的。' : '昨天没做完，接着做。') : '昨天推迟到今天的。' });
       return { name: x.name, cat: x.cat, mins: x.mins, s: s2, gid: x.gid }; });
     var saleUp = {}; if (S.soldDay !== S.dayKey && !S.winter && !(S.restDays || {})[S.dayKey]) { var r1 = sell(S.dayKey); earned += r1.g; saleUp = { shelf: r1.shelf, soldDay: S.dayKey, lastSale: r1.sale }; }
-    if (S.sleepOn && S.cowbw) { var mk2 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); if (mk2 === 2) { stock.milk = (stock.milk || 0) + 1; var dk0 = new Date(String(S.dayKey || '').replace(/-/g, '/')); if (!isNaN(dk0) && (dk0.getDay() + 6) % 7 === 6) { var lgB = S.sleepLog || {}, allB = true; for (var bi = 1; bi <= 6; bi++) { var dB = new Date(dk0.getFullYear(), dk0.getMonth(), dk0.getDate() - bi), kB = dB.getFullYear() + '-' + ('0' + (dB.getMonth() + 1)).slice(-2) + '-' + ('0' + dB.getDate()).slice(-2), eB = lgB[kB] || {}; if (!(eB.sleptOk && eB.wokeOk)) allB = false; } if (allB) stock.bigmilk = (stock.bigmilk || 0) + 1; } } else if (mk2 === 1) { stock.halfmilk = (stock.halfmilk || 0) + 1; if (stock.halfmilk >= 2) { stock.milk = (stock.milk || 0) + Math.floor(stock.halfmilk / 2); stock.halfmilk = stock.halfmilk % 2; } } } var dN = +String(S.dayKey || '').slice(8), hDone = function (nm) { return !!nm && (S.habs || []).some(function (h) { return h.name === nm && (h.done || []).indexOf(dN) >= 0; }); }; if (S.duck && hDone(S.duckHabit)) stock.duckegg = (stock.duckegg || 0) + 1; if (S.goat && hDone(S.goatHabit)) stock.goatmilk = (stock.goatmilk || 0) + 1; if (S.sheep && hDone(S.sheepHabit)) { var swl = (S.sheepWool || 0) + 1; if (swl >= 3) { stock.wool = (stock.wool || 0) + 1; swl = 0; } up.sheepWool = swl; }
+    if (S.sleepOn && S.cowbw) { var mk2 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); if (mk2 === 2) { stock.milk = (stock.milk || 0) + 1; var dk0 = new Date(String(S.dayKey || '').replace(/-/g, '/')); if (!isNaN(dk0) && (dk0.getDay() + 6) % 7 === 6) { var lgB = S.sleepLog || {}, allB = true; for (var bi = 1; bi <= 6; bi++) { var dB = new Date(dk0.getFullYear(), dk0.getMonth(), dk0.getDate() - bi), kB = dB.getFullYear() + '-' + ('0' + (dB.getMonth() + 1)).slice(-2) + '-' + ('0' + dB.getDate()).slice(-2), eB = lgB[kB] || {}; if (!(eB.sleptOk && eB.wokeOk)) allB = false; } if (allB) stock.bigmilk = (stock.bigmilk || 0) + 1; } } else if (mk2 === 1) { stock.halfmilk = (stock.halfmilk || 0) + 1; if (stock.halfmilk >= 2) { stock.milk = (stock.milk || 0) + Math.floor(stock.halfmilk / 2); stock.halfmilk = stock.halfmilk % 2; } } } if (S.sheep) { var wN = tasks.filter(function (t) { return t.s === 'done' && (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })((S.map || {})[t.cat]).indexOf('sheep') >= 0; }).length; if (wN) { var swl = (S.sheepWool || 0) + wN; if (swl >= 3) { stock.wool = (stock.wool || 0) + Math.floor(swl / 3); swl = swl % 3; } up.sheepWool = swl; } }
     var fe = S.futureEvents || [], dueEv = fe.filter(function (e) { return e.date <= k; }).map(function (e) { var c = Object.assign({}, e); delete c.date; return c; });
     hist[S.dayKey] = { tasks: tasks, done: nDone, total: tasks.filter(function (t) { return t.s !== 'cancel'; }).length, events: (S.events || []).length };
     try { if (S.tier !== 'free' && S.dayKey) { var wdOf = function (kk) { var p = kk.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }, wd0 = wdOf(S.dayKey), smp = Object.keys(hist).filter(function (kk) { return wdOf(kk) === wd0 && hist[kk].total >= 2; }).sort().slice(-3);
@@ -3680,7 +3726,7 @@ class Component extends DCLogic {
     var tasks = list.map(function (r) {
       var id = r[0], c = C[r[1]], st = S.st[id] || { s: 'todo' };
       var frac = st.s === 'done' ? 1 : st.s === 'part' ? 0.5 : 0;
-      var field = S.map[r[1]];
+      var field = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[r[1]]).length > 0;
       if (st.s !== 'cancel') { counted += 1; done += frac; }
       if (field && st.s === 'done') { harvest += 1; todaySales += 10; }
       if (field && st.s === 'part') { harvest += 1; todaySales += 5; }
@@ -4038,15 +4084,16 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       });
       for (var q = 3; q < 9; q++) tiles.push({ tile: TL0, cls: 'empty', barDisp: 'none', pct: 0, bg: 'repeating-linear-gradient(0deg, #8E6A4C 0 7px, #82603F 7px 14px)', border: '3px solid transparent', img: SPR.sprout, imgDisp: 'none', lockDisp: 'block', ih: 0, anim: 'none', badgeDisp: 'none', n: 0, chip: '空地', chipBg: 'rgba(255,255,255,0.25)', chipFg: '#F6EAD6', aria: '空地，未解锁',
         tap: function () { self.setState({ info: { t: '空地', x: '完成周任务或在商店买到新种子后，选一类工作 / 学习任务，就会种在这里。' } }); } });
-      var lifeDone = S.chick ? Math.floor(doneBy.life || 0) : 0, sportDone = S.cowbrown ? Math.floor(doneBy.sport || 0) : 0;
-      var duckDone = 0;
-      var tdN = (S.logBlank && S.dayKey) ? +String(S.dayKey).slice(8) : 25, hOn = function (nm) { return !!nm && S.habs.some(function (h) { return h.name === nm && h.done.indexOf(tdN) >= 0; }); };       if (S.duck && hOn(S.duckHabit)) duckDone = 1;       var goatDone = S.goat && hOn(S.goatHabit) ? 1 : 0, sheepDone = S.sheep && hOn(S.sheepHabit) ? 1 : 0;
+      var MPf = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; }), catsOf = function (pr) { return Object.keys(C).filter(function (k) { return ACT.indexOf(k) >= 0 && MPf((S.map || {})[k]).indexOf(pr) >= 0; }); }, pDone = function (pr) { return catsOf(pr).reduce(function (a, k) { return a + Math.floor(doneBy[k] || 0); }, 0); }, catTxt = function (pr) { var cs = catsOf(pr); return cs.length ? '对应分类：' + cs.map(function (k) { return '「' + C[k][0] + '」'; }).join('') : '还没有对应的分类，去「设置 · 分类」里选一个'; };
+      var lifeDone = S.chick ? pDone('egg') : 0, sportDone = S.cowbrown ? pDone('milk') : 0;
+      var duckDone = S.duck ? pDone('duck') : 0;
+      var tdN = (S.logBlank && S.dayKey) ? +String(S.dayKey).slice(8) : 25, hOn = function (nm) { return !!nm && S.habs.some(function (h) { return h.name === nm && h.done.indexOf(tdN) >= 0; }); };       var goatDone = S.goat ? pDone('goat') : 0, sheepDone = S.sheep ? pDone('sheep') : 0;
       var sw2 = S.sleepOn && S.cowbw ? (S.slept ? 1 : 0) + (S.woke ? 1 : 0) : 0, sleepMilk = sw2 === 2 ? 1 : 0, sleepHalf = sw2 === 1 ? 1 : 0;
       var milkTonight = sportDone + sleepMilk;
       var stat = function (n, what) { return n > 0 ? { t: '今天完成了 → 今晚收 ' + n + ' ' + what, c: '#2F6B2E' } : { t: '今天还没完成，今晚没有产出', c: '#8A8178' }; };
       var ce = stat(lifeDone, '个鸡蛋'), cb = stat(sportDone, '瓶牛奶'), cd = stat(duckDone, '个鸭蛋');
-      var coop = S.chick ? [{ img: SPR.chicken, av: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', lk: '', name: '小鸡 · 鸡蛋', rule: '对应习惯：「' + (taskName.life || '读书') + '」', status: ce.t, sc: ce.c }] : [{ img: SPR.chicken, av: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', lk: 'lk', name: '小鸡 · 未解锁', rule: '第一周任务：定好第一次周计划，就能领到小鸡。', status: '还没解锁', sc: '#8A8178' }];
-      if (S.duck && S.duckHabit) coop.push({ img: IMG.mallard, av: 'cd1d70c7467e57c6adaa09649756ab9c.png', lk: '', name: '鸭子 · 鸭蛋', rule: '对应习惯：「' + S.duckHabit + '」', status: cd.t, sc: cd.c });
+      var coop = S.chick ? [{ img: SPR.chicken, av: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', lk: '', name: '小鸡 · 鸡蛋', rule: catTxt('egg'), status: ce.t, sc: ce.c }] : [{ img: SPR.chicken, av: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', lk: 'lk', name: '小鸡 · 未解锁', rule: '第一周任务：定好第一次周计划，就能领到小鸡。', status: '还没解锁', sc: '#8A8178' }];
+      if (S.duck) coop.push({ img: IMG.mallard, av: 'cd1d70c7467e57c6adaa09649756ab9c.png', lk: '', name: '鸭子 · 鸭蛋', rule: catTxt('duck'), status: cd.t, sc: cd.c });
       var snow = []; for (var z = 0; z < 14; z++) snow.push({ x: (z * 53 + 17) % 380, s: 4 + (z % 3) * 2, d: 6 + (z % 5), delay: -((z * 1.7) % 7) });
       var CN = { wheat: '小麦', tomato: '番茄', potato: '土豆' };
       return {
@@ -4141,7 +4188,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         mileOn: !!S.mile, mileN: S.mile ? S.mile.n : 0, mileName: S.mile ? S.mile.name : '', mileLine: S.mile ? S.mile.line : '', mileFace: mooFace('happy'), mileClose: function () { clearTimeout(self._mileT); self.setState({ mile: null }); },
         coopSignOn: !(S.chick && S.duck), barnSignOn: !(S.cowbw && S.cowbrown && S.goat && S.sheep && S.pig), aniOff: S.winter || (S.restDays || {})[CAL.key] ? 'off' : '', chickAnim: S.winter ? 'none' : 'dmPeck 3.2s ease-in-out infinite', signAnim: S.winter ? 'none' : 'dmBob 2.2s ease-in-out infinite',
         cowAnim: S.winter ? 'none' : 'dmSway 4s ease-in-out infinite', cowAnim2: S.winter ? 'none' : 'dmSway 5s ease-in-out -1.5s infinite',
-        coopAnimals: coop, duckMapOn: !!S.duck, duckLocked: !S.duck, duckPicking: S.duck && !S.duckHabit,
+        coopAnimals: coop, duckMapOn: !!S.duck, duckLocked: !S.duck, duckPicking: false,
         unlockDuck: function () { self.setState({ duck: true, toast: '' }); },
         duckChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ duckHabit: h.name, toast: '鸭子对应「' + h.name + '」了，每天打卡它就下一个鸭蛋' }); } }; }),
         sleepCowOn: S.sleepOn && S.cowbw, chickOn: S.chick, cowBrownOn: S.cowbrown, sleepOn: S.sleepOn, sleepOff: !S.sleepOn, sleepOnStr: S.sleepOn ? 'true' : 'false', sleepTrack: S.sleepOn ? '#2F6B2E' : '#D9CFC0', sleepKnob: S.sleepOn ? 21 : 3,
@@ -4153,15 +4200,15 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         milkWeekN: (function () { var lg = S.sleepLog || {}, demo = [1, 1, 0.5, 1, 0.5, 1, 0.5], n = 0; for (var i = 0; i < CAL.wd; i++) { if (CAL.real) { var dd = new Date(CAL.y, CAL.m - 1, CAL.d - (CAL.wd - i)), kk = dd.getFullYear() + '-' + ('0' + (dd.getMonth() + 1)).slice(-2) + '-' + ('0' + dd.getDate()).slice(-2), e = lg[kk] || {}, n2 = (e.sleptOk ? 1 : 0) + (e.wokeOk ? 1 : 0); n += n2 === 2 ? 1 : n2 === 1 ? 0.5 : 0; } else n += demo[i]; } var w = Math.floor(n); return (w || (n % 1 ? '' : '0')) + (n % 1 ? '½' : ''); })(), milkTodayTxt: S.slept && S.woke ? '今晚收 1 瓶牛奶' : S.slept || S.woke ? '今晚收半瓶牛奶' : '今晚还没有牛奶',
         sleptBg: S.slept ? '#DFF0D8' : '#F4EDE2', sleptMark: S.slept ? '✓' : '✗', wokeBg: S.woke ? '#DFF0D8' : '#F4EDE2', wokeMark: S.woke ? '✓' : '✗',
         toggleSlept: function () { self.setState({ slept: !S.slept }); }, toggleWoke: function () { self.setState({ woke: !S.woke }); },
-        barnAnimals: (S.cowbrown ? [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: '', name: '棕色奶牛 · 自选习惯', rule: '对应习惯：「' + (taskName.sport || '运动') + '」。不想打卡睡眠的人，也能靠它拿到牛奶。', status: cb.t, sc: cb.c }] : [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: 'lk', name: '棕色奶牛 · 未解锁', rule: '领养后，选一个你想坚持的习惯给它。', status: '在商店「动物」里领养', sc: '#8A5A2B' }]).concat(S.goat && S.goatHabit ? [{ img: IMG.goat, av: '3841b6a27b5d285ac61bf1cc0913bd33.png', lk: '', name: '山羊 · 羊奶', rule: '对应习惯：「' + S.goatHabit + '」', status: goatDone ? '今天打卡了 → 明早收 1 瓶羊奶' : '今天还没打卡，明早没有羊奶', sc: goatDone ? '#2F6B2E' : '#8A8178' }] : []).concat(S.sheep && S.sheepHabit ? [{ img: IMG.sheep, av: 'a0d577d3147a19725a633e0c61b83ba4.png', lk: '', name: '绵羊 · 毛线', rule: '对应习惯：「' + S.sheepHabit + '」，打卡 3 次产 1 团毛线', status: '毛长了 ' + Math.min(3, (S.sheepWool || 0) + sheepDone) + ' / 3' + (sheepDone ? '（今天已打卡）' : ''), sc: sheepDone ? '#2F6B2E' : '#8A8178' }] : []),
-        barnLocked: (S.goat ? [] : [{ name: '山羊', av: '3841b6a27b5d285ac61bf1cc0913bd33.png' }]).concat(S.sheep ? [] : [{ name: '绵羊', av: 'a0d577d3147a19725a633e0c61b83ba4.png' }]).concat([{ name: '小猪', av: '2c813a975c17a22f0e4698c7e3a18f61.png' }]),         noHabs: !(S.habs || []).length, goatPicking: S.goat && !S.goatHabit, sheepPicking: S.sheep && !S.sheepHabit, goatMapOn: !!S.goat, sheepMapOn: !!S.sheep,         goatChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ goatHabit: h.name, toast: '山羊对应「' + h.name + '」了，每天打卡它就产一瓶羊奶' }); } }; }),         sheepChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ sheepHabit: h.name, toast: '绵羊对应「' + h.name + '」了，打卡 3 次产一团毛线' }); } }; }),
+        barnAnimals: (S.cowbrown ? [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: '', name: '棕色奶牛 · 自选习惯', rule: catTxt('milk'), status: cb.t, sc: cb.c }] : [{ img: SPR.cow, av: '45622cf3aea12a8215c69b839e586724.png', lk: 'lk', name: '棕色奶牛 · 未解锁', rule: '点这里去商店领养。', status: '', sc: '#8A5A2B', go: function () { self.setState({ sheet: 'shop', shopTab: 'animal', toast: '' }); } }]).concat(S.goat ? [{ img: IMG.goat, av: '3841b6a27b5d285ac61bf1cc0913bd33.png', lk: '', name: '山羊 · 羊奶', rule: catTxt('goat'), status: goatDone ? '今天完成了 → 今晚收 ' + goatDone + ' 瓶羊奶' : '今天还没完成，今晚没有羊奶', sc: goatDone ? '#2F6B2E' : '#8A8178' }] : []).concat(S.sheep ? [{ img: IMG.sheep, av: 'a0d577d3147a19725a633e0c61b83ba4.png', lk: '', name: '绵羊 · 毛线', rule: catTxt('sheep') + '；完成 3 个任务产 1 团毛线', status: '毛长了 ' + (((S.sheepWool || 0) + sheepDone) % 3) + ' / 3' + (sheepDone ? '（今天完成了 ' + sheepDone + ' 个）' : ''), sc: sheepDone ? '#2F6B2E' : '#8A8178' }] : []),
+        barnLocked: (S.goat ? [] : [{ go: function () { self.setState({ sheet: 'shop', shopTab: 'animal', toast: '' }); }, name: '山羊', av: '3841b6a27b5d285ac61bf1cc0913bd33.png' }]).concat(S.sheep ? [] : [{ go: function () { self.setState({ sheet: 'shop', shopTab: 'animal', toast: '' }); }, name: '绵羊', av: 'a0d577d3147a19725a633e0c61b83ba4.png' }]).concat([{ go: function () { self.setState({ sheet: 'shop', shopTab: 'animal', toast: '' }); }, name: '小猪', av: '2c813a975c17a22f0e4698c7e3a18f61.png' }]),         noHabs: !(S.habs || []).length, goatPicking: false, sheepPicking: false, goatMapOn: !!S.goat, sheepMapOn: !!S.sheep,         goatChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ goatHabit: h.name, toast: '山羊对应「' + h.name + '」了，每天打卡它就产一瓶羊奶' }); } }; }),         sheepChoices: S.habs.map(function (h) { return { name: h.name, pick: function () { self.setState({ sheepHabit: h.name, toast: '绵羊对应「' + h.name + '」了，打卡 3 次产一团毛线' }); } }; }),
         settle: function () {
           var st = Object.assign({}, S.stock), got = [];
           Object.keys(harvestCrops).forEach(function (c) { if (harvestCrops[c]) { st[c] += harvestCrops[c]; got.push(CN[c] + ' ×' + harvestCrops[c]); } });
           if (lifeDone) { st.egg += lifeDone; got.push('鸡蛋 ×' + lifeDone); }
-          if (duckDone) { st.duckegg += duckDone; got.push('鸭蛋 ×' + duckDone); }           if (goatDone) { st.goatmilk = (st.goatmilk || 0) + 1; got.push('羊奶 ×1'); }
+          if (duckDone) { st.duckegg += duckDone; got.push('鸭蛋 ×' + duckDone); }           if (goatDone) { st.goatmilk = (st.goatmilk || 0) + goatDone; got.push('羊奶 ×' + goatDone); } var swlD = (S.sheepWool || 0) + sheepDone, woolD = Math.floor(swlD / 3); if (woolD) { st.wool = (st.wool || 0) + woolD; got.push('毛线 ×' + woolD); }
           if (milkTonight) { st.milk += milkTonight; got.push('牛奶 ×' + milkTonight); } if (sleepHalf) { st.halfmilk = (st.halfmilk || 0) + 1; got.push('半瓶牛奶 ×1'); if (st.halfmilk >= 2) { st.milk += Math.floor(st.halfmilk / 2); st.halfmilk = st.halfmilk % 2; got.push('两个半瓶合成了 1 瓶牛奶'); } }
-          self.setState({ stock: st, carry: newCarry, st: {}, slept: false, woke: false, info: null,
+          self.setState({ stock: st, carry: newCarry, st: {}, slept: false, woke: false, info: null, sheepWool: ((S.sheepWool || 0) + sheepDone) % 3,
             toast: S.winter ? '冬眠中，今晚不结算。' : got.length ? '新的一天！昨晚收获：' + got.join('、') + '，已放进杂货店库存。作物回到幼苗，今日任务也刷新了。' : '昨天没有完成相关任务，今晚没有收获。作物还是幼苗。' });
         },
         winter: S.winter, winterLabel: S.winter ? '结束冬眠' : CAL.real ? '冬眠模式' : '演示：冬眠', winterBtnBg: S.winter ? '#E8EEF6' : '#FFFFFF',
@@ -4419,8 +4466,9 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       delEv: function () { self.setState({ events: EVENTS.filter(function (e) { return e.id !== S.evSel; }), sheet: null }); },
       menuUrgOpts: URGL.map(function (l) { return urgBtn(URG[S.menu] || 0, l, function () { var u = Object.assign({}, URG); u[S.menu] = l[0]; self.setState({ urg: u }); }); }),
       toggleMenuPin: function () { var p = Object.assign({}, PIN); p[S.menu] = !p[S.menu]; self.setState({ pin: p }); }, menuPinStr: PIN[S.menu] ? 'true' : 'false', mpTrack: sw(PIN[S.menu]).t, mpKnob: sw(PIN[S.menu]).k,
-      catRows: ACT.map(function (k) { var p = S.map[k], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋' }; return { name: C[k][0], color: C[k][1], img: C[k][3], item: p ? nm[p] || C[k][4] : '未配', go: function () { self.setState({ sheet: 'cat', catSel: k, hexIn: '' }); } }; }),
-      catEdit: (function () { var k = C[S.catSel] ? S.catSel : 'job', p = S.map[k], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋' }; return { name: C[k][0], color: C[k][1], img: C[k][3], item: p ? nm[p] || C[k][4] : '还没配' }; })(),
+      catRows: ACT.map(function (k) { var ps = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]), nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋', goat: '羊奶', sheep: '毛线' }; return { name: C[k][0], color: C[k][1], img: C[k][3], item: ps.length ? ps.map(function (p) { return nm[p] || p; }).join('、') : '未配', go: function () { self.setState({ sheet: 'cat', catSel: k, hexIn: '' }); } }; }),
+      catEdit: (function () { var k = C[S.catSel] ? S.catSel : 'job', ps = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]), nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋', goat: '羊奶', sheep: '毛线' }; return { name: C[k][0], color: C[k][1], img: C[k][3], item: ps.length ? ps.map(function (p) { return nm[p] || p; }).join('、') : '还没配' }; })(),
+      catProds: (function () { var k = C[S.catSel] ? S.catSel : 'job', ps = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]); return [['wheat', '小麦', '6c90803f8947a8bd39cbb384b4c2cdff.png', true], ['tomato', '番茄', '15c5e50a24e8f346ed0193cc563d03d1.png', true], ['potato', '土豆', '794b5a9617216e2dfb2707dca824cbd5.png', true], ['egg', '小鸡 · 鸡蛋', '1f3cda9effd5cf07ff89d547cf2ea2f3.png', !!S.chick], ['duck', '鸭子 · 鸭蛋', 'cd1d70c7467e57c6adaa09649756ab9c.png', !!S.duck], ['milk', '棕色奶牛 · 牛奶', '45622cf3aea12a8215c69b839e586724.png', !!S.cowbrown], ['goat', '山羊 · 羊奶', '3841b6a27b5d285ac61bf1cc0913bd33.png', !!S.goat], ['sheep', '绵羊 · 毛线', 'a0d577d3147a19725a633e0c61b83ba4.png', !!S.sheep]].map(function (x) { var on = ps.indexOf(x[0]) >= 0; return { name: x[1] + (x[3] ? '' : '（未领养）'), img: x[2], on: on, cls: (on ? 'on' : '') + (x[3] ? '' : ' lk'), go: function () { if (!x[3]) { self.setState({ toast: '还没有' + x[1].split(' · ')[0] + '，去商店领养后就能选它。' }); return; } var m = Object.assign({}, S.map), cur = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(m[k]).slice(); if (on) cur = cur.filter(function (p) { return p !== x[0]; }); else cur.push(x[0]); if (cur.length) m[k] = cur; else delete m[k]; self.setState({ map: m }); } }; }); })(),
       swatches: SWATCHES.map(function (w) { var k = C[S.catSel] ? S.catSel : 'job', on = C[k][1].toLowerCase() === w[1].toLowerCase(); return { name: w[0], hex: w[1], ring: on ? '0 0 0 3px #FFF8EE, 0 0 0 5px #2B2622' : 'inset 0 0 0 1px rgba(0,0,0,0.06)', go: function () { var cc = Object.assign({}, S.catColor); cc[k] = w[1]; self.setState({ catColor: cc }); } }; }),
       swName: (function () { var k = C[S.catSel] ? S.catSel : 'job', hit = SWATCHES.filter(function (w) { return w[1].toLowerCase() === C[k][1].toLowerCase(); })[0]; return hit ? '现在：' + hit[0] + ' ' + hit[1] : '现在：自选 ' + C[k][1]; })(),
       typeHex: function (e) { self.setState({ hexIn: e && e.target ? e.target.value : '' }); },
@@ -4753,7 +4801,11 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       },
       openMill: function () { self.setState({ sheet: 'recipe', fromMill: true, info: null, toast: '' }); },
       ovImg: (['hfurn', 'hlog', 'stamps', 'hcal'].indexOf(S.sheet) >= 0 || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) ? 'linear-gradient(rgba(43,38,34,0.42), rgba(43,38,34,0.42)), url(' + '46f6cd913b6ce44b19d37ee8048dda31.jpg' + '), linear-gradient(#FFF8EE, #FFF8EE)' : 'none',
-      menuIsWork: menuIsWork, sheetOpen: !!S.sheet, shSkin: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'wood' : '', woodOn: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0, tx: (function () { var FD = window.__dmFD = {"wt_field": "农田", "wt_coop": "咯咯嘎小院", "wt_barn": "哞咩哼牧场", "f_stamp": "今晚 12:00 收获", "f_note": "每种作物对应一类工作 / 学习任务。完成 1 个就长满一次，做了一半长半格。今晚 12 点按长满的次数收获。", "f_foot": "新种子：完成周任务，或之后在商店购买。每种作物只有一块地。", "c_note": "每种动物对应一个生活习惯，每样只有一只。今天完成这个习惯，今晚就收 1 份。", "c_duck": "鸭子 · 未解锁", "c_duck2": "完成一个周任务，或之后在商店购买。", "c_shop": "去商店买鸭子", "b_cow": "黑白奶牛", "b_chip": "睡眠", "b_rule": "按时睡 + 按时起 = 1 瓶牛奶；只做到一样，收半瓶", "b_slept": "昨晚按时睡", "b_woke": "今早按时起", "b_week": "本周已收", "b_unit": "瓶牛奶", "b_rew": "这周 7 天都收满瓶，周日多一罐特浓牛奶", "b_soon": "还没来的小伙伴", "b_soon2": "周任务或商店"}, o = {}, cur = S.nlTxt || {}; Object.keys(FD).forEach(function (k) { o[k] = (cur[k] != null && cur[k] !== '') ? cur[k] : FD[k]; }); return o; })(), woodKey: 'wt_' + S.sheet, woodTitle: (function () { var cur = S.nlTxt || {}, k = 'wt_' + S.sheet; return (cur[k] != null && cur[k] !== '') ? cur[k] : ({ field: '农田', coop: '咯咯嘎小院', barn: '哞咩哼牧场' })[S.sheet] || ''; })(), woodIc: ({ field: '6c90803f8947a8bd39cbb384b4c2cdff.png', coop: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', barn: '1274e5bd2efc9f6d086e8e3a498f5ce8.png' })[S.sheet] || '', woodTag: ({ field: '工作 · 学习', coop: '习惯', barn: '睡眠 · 习惯' })[S.sheet] || '', farmZoom: S.farmOpen && ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'fz fz-' + S.sheet : '', sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
+      menuIsWork: menuIsWork, sheetOpen: !!S.sheet, shSkin: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'wood' : '', aniNew: (window.__dmAN = (function () { if (S.sheet || S.ob !== 'done') return null; var seen = S.aniSeen || {}, L = [['chick', 'egg', '小鸡', '鸡蛋', '1f3cda9effd5cf07ff89d547cf2ea2f3.png'], ['duck', 'duck', '鸭子', '鸭蛋', 'cd1d70c7467e57c6adaa09649756ab9c.png'], ['cowbrown', 'milk', '棕色奶牛', '牛奶', '45622cf3aea12a8215c69b839e586724.png'], ['goat', 'goat', '山羊', '羊奶', '3841b6a27b5d285ac61bf1cc0913bd33.png'], ['sheep', 'sheep', '绵羊', '毛线', 'a0d577d3147a19725a633e0c61b83ba4.png']];
+      for (var ai = 0; ai < L.length; ai++) { var a = L[ai]; if (!S[a[0]] || seen[a[0]]) continue; var has = Object.keys(S.map || {}).some(function (k) { if (ACT.indexOf(k) < 0) return false; return (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]).indexOf(a[1]) >= 0; }); if (has) continue;
+        return (function (a) { var mark = function (extra) { var sn = Object.assign({}, S.aniSeen || {}); sn[a[0]] = 1; self.setState(Object.assign({ aniSeen: sn }, extra || {})); };
+          return { av: a[4], title: a[2] + '到了！', short: a[2], text: '它还没有对应的分类。给它选一个分类（可以选好几个），以后完成这些分类的任务，它就会产出' + a[3] + (a[1] === 'sheep' ? '（完成 3 个任务产 1 团）' : '') + '。', go: function () { mark({ sheet: 'cats' }); }, later: function () { mark(); } }; })(a); }
+      return null; })()) || {}, aniNewOn: !!window.__dmAN, woodOn: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0, tx: (function () { var FD = window.__dmFD = {"wt_field": "农田", "wt_coop": "咯咯嘎小院", "wt_barn": "哞咩哼牧场", "f_stamp": "今晚 12:00 收获", "f_note": "每种作物对应一类工作 / 学习任务。完成 1 个就长满一次，做了一半长半格。今晚 12 点按长满的次数收获。", "f_foot": "新种子：完成周任务，或之后在商店购买。每种作物只有一块地。", "c_note": "每种动物对应你在「设置 · 分类」里选的分类。完成这个分类的任务，今晚就收 1 份。", "c_duck": "鸭子 · 未解锁", "c_duck2": "点这里去商店领养。", "c_shop": "去商店买鸭子", "b_cow": "黑白奶牛", "b_chip": "睡眠", "b_rule": "按时睡 + 按时起 = 1 瓶牛奶；只做到一样，收半瓶", "b_slept": "昨晚按时睡", "b_woke": "今早按时起", "b_week": "本周已收", "b_unit": "瓶牛奶", "b_rew": "这周 7 天都收满瓶，周日多一罐特浓牛奶", "b_soon": "还没来的小伙伴", "b_soon2": "周任务或商店"}, o = {}, cur = S.nlTxt || {}; Object.keys(FD).forEach(function (k) { o[k] = (cur[k] != null && cur[k] !== '') ? cur[k] : FD[k]; }); return o; })(), woodKey: 'wt_' + S.sheet, woodTitle: (function () { var cur = S.nlTxt || {}, k = 'wt_' + S.sheet; return (cur[k] != null && cur[k] !== '') ? cur[k] : ({ field: '农田', coop: '咯咯嘎小院', barn: '哞咩哼牧场' })[S.sheet] || ''; })(), woodIc: ({ field: '6c90803f8947a8bd39cbb384b4c2cdff.png', coop: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', barn: '1274e5bd2efc9f6d086e8e3a498f5ce8.png' })[S.sheet] || '', woodTag: ({ field: '工作 · 学习', coop: '习惯', barn: '睡眠 · 习惯' })[S.sheet] || '', farmZoom: S.farmOpen && ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'fz fz-' + S.sheet : '', sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
       close: function () { if (S.sheet === 'ob' && !(S.mbox || []).some(function (x) { return x.kind === 'first'; })) return; if (S.sheet === 'hfurn' || S.sheet === 'hlog' || S.sheet === 'stamps' || S.sheet === 'hcal' || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) { self.setState({ sheet: 'home', toast: '' }); return; } if ((S.sheet === 'furn' || S.sheet === 'ware' || S.sheet === 'recipe') && !S.fromMill) { self.setState({ sheet: 'store', toast: '' }); return; } self.setState({ sheet: null, menu: null, sowing: null, info: null, toast: '' }); },
       tabs: [['today', '今日'], ['moo', '小moo'], ['town', '小镇'], ['plan', '目标'], ['me', '我的']].map(function (t) { var on = S.tab === t[0]; return { label: t[1], center: t[0] === 'town', side: t[0] !== 'town', ico: NAVICO(t[0], on), cbg: on ? '#F6D58A' : '#FFF3D6', fg: on ? '#4A3424' : '#9A8C7C', fw: on ? 700 : 500, lift: on ? '-2px' : '0', dot: t[0] === 'moo' && (S.mailFlag || (S.mooUnread && S.tier !== 'free')) && !on ? 'block' : t[0] === 'town' ? 'none' : 'none', go: goTab(t[0]) }; }),
       partDone: function () { setSt(S.menu, { s: 'part', when: '明天' }); },
@@ -4765,12 +4817,12 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       demoUnlock: function () { if (!S.tomato) self.setState({ sheet: 'unlock' }); },
       demoUnlockLabel: S.tomato ? '番茄种子已种下' : '演示：完成一个目标，获得番茄种子',
       unlockChoices: ['jp', 'sport', 'job', 'art', 'life'].map(function (k) {
-        var used = !!S.map[k];
+        var used = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]).length > 0;
         return { label: C[k][0] + (used ? '（已有田地）' : ''), bg: used ? '#F4EDE2' : '#FFFFFF',
-          pick: function () { var m = Object.assign({}, S.map); Object.keys(m).forEach(function (x) { if (m[x] === 'tomato') delete m[x]; }); m[k] = 'tomato'; self.setState({ map: m, tomato: true, sheet: 'field', toast: '拿到番茄种子了，点一块空地种下吧' }); } };
+          pick: function () { var m = Object.assign({}, S.map), cur = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(m[k]).filter(function (p) { return p !== 'tomato'; }); cur.push('tomato'); m[k] = cur; self.setState({ map: m, tomato: true, sheet: 'field', toast: '拿到番茄种子了，点一块空地种下吧' }); } };
       }),
       farmSlots: (function () {
-        var catOf = function (prod) { var r = '未分配'; Object.keys(S.map).forEach(function (k) { if (S.map[k] === prod) r = C[k][0] + '任务'; }); return r; };
+        var catOf = function (prod) { var r = []; Object.keys(S.map).forEach(function (k) { if (C[k] && (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]).indexOf(prod) >= 0) r.push(C[k][0]); }); return r.length ? r.join('、') + '任务' : '未分配'; };
         return [
           { name: '牛棚 · 1 头奶牛', note: '按时睡觉 → 牛奶（固定）', img: IMG.milk, op: '1', filter: 'none' },
           { name: '鸡舍 · 1 只鸡', note: catOf('egg') + ' → 鸡蛋 · 再完成 20 次解锁第 2 只鸡', img: IMG.egg, op: '1', filter: 'none' },
@@ -5165,8 +5217,8 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       repTabs: [['day', '日'], ['week', '周'], ['month', '月']].map(function (t) { var on = S.rep === t[0]; return { label: t[1], bg: on ? '#FFFFFF' : 'transparent', fw: on ? 700 : 400, go: function () { self.setState({ rep: t[0] }); } }; }),
       rep: { stats: R.stats.map(function (s) { return { v: s[0], k: s[1] }; }), chartTitle: R.chartTitle, note: R.note, bars: R.bars.map(function (b) { return { l: b[0], h: Math.max(b[1], 2) + '%', c: b[1] ? '#A3A0C4' : '#EDE5D8' }; }) },
       fields: ACT.map(function (k) {
-        var p = S.map[k], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', duck: '鸭蛋' };
-        return { cat: C[k][0], item: p ? nm[p] : '还没有对应的田地', img: p ? IMG[p] : '', hasImg: !!p, noImg: !p };
+        var ps = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]), p = ps[0], nm = { wheat: '小麦', potato: '土豆', egg: '鸡蛋', tomato: '番茄', milk: '牛奶', duck: '鸭蛋', goat: '羊奶', sheep: '毛线' };
+        return { cat: C[k][0], item: ps.length ? ps.map(function (x) { return nm[x] || x; }).join('、') : '还没有对应的田地', img: p ? IMG[p] || '' : '', hasImg: !!(p && IMG[p]), noImg: !(p && IMG[p]) };
       })
     });
   }
