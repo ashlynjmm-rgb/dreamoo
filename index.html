@@ -980,16 +980,20 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
 .cprod.on i{background:#6FA552;border-color:#6FA552;color:#fff}
 .cprod.lk{opacity:.5}
 /* new animal guide */
-.anew{position:absolute;z-index:60;inset:0;background:rgba(43,38,34,0.45);display:flex;align-items:center;justify-content:center;padding:24px}
-.anew-card{width:100%;max-width:320px;background:#FFF8EE;border-radius:24px;padding:24px 20px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;box-shadow:0 12px 32px rgba(40,25,10,.3);animation:dmWoodUp .4s cubic-bezier(.3,1.3,.5,1)}
-.anew-av{width:86px;height:86px;border-radius:50%;box-shadow:0 0 0 4px #FFFFFF,0 0 0 6px #F0E3CC}
-.anew-t{font-size:19px;color:#2B2622}
-.anew-p{margin:0;font-size:13.5px;line-height:1.7;color:#6B625A}
-.anew-steps{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;font-size:12px;color:#6E4A12}
-.anew-steps span{background:#F6E7C4;border-radius:999px;padding:2px 9px}
-.anew-steps i{font-style:normal;color:#B9AE9E}
-.anew-go{width:100%;border:none;background:#F6D58A;color:#3D2A08;font-size:15px;font-weight:700;min-height:46px;border-radius:14px;cursor:pointer;margin-top:4px}
-.anew-later{border:none;background:transparent;color:#8A8178;font-size:13px;min-height:36px;cursor:pointer}
+.anew{position:absolute;z-index:60;inset:0;background:rgba(43,38,34,0.38);display:flex;align-items:center;justify-content:center;padding:24px}
+.anew-card{position:relative;width:100%;max-width:272px;background:#FFF8EE;border-radius:22px;padding:46px 18px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;box-shadow:0 14px 34px rgba(40,25,10,.28);animation:dmAnewIn .45s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dmAnewIn{from{transform:scale(.86) translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.anew-card::before{content:"";position:absolute;left:0;right:0;top:0;height:54px;border-radius:22px 22px 0 0;background:linear-gradient(180deg,#F8E7C3,rgba(248,231,195,0))}
+.anew-av{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:72px;height:72px;border-radius:50%;box-shadow:0 0 0 4px #FFF8EE,0 0 0 5.5px #EAD6AE,0 6px 14px rgba(80,50,20,.22)}
+.anew-t{position:relative;font-size:17px;color:#2B2622;letter-spacing:.5px}
+.anew-p{margin:0;font-size:13px;line-height:1.65;color:#6B625A;padding:0 4px}
+.anew-steps{display:flex;align-items:center;gap:4px;font-size:11.5px;color:#8A6A3A;margin-top:2px}
+.anew-steps span{background:#F4EDE2;border-radius:999px;padding:2px 9px}
+.anew-steps i{font-style:normal;color:#C4B8A6}
+.anew-btns{display:flex;gap:8px;width:100%;margin-top:8px}
+.anew-btns button{flex:1;min-height:42px;border-radius:12px;font-size:14px;cursor:pointer;border:none}
+.anew-later{background:#F4EDE2;color:#6B625A}
+.anew-go{background:#F6D58A;color:#3D2A08;font-weight:700}
 </style>
 </head><body><div id="root"></div>
 <template id="tpl">
@@ -1783,9 +1787,8 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
         <img src="{{aniNew.av}}" alt="" class="anew-av">
         <b class="anew-t">{{aniNew.title}}</b>
         <p class="anew-p">{{aniNew.text}}</p>
-        <div class="anew-steps"><span>我的</span><i>›</i><span>设置</span><i>›</i><span>分类</span><i>›</i><span>勾选{{aniNew.short}}</span></div>
-        <button type="button" onClick="{{aniNew.go}}" class="anew-go">去分类里设置</button>
-        <button type="button" onClick="{{aniNew.later}}" class="anew-later">等一下再说</button>
+        <div class="anew-steps"><span>我的</span><i>›</i><span>设置</span><i>›</i><span>分类</span></div>
+        <div class="anew-btns"><button type="button" onClick="{{aniNew.later}}" class="anew-later">等一下</button><button type="button" onClick="{{aniNew.go}}" class="anew-go">去设置</button></div>
       </div>
     </div>
   </sc-if>
@@ -4804,7 +4807,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       menuIsWork: menuIsWork, sheetOpen: !!S.sheet, shSkin: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'wood' : '', aniNew: (window.__dmAN = (function () { if (S.sheet || S.ob !== 'done') return null; var seen = S.aniSeen || {}, L = [['chick', 'egg', '小鸡', '鸡蛋', '1f3cda9effd5cf07ff89d547cf2ea2f3.png'], ['duck', 'duck', '鸭子', '鸭蛋', 'cd1d70c7467e57c6adaa09649756ab9c.png'], ['cowbrown', 'milk', '棕色奶牛', '牛奶', '45622cf3aea12a8215c69b839e586724.png'], ['goat', 'goat', '山羊', '羊奶', '3841b6a27b5d285ac61bf1cc0913bd33.png'], ['sheep', 'sheep', '绵羊', '毛线', 'a0d577d3147a19725a633e0c61b83ba4.png']];
       for (var ai = 0; ai < L.length; ai++) { var a = L[ai]; if (!S[a[0]] || seen[a[0]]) continue; var has = Object.keys(S.map || {}).some(function (k) { if (ACT.indexOf(k) < 0) return false; return (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]).indexOf(a[1]) >= 0; }); if (has) continue;
         return (function (a) { var mark = function (extra) { var sn = Object.assign({}, S.aniSeen || {}); sn[a[0]] = 1; self.setState(Object.assign({ aniSeen: sn }, extra || {})); };
-          return { av: a[4], title: a[2] + '到了！', short: a[2], text: '它还没有对应的分类。给它选一个分类（可以选好几个），以后完成这些分类的任务，它就会产出' + a[3] + (a[1] === 'sheep' ? '（完成 3 个任务产 1 团）' : '') + '。', go: function () { mark({ sheet: 'cats' }); }, later: function () { mark(); } }; })(a); }
+          return { av: a[4], title: a[2] + '到了！', short: a[2], text: '给它选一个分类，完成这个分类的任务，它就会产出' + a[3] + (a[1] === 'sheep' ? '（3 个任务 1 团）' : '') + '。', go: function () { mark({ sheet: 'cats' }); }, later: function () { mark(); } }; })(a); }
       return null; })()) || {}, aniNewOn: !!window.__dmAN, woodOn: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0, tx: (function () { var FD = window.__dmFD = {"wt_field": "农田", "wt_coop": "咯咯嘎小院", "wt_barn": "哞咩哼牧场", "f_stamp": "今晚 12:00 收获", "f_note": "每种作物对应一类工作 / 学习任务。完成 1 个就长满一次，做了一半长半格。今晚 12 点按长满的次数收获。", "f_foot": "新种子：完成周任务，或之后在商店购买。每种作物只有一块地。", "c_note": "每种动物对应你在「设置 · 分类」里选的分类。完成这个分类的任务，今晚就收 1 份。", "c_duck": "鸭子 · 未解锁", "c_duck2": "点这里去商店领养。", "c_shop": "去商店买鸭子", "b_cow": "黑白奶牛", "b_chip": "睡眠", "b_rule": "按时睡 + 按时起 = 1 瓶牛奶；只做到一样，收半瓶", "b_slept": "昨晚按时睡", "b_woke": "今早按时起", "b_week": "本周已收", "b_unit": "瓶牛奶", "b_rew": "这周 7 天都收满瓶，周日多一罐特浓牛奶", "b_soon": "还没来的小伙伴", "b_soon2": "周任务或商店"}, o = {}, cur = S.nlTxt || {}; Object.keys(FD).forEach(function (k) { o[k] = (cur[k] != null && cur[k] !== '') ? cur[k] : FD[k]; }); return o; })(), woodKey: 'wt_' + S.sheet, woodTitle: (function () { var cur = S.nlTxt || {}, k = 'wt_' + S.sheet; return (cur[k] != null && cur[k] !== '') ? cur[k] : ({ field: '农田', coop: '咯咯嘎小院', barn: '哞咩哼牧场' })[S.sheet] || ''; })(), woodIc: ({ field: '6c90803f8947a8bd39cbb384b4c2cdff.png', coop: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', barn: '1274e5bd2efc9f6d086e8e3a498f5ce8.png' })[S.sheet] || '', woodTag: ({ field: '工作 · 学习', coop: '习惯', barn: '睡眠 · 习惯' })[S.sheet] || '', farmZoom: S.farmOpen && ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'fz fz-' + S.sheet : '', sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
       close: function () { if (S.sheet === 'ob' && !(S.mbox || []).some(function (x) { return x.kind === 'first'; })) return; if (S.sheet === 'hfurn' || S.sheet === 'hlog' || S.sheet === 'stamps' || S.sheet === 'hcal' || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) { self.setState({ sheet: 'home', toast: '' }); return; } if ((S.sheet === 'furn' || S.sheet === 'ware' || S.sheet === 'recipe') && !S.fromMill) { self.setState({ sheet: 'store', toast: '' }); return; } self.setState({ sheet: null, menu: null, sowing: null, info: null, toast: '' }); },
       tabs: [['today', '今日'], ['moo', '小moo'], ['town', '小镇'], ['plan', '目标'], ['me', '我的']].map(function (t) { var on = S.tab === t[0]; return { label: t[1], center: t[0] === 'town', side: t[0] !== 'town', ico: NAVICO(t[0], on), cbg: on ? '#F6D58A' : '#FFF3D6', fg: on ? '#4A3424' : '#9A8C7C', fw: on ? 700 : 500, lift: on ? '-2px' : '0', dot: t[0] === 'moo' && (S.mailFlag || (S.mooUnread && S.tier !== 'free')) && !on ? 'block' : t[0] === 'town' ? 'none' : 'none', go: goTab(t[0]) }; }),
