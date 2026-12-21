@@ -944,10 +944,19 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
 @media (prefers-reduced-motion:reduce){.ma,.ma-walk,.ma-tail,.farmscale,div.shbox.wood{animation:none!important;transition:none!important}}
 
 body.dmtxted .wstamp{pointer-events:auto;z-index:4}
-body.dmtxted [data-tk]{outline:1.5px dashed rgba(178,86,28,.7);outline-offset:2px;border-radius:3px;cursor:text;-webkit-user-select:text;user-select:text}
-body.dmtxted [data-tk]:focus{outline:2px solid #B2561C;background:rgba(255,248,230,.9);color:#3D2A18}
-#dmtxt-pill{white-space:nowrap;position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:10px;background:#3D2A18;color:#FFF3DC;border-radius:999px;padding:7px 8px 7px 14px;font:600 13px -apple-system,'PingFang SC',sans-serif;box-shadow:0 6px 16px rgba(40,25,10,.3)}
-#dmtxt-pill button{border:0;border-radius:999px;background:#F6D58A;color:#3D2A08;font:700 13px inherit;padding:6px 14px;cursor:pointer}
+body.dmtxted{cursor:text}
+.dmtxt-hit{outline:2px solid #B2561C!important;outline-offset:2px;border-radius:3px}
+#dmtxt-pill{white-space:nowrap;position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:100001;display:flex;align-items:center;gap:10px;background:#3D2A18;color:#FFF3DC;border-radius:999px;padding:7px 8px 7px 14px;font:600 13px -apple-system,'PingFang SC',sans-serif;box-shadow:0 6px 16px rgba(40,25,10,.3)}
+#dmtxt-pill button{border:0;border-radius:999px;background:#F6D58A;color:#3D2A08;font:700 13px -apple-system,'PingFang SC',sans-serif;padding:6px 14px;cursor:pointer}
+#dmtxt-pop{position:fixed;left:10px;right:10px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:100002;background:#FFF8EE;border-radius:16px;padding:12px;box-shadow:0 10px 30px rgba(40,25,10,.35);font:14px -apple-system,'PingFang SC',sans-serif;color:#3D2A18;max-width:420px;margin:0 auto}
+#dmtxt-pop .o{font-size:12px;color:#8E7558;margin-bottom:6px;max-height:3.2em;overflow:hidden}
+#dmtxt-pop textarea{width:100%;box-sizing:border-box;border:1.5px solid #E2CCA6;border-radius:10px;padding:8px 10px;font:15px -apple-system,'PingFang SC',sans-serif;color:#3D2A18;background:#fff;resize:vertical;min-height:44px}
+#dmtxt-pop .r{display:flex;gap:8px;margin-top:8px;align-items:center}
+#dmtxt-pop .r span{flex:1}
+#dmtxt-pop button{border:0;border-radius:10px;padding:8px 12px;font:600 13px -apple-system,'PingFang SC',sans-serif;cursor:pointer;background:#F0E6D6;color:#5B3D22}
+#dmtxt-pop .ok{background:#3D2A18;color:#FFF3DC}
+#dmtxt-pop .rs{background:transparent;color:#B2561C;padding-left:2px}
+#dmtxt-fab{position:fixed;left:12px;bottom:calc(132px + env(safe-area-inset-bottom,0px));z-index:9998;border:0;border-radius:999px;background:#F6D58A;color:#3D2A08;font:600 13px -apple-system,'PingFang SC',sans-serif;padding:9px 14px;box-shadow:0 4px 12px rgba(60,40,10,.25);cursor:pointer}
 .srew{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#8E7558}
 .srew img{height:24px}
 </style>
@@ -2860,16 +2869,47 @@ class Component extends DCLogic {
       var pend = 0; new MutationObserver(function () { if (pend) return; pend = 1; Promise.resolve().then(function () { pend = 0; fix(document.body); scan(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
       fix(document.body); })(); }
     if (typeof window !== 'undefined' && !window.__dmTxtEdI && document.body) { window.__dmTxtEdI = 1; (function () {
-      var st = function () { return (typeof comp !== 'undefined' && comp && comp.state) ? comp : window.__dmSelf; };
-      var pill = null, on = false;
-      var mark = function () { var tt = document.querySelector('.wttl'), c0 = st(); if (tt && c0 && c0.state.sheet) tt.setAttribute('data-tk', 'wt_' + c0.state.sheet); document.querySelectorAll('[data-tk]').forEach(function (el) { if (on) { if (el.getAttribute('contenteditable') !== 'true') { el.setAttribute('contenteditable', 'true'); el.spellcheck = false; } } else el.removeAttribute('contenteditable'); }); };
-      window.__dmTxtEd = function (v) { on = !!v; document.body.classList.toggle('dmtxted', on); mark();
-        if (on && !pill) { pill = document.createElement('div'); pill.id = 'dmtxt-pill'; pill.innerHTML = '<span>点虚线框里的字就能改</span><button type="button">完成</button>'; pill.querySelector('button').onclick = function (e) { e.stopPropagation(); window.__dmTxtEd(false); }; document.body.appendChild(pill); }
-        if (!on && pill) { pill.remove(); pill = null; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } };
-      setInterval(function () { if (on) mark(); }, 400);
-      document.addEventListener('click', function (e) { if (!on) return; var t = e.target.closest && e.target.closest('[data-tk]'); if (t) { e.stopPropagation(); e.preventDefault(); } }, true);
-      document.addEventListener('keydown', function (e) { if (on && e.key === 'Enter' && e.target.closest && e.target.closest('[data-tk]')) { e.preventDefault(); e.target.blur(); } }, true);
-      document.addEventListener('focusout', function (e) { var el = e.target.closest && e.target.closest('[data-tk]'); if (!el || !on) return; var k = el.getAttribute('data-tk'), v = (el.innerText || '').replace(/\s+$/, '').replace(/\n/g, ' '); var c = st(); if (!c) return; var o = Object.assign({}, c.state.nlTxt || {}), D = window.__dmFD || {}; if (!v || v === D[k]) delete o[k]; else o[k] = v; c.setState({ nlTxt: o }); }, true);
+      var C = function () { return (typeof comp !== 'undefined' && comp && comp.state) ? comp : window.__dmSelf; };
+      var MAP = function () { var c = C(); return (c && c.state.nlTxt && c.state.nlTxt.__map) || {}; };
+      var SKIP = '#dmtut-ed,#dmtxt-pop,#dmtxt-pill,#dmtxt-fab,#dmtut-fab,.dmtut-bub,script,style,textarea,input,select,[contenteditable="true"]';
+      var busy = false, queued = false;
+      var apply = function () { queued = false; var m = MAP(); if (!Object.keys(m).length) return; busy = true;
+        var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, todo = [];
+        while ((n = w.nextNode())) { var v = n.nodeValue; if (!v || !v.trim()) continue; var p = n.parentElement; if (!p || p.closest(SKIP)) continue; var k = v.trim();
+          if (m[k] != null && m[k] !== k) todo.push([n, v, k]); else if (n.__dmO && n.__dmV === v && m[n.__dmO] == null) { todo.push([n, v, null]); } }
+        todo.forEach(function (x) { var n2 = x[0], v2 = x[1]; if (x[2] == null) { n2.nodeValue = v2.replace(n2.__dmV.trim(), n2.__dmO); n2.__dmV = null; n2.__dmO = null; return; } var nv = v2.replace(x[2], m[x[2]]); n2.__dmO = x[2]; n2.__dmV = nv; n2.nodeValue = nv; });
+        busy = false; };
+      var sched = function () { if (busy || queued) return; queued = true; requestAnimationFrame(apply); };
+      new MutationObserver(sched).observe(document.body, { childList: true, subtree: true, characterData: true });
+      setTimeout(sched, 300);
+      window.__dmTxtApply = sched;
+      var on = false, pill = null, pop = null, fab = null;
+      var save = function (orig, val) { var c = C(); if (!c) return; var o = Object.assign({}, c.state.nlTxt || {}), m = Object.assign({}, o.__map || {}); val = (val || '').replace(/\s+$/, ''); if (!val || val === orig) delete m[orig]; else m[orig] = val; o.__map = m; c.setState({ nlTxt: o }); setTimeout(sched, 30); };
+      var closePop = function () { if (pop) { pop.remove(); pop = null; } };
+      var openPop = function (node, el) { closePop(); var cur = node.nodeValue.trim(), orig = node.__dmO || cur;
+        pop = document.createElement('div'); pop.id = 'dmtxt-pop';
+        pop.innerHTML = '<div class="o"></div><textarea rows="2"></textarea><div class="r"><button type="button" class="rs">恢复原文</button><span></span><button type="button" class="cx">取消</button><button type="button" class="ok">保存</button></div>';
+        pop.querySelector('.o').textContent = '原文：' + orig; var ta = pop.querySelector('textarea'); ta.value = cur;
+        pop.querySelector('.ok').onclick = function () { save(orig, ta.value); closePop(); };
+        pop.querySelector('.cx').onclick = closePop;
+        pop.querySelector('.rs').onclick = function () { save(orig, orig); closePop(); };
+        ta.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); save(orig, ta.value); closePop(); } });
+        document.body.appendChild(pop); setTimeout(function () { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 30);
+        if (el) { el.classList.add('dmtxt-hit'); setTimeout(function () { el.classList.remove('dmtxt-hit'); }, 900); } };
+      var textAt = function (e) { var x = e.clientX, y = e.clientY, n = null;
+        if (document.caretRangeFromPoint) { var r = document.caretRangeFromPoint(x, y); if (r && r.startContainer && r.startContainer.nodeType === 3) n = r.startContainer; }
+        else if (document.caretPositionFromPoint) { var q = document.caretPositionFromPoint(x, y); if (q && q.offsetNode && q.offsetNode.nodeType === 3) n = q.offsetNode; }
+        if (n && n.nodeValue.trim()) { var rg = document.createRange(); rg.selectNodeContents(n); var bx = rg.getBoundingClientRect(); if (x < bx.left - 6 || x > bx.right + 6 || y < bx.top - 6 || y > bx.bottom + 6) n = null; }
+        if (!n) { var t = e.target; if (t && t.childNodes) for (var i = 0; i < t.childNodes.length; i++) { var c = t.childNodes[i]; if (c.nodeType === 3 && c.nodeValue.trim()) { n = c; break; } } }
+        return n; };
+      var mine = function (t) { return t && t.closest && t.closest('#dmtxt-pop,#dmtxt-pill,#dmtxt-fab'); };
+      ['pointerdown', 'mousedown', 'touchstart', 'touchend', 'mouseup', 'pointerup'].forEach(function (ev) { document.addEventListener(ev, function (e) { if (!on || mine(e.target)) return; e.stopPropagation(); if (ev !== 'touchstart' && ev !== 'pointerdown' && ev !== 'mousedown') {} }, true); });
+      document.addEventListener('click', function (e) { if (!on || mine(e.target)) return; e.stopPropagation(); e.preventDefault(); var n = textAt(e); if (!n) return; var p = n.parentElement; if (!p || p.closest(SKIP)) return; openPop(n, p); }, true);
+      window.__dmTxtEd = function (v) { on = !!v; document.body.classList.toggle('dmtxted', on); if (!on) closePop();
+        if (on && !pill) { pill = document.createElement('div'); pill.id = 'dmtxt-pill'; pill.innerHTML = '<span>点任意文字就能改</span><button type="button">完成</button>'; pill.querySelector('button').onclick = function () { window.__dmTxtEd(false); }; document.body.appendChild(pill); }
+        if (!on && pill) { pill.remove(); pill = null; } if (fab) fab.style.display = on ? 'none' : ''; };
+      setInterval(function () { var f0 = document.getElementById('dmtut-fab'); if (f0 && !fab) { fab = document.createElement('button'); fab.type = 'button'; fab.id = 'dmtxt-fab'; fab.textContent = '✏️ 改字'; fab.onclick = function (e) { e.stopPropagation(); window.__dmTxtEd(true); }; document.body.appendChild(fab); }
+        if (fab && f0) fab.style.display = (on || f0.style.display === 'none') ? 'none' : ''; }, 600);
     })(); }
     if (typeof window !== 'undefined' && !window.__dmAniTap && document.body) { window.__dmAniTap = 1; document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mtap'); if (!b) return; var k = b.getAttribute('data-tap'), sc = b.closest('.farmscale'); if (!sc) return; var a = sc.querySelector('[data-ma="' + k + '"]'); if (a && !a.classList.contains('off')) { a.classList.remove('react'); void a.offsetWidth; a.classList.add('react'); clearTimeout(a._rt); a._rt = setTimeout(function () { a.classList.remove('react'); }, 1100); } var old = sc.querySelector('.msay'); if (old) old.remove(); var sp = document.createElement('span'); sp.className = 'msay'; sp.textContent = b.getAttribute('data-say') || ''; sp.style.left = (parseFloat(b.style.left) + parseFloat(b.style.width) / 2) + 'px'; sp.style.top = (parseFloat(b.style.top) - 6) + 'px'; sc.appendChild(sp); setTimeout(function () { sp.remove(); }, 1300); }, true); }
     if (typeof window !== 'undefined' && !window.__dmFarmFit && document.body) { window.__dmFarmFit = 1; setInterval(function () { var f = document.querySelector('.farmfull'); if (!f) return; var w = f.clientWidth, h = f.clientHeight; if (!w || !h) return; var v = Math.max((w + 10) / 390, (h + 8) / 692).toFixed(4); if (f.style.getPropertyValue('--fs') !== v) f.style.setProperty('--fs', v); }, 250); }
