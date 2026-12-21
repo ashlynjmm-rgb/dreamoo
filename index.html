@@ -2763,7 +2763,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
                   <span style="display: {{fz.intEmptyDisp}}; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 70%; text-align: center; font-size: 13px; font-weight: 700; color: #6E4A12; background: rgba(255,250,240,0.92); padding: 8px 10px; border-radius: 12px">{{fz.intEmpty}}</span>
                   <sc-for list="{{fz.icells}}" as="ic" hint-placeholder-count="8">
                     <button type="button" class="fzcell" data-fz="{{ic.key}}" onPointerDown="{{ic.down}}" onPointerUp="{{ic.up}}" onPointerLeave="{{ic.leave}}" onPointerCancel="{{ic.leave}}" onPointerMove="{{ic.move}}" onContextMenu="{{ic.ctx}}" aria-label="{{ic.aria}}" style="position: absolute; left: {{ic.l}}%; top: {{ic.t}}%; width: {{ic.w}}%; height: {{ic.h}}%; border: none; background: transparent; padding: 0; cursor: pointer; display: flex; align-items: flex-end; justify-content: center; -webkit-touch-callout: none; user-select: none; touch-action: manipulation">
-                      <img src="{{ic.img}}" alt="" draggable="false" style="max-width: {{ic.mw}}; max-height: 80%; object-fit: contain; filter: {{ic.filter}}; opacity: {{ic.op}}; pointer-events: none">
+                      <img src="{{ic.img}}" alt="" draggable="false" style="height: {{ic.ih}}; width: auto; max-width: 90%; margin-bottom: -2%; object-fit: contain; filter: {{ic.filter}}; opacity: {{ic.op}}; pointer-events: none">
                       <span style="display: {{ic.lblDisp}}; position: absolute; top: 6%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10px; font-weight: 700; color: #FFFFFF; background: {{ic.lblBg}}; padding: 2px 7px; border-radius: 999px; pointer-events: none">{{ic.lbl}}</span>
                       <span style="display: {{ic.nDisp}}; position: absolute; top: 5%; right: 6%; min-width: 18px; font-size: 11px; font-weight: 700; line-height: 18px; text-align: center; border-radius: 9px; background: #F6D58A; color: #3D2A08; border: 1px solid #C4964A; pointer-events: none">{{ic.n}}</span>
                     </button>
@@ -4940,7 +4940,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
             var n = S.shelf[it] || 0, st = S.stock[it] || 0, nm2 = SHELF_ITEMS[it][0], pr = SHELF_ITEMS[it][2];
             var lp = lpFns(function () { if ((S.shelf[it] || 0) < 1) return; move(it, -1); self.setState({ toast: nm2 + ' 拿回仓库 1 个' }); },
               function () { if ((S.stock[it] || 0) < 1) { var wr = WARE.filter(function (w) { return w[0] === it; })[0], made = wr && /配方/.test(wr[5] || ''); self.setState({ toast: '仓库里没有' + nm2 + '了，' + (made ? '可以去配方里做。' : '完成对应的任务就能收获。') }); return; } move(it, 1); hop([it]); });
-            return { key: it, l: g[0], t: g[1], w: g[2], h: g[3], tl: g[4], tt: g[5], price: pr + 'G', img: SHELF_ICON[it], mw: it === 'butter' ? '86%' : '64%',
+            return { key: it, l: g[0], t: g[1], w: g[2], h: g[3], tl: g[4], tt: g[5], price: pr + 'G', img: SHELF_ICON[it], ih: ({ milk: 74, bigmilk: 76, goatmilk: 86, pudding: 58, tpudding: 64, cheese: 62, gcheese: 66, butter: 44 }[it] || 70) + '%',
               filter: n ? 'drop-shadow(0 3px 2px rgba(110,90,60,0.28))' : 'grayscale(1)', op: n ? '1' : (st ? '0.45' : '0.22'),
               nDisp: n ? 'block' : 'none', n: n, lblDisp: n ? 'none' : 'block', lbl: st ? '点我上货' : '仓库没货', lblBg: st ? '#E89B3C' : '#B5AA9E',
               aria: nm2 + '，架上 ' + n + ' 个，仓库 ' + st + ' 个。点一下上 1 个，长按拿回 1 个',
