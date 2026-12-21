@@ -854,7 +854,24 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
 .wtag::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#A8703C;box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
 .whelp{flex:none;margin-left:10px;width:24px;height:24px;border-radius:50%;border:0;padding:0;cursor:pointer;font:800 14px/24px inherit;color:#7A4D25;background:rgba(255,240,210,.92);box-shadow:0 1px 1px rgba(50,25,8,.4)}
 .ipips{display:flex;gap:6px;margin:2px 0}.ipip{flex:1;font-size:11px;color:#A89F95;text-align:center}.ipip i{display:block;height:6px;border-radius:3px;background:#EFE6D7;margin-bottom:4px}.ipip.on{color:#2F6B2E;font-weight:600}.ipip.on i{background:#8CBF6A}
-.wplot.empty .wstk{font-weight:600!important}.wplot .wn{top:-6px!important;right:-4px!important;align-items:center;gap:2px;background:#fff!important;border:2px solid #E3A33B;border-radius:99px!important;padding:1px 7px 1px 3px!important;font-size:12px!important;font-weight:800!important;color:#6E4A12!important;line-height:16px;box-shadow:0 2px 3px rgba(90,55,25,.25)!important;z-index:2}.wplot .wn img{width:16px;height:16px;object-fit:contain}.wplot.empty{opacity:.62!important;filter:saturate(.7)}
+.wplot.empty .wstk{font-weight:600!important}
+.pcrate{position:relative;padding:16px 10px 20px;border-radius:14px;background:linear-gradient(180deg,#E3BF88,#CFA266);box-shadow:inset 0 0 0 1.5px #A97A45,inset 0 -9px 0 #BE8F55,inset 0 -10.5px 0 #A97A45,0 2px 0 #9C6D3D,0 4px 6px rgba(80,50,20,.18)}
+.pshelf{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:14px 10px}
+.pk{position:relative;width:84px;border:0;padding:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .18s ease;font:inherit}
+.pkp{position:relative;display:block;width:100%;aspect-ratio:224/300}
+.pkimg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(80,45,15,.35))}
+.pknm{position:absolute;left:14%;right:14%;bottom:5.5%;height:13%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#5B3D22;letter-spacing:1px;white-space:nowrap}
+.pkcat{margin-top:6px;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap;box-shadow:0 1px 0 rgba(120,80,40,.3)}
+.pkpips{display:flex;gap:3px;width:72%;margin-top:5px}.pkpips i{flex:1;height:5px;border-radius:3px;background:rgba(110,70,30,.25)}.pkpips i.on{background:#7DB35C}
+.pkbdg{position:absolute;top:-8px;right:-9px;align-items:center;gap:2px;background:#fff;border:2px solid #E3A33B;border-radius:99px;padding:1px 6px 1px 3px;font-size:12px;font-weight:800;color:#6E4A12;line-height:16px;box-shadow:0 2px 3px rgba(90,55,25,.25);z-index:2}.pkbdg img{width:15px;height:15px;object-fit:contain}
+.pk.sel{transform:translateY(-6px)}.pk.sel .pkimg{filter:drop-shadow(0 0 1.5px #FFF6DF) drop-shadow(0 0 6px #F2C35B) drop-shadow(0 3px 3px rgba(80,45,15,.3))}
+.pcrate.two .pk{width:60px}.pcrate.two .pknm{font-size:10px;letter-spacing:0}.pcrate.two .pkcat{font-size:9.5px;padding:1px 6px}
+.pkpile{position:relative;width:72px;height:112px;border:0;background:none;padding:0;cursor:pointer;align-self:flex-start;margin-top:6px;font:inherit}
+.pkpile img{position:absolute;left:6px;top:4px;width:60px;filter:saturate(.45) brightness(1.04);opacity:.9}.pkpile img:nth-child(1){transform:rotate(-8deg)}.pkpile img:nth-child(2){transform:rotate(5deg)}.pkpile img:nth-child(3){transform:rotate(-1deg)}
+.pkpile span{position:absolute;left:6px;top:4px;width:60px;height:80px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#A08A6A;line-height:1.4}.pkpile b{font-size:13px}
+.pcrate.two .pkpile{width:56px;height:90px}.pcrate.two .pkpile img,.pcrate.two .pkpile span{width:46px}.pcrate.two .pkpile span{height:62px}
+.fsel{position:absolute;width:39px;height:36px;border-radius:7px;border:2px solid #FFF6DF;box-shadow:0 0 0 1.5px #E3A33B,0 0 8px rgba(255,214,120,.95);pointer-events:none;z-index:3;animation:dmFsel 1.6s ease-in-out infinite}
+@keyframes dmFsel{50%{box-shadow:0 0 0 1.5px #E3A33B,0 0 14px rgba(255,214,120,1)}}.wplot .wn{top:-6px!important;right:-4px!important;align-items:center;gap:2px;background:#fff!important;border:2px solid #E3A33B;border-radius:99px!important;padding:1px 7px 1px 3px!important;font-size:12px!important;font-weight:800!important;color:#6E4A12!important;line-height:16px;box-shadow:0 2px 3px rgba(90,55,25,.25)!important;z-index:2}.wplot .wn img{width:16px;height:16px;object-fit:contain}.wplot.empty{opacity:.62!important;filter:saturate(.7)}
 .wx{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:0;color:#6B4423;font-size:14px;font-weight:700;cursor:pointer;background:radial-gradient(circle at 40% 35%,#F7DFAE,#D2A160 70%,#A8733A);box-shadow:0 2px 2px rgba(50,25,8,.45),inset 0 -2px 2px rgba(90,50,15,.35)}
 .wstamp{position:absolute;right:18px;top:76px;width:58px;height:58px;border-radius:50%;border:2px dashed rgba(178,86,28,.55);color:#B2561C;font-size:10.5px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(8deg);opacity:.85;pointer-events:none}
 .shbox.wood>.wnote.wnote.wnote{margin-right:92px!important;margin-top:2px!important}
@@ -1420,7 +1437,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
                 <span style="font-size: 12px; line-height: 1.6; color: #4A5D73">休息日或请假时开启。作物和动物都在睡觉，杂货店店休，没有任何惩罚。</span>
               </div>
             </sc-if>
-            <div class="farmscale {{farmZoom}}" style="position: absolute; left: 50%; top: -4px; width: 390px; height: 692px; overflow: hidden; transform-origin: 50% 0; transform: translateX(-50%) scale(calc(var(--fs, 1.03) * var(--fzS, 1))) translate(var(--fzX, 0px), var(--fzY, 0px)); background: url(58e49959d84f7319e2ed2ce66aed177d.jpg) 0 0 / 390px 692px no-repeat; filter: {{mapFilter}}">
+            <div class="farmscale {{farmZoom}}" style="position: absolute; left: 50%; top: -4px; width: 390px; height: 692px; overflow: hidden; transform-origin: 50% 0; transform: translateX(-50%) scale(calc(var(--fs, 1.03) * var(--fzS, 1))) translate(var(--fzX, 0px), var(--fzY, 0px)); background: url(58e49959d84f7319e2ed2ce66aed177d.jpg) 0 0 / 390px 692px no-repeat; filter: {{mapFilter}}"><sc-if value="{{fselOn}}" hint-placeholder-val="{{false}}"><div class="fsel" style="left: {{fselX}}px; top: 118px"></div></sc-if>
               <sc-for list="{{mapCrops}}" as="mc" hint-placeholder-count="3">
                 <img src="{{mc.img}}" alt="" style="position: absolute; left: {{mc.x}}px; top: {{mc.y}}px; width: {{mc.s}}px; height: {{mc.s}}px; object-fit: contain; object-position: bottom; pointer-events: none; transform-origin: bottom center; animation: {{mc.anim}}">
               </sc-for>
@@ -2580,15 +2597,14 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
         </sc-if>
 
         <sc-if value="{{sh.field}}" hint-placeholder-val="{{false}}">
-          <div class="wbed">
-            <sc-for list="{{plots}}" as="p" hint-placeholder-count="9">
-              <button type="button" onClick="{{p.tap}}" aria-label="{{p.aria}}" class="wplot {{p.cls}}" style="background-image: url({{p.tile}})">
-                <span class="wbar" style="display: {{p.barDisp}}"><i style="width: {{p.pct}}%"></i></span>
-                <span class="wn" style="display: {{p.badgeDisp}}"><img src="{{p.ic}}" alt="">{{p.n}}</span>
-                <span class="wstk" style="background: {{p.chipBg}}; color: {{p.chipFg}}">{{p.chip}}</span>
-              </button>
+          <div class="pcrate {{packTwo}}"><div class="pshelf">
+            <sc-for list="{{packs}}" as="k" hint-placeholder-count="3">
+              <button type="button" onClick="{{k.tap}}" aria-label="{{k.aria}}" class="pk {{k.sel}}"><span class="pkp"><img class="pkimg" src="{{k.img}}" alt=""><span class="pknm">{{k.nm}}</span><span class="pkbdg" style="display: {{k.bd}}"><img src="{{k.ic}}" alt="">{{k.n}}</span></span><span class="pkcat" style="background: {{k.catBg}}; color: {{k.catFg}}">{{k.cat}}</span><span class="pkpips"><i class="{{k.p1}}"></i><i class="{{k.p2}}"></i><i class="{{k.p3}}"></i></span></button>
             </sc-for>
-          </div>
+            <sc-if value="{{packLockOn}}" hint-placeholder-val="{{true}}">
+              <button type="button" onClick="{{packPileTap}}" aria-label="未解锁的地，去商店" class="pkpile"><img src="f361faefad26151e260b077e03dea7f5.webp" alt=""><img src="f361faefad26151e260b077e03dea7f5.webp" alt=""><img src="f361faefad26151e260b077e03dea7f5.webp" alt=""><span>未解锁<b>×{{packLocked}}</b></span></button>
+            </sc-if>
+          </div></div>
           <sc-if value="{{infoOn}}" hint-placeholder-val="{{false}}">
             <div style="background: #FFFFFF; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
               <span style="font-size: 14px; font-weight: 700">{{infoTitle}}</span>
@@ -4078,7 +4094,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       list.forEach(function (r) { var st = S.st[r[0]] || { s: 'todo' }; var v = st.s === 'done' ? 1 : st.s === 'part' ? 0.5 : 0; doneBy[r[1]] = (doneBy[r[1]] || 0) + v; taskName[r[1]] = taskName[r[1]] || r[2]; });
       var CX = [49, 94, 138], CY = [138, 179, 220];
       var TL = { wheat: ['503c5bdf3e0ad933dd174b26f50da6e2.webp','55ac295ebcefe8457c0a9e5c2feb717b.webp','f10ef823a7fc893d1a469265bf949aa6.webp'], tomato: ['8e66776cbd25a3c5dadeae2b5089f6d3.webp','d6e1bff26402b5f101652a28cb783bed.webp','c5bb9e56c08f83d8f2d2d1bc33797356.webp'], potato: ['7d8107f4cdf5b339dc9fcad973fc9fbe.webp','b51a3203835b5095470a97194c4c66ef.webp','7ae7add900462ec99491da5a4425cf7f.webp'] }, TL0 = '26b51fc0a367abb1ef82129200dba076.webp';
-      var crops = [], tiles = [], tonight = 0, harvestCrops = {}, newCarry = {};
+      var crops = [], tiles = [], packs = [], PK = { wheat: 'd236c3bba70acf13df48e863753fe6a6.webp', tomato: 'f39b543128e41071afa50ead416a9bbb.webp', potato: '0c0ae046a59f12995fb6edce131003e8.webp' }, tonight = 0, harvestCrops = {}, newCarry = {};
       WORK.forEach(function (w, i) {
         if (!S.seeds[w[1]]) { harvestCrops[w[1]] = 0;
           tiles.push({ tile: TL0, cls: 'seed', barDisp: 'none', pct: 0, bg: 'repeating-linear-gradient(0deg, #8E6A4C 0 7px, #82603F 7px 14px)', border: '3px solid transparent', img: SPR.sprout, imgDisp: 'none', lockDisp: 'block', ih: 0, anim: 'none', badgeDisp: 'none', n: 0, chip: '未解锁', chipBg: 'transparent', chipFg: '#FFF5E2', aria: w[2] + '的地还没解锁', cls: 'empty',
@@ -4090,6 +4106,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var img = stage === 'ripe' ? SPR[w[1]] : SPR[stage], sz = stage === 'ripe' ? 40 : stage === 'young' ? 30 : 20;
         crops.push({ img: img, x: CX[i] - sz / 2, y: CY[0] + 16 - sz, s: sz, anim: !S.winter && stage === 'ripe' ? 'dmWind 2.6s ease-in-out infinite' : 'none' });
         var on = ACT.indexOf(k) >= 0, chip = w[2] + ' · ' + (on ? C[k][0] : '未设定'), hx = String(C[k][1] || '#B8A58C').replace('#', ''), cn = parseInt(hx.length === 3 ? hx.replace(/./g, '$&$&') : hx, 16), dk = function (v) { return Math.round(v * 0.55 + 43 * 0.45); }, cBg = on ? C[k][2] : '#F4EDE2', cFg = on ? 'rgb(' + dk(cn >> 16 & 255) + ',' + dk(cn >> 8 & 255) + ',' + dk(cn & 255) + ')' : '#A89F95';
+        var pp = whole >= 1 ? 3 : half ? 2 : 1; packs.push({ img: PK[w[1]], nm: w[2], cat: on ? C[k][0] : '未设定', catBg: cBg, catFg: cFg, p1: 'on', p2: pp >= 2 ? 'on' : '', p3: pp >= 3 ? 'on' : '', bd: whole >= 1 ? 'flex' : 'none', ic: SPR[w[1]], n: whole, sel: S.fieldSel === i ? 'sel' : '', aria: chip, tap: function () { self.setState({ fieldSel: S.fieldSel === i ? -1 : i, info: null }); } });
         tiles.push({ tile: TL[w[1]][stage === 'ripe' ? 2 : stage === 'young' ? 1 : 0], cls: whole >= 1 ? 'ripe' : '', barDisp: 'none', pct: whole >= 1 ? 100 : half ? 50 : 10, bg: 'repeating-linear-gradient(0deg, #7B4B2B 0 7px, #6A3E22 7px 14px)', border: whole >= 1 ? '3px solid #F2B84B' : '3px solid transparent',
           img: img, imgDisp: 'block', lockDisp: 'none', ih: stage === 'ripe' ? 64 : stage === 'young' ? 50 : 32, anim: !S.winter && stage === 'ripe' ? 'dmWind 2.6s ease-in-out infinite' : 'none',
           badgeDisp: whole >= 1 ? 'flex' : 'none', n: whole, ic: SPR[w[1]], chip: chip, chipBg: cBg, chipFg: cFg,
@@ -4113,7 +4130,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       return {
         townHome: !S.farmOpen, farmOpen: S.farmOpen,
         openFarm: function () { self.setState({ farmOpen: true, toast: '', info: null }); }, closeFarm: function () { self.setState({ farmOpen: false, toast: '' }); },
-        plots: tiles, mapCrops: crops, cropTonight: tonight, cropTonightOn: tonight > 0 && !S.winter,
+        plots: tiles, packs: packs, packTwo: packs.length > 4 ? 'two' : '', packLocked: 9 - packs.length, packLockOn: packs.length < 9, packPileTap: function () { self.setState({ sheet: 'shop', shopTab: 'seed', info: null }); }, fselOn: S.sheet === 'field' && S.fieldSel >= 0 && !!(WORK[S.fieldSel] && S.seeds[WORK[S.fieldSel][1]]), fselX: (CX[S.fieldSel] || 0) - 17.5, mapCrops: crops, cropTonight: tonight, cropTonightOn: tonight > 0 && !S.winter,
         eggTonight: lifeDone + duckDone, eggTonightOn: lifeDone + duckDone > 0 && !S.winter, milkTonight: (milkTonight || '') + (sleepHalf ? '½' : ''), milkIc: milkTonight ? 'a12952d39fce14a657d3a55fed1fcb99.png' : '21a3d708508a67307c78ba04632ad486.png', milkTonightOn: (milkTonight > 0 || sleepHalf > 0) && !S.winter,
         infoOn: !!S.info, infoTitle: S.info ? S.info.t : '', infoText: S.info ? S.info.x : '', infoPipsOn: !!(S.info && S.info.p), infoPips: ['刚发芽', '长了一半', '长满'].map(function (s, i) { return { t: s, c: S.info && S.info.p > i ? 'on' : '' }; }), fieldHelp: function () { self.setState({ info: { t: '农田怎么长', x: '每块地对应一个分类。完成 1 个这个分类的任务，地就长满 1 次；做了一半长半格，半格会留到明天。每晚 12 点按长满的次数收获。完成周任务，或在商店买新种子，可以解锁更多地。' } }); },
         toastOn: !!S.toast, toast: S.toast,
