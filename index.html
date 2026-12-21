@@ -942,6 +942,14 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
 .msay{position:absolute;z-index:6;transform:translate(-50%,-100%);background:#FFF8EE;border-radius:10px;padding:2px 8px;font-size:11px;font-weight:700;color:#4E3622;box-shadow:0 2px 6px rgba(60,40,20,.25);pointer-events:none;white-space:nowrap;animation:dmSay 1.3s ease-out forwards}
 @keyframes dmSay{0%{opacity:0;margin-top:4px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0;margin-top:-4px}}
 @media (prefers-reduced-motion:reduce){.ma,.ma-walk,.ma-tail,.farmscale,div.shbox.wood{animation:none!important;transition:none!important}}
+
+body.dmtxted .wstamp{pointer-events:auto;z-index:4}
+body.dmtxted [data-tk]{outline:1.5px dashed rgba(178,86,28,.7);outline-offset:2px;border-radius:3px;cursor:text;-webkit-user-select:text;user-select:text}
+body.dmtxted [data-tk]:focus{outline:2px solid #B2561C;background:rgba(255,248,230,.9);color:#3D2A18}
+#dmtxt-pill{white-space:nowrap;position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:10px;background:#3D2A18;color:#FFF3DC;border-radius:999px;padding:7px 8px 7px 14px;font:600 13px -apple-system,'PingFang SC',sans-serif;box-shadow:0 6px 16px rgba(40,25,10,.3)}
+#dmtxt-pill button{border:0;border-radius:999px;background:#F6D58A;color:#3D2A08;font:700 13px inherit;padding:6px 14px;cursor:pointer}
+.srew{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:12px;color:#8E7558}
+.srew img{height:24px}
 </style>
 </head><body><div id="root"></div>
 <template id="tpl">
@@ -1739,7 +1747,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
           <button type="button" onClick="{{close}}" aria-label="关闭" style="display: {{shCloseDisp}}; width: 40px; height: 40px; border-radius: 50%; border: none; background: #F0E6D6; color: #2B2622; font-size: 18px; cursor: pointer">×</button>
         </div>
         <sc-if value="{{woodOn}}" hint-placeholder-val="{{false}}">
-          <div class="wsign"><h2 class="wttl">{{sheetTitle}}</h2><button type="button" onClick="{{close}}" aria-label="关闭" class="wx">✕</button></div>
+          <div class="wsign"><h2 class="wttl">{{woodTitle}}</h2><button type="button" onClick="{{close}}" aria-label="关闭" class="wx">✕</button></div>
         </sc-if>
 
         <sc-if value="{{sh.add}}" hint-placeholder-val="{{false}}">
@@ -2502,8 +2510,8 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
         </sc-if>
 
         <sc-if value="{{sh.field}}" hint-placeholder-val="{{false}}">
-          <div class="wstamp" aria-hidden="true">今晚<br>12:00<br>收获</div>
-          <span class="wnote" style="font-size: 12px; color: #6B625A; line-height: 1.6; margin-top: -6px">每种作物对应一类工作 / 学习任务。完成 1 个就长满一次，做了一半长半格。今晚 12 点按长满的次数收获。</span>
+          <div class="wstamp" data-tk="f_stamp">{{tx.f_stamp}}</div>
+          <span class="wnote" data-tk="f_note" style="font-size: 12px; color: #6B625A; line-height: 1.6; margin-top: -6px">{{tx.f_note}}</span>
           <div class="wbed">
             <sc-for list="{{plots}}" as="p" hint-placeholder-count="9">
               <button type="button" onClick="{{p.tap}}" aria-label="{{p.aria}}" class="wplot {{p.cls}}" style="background-image: url({{p.tile}})">
@@ -2519,11 +2527,11 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
               <span style="font-size: 12px; color: #6B625A; line-height: 1.6">{{infoText}}</span>
             </div>
           </sc-if>
-          <span style="font-size: 12px; color: #6B625A; line-height: 1.6">新种子：完成周任务，或之后在商店购买。每种作物只有一块地。</span>
+          <span data-tk="f_foot" style="font-size: 12px; color: #6B625A; line-height: 1.6">{{tx.f_foot}}</span>
         </sc-if>
 
         <sc-if value="{{sh.coop}}" hint-placeholder-val="{{false}}">
-          <span style="font-size: 12px; color: #6B625A; line-height: 1.6; margin-top: -6px">每种动物对应一个生活习惯，每样只有一只。今天完成这个习惯，今晚就收 1 份。</span>
+          <span data-tk="c_note" style="font-size: 12px; color: #6B625A; line-height: 1.6; margin-top: -6px">{{tx.c_note}}</span>
           <sc-for list="{{coopAnimals}}" as="a" hint-placeholder-count="1">
             <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; gap: 12px; align-items: center">
               <img src="{{a.av}}" alt="" class="wav {{a.lk}}">
@@ -2544,9 +2552,9 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
           <sc-if value="{{duckLocked}}" hint-placeholder-val="{{true}}">
             <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); padding: 14px; display: flex; gap: 12px; align-items: center; opacity: 0.8">
               <img src="cd1d70c7467e57c6adaa09649756ab9c.png" alt="" class="wav lk">
-              <div style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 15px; font-weight: 700">鸭子 · 未解锁</span><span style="font-size: 12px; color: #6B625A; line-height: 1.6">完成一个周任务，或之后在商店购买。</span></div>
+              <div style="display: flex; flex-direction: column; gap: 3px"><span data-tk="c_duck" style="font-size: 15px; font-weight: 700">{{tx.c_duck}}</span><span data-tk="c_duck2" style="font-size: 12px; color: #6B625A; line-height: 1.6">{{tx.c_duck2}}</span></div>
             </div>
-            <button type="button" onClick="{{goShopAnimals}}" style="border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer">去商店买鸭子</button>
+            <button type="button" onClick="{{goShopAnimals}}" style="border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer"><span data-tk="c_shop">{{tx.c_shop}}</span></button>
           </sc-if>
           <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #2F6B2E; font-weight: 500">{{toast}}</span></sc-if>
         </sc-if>
@@ -2554,15 +2562,16 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
         <sc-if value="{{sh.barn}}" hint-placeholder-val="{{false}}">
           <sc-if value="{{sleepCowOn}}" hint-placeholder-val="{{true}}">
             <div class="stall">
-              <div class="stop"><img src="1274e5bd2efc9f6d086e8e3a498f5ce8.png" alt="" class="wav"><div><div class="snm">黑白奶牛<span class="schip">睡眠</span></div><p class="srule">按时睡 + 按时起 = 1 瓶牛奶；只做到一样，收半瓶</p></div></div>
+              <div class="stop"><img src="1274e5bd2efc9f6d086e8e3a498f5ce8.png" alt="" class="wav"><div><div class="snm"><span data-tk="b_cow">{{tx.b_cow}}</span><span class="schip" data-tk="b_chip">{{tx.b_chip}}</span></div><p class="srule" data-tk="b_rule">{{tx.b_rule}}</p></div></div>
               <div class="stogs">
-                <button type="button" onClick="{{toggleSlept}}" class="stog {{sleptCls}}" aria-pressed="{{slept}}"><span class="sic">🌙</span><b>昨晚按时睡</b><span class="sck">✓</span></button>
-                <button type="button" onClick="{{toggleWoke}}" class="stog {{wokeCls}}" aria-pressed="{{woke}}"><span class="sic">☀️</span><b>今早按时起</b><span class="sck">✓</span></button>
+                <button type="button" onClick="{{toggleSlept}}" class="stog {{sleptCls}}" aria-pressed="{{slept}}"><span class="sic">🌙</span><b data-tk="b_slept">{{tx.b_slept}}</b><span class="sck">✓</span></button>
+                <button type="button" onClick="{{toggleWoke}}" class="stog {{wokeCls}}" aria-pressed="{{woke}}"><span class="sic">☀️</span><b data-tk="b_woke">{{tx.b_woke}}</b><span class="sck">✓</span></button>
               </div>
               <div class="sweek">
                 <sc-for list="{{milkWeek}}" as="mw" hint-placeholder-count="7"><div class="{{mw.td}}"><span>{{mw.d}}</span><i class="{{mw.c}}"></i></div></sc-for>
               </div>
-              <div class="ssum"><span>本周已收 <b>{{milkWeekN}}</b> 瓶牛奶</span><span>{{milkTodayTxt}}</span></div>
+              <div class="ssum"><span><span data-tk="b_week">{{tx.b_week}}</span> <b>{{milkWeekN}}</b> <span data-tk="b_unit">{{tx.b_unit}}</span></span><span>{{milkTodayTxt}}</span></div>
+              <div class="srew"><img src="abc7ece36cd53241606fab6b9851f6fa.png" alt=""><span data-tk="b_rew">{{tx.b_rew}}</span></div>
             </div>
           </sc-if>
           <sc-if value="{{sleepOff}}" hint-placeholder-val="{{false}}">
@@ -2596,10 +2605,10 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
               </div>
             </div>
           </sc-if>
-          <p class="ssec">还没来的小伙伴</p>
+          <p class="ssec"><span data-tk="b_soon">{{tx.b_soon}}</span></p>
           <div class="ssoon">
             <sc-for list="{{barnLocked}}" as="bs" hint-placeholder-count="3">
-              <div><img src="{{bs.av}}" alt=""><b>{{bs.name}}</b><small>周任务或商店</small></div>
+              <div><img src="{{bs.av}}" alt=""><b>{{bs.name}}</b><small data-tk="b_soon2">{{tx.b_soon2}}</small></div>
             </sc-for>
           </div>
         </sc-if>
@@ -2850,6 +2859,18 @@ class Component extends DCLogic {
       var scan = function () { var ed = document.getElementById('dmtut-ed'); if (ed) [].forEach.call(ed.querySelectorAll('textarea'), addBtn); };
       var pend = 0; new MutationObserver(function () { if (pend) return; pend = 1; Promise.resolve().then(function () { pend = 0; fix(document.body); scan(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
       fix(document.body); })(); }
+    if (typeof window !== 'undefined' && !window.__dmTxtEdI && document.body) { window.__dmTxtEdI = 1; (function () {
+      var st = function () { return (typeof comp !== 'undefined' && comp && comp.state) ? comp : window.__dmSelf; };
+      var pill = null, on = false;
+      var mark = function () { var tt = document.querySelector('.wttl'), c0 = st(); if (tt && c0 && c0.state.sheet) tt.setAttribute('data-tk', 'wt_' + c0.state.sheet); document.querySelectorAll('[data-tk]').forEach(function (el) { if (on) { if (el.getAttribute('contenteditable') !== 'true') { el.setAttribute('contenteditable', 'true'); el.spellcheck = false; } } else el.removeAttribute('contenteditable'); }); };
+      window.__dmTxtEd = function (v) { on = !!v; document.body.classList.toggle('dmtxted', on); mark();
+        if (on && !pill) { pill = document.createElement('div'); pill.id = 'dmtxt-pill'; pill.innerHTML = '<span>点虚线框里的字就能改</span><button type="button">完成</button>'; pill.querySelector('button').onclick = function (e) { e.stopPropagation(); window.__dmTxtEd(false); }; document.body.appendChild(pill); }
+        if (!on && pill) { pill.remove(); pill = null; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); } };
+      setInterval(function () { if (on) mark(); }, 400);
+      document.addEventListener('click', function (e) { if (!on) return; var t = e.target.closest && e.target.closest('[data-tk]'); if (t) { e.stopPropagation(); e.preventDefault(); } }, true);
+      document.addEventListener('keydown', function (e) { if (on && e.key === 'Enter' && e.target.closest && e.target.closest('[data-tk]')) { e.preventDefault(); e.target.blur(); } }, true);
+      document.addEventListener('focusout', function (e) { var el = e.target.closest && e.target.closest('[data-tk]'); if (!el || !on) return; var k = el.getAttribute('data-tk'), v = (el.innerText || '').replace(/\s+$/, '').replace(/\n/g, ' '); var c = st(); if (!c) return; var o = Object.assign({}, c.state.nlTxt || {}), D = window.__dmFD || {}; if (!v || v === D[k]) delete o[k]; else o[k] = v; c.setState({ nlTxt: o }); }, true);
+    })(); }
     if (typeof window !== 'undefined' && !window.__dmAniTap && document.body) { window.__dmAniTap = 1; document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.mtap'); if (!b) return; var k = b.getAttribute('data-tap'), sc = b.closest('.farmscale'); if (!sc) return; var a = sc.querySelector('[data-ma="' + k + '"]'); if (a && !a.classList.contains('off')) { a.classList.remove('react'); void a.offsetWidth; a.classList.add('react'); clearTimeout(a._rt); a._rt = setTimeout(function () { a.classList.remove('react'); }, 1100); } var old = sc.querySelector('.msay'); if (old) old.remove(); var sp = document.createElement('span'); sp.className = 'msay'; sp.textContent = b.getAttribute('data-say') || ''; sp.style.left = (parseFloat(b.style.left) + parseFloat(b.style.width) / 2) + 'px'; sp.style.top = (parseFloat(b.style.top) - 6) + 'px'; sc.appendChild(sp); setTimeout(function () { sp.remove(); }, 1300); }, true); }
     if (typeof window !== 'undefined' && !window.__dmFarmFit && document.body) { window.__dmFarmFit = 1; setInterval(function () { var f = document.querySelector('.farmfull'); if (!f) return; var w = f.clientWidth, h = f.clientHeight; if (!w || !h) return; var v = Math.max((w + 10) / 390, (h + 8) / 692).toFixed(4); if (f.style.getPropertyValue('--fs') !== v) f.style.setProperty('--fs', v); }, 250); }
     if (typeof window !== 'undefined' && !window.__dmRta && document.body) { window.__dmRta = 1; (function () {
@@ -3097,6 +3118,7 @@ class Component extends DCLogic {
         var foot = document.createElement('div'); foot.className = 'row'; foot.style.marginTop = '6px';
         foot.appendChild(btn('🎬 回到开局动画', function () { var c = (typeof comp !== 'undefined' && comp && comp.setState) ? comp : window.__dmSelf; var keep = { tutCfg: c.state.tutCfg || null, nlTxt: c.state.nlTxt || null, obNew: c.state.obNew }; var fresh = new c.constructor({}).state; c.state = Object.assign({}, fresh, keep); close(); c.setState({}); setTimeout(function () { location.reload(); }, 400); }, 'pri'));
         foot.appendChild(btn('从头预览整个引导', function () { A().set({ tutOff: false, tutStep: 0 }); close(); }));
+        foot.appendChild(btn('✏️ 直接在页面上改字', function () { close(); if (window.__dmTxtEd) window.__dmTxtEd(true); }, 'pri'));
         foot.appendChild(btn('复制给 Claude', function () { var txt = 'DreaMoo 引导配置：' + JSON.stringify(get()); var done = function () { fab.textContent = '✓ 已复制'; setTimeout(function () { fab.textContent = '✎ 编辑引导'; }, 2000); }; try { navigator.clipboard.writeText(txt).then(done, function () { window.prompt('复制下面这段发给 Claude', txt); }); } catch (e) { window.prompt('复制下面这段发给 Claude', txt); } close(); }, 'pri'));
         foot.appendChild(btn('恢复默认', function () { A().set({ tutCfg: null }); selI = -1; setTimeout(render, 50); }, 'dng'));
         bd.appendChild(foot); };
@@ -3183,7 +3205,7 @@ class Component extends DCLogic {
       if (s2 === 'later' || s2 === 'part' || (s2 === 'todo' && ((S.restDays || {})[S.dayKey] || (S.routine || []).length))) carry.push({ rb: x.rb || '', at: (S.routine || []).length ? x.at : undefined, cat: x.cat, name: x.name, mins: s2 === 'part' ? Math.max(15, Math.round(x.mins / 2)) : x.mins, why: s2 === 'part' ? '昨天做了一半，剩下的接着做。' : s2 === 'todo' ? ((S.restDays || {})[S.dayKey] ? '昨天休息，挪到今天的。' : '昨天没做完，接着做。') : '昨天推迟到今天的。' });
       return { name: x.name, cat: x.cat, mins: x.mins, s: s2, gid: x.gid }; });
     var saleUp = {}; if (S.soldDay !== S.dayKey && !S.winter && !(S.restDays || {})[S.dayKey]) { var r1 = sell(S.dayKey); earned += r1.g; saleUp = { shelf: r1.shelf, soldDay: S.dayKey, lastSale: r1.sale }; }
-    if (S.sleepOn && S.cowbw) { var mk2 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); if (mk2 === 2) stock.milk = (stock.milk || 0) + 1; else if (mk2 === 1) { stock.halfmilk = (stock.halfmilk || 0) + 1; if (stock.halfmilk >= 2) { stock.milk = (stock.milk || 0) + Math.floor(stock.halfmilk / 2); stock.halfmilk = stock.halfmilk % 2; } } } var dN = +String(S.dayKey || '').slice(8), hDone = function (nm) { return !!nm && (S.habs || []).some(function (h) { return h.name === nm && (h.done || []).indexOf(dN) >= 0; }); }; if (S.duck && hDone(S.duckHabit)) stock.duckegg = (stock.duckegg || 0) + 1; if (S.goat && hDone(S.goatHabit)) stock.goatmilk = (stock.goatmilk || 0) + 1; if (S.sheep && hDone(S.sheepHabit)) { var swl = (S.sheepWool || 0) + 1; if (swl >= 3) { stock.wool = (stock.wool || 0) + 1; swl = 0; } up.sheepWool = swl; }
+    if (S.sleepOn && S.cowbw) { var mk2 = (S.slept ? 1 : 0) + (S.woke ? 1 : 0); if (mk2 === 2) { stock.milk = (stock.milk || 0) + 1; var dk0 = new Date(String(S.dayKey || '').replace(/-/g, '/')); if (!isNaN(dk0) && (dk0.getDay() + 6) % 7 === 6) { var lgB = S.sleepLog || {}, allB = true; for (var bi = 1; bi <= 6; bi++) { var dB = new Date(dk0.getFullYear(), dk0.getMonth(), dk0.getDate() - bi), kB = dB.getFullYear() + '-' + ('0' + (dB.getMonth() + 1)).slice(-2) + '-' + ('0' + dB.getDate()).slice(-2), eB = lgB[kB] || {}; if (!(eB.sleptOk && eB.wokeOk)) allB = false; } if (allB) stock.bigmilk = (stock.bigmilk || 0) + 1; } } else if (mk2 === 1) { stock.halfmilk = (stock.halfmilk || 0) + 1; if (stock.halfmilk >= 2) { stock.milk = (stock.milk || 0) + Math.floor(stock.halfmilk / 2); stock.halfmilk = stock.halfmilk % 2; } } } var dN = +String(S.dayKey || '').slice(8), hDone = function (nm) { return !!nm && (S.habs || []).some(function (h) { return h.name === nm && (h.done || []).indexOf(dN) >= 0; }); }; if (S.duck && hDone(S.duckHabit)) stock.duckegg = (stock.duckegg || 0) + 1; if (S.goat && hDone(S.goatHabit)) stock.goatmilk = (stock.goatmilk || 0) + 1; if (S.sheep && hDone(S.sheepHabit)) { var swl = (S.sheepWool || 0) + 1; if (swl >= 3) { stock.wool = (stock.wool || 0) + 1; swl = 0; } up.sheepWool = swl; }
     var fe = S.futureEvents || [], dueEv = fe.filter(function (e) { return e.date <= k; }).map(function (e) { var c = Object.assign({}, e); delete c.date; return c; });
     hist[S.dayKey] = { tasks: tasks, done: nDone, total: tasks.filter(function (t) { return t.s !== 'cancel'; }).length, events: (S.events || []).length };
     try { if (S.tier !== 'free' && S.dayKey) { var wdOf = function (kk) { var p = kk.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).getDay(); }, wd0 = wdOf(S.dayKey), smp = Object.keys(hist).filter(function (kk) { return wdOf(kk) === wd0 && hist[kk].total >= 2; }).sort().slice(-3);
@@ -3838,7 +3860,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
     var goTab = function (t, extra) { return function () { self.setState(Object.assign({ tab: t, sheet: null, farmOpen: false }, t === 'moo' ? { mooUnread: false } : {}, extra || {})); }; };
     var menuTask = '', menuIsWork = true, menuWhy = (META[S.menu] || {}).why || '';
     list.forEach(function (r) { if (r[0] === S.menu) { menuTask = r[2]; menuIsWork = r[1] !== 'life' && r[1] !== 'sport'; } });
-    var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 求职任务'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 日语任务'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 创作任务'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['halfmilk', '半瓶牛奶', 'dairy', '21a3d708508a67307c78ba04632ad486.png', null, '黑白奶牛 · 只按时睡了或只按时起了'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周按时睡觉的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作']];
+    var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 求职任务'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 日语任务'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 创作任务'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['halfmilk', '半瓶牛奶', 'dairy', '21a3d708508a67307c78ba04632ad486.png', null, '黑白奶牛 · 只按时睡了或只按时起了'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周 7 天都按时睡、按时起的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作']];
     var SHELF_ICON = { tomato: IMG.tomato, potato: IMG.sack, wheat: IMG.wheat, egg: IMG.eggbox, duckegg: IMG.duckbox, milk: IMG.milk, bigmilk: IMG.tokuno, pudding: IMG.pudding, tpudding: IMG.tpudding, saltegg: IMG.saltegg, goatmilk: IMG.goatmilk, wool: IMG.wool, cheese: IMG.cheese, gcheese: IMG.gcheese, butter: IMG.butter };
     var FRIDGE_N = {"milk": ["18ee353298d17bb3c87f71b6649cd889.png", "18ee353298d17bb3c87f71b6649cd889.png"], "bigmilk": ["722135b7db6df06763fc5c770275e133.png", "722135b7db6df06763fc5c770275e133.png"], "goatmilk": ["a64e8f0067d6137ca8c1298e35643902.png", "a64e8f0067d6137ca8c1298e35643902.png"], "pudding": ["301c50288f4364ffd9bbde20ff853ba8.png", "301c50288f4364ffd9bbde20ff853ba8.png"], "tpudding": ["01b32560f61d3e5d831ee2cfb22cd70c.png", "01b32560f61d3e5d831ee2cfb22cd70c.png"], "cheese": ["726f7a18b510a4cc4c872f25de0b1c69.png", "726f7a18b510a4cc4c872f25de0b1c69.png"], "gcheese": ["be96ad865ed741e23006ff4a7471e84f.png", "be96ad865ed741e23006ff4a7471e84f.png"], "butter": ["7398453df22c52883b55da1bab000943.png", "7398453df22c52883b55da1bab000943.png"]};
     var FRIDGE_CELLS = {"milk": ["2f25e3f88aea5f82c39bad05cf7d5582.png", 11.173, 8.112, 11.358, 4.732], "bigmilk": ["b45096904c20d1ab1e0740277e5ae84f.png", 21.977, 8.112, 10.711, 4.732], "goatmilk": ["d8de8f9ad7812b5f6857f55bdbfb144e.png", 32.227, 8.112, 11.081, 4.732], "pudding": ["755ee874108b2addb3e936897a2d2ace.png", 11.173, 13.261, 11.358, 3.588], "tpudding": ["1fc4d6f43942bb21bc28f0d090bc5bcf.png", 21.977, 13.261, 10.711, 3.588], "cheese": ["9ae1da358b9ec009007f67fb656318bb.png", 11.173, 16.979, 11.358, 4.004], "gcheese": ["056e1d8359549989ccff29da8069c55d.png", 21.977, 16.979, 10.711, 4.004], "butter": ["5f4def45f98cedbb8df835f18d3dece3.png", 32.227, 16.979, 11.081, 4.004]};
@@ -4693,7 +4715,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       },
       openMill: function () { self.setState({ sheet: 'recipe', fromMill: true, info: null, toast: '' }); },
       ovImg: (['hfurn', 'hlog', 'stamps', 'hcal'].indexOf(S.sheet) >= 0 || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) ? 'linear-gradient(rgba(43,38,34,0.42), rgba(43,38,34,0.42)), url(' + '46f6cd913b6ce44b19d37ee8048dda31.jpg' + '), linear-gradient(#FFF8EE, #FFF8EE)' : 'none',
-      menuIsWork: menuIsWork, sheetOpen: !!S.sheet, shSkin: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'wood' : '', woodOn: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0, woodIc: ({ field: '6c90803f8947a8bd39cbb384b4c2cdff.png', coop: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', barn: '1274e5bd2efc9f6d086e8e3a498f5ce8.png' })[S.sheet] || '', woodTag: ({ field: '工作 · 学习', coop: '习惯', barn: '睡眠 · 习惯' })[S.sheet] || '', farmZoom: S.farmOpen && ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'fz fz-' + S.sheet : '', sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
+      menuIsWork: menuIsWork, sheetOpen: !!S.sheet, shSkin: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'wood' : '', woodOn: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0, tx: (function () { var FD = window.__dmFD = {"wt_field": "农田", "wt_coop": "咯咯嘎小院", "wt_barn": "哞咩哼牧场", "f_stamp": "今晚 12:00 收获", "f_note": "每种作物对应一类工作 / 学习任务。完成 1 个就长满一次，做了一半长半格。今晚 12 点按长满的次数收获。", "f_foot": "新种子：完成周任务，或之后在商店购买。每种作物只有一块地。", "c_note": "每种动物对应一个生活习惯，每样只有一只。今天完成这个习惯，今晚就收 1 份。", "c_duck": "鸭子 · 未解锁", "c_duck2": "完成一个周任务，或之后在商店购买。", "c_shop": "去商店买鸭子", "b_cow": "黑白奶牛", "b_chip": "睡眠", "b_rule": "按时睡 + 按时起 = 1 瓶牛奶；只做到一样，收半瓶", "b_slept": "昨晚按时睡", "b_woke": "今早按时起", "b_week": "本周已收", "b_unit": "瓶牛奶", "b_rew": "这周 7 天都收满瓶，周日多一罐特浓牛奶", "b_soon": "还没来的小伙伴", "b_soon2": "周任务或商店"}, o = {}, cur = S.nlTxt || {}; Object.keys(FD).forEach(function (k) { o[k] = (cur[k] != null && cur[k] !== '') ? cur[k] : FD[k]; }); return o; })(), woodKey: 'wt_' + S.sheet, woodTitle: (function () { var cur = S.nlTxt || {}, k = 'wt_' + S.sheet; return (cur[k] != null && cur[k] !== '') ? cur[k] : ({ field: '农田', coop: '咯咯嘎小院', barn: '哞咩哼牧场' })[S.sheet] || ''; })(), woodIc: ({ field: '6c90803f8947a8bd39cbb384b4c2cdff.png', coop: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', barn: '1274e5bd2efc9f6d086e8e3a498f5ce8.png' })[S.sheet] || '', woodTag: ({ field: '工作 · 学习', coop: '习惯', barn: '睡眠 · 习惯' })[S.sheet] || '', farmZoom: S.farmOpen && ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'fz fz-' + S.sheet : '', sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
       close: function () { if (S.sheet === 'ob' && !(S.mbox || []).some(function (x) { return x.kind === 'first'; })) return; if (S.sheet === 'hfurn' || S.sheet === 'hlog' || S.sheet === 'stamps' || S.sheet === 'hcal' || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) { self.setState({ sheet: 'home', toast: '' }); return; } if ((S.sheet === 'furn' || S.sheet === 'ware' || S.sheet === 'recipe') && !S.fromMill) { self.setState({ sheet: 'store', toast: '' }); return; } self.setState({ sheet: null, menu: null, sowing: null, info: null, toast: '' }); },
       tabs: [['today', '今日'], ['moo', '小moo'], ['town', '小镇'], ['plan', '目标'], ['me', '我的']].map(function (t) { var on = S.tab === t[0]; return { label: t[1], center: t[0] === 'town', side: t[0] !== 'town', ico: NAVICO(t[0], on), cbg: on ? '#F6D58A' : '#FFF3D6', fg: on ? '#4A3424' : '#9A8C7C', fw: on ? 700 : 500, lift: on ? '-2px' : '0', dot: t[0] === 'moo' && (S.mailFlag || (S.mooUnread && S.tier !== 'free')) && !on ? 'block' : t[0] === 'town' ? 'none' : 'none', go: goTab(t[0]) }; }),
       partDone: function () { setSt(S.menu, { s: 'part', when: '明天' }); },
