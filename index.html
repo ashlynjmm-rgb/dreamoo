@@ -852,6 +852,9 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){max-height:66%!important;heig
 .wttl{margin:0;font-size:21px;font-weight:800;letter-spacing:2px;color:#FFF0D2;text-shadow:0 -1px 0 rgba(55,28,8,.75),0 1.5px 0 rgba(255,228,185,.3);white-space:nowrap}
 .wtag{position:relative;transform:rotate(-4deg);background:#FBF0DA;color:#6B4A2A;border-radius:3px 8px 8px 3px;padding:3px 10px 3px 14px;box-shadow:0 1.5px 2px rgba(50,25,8,.4);font-size:12px;font-weight:600;white-space:nowrap}
 .wtag::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#A8703C;box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
+.whelp{flex:none;margin-left:10px;width:24px;height:24px;border-radius:50%;border:0;padding:0;cursor:pointer;font:800 14px/24px inherit;color:#7A4D25;background:rgba(255,240,210,.92);box-shadow:0 1px 1px rgba(50,25,8,.4)}
+.ipips{display:flex;gap:6px;margin:2px 0}.ipip{flex:1;font-size:11px;color:#A89F95;text-align:center}.ipip i{display:block;height:6px;border-radius:3px;background:#EFE6D7;margin-bottom:4px}.ipip.on{color:#2F6B2E;font-weight:600}.ipip.on i{background:#8CBF6A}
+.wplot.empty .wstk{font-weight:600!important}.wplot.empty{opacity:.62!important;filter:saturate(.7)}
 .wx{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;border:0;color:#6B4423;font-size:14px;font-weight:700;cursor:pointer;background:radial-gradient(circle at 40% 35%,#F7DFAE,#D2A160 70%,#A8733A);box-shadow:0 2px 2px rgba(50,25,8,.45),inset 0 -2px 2px rgba(90,50,15,.35)}
 .wstamp{position:absolute;right:18px;top:76px;width:58px;height:58px;border-radius:50%;border:2px dashed rgba(178,86,28,.55);color:#B2561C;font-size:10.5px;font-weight:700;line-height:1.25;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(8deg);opacity:.85;pointer-events:none}
 .shbox.wood>.wnote.wnote.wnote{margin-right:92px!important;margin-top:2px!important}
@@ -1810,7 +1813,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
           <button type="button" onClick="{{close}}" aria-label="关闭" style="display: {{shCloseDisp}}; width: 40px; height: 40px; border-radius: 50%; border: none; background: #F0E6D6; color: #2B2622; font-size: 18px; cursor: pointer">×</button>
         </div>
         <sc-if value="{{woodOn}}" hint-placeholder-val="{{false}}">
-          <div class="wsign"><h2 class="wttl">{{woodTitle}}</h2><button type="button" onClick="{{close}}" aria-label="关闭" class="wx">✕</button></div>
+          <div class="wsign"><h2 class="wttl">{{woodTitle}}</h2><sc-if value="{{sh.field}}" hint-placeholder-val="{{false}}"><button type="button" onClick="{{fieldHelp}}" aria-label="农田规则" class="whelp">?</button></sc-if><button type="button" onClick="{{close}}" aria-label="关闭" class="wx">✕</button></div>
         </sc-if>
 
         <sc-if value="{{sh.add}}" hint-placeholder-val="{{false}}">
@@ -2577,24 +2580,22 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
         </sc-if>
 
         <sc-if value="{{sh.field}}" hint-placeholder-val="{{false}}">
-          <div class="wstamp" data-tk="f_stamp">{{tx.f_stamp}}</div>
-          <span class="wnote" data-tk="f_note" style="font-size: 12px; color: #6B625A; line-height: 1.6; margin-top: -6px">{{tx.f_note}}</span>
           <div class="wbed">
             <sc-for list="{{plots}}" as="p" hint-placeholder-count="9">
               <button type="button" onClick="{{p.tap}}" aria-label="{{p.aria}}" class="wplot {{p.cls}}" style="background-image: url({{p.tile}})">
                 <span class="wbar" style="display: {{p.barDisp}}"><i style="width: {{p.pct}}%"></i></span>
                 <span class="wn" style="display: {{p.badgeDisp}}">×{{p.n}}</span>
-                <span class="wstk">{{p.chip}}</span>
+                <span class="wstk" style="background: {{p.chipBg}}; color: {{p.chipFg}}">{{p.chip}}</span>
               </button>
             </sc-for>
           </div>
           <sc-if value="{{infoOn}}" hint-placeholder-val="{{false}}">
             <div style="background: #FFFFFF; border-radius: 14px; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px">
               <span style="font-size: 14px; font-weight: 700">{{infoTitle}}</span>
+              <sc-if value="{{infoPipsOn}}" hint-placeholder-val="{{false}}"><span class="ipips"><sc-for list="{{infoPips}}" as="ip" hint-placeholder-count="3"><span class="ipip {{ip.c}}"><i></i>{{ip.t}}</span></sc-for></span></sc-if>
               <span style="font-size: 12px; color: #6B625A; line-height: 1.6">{{infoText}}</span>
             </div>
           </sc-if>
-          <span data-tk="f_foot" style="font-size: 12px; color: #6B625A; line-height: 1.6">{{tx.f_foot}}</span>
         </sc-if>
 
         <sc-if value="{{sh.coop}}" hint-placeholder-val="{{false}}">
@@ -4080,7 +4081,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
       var crops = [], tiles = [], tonight = 0, harvestCrops = {}, newCarry = {};
       WORK.forEach(function (w, i) {
         if (!S.seeds[w[1]]) { harvestCrops[w[1]] = 0;
-          tiles.push({ tile: TL0, cls: 'seed', barDisp: 'none', pct: 0, bg: 'repeating-linear-gradient(0deg, #8E6A4C 0 7px, #82603F 7px 14px)', border: '3px solid transparent', img: SPR.sprout, imgDisp: 'none', lockDisp: 'block', ih: 0, anim: 'none', badgeDisp: 'none', n: 0, chip: w[2] + '种子 · 未买', chipBg: 'rgba(255,255,255,0.85)', chipFg: '#3D2A08', aria: w[2] + '种子还没买',
+          tiles.push({ tile: TL0, cls: 'seed', barDisp: 'none', pct: 0, bg: 'repeating-linear-gradient(0deg, #8E6A4C 0 7px, #82603F 7px 14px)', border: '3px solid transparent', img: SPR.sprout, imgDisp: 'none', lockDisp: 'block', ih: 0, anim: 'none', badgeDisp: 'none', n: 0, chip: '未解锁', chipBg: 'transparent', chipFg: '#FFF5E2', aria: w[2] + '的地还没解锁', cls: 'empty',
             tap: function () { self.setState({ sheet: 'shop', shopTab: 'seed', info: null }); } });
           return; }
         var k = w[0], units = (S.carry[k] || 0) + (doneBy[k] || 0), whole = Math.floor(units), half = units - whole >= 0.5;
@@ -4088,15 +4089,15 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         var stage = whole >= 1 ? 'ripe' : half ? 'young' : 'sprout';
         var img = stage === 'ripe' ? SPR[w[1]] : SPR[stage], sz = stage === 'ripe' ? 40 : stage === 'young' ? 30 : 20;
         crops.push({ img: img, x: CX[i] - sz / 2, y: CY[0] + 16 - sz, s: sz, anim: !S.winter && stage === 'ripe' ? 'dmWind 2.6s ease-in-out infinite' : 'none' });
-        var chip = (ACT.indexOf(k) >= 0 ? C[k][0] : '还没分类') + ' · ' + (whole >= 1 ? '今晚收 ' + whole : half ? '半格' : '幼苗');
-        tiles.push({ tile: TL[w[1]][stage === 'ripe' ? 2 : stage === 'young' ? 1 : 0], cls: whole >= 1 ? 'ripe' : '', barDisp: 'block', pct: whole >= 1 ? 100 : half ? 50 : 10, bg: 'repeating-linear-gradient(0deg, #7B4B2B 0 7px, #6A3E22 7px 14px)', border: whole >= 1 ? '3px solid #F2B84B' : '3px solid transparent',
+        var on = ACT.indexOf(k) >= 0, chip = w[2] + ' · ' + (on ? C[k][0] : '未设定'), hx = String(C[k][1] || '#B8A58C').replace('#', ''), cn = parseInt(hx.length === 3 ? hx.replace(/./g, '$&$&') : hx, 16), dk = function (v) { return Math.round(v * 0.55 + 43 * 0.45); }, cBg = on ? C[k][2] : '#F4EDE2', cFg = on ? 'rgb(' + dk(cn >> 16 & 255) + ',' + dk(cn >> 8 & 255) + ',' + dk(cn & 255) + ')' : '#A89F95';
+        tiles.push({ tile: TL[w[1]][stage === 'ripe' ? 2 : stage === 'young' ? 1 : 0], cls: whole >= 1 ? 'ripe' : '', barDisp: 'none', pct: whole >= 1 ? 100 : half ? 50 : 10, bg: 'repeating-linear-gradient(0deg, #7B4B2B 0 7px, #6A3E22 7px 14px)', border: whole >= 1 ? '3px solid #F2B84B' : '3px solid transparent',
           img: img, imgDisp: 'block', lockDisp: 'none', ih: stage === 'ripe' ? 64 : stage === 'young' ? 50 : 32, anim: !S.winter && stage === 'ripe' ? 'dmWind 2.6s ease-in-out infinite' : 'none',
-          badgeDisp: whole >= 1 ? 'block' : 'none', n: whole, chip: chip, chipBg: whole >= 1 ? '#F2B84B' : 'rgba(255,255,255,0.85)', chipFg: '#3D2A08',
-          aria: w[2] + '，对应' + C[k][0] + '任务，' + chip,
-          tap: function () { self.setState({ info: { t: w[2] + ' · 对应「' + C[k][0] + '」任务', x: (S.carry[k] ? '昨天留下半格。' : '') + '今天完成 ' + (doneBy[k] || 0) + ' 个（做了一半算 0.5）。今晚收 ' + whole + ' 个' + w[2] + (half ? '，还剩半格留到明天。' : '。') + (whole === 0 && !half ? ' 今天还没完成这类任务，它会一直是幼苗。' : '') } }); } });
+          badgeDisp: whole >= 1 ? 'block' : 'none', n: whole, chip: chip, chipBg: cBg, chipFg: cFg,
+          aria: chip,
+          tap: function () { var cn2 = on ? '「' + C[k][0] + '」' : '这个分类的'; self.setState({ info: { t: chip, p: whole >= 1 ? 3 : half ? 2 : 1, x: !on ? '还没设定分类。去「我的 · 设置 · 分类」给它选一个，完成那个分类的任务它就会长。' : (whole >= 1 ? '今晚收 ' + whole + ' 份' + w[2] + (half ? '，多出的半格留到明天。' : '。') : half ? '长了一半，再完成半个' + cn2 + '任务就长满。' : '还是幼苗，完成 1 个' + cn2 + '任务就长满。') + (S.carry[k] ? '（含昨天留下的半格）' : '') } }); } });
       });
-      for (var q = 3; q < 9; q++) tiles.push({ tile: TL0, cls: 'empty', barDisp: 'none', pct: 0, bg: 'repeating-linear-gradient(0deg, #8E6A4C 0 7px, #82603F 7px 14px)', border: '3px solid transparent', img: SPR.sprout, imgDisp: 'none', lockDisp: 'block', ih: 0, anim: 'none', badgeDisp: 'none', n: 0, chip: '空地', chipBg: 'rgba(255,255,255,0.25)', chipFg: '#F6EAD6', aria: '空地，未解锁',
-        tap: function () { self.setState({ info: { t: '空地', x: '完成周任务或在商店买到新种子后，选一类工作 / 学习任务，就会种在这里。' } }); } });
+      for (var q = 3; q < 9; q++) tiles.push({ tile: TL0, cls: 'empty', barDisp: 'none', pct: 0, bg: 'repeating-linear-gradient(0deg, #8E6A4C 0 7px, #82603F 7px 14px)', border: '3px solid transparent', img: SPR.sprout, imgDisp: 'none', lockDisp: 'block', ih: 0, anim: 'none', badgeDisp: 'none', n: 0, chip: '未解锁', chipBg: 'transparent', chipFg: '#FFF5E2', aria: '未解锁的地',
+        tap: function () { self.setState({ info: { t: '未解锁', x: '完成周任务，或在商店买到新种子，就能解锁一块新地。' } }); } });
       var MPf = (function (v) { return Array.isArray(v) ? v : v ? [v] : []; }), catsOf = function (pr) { return Object.keys(C).filter(function (k) { return ACT.indexOf(k) >= 0 && MPf((S.map || {})[k]).indexOf(pr) >= 0; }); }, pDone = function (pr) { return catsOf(pr).reduce(function (a, k) { return a + Math.floor(doneBy[k] || 0); }, 0); }, catTxt = function (pr) { var cs = catsOf(pr); return cs.length ? '对应分类：' + cs.map(function (k) { return '「' + C[k][0] + '」'; }).join('') : '还没有对应的分类，去「设置 · 分类」里选一个'; }, AN = function (pr, nm, n, unit, st, sc) { var cs = catsOf(pr); return { lk: '', name: nm, chip: true, chips: cs.length ? cs.map(function (k) { var hx = String(C[k][1] || '#B8A58C').replace('#', ''), n = parseInt(hx.length === 3 ? hx.replace(/./g, '$&$&') : hx, 16), dk = function (v) { return Math.round(v * 0.55 + 43 * 0.45); }; return { t: C[k][0], st: 'background: ' + C[k][2] + ' !important; color: rgb(' + dk(n >> 16 & 255) + ',' + dk(n >> 8 & 255) + ',' + dk(n & 255) + ') !important' }; }) : [{ t: '未选分类', st: 'background: #F4EDE2 !important; color: #A89F95 !important' }], rule: '完成 ' + n + ' 个任务 = 1 ' + unit, status: cs.length ? st : '去「我的 · 设置 · 分类」选一个', sc: cs.length ? sc : '#A89F95' }; };
       var lifeDone = S.chick ? pDone('egg') : 0, sportDone = S.cowbrown ? pDone('milk') : 0;
       var duckDone = S.duck ? pDone('duck') : 0;
@@ -4114,7 +4115,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
         openFarm: function () { self.setState({ farmOpen: true, toast: '', info: null }); }, closeFarm: function () { self.setState({ farmOpen: false, toast: '' }); },
         plots: tiles, mapCrops: crops, cropTonight: tonight, cropTonightOn: tonight > 0 && !S.winter,
         eggTonight: lifeDone + duckDone, eggTonightOn: lifeDone + duckDone > 0 && !S.winter, milkTonight: (milkTonight || '') + (sleepHalf ? '½' : ''), milkIc: milkTonight ? 'a12952d39fce14a657d3a55fed1fcb99.png' : '21a3d708508a67307c78ba04632ad486.png', milkTonightOn: (milkTonight > 0 || sleepHalf > 0) && !S.winter,
-        infoOn: !!S.info, infoTitle: S.info ? S.info.t : '', infoText: S.info ? S.info.x : '',
+        infoOn: !!S.info, infoTitle: S.info ? S.info.t : '', infoText: S.info ? S.info.x : '', infoPipsOn: !!(S.info && S.info.p), infoPips: ['刚发芽', '长了一半', '长满'].map(function (s, i) { return { t: s, c: S.info && S.info.p > i ? 'on' : '' }; }), fieldHelp: function () { self.setState({ info: { t: '农田怎么长', x: '每块地对应一个分类。完成 1 个这个分类的任务，地就长满 1 次；做了一半长半格，半格会留到明天。每晚 12 点按长满的次数收获。完成周任务，或在商店买新种子，可以解锁更多地。' } }); },
         toastOn: !!S.toast, toast: S.toast,
         introOn: (S.ob !== 'done' && !S.introSeen && !S.demo) || !!S.introLand, introCls: (S.introOp ? 'op' : '') + (S.introLand ? ' land' : ''), lpInCls: S.introLand ? 'lpHide' : S.lpAnim ? 'lpIn' : '', introDate: CAL.m + '.' + CAL.d,
         introTap: function () { if (S.introOp) return; try { if (navigator.vibrate) navigator.vibrate(18); } catch (e) {} self.setState({ introOp: true });
