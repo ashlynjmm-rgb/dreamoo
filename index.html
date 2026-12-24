@@ -421,6 +421,39 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .stx-ext { position: absolute; left: 0; right: 0; bottom: 99.5%; height: 700px; background: bottom / 100% 100% no-repeat; }
 .stx-toast { position: absolute; z-index: 7; left: 50%; bottom: 110px; transform: translateX(-50%); max-width: 300px; font-size: 12.5px; line-height: 1.5; padding: 7px 14px; border-radius: 14px; background: rgba(74,52,36,.92); color: #FFF6E6; text-align: center; }
 .stx-demo { position: absolute; z-index: 7; left: 10px; bottom: 96px; border: 1px dashed #8A7560; background: rgba(255,250,240,.9); color: #6E4A12; font-size: 11px; padding: 4px 10px; border-radius: 10px; cursor: pointer; }
+.fpcatch{position:absolute;inset:0;z-index:7;background:transparent;border:none;padding:0;cursor:default}
+.fphl{position:absolute;border-radius:10px;box-shadow:0 0 0 3px rgba(255,240,200,.92),0 0 16px 4px rgba(255,225,160,.45),0 0 0 2400px rgba(45,30,18,.42);pointer-events:none;z-index:6}
+.fppanel{position:absolute;left:0;right:0;bottom:0;z-index:8;max-height:60%;display:flex;flex-direction:column;border-radius:18px 18px 0 0;background-color:#FBF3E3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:inset 2px 0 0 #6B4A30,inset -2px 0 0 #6B4A30,0 -6px 18px rgba(60,35,15,.3);animation:dmWoodUp .38s cubic-bezier(.3,.75,.2,1)}
+.fpband{position:relative;height:40px;flex:none;border-radius:18px 18px 0 0;background:center top/cover no-repeat;box-shadow:inset 0 0 0 2px #6B4A30,0 3px 4px rgba(60,35,15,.18)}
+.fpband::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;border-top:1.5px dashed rgba(255,248,230,.9)}
+.fpx{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:2px solid #6B4A30;padding:0;cursor:pointer;background:radial-gradient(circle at 40% 30%,#FFF9EC,#F0E0C2);color:#5A3E2B;font-size:12px;font-weight:800;box-shadow:0 2px 0 rgba(90,60,30,.35)}
+.fphd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px 10px;flex:none}
+.fphd h3{margin:0;font-size:21px;font-weight:800;color:#3E2A1C;letter-spacing:1.5px}
+.fpcap{border:none;cursor:pointer;border-radius:999px;background:linear-gradient(#FFF9EE,#F1E3CA);box-shadow:inset 0 0 0 1.5px #E2CFAE,inset 0 1.5px 0 #FFFFFF,0 2.5px 0 #D9C3A0,0 3px 6px rgba(120,85,45,.16)}
+.fpcap:active{transform:translateY(1.5px);box-shadow:inset 0 0 0 1.5px #E2CFAE,0 1px 0 #D9C3A0}
+.fpfill{height:36px;padding:0 16px;color:#56704B;font-size:14px;font-weight:700;white-space:nowrap}
+.fplist{margin:0 14px calc(16px + env(safe-area-inset-bottom,0px));background:#FFFCF6;border-radius:16px;box-shadow:inset 0 0 0 1px #EFE3CE,0 2px 8px rgba(120,85,45,.1);padding:2px 12px;overflow-y:auto;min-height:0}
+.fprow{display:flex;align-items:center;min-height:62px;border-bottom:1px solid #EFE4D2}
+.fprow:last-child{border-bottom:0}
+.fppic{position:relative;width:48px;height:44px;margin-right:12px;flex:none}
+.fppic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.fppic::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:6px;border-radius:50%;background:rgba(90,62,43,.15)}
+.fptx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fptx b{font-size:15.5px;font-weight:700;color:#3E2A1C;line-height:1.2}
+.fptx span{font-size:12px;color:#A08B72;align-items:center;gap:4px}
+.fptx span i{width:10px;height:10px;border-radius:50%;background:#E8BC4E;box-shadow:inset 0 0 0 1.5px #B98A2A;display:inline-block}
+.fptx em{font-style:normal;font-size:12px;color:#B9A88E}
+.fprow.off .fptx b{color:#B9A88E}
+.fprow.off img{opacity:.4;filter:grayscale(1)}
+.fpstp{display:flex;align-items:center;height:36px;flex:none}
+.fpstp button{width:34px;height:36px;border:none;background:transparent;padding:0;cursor:pointer;font-size:20px;line-height:1}
+.fpstp .fpm{color:#A08B72}.fpstp .fpp{color:#56704B;font-weight:700}
+.fpstp b{min-width:22px;text-align:center;font-size:16px;font-weight:700;color:#3E2A1C;font-variant-numeric:tabular-nums}
+.fpstp.z .fpm{color:#D8C8AE}.fpstp.z b{color:#C2AF93}
+.fplat{display:flex;align-items:center;gap:12px;margin:0 14px 10px;padding:8px 12px;border-radius:14px;background:#FFFCF6;box-shadow:inset 0 0 0 1px #EFE3CE;flex:none}
+.fplat .fptx b{font-size:14.5px}
+.fplat .fpcap{height:34px;padding:0 14px;color:#56704B;font-size:13.5px;font-weight:700;white-space:nowrap}
+.fpempty{margin:6px 0 10px;font-size:13px;color:#A08B72;line-height:1.6;text-align:center}
 .stx-dock { position: relative; z-index: 5; height: calc(84px + env(safe-area-inset-bottom)); margin-top: -18px; flex: none; }
 .stx-reg { position: absolute; left: 57.4%; top: 73.6%; width: 15.6%; aspect-ratio: 400 / 409; border: none; padding: 0; background: none; cursor: pointer; z-index: 4; transform-origin: 50% 100%; }
 .stx-reg:before { content: ''; position: absolute; left: 2%; right: 3%; bottom: -2.5%; height: 9%; border-radius: 50%; background: rgba(110,80,50,.28); filter: blur(2.5px); }
@@ -2731,6 +2764,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
                 
               </button>
             </sc-for>
+            <sc-for list="{{fpHl}}" as="hl" hint-placeholder-count="0"><div class="fphl" style="left: {{hl.l}}%; top: {{hl.t}}%; width: {{hl.w}}%; height: {{hl.h}}%"></div></sc-for>
               </div>
             </div>
             <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span class="stx-toast">{{toast}}</span></sc-if>
@@ -2742,6 +2776,20 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
                 <button type="button" onClick="{{toggleRest}}" aria-pressed="{{restOnStr}}" class="stx-tag" style="background-image: url('d4682a0d67ad08d3ca7cb28dd2b8b879.png')"><img src="32de680aab58a8519cad2f828a244245.png" alt="">{{stRestLbl}}</button>
               </div>
             </div>
+          <sc-if value="{{fp.on}}" hint-placeholder-val="{{false}}">
+            <button type="button" class="fpcatch" onClick="{{fp.close}}" aria-label="收起上货面板"></button>
+            <div class="fppanel" role="dialog" aria-label="{{fp.name}}上货">
+              <div class="fpband" style="background-image: url('{{fp.cloth}}')"><button type="button" class="fpx" onClick="{{fp.close}}" aria-label="关闭">✕</button></div>
+              <div class="fphd"><h3>{{fp.name}}</h3><button type="button" class="fpcap fpfill" onClick="{{fp.fill}}" style="display: {{fp.fillDisp}}">全部补满</button></div>
+              <sc-if value="{{fp.deli}}" hint-placeholder-val="{{false}}"><div class="fplat"><div class="fppic"><img src="{{fp.machImg}}" alt=""></div><div class="fptx"><b>咖啡机 · 做一杯拿铁</b><span style="display: flex">{{fp.latSub}}</span></div><button type="button" class="fpcap" onClick="{{fp.latte}}">做一杯</button></div></sc-if>
+              <div class="fplist">
+                <sc-if value="{{fp.emptyOn}}" hint-placeholder-val="{{false}}"><p class="fpempty">{{fp.empty}}</p></sc-if>
+                <sc-for list="{{fp.rows}}" as="r" hint-placeholder-count="4">
+                  <div class="{{r.cls}}"><div class="fppic"><img src="{{r.img}}" alt=""></div><div class="fptx"><b>{{r.nm}}</b><span style="display: {{r.pDisp}}"><i></i>{{r.price}} · 仓库 {{r.st}}</span><em style="display: {{r.sDisp}}">{{r.sub}}</em></div><div class="{{r.zcls}}" style="display: {{r.ctlDisp}}"><button type="button" class="fpm" onClick="{{r.minus}}" aria-label="{{r.ariaM}}">−</button><b>{{r.n}}</b><button type="button" class="fpp" onClick="{{r.plus}}" aria-label="{{r.ariaP}}">+</button></div></div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
           </div>
         </sc-if>
 
@@ -3986,7 +4034,7 @@ var MOO_PRE = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><
     var menuTask = '', menuIsWork = true, menuWhy = (META[S.menu] || {}).why || '';
     list.forEach(function (r) { if (r[0] === S.menu) { menuTask = r[2]; menuIsWork = r[1] !== 'life' && r[1] !== 'sport'; } });
 var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676de7e27bcbdd3554e.webp', c3: 'e2247c9dfae92445688d1627932ad702.webp' }, CUPI = CUPS[S.cup] || CUPS.c1; IMG.latte = CUPI;
-    var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 求职任务'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 日语任务'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 创作任务'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['halfmilk', '半瓶牛奶', 'dairy', '21a3d708508a67307c78ba04632ad486.png', null, '黑白奶牛 · 只按时睡了或只按时起了'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周 7 天都按时睡、按时起的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作'], ['coffee', '咖啡豆', 'crop', IMG.coffee, null, '农田 · 自选分类'], ['latte', '拿铁', 'made', CUPI, null, '熟食柜台上的咖啡机 / 配方制作']];
+    var WARE = [['wheat', '小麦', 'crop', IMG.wheat, null, '农田 · 自选分类'], ['flour', '面粉', 'crop', IMG.flour, null, '小麦磨成'], ['tomato', '番茄', 'crop', '15c5e50a24e8f346ed0193cc563d03d1.png', IMG.tomato, '农田 · 自选分类'], ['potato', '土豆', 'crop', IMG.potato, IMG.sack, '农田 · 自选分类'], ['egg', '鸡蛋', 'dairy', IMG.egg, IMG.eggbox, '母鸡'], ['duckegg', '鸭蛋', 'dairy', IMG.duck, IMG.duckbox, '鸭子'], ['milk', '牛奶', 'dairy', IMG.milk, null, '奶牛'], ['halfmilk', '半瓶牛奶', 'dairy', '21a3d708508a67307c78ba04632ad486.png', null, '黑白奶牛 · 只按时睡了或只按时起了'], ['bigmilk', '特浓牛奶', 'dairy', IMG.tokuno, null, '一周 7 天都按时睡、按时起的奖励'], ['pudding', '布丁', 'made', IMG.pudding, null, '配方制作'], ['tpudding', '特浓牛奶布丁', 'made', IMG.tpudding, null, '配方制作'], ['saltegg', '咸鸭蛋', 'made', IMG.saltegg, null, '配方制作'], ['goatmilk', '羊奶', 'dairy', IMG.goatmilk, null, '山羊'], ['wool', '毛线', 'made', IMG.wool, null, '绵羊'], ['cheese', '牛乳奶酪', 'made', IMG.cheese, null, '配方制作'], ['gcheese', '山羊奶酪', 'made', IMG.gcheese, null, '配方制作'], ['butter', '黄油', 'made', IMG.butter, null, '配方制作'], ['coffee', '咖啡豆', 'crop', IMG.coffee, null, '农田 · 自选分类'], ['latte', '拿铁', 'made', CUPI, null, '咖啡机 / 配方制作']];
     var SHELF_ICON = { coffee: IMG.coffee, latte: CUPI, tomato: IMG.tomato, potato: IMG.sack, wheat: IMG.wheat, egg: IMG.eggbox, duckegg: IMG.duckbox, milk: IMG.milk, bigmilk: IMG.tokuno, pudding: IMG.pudding, tpudding: IMG.tpudding, saltegg: IMG.saltegg, goatmilk: IMG.goatmilk, wool: IMG.wool, cheese: IMG.cheese, gcheese: IMG.gcheese, butter: IMG.butter };
     var FRIDGE_N = {"milk": ["18ee353298d17bb3c87f71b6649cd889.png", "18ee353298d17bb3c87f71b6649cd889.png"], "bigmilk": ["722135b7db6df06763fc5c770275e133.png", "722135b7db6df06763fc5c770275e133.png"], "goatmilk": ["a64e8f0067d6137ca8c1298e35643902.png", "a64e8f0067d6137ca8c1298e35643902.png"], "pudding": ["9d5951a539ea1377f70f9def9696ce71.webp", "9d5951a539ea1377f70f9def9696ce71.webp"], "tpudding": ["95a3a86f4b1c4163ef729806bd86004e.webp", "95a3a86f4b1c4163ef729806bd86004e.webp"], "cheese": ["726f7a18b510a4cc4c872f25de0b1c69.png", "726f7a18b510a4cc4c872f25de0b1c69.png"], "gcheese": ["be96ad865ed741e23006ff4a7471e84f.png", "be96ad865ed741e23006ff4a7471e84f.png"], "butter": ["7398453df22c52883b55da1bab000943.png", "7398453df22c52883b55da1bab000943.png"]};
     var FRIDGE_CELLS = {"milk": ["2f25e3f88aea5f82c39bad05cf7d5582.png", 11.173, 8.112, 11.358, 4.732], "bigmilk": ["b45096904c20d1ab1e0740277e5ae84f.png", 21.977, 8.112, 10.711, 4.732], "goatmilk": ["d8de8f9ad7812b5f6857f55bdbfb144e.png", 32.227, 8.112, 11.081, 4.732], "pudding": ["755ee874108b2addb3e936897a2d2ace.png", 11.173, 13.261, 11.358, 3.588], "tpudding": ["1fc4d6f43942bb21bc28f0d090bc5bcf.png", 21.977, 13.261, 10.711, 3.588], "cheese": ["9ae1da358b9ec009007f67fb656318bb.png", 11.173, 16.979, 11.358, 4.004], "gcheese": ["056e1d8359549989ccff29da8069c55d.png", 21.977, 16.979, 10.711, 4.004], "butter": ["5f4def45f98cedbb8df835f18d3dece3.png", 32.227, 16.979, 11.081, 4.004]};
@@ -4864,7 +4912,7 @@ var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676d
         return (function (a) { var mark = function (extra) { var sn = Object.assign({}, S.aniSeen || {}); sn[a[0]] = 1; self.setState(Object.assign({ aniSeen: sn }, extra || {})); };
           return { av: a[4], title: a[2] + '到了！', short: a[2], text: '给它选一个分类，完成这个分类的任务，它就会产出' + a[3] + (a[1] === 'sheep' ? '（3 个任务 1 团）' : '') + '。', go: function () { mark({ sheet: 'cats' }); }, later: function () { mark(); } }; })(a); }
       return null; })()) || {}, aniNewOn: !!window.__dmAN, woodOn: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0, tx: (function () { var FD = window.__dmFD = {"wt_field": "农田", "wt_coop": "咯咯嘎小院", "wt_barn": "哞咩哼牧场", "f_stamp": "今晚 12:00 收获", "f_note": "每种作物对应一类任务。完成 3 个就长满一次，做了一半算半格。今晚 12 点按长满的次数收获。", "f_foot": "新种子：完成周任务，或之后在商店购买。每种作物只有一块地。", "c_note": "每种动物对应你在「设置 · 分类」里选的分类。完成这个分类的任务，今晚就收 1 份。", "c_duck": "鸭子 · 未解锁", "c_duck2": "点这里去商店领养。", "c_shop": "去商店买鸭子", "b_cow": "黑白奶牛", "b_chip": "睡眠", "b_rule": "按时睡 + 按时起 = 1 瓶牛奶；如果只完成了一项 就只能收获半瓶牛奶哦～", "b_slept": "准时睡觉", "b_woke": "准时起床", "b_week": "本周已收获", "b_unit": "瓶牛奶", "b_rew": "7 天集满，特浓就亮起来", "b_soon": "还没来的小伙伴", "b_soon2": "周任务或商店"}, o = {}, cur = S.nlTxt || {}; Object.keys(FD).forEach(function (k) { o[k] = (cur[k] != null && cur[k] !== '') ? cur[k] : FD[k]; }); return o; })(), woodKey: 'wt_' + S.sheet, woodTitle: (function () { var cur = S.nlTxt || {}, k = 'wt_' + S.sheet; return (cur[k] != null && cur[k] !== '') ? cur[k] : ({ field: '农田', coop: '咯咯嘎小院', barn: '哞咩哼牧场' })[S.sheet] || ''; })(), woodIc: ({ field: '6c90803f8947a8bd39cbb384b4c2cdff.png', coop: '1f3cda9effd5cf07ff89d547cf2ea2f3.png', barn: '1274e5bd2efc9f6d086e8e3a498f5ce8.png' })[S.sheet] || '', woodTag: ({ field: '工作 · 学习', coop: '习惯', barn: '睡眠 · 习惯' })[S.sheet] || '', farmZoom: S.farmOpen && ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'fz fz-' + S.sheet : '', sheetTitle: S.sheet === 'ob' && S.obFold ? '写一封回信试试看' : S.sheet === 'hcal' ? CAL.m + '月 · 计划打卡' : S.sheet === 'hlog' ? ({ book: '我读过的书', movie: '我看过的电影', game: '我玩过的游戏' })[S.logTab] || '' : S.sheet === 'furn' ? (FURN[S.furn] || {}).name || '' : titles[S.sheet] || '', sh: sh, open: open, menuTask: menuTask,
-      close: function () { if (S.sheet === 'ob' && !(S.mbox || []).some(function (x) { return x.kind === 'first'; })) return; if (S.sheet === 'hfurn' || S.sheet === 'hlog' || S.sheet === 'stamps' || S.sheet === 'hcal' || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) { self.setState({ sheet: 'home', toast: '' }); return; } if ((S.sheet === 'furn' || S.sheet === 'ware' || S.sheet === 'recipe') && !S.fromMill) { self.setState({ sheet: 'store', toast: '' }); return; } self.setState({ sheet: null, menu: null, sowing: null, info: null, toast: '' }); },
+      close: function () { if (S.furnPop) { self.setState({ furnPop: null, toast: '' }); if (S.sheet === 'store') return; } if (S.sheet === 'ob' && !(S.mbox || []).some(function (x) { return x.kind === 'first'; })) return; if (S.sheet === 'hfurn' || S.sheet === 'hlog' || S.sheet === 'stamps' || S.sheet === 'hcal' || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) { self.setState({ sheet: 'home', toast: '' }); return; } if ((S.sheet === 'furn' || S.sheet === 'ware' || S.sheet === 'recipe') && !S.fromMill) { self.setState({ sheet: 'store', toast: '' }); return; } self.setState({ sheet: null, menu: null, sowing: null, info: null, toast: '' }); },
       tabs: [['today', '今日'], ['moo', '小moo'], ['town', '小镇'], ['plan', '目标'], ['me', '我的']].map(function (t) { var on = S.tab === t[0]; return { label: t[1], center: t[0] === 'town', side: t[0] !== 'town', ico: NAVICO(t[0], on), cbg: on ? '#F6D58A' : '#FFF3D6', fg: on ? '#4A3424' : '#9A8C7C', fw: on ? 700 : 500, lift: on ? '-2px' : '0', dot: t[0] === 'moo' && (S.mailFlag || (S.mooUnread && S.tier !== 'free')) && !on ? 'block' : t[0] === 'town' ? 'none' : 'none', go: goTab(t[0]) }; }),
       partDone: function () { setSt(S.menu, { s: 'part', when: '明天' }); },
       laterTomorrow: function () { setSt(S.menu, { s: 'later', when: '明天' }); },
@@ -4934,10 +4982,28 @@ var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676d
         return FB.concat(Object.keys(B).filter(function (k) { return (S.shelf[k] || 0) > 0; }).map(function (k) { return { l: B[k][0], t: B[k][1], n: S.shelf[k], fs: 9, pd: '2px 4px' }; }).concat([['saltegg', 69.4], ['wool', 83.0]].map(function (x) { return { n: (S.shelf || {})[x[0]] || 0, bl: x[1], bt: 30.0 }; }).filter(function (c) { return c.n > 0; }).map(function (c) { return { l: c.bl, t: c.bt, n: c.n, fs: 9, pd: '2px 4px' }; })));
       })()),
       shelfValue: Object.keys(SHELF_ITEMS).reduce(function (sum, k) { return sum + (S.shelf[k] || 0) * SHELF_ITEMS[k][2]; }, 0),
+      fpHl: S.furnPop && FURN[S.furnPop] ? RMX([{ l: FURN[S.furnPop].box[0], t: FURN[S.furnPop].box[1], w: FURN[S.furnPop].box[2], h: FURN[S.furnPop].box[3] }]) : [],
+      fp: (function () {
+        var k = S.furnPop, f = FURN[k];
+        if (S.sheet !== 'store' || !f) return { on: false, rows: [], close: function () {}, fill: function () {}, deli: false, emptyOn: false, empty: '', fillDisp: 'none', name: '', latte: function () {}, latSub: '', cloth: '' };
+        var mine = Object.keys(SHELF_ITEMS).filter(function (it) { return SHELF_ITEMS[it][1] === k; }), src = {};
+        WARE.forEach(function (w) { src[w[0]] = w[5]; });
+        var mv = function (it, d) { var sh2 = Object.assign({}, S.shelf), st = Object.assign({}, S.stock); if (d > 0 && (st[it] || 0) < 1) { self.setState({ toast: '仓库里没有' + SHELF_ITEMS[it][0] + '了。' }); return; } if (d < 0 && (sh2[it] || 0) < 1) return; sh2[it] = (sh2[it] || 0) + d; st[it] = (st[it] || 0) - d; self.setState({ shelf: sh2, stock: st, toast: '' }); };
+        var rows = mine.map(function (it) { var n = S.shelf[it] || 0, st = S.stock[it] || 0, off = !n && !st, nm = SHELF_ITEMS[it][0];
+          return { key: it, nm: nm, img: SHELF_ICON[it] || '', price: SHELF_ITEMS[it][2], st: st, n: n, off: off, cls: off ? 'fprow off' : 'fprow', zcls: n ? 'fpstp' : 'fpstp z', ctlDisp: off ? 'none' : 'flex', pDisp: off ? 'none' : 'flex', sDisp: off ? 'block' : 'none', sub: '仓库里还没有 · ' + (src[it] || ''),
+            minus: function () { mv(it, -1); }, plus: function () { mv(it, 1); }, ariaM: nm + '，拿回仓库 1 个', ariaP: nm + '，上架 1 个' }; });
+        rows.sort(function (a, b) { return (a.off ? 1 : 0) - (b.off ? 1 : 0); });
+        var canFill = mine.some(function (it) { return (S.stock[it] || 0) > 0; });
+        return { on: true, name: f.name, rows: rows, cloth: '581a5334c58f4a9dfc5ba52f21065957.png', fillDisp: mine.length ? 'block' : 'none', emptyOn: !mine.length, empty: '这个柜子' + f.note + '，还没有能放的商品。',
+          close: function () { self.setState({ furnPop: null, toast: '' }); },
+          fill: function () { if (!canFill) { self.setState({ toast: '仓库里没有能放进这个柜子的货了。' }); return; } var sh2 = Object.assign({}, S.shelf), st2 = Object.assign({}, S.stock); mine.forEach(function (it) { var q = st2[it] || 0; if (q > 0) { sh2[it] = (sh2[it] || 0) + q; st2[it] = 0; } }); self.setState({ shelf: sh2, stock: st2, toast: '补满啦，今晚 18:00 一起卖掉' }); },
+          deli: k === 'deli', machImg: 'e0ac20c1eeba4e992a39e2ece42258e6.webp', latSub: '牛奶 ×1 + 咖啡豆 ×2',
+          latte: function () { var st = Object.assign({}, S.stock); if ((st.milk || 0) < 1 || (st.coffee || 0) < 2) { self.setState({ toast: '做一杯拿铁要 1 瓶牛奶 + 2 份咖啡豆。' }); return; } st.milk -= 1; st.coffee -= 2; st.latte = (st.latte || 0) + 1; self.setState({ stock: st, toast: '做好 1 杯拿铁，放进仓库了。' }); } };
+      })(),
       furnSpots: RMX(Object.keys(FURN).map(function (k) {
         var f = FURN[k], prod = f.slots.filter(function (sl) { return sl[0]; }), filled = prod.filter(function (sl) { return (S.shelf[sl[0]] || 0) > 0; }).length;
         return { l: f.box[0], t: f.box[1], w: f.box[2], h: f.box[3], name: f.name, lb: k === 'deli' ? '64%' : '-2px', label: f.name + (prod.length ? ' · ' + filled + '/' + prod.length : ''),
-          go: function () { self.setState({ sheet: 'furn', furn: k, furnSel: prod.length ? prod[0][0] : '', toast: '' }); } };
+          go: function () { self.setState({ furnPop: k, toast: '' }); } };
       })),
       settleDemo: function () {
         var n = 0, g = 0, sh2 = {};
