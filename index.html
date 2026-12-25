@@ -485,6 +485,12 @@ div.shbox:has(.stx):not(#_a):not(#_b):not(#_c) { max-height: none !important; he
 .stx-tot { font-weight: 500; }
 .stx-tp b { display: block; text-align: right; font-size: 10px; font-weight: 500; white-space: nowrap; margin: 1px 0 0; }
 .stx-bc { display: block; height: 8px; margin: 5px 3px 0; background: repeating-linear-gradient(90deg, #555 0 1px, transparent 1px 2px, #555 2px 4px, transparent 4px 5px, #555 5px 6px, transparent 6px 8px); opacity: .62; }
+.stx-reg.on .stx-slip { pointer-events: auto; }
+.slipbig { position: fixed; inset: 0; z-index: 2000; border: none; padding: 0; margin: 0; width: 100%; height: 100%; background: rgba(55,35,18,.5); cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; animation: slipDim .2s ease both; -webkit-tap-highlight-color: transparent; }
+.slipbig .stx-slip { position: relative; flex: none; left: auto; bottom: auto; width: 56px; clip-path: none; transform: scale(2.9); transform-origin: 50% 50%; animation: slipUp .25s ease-out both; text-align: left; }
+.slipbig > small { position: absolute; left: 0; right: 0; bottom: calc(100px + env(safe-area-inset-bottom)); text-align: center; color: #FFF6E6; font-size: 13px; }
+@keyframes slipDim { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slipUp { from { transform: scale(2.4); opacity: 0; } to { transform: scale(2.9); opacity: 1; } }
 .stx-reg.on .stx-slip { clip-path: inset(-6px -4px 0 -4px); }
 .stx-cloth { position: absolute; left: -10px; right: -10px; bottom: -22px; top: 0; background: top / 100% 100% no-repeat; display: flex; justify-content: space-evenly; align-items: flex-start; gap: 0; padding: 24px 22px 0; box-sizing: border-box; }
 .stx-tag { width: 104px; height: 38px; border: none; background: center / 100% 100% no-repeat transparent; display: flex; align-items: center; justify-content: center; gap: 5px; padding: 0; font-size: 14.5px; font-weight: 800; color: #4A3424; cursor: pointer; font-family: inherit; }
@@ -2764,7 +2770,8 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
             <div class="stx-room">
               <div class="stx-rb" style="background-image: url('e26bc8837cd787e2adb7048f6526c0b9.jpg')">
                 <div class="stx-ext" style="background-image: url('10a936d94d45220317ccbf9c8493c534.jpg')"></div>
-                <button type="button" onClick="{{regTap}}" aria-label="收银机，点一下看今日收益" class="stx-reg {{regCls}}"><em class="stx-slip"><span class="stx-tp"><small class="stx-tc">梦哞杂货店</small><small class="stx-tc">{{regDate}}</small><i class="stx-hr"></i><sc-for list="{{regLines}}" as="ln" hint-placeholder-count="3"><i class="stx-ln"><span>{{ln.n}} ×{{ln.q}}</span><span>{{ln.g}}</span></i></sc-for><i class="stx-hr"></i><i class="stx-ln stx-tot"><span>{{regSlipHead}}</span></i><b>{{regSlipBig}}</b><i class="stx-hr"></i><small class="stx-tc">{{regSlipL2}}</small><sc-if value="{{regYestOn}}" hint-placeholder-val="{{false}}"><i class="stx-hr"></i><small class="stx-tc">{{regYest}}</small></sc-if><small class="stx-tc">* 谢谢惠顾 *</small><i class="stx-bc"></i></span></em><i style="background-image: url('7f10d8f680712120e6bccd755c50f88c.png')"></i><span>{{stRegNum}}</span></button>
+                <button type="button" onClick="{{regTap}}" aria-label="收银机，点一下看今日收益" class="stx-reg {{regCls}}"><em class="stx-slip" onClick="{{slipOpen}}"><span class="stx-tp"><small class="stx-tc">梦哞杂货店</small><small class="stx-tc">{{regDate}}</small><i class="stx-hr"></i><sc-for list="{{regLines}}" as="ln" hint-placeholder-count="3"><i class="stx-ln"><span>{{ln.n}} ×{{ln.q}}</span><span>{{ln.g}}</span></i></sc-for><i class="stx-hr"></i><i class="stx-ln stx-tot"><span>{{regSlipHead}}</span></i><b>{{regSlipBig}}</b><i class="stx-hr"></i><small class="stx-tc">{{regSlipL2}}</small><sc-if value="{{regYestOn}}" hint-placeholder-val="{{false}}"><i class="stx-hr"></i><small class="stx-tc">{{regYest}}</small></sc-if><small class="stx-tc">* 谢谢惠顾 *</small><i class="stx-bc"></i></span></em><i style="background-image: url('7f10d8f680712120e6bccd755c50f88c.png')"></i><span>{{stRegNum}}</span></button>
+            
             <sc-for list="{{storeFridge}}" as="sf" hint-placeholder-count="4">
               <img src="{{sf.img}}" alt="{{sf.alt}}" style="position: absolute; left: {{sf.l}}%; top: {{sf.t}}%; width: {{sf.w}}%; height: {{sf.h}}%; object-fit: fill; filter: {{sf.fx}}; pointer-events: none">
             </sc-for>
@@ -2787,6 +2794,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
             </div>
             <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span class="stx-toast">{{toast}}</span></sc-if>
             <button type="button" onClick="{{settleDemo}}" class="stx-demo" style="display: {{demoDisp}}">演示：18:00 打烊结算</button>
+            <sc-if value="{{slipBig}}" hint-placeholder-val="{{false}}"><button type="button" class="slipbig" onClick="{{slipClose}}" aria-label="收起小票"><em class="stx-slip"><span class="stx-tp"><small class="stx-tc">梦哞杂货店</small><small class="stx-tc">{{regDate}}</small><i class="stx-hr"></i><sc-for list="{{regLines}}" as="ln" hint-placeholder-count="3"><i class="stx-ln"><span>{{ln.n}} ×{{ln.q}}</span><span>{{ln.g}}</span></i></sc-for><i class="stx-hr"></i><i class="stx-ln stx-tot"><span>{{regSlipHead}}</span></i><b>{{regSlipBig}}</b><i class="stx-hr"></i><small class="stx-tc">{{regSlipL2}}</small><sc-if value="{{regYestOn}}" hint-placeholder-val="{{false}}"><i class="stx-hr"></i><small class="stx-tc">{{regYest}}</small></sc-if><small class="stx-tc">* 谢谢惠顾 *</small><i class="stx-bc"></i></span></em><small>点任意处收起</small></button></sc-if>
             <div class="stx-dock">
               <div class="stx-cloth" style="background-image: url('581a5334c58f4a9dfc5ba52f21065957.png')">
                 <button type="button" onClick="{{open.ware}}" class="stx-tag" style="background-image: url('d4682a0d67ad08d3ca7cb28dd2b8b879.png')"><img src="0bc3a99190995b5328bf37d8feda12e9.png" alt="">仓库</button>
@@ -4847,6 +4855,7 @@ var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676d
       regYest: S.lastSale ? '昨晚 +' + S.lastSale.g + ' 金币' : '',
       regSlipL1: '架上 ' + Object.keys(SHELF_ITEMS).reduce(function (n, k) { return n + ((S.shelf || {})[k] || 0); }, 0) + ' 件货',
       regSlipL2: (S.winter || (S.restDays || {})[CAL.key]) ? '今天不营业' : CAL.nowMin >= 18 * 60 ? '已结算' : '18:00 结算',
+      slipBig: !!self._slipBig, slipOpen: function (e) { if (e && e.stopPropagation) e.stopPropagation(); clearTimeout(self._regT); self._slipBig = true; self.setState({ regPop: 0 }); }, slipClose: function () { self._slipBig = false; self.setState({ brewTick: Date.now() }); },
       regTap: function () { clearTimeout(self._regT); self.setState({ regPop: Date.now() }); self._regT = setTimeout(function () { self.setState({ regPop: 0 }); }, 5000); },
       stRestLbl: S.winter ? '冬眠' : (S.restDays || {})[CAL.key] ? '开门' : '店休',
       storeSt: (S.winter || (S.restDays || {})[CAL.key]) ? '店休中' : CAL.nowMin >= 18 * 60 ? '已打烊' : CAL.nowMin < 8 * 60 ? '未开门' : '营业中',
