@@ -1085,12 +1085,51 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
 .anew-btns button{flex:1;min-height:42px;border-radius:12px;font-size:14px;cursor:pointer;border:none}
 .anew-later{background:#F4EDE2;color:#6B625A}
 .anew-go{background:#F6D58A;color:#3D2A08;font-weight:700}
+.rb{position:absolute;inset:0;z-index:50;overflow:hidden;container-type:size;background:#FCEEDD url(rb-paper.jpg) 0 0/330px 300px;font-family:'LXGW WenKai','Kaiti SC',STKaiti,serif;color:#6B3A1A;--sat:env(safe-area-inset-top,0px);--u:min(calc(100cqw / 390),calc((100cqh - 164px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)) / 540))}
+.rb *{box-sizing:border-box}
+.rb-spine{position:absolute;left:0;top:0;bottom:0;width:12px;z-index:9;border-right:1.5px solid #FFFAF0;background:repeating-linear-gradient(90deg,#ECCDA8 0 2.4px,#DDBB92 2.4px 3px);box-shadow:inset -3px 0 3px rgba(110,65,25,.35)}
+.rb-shade{position:absolute;left:12px;top:0;bottom:0;width:30px;background:linear-gradient(90deg,rgba(130,80,35,.16),rgba(130,80,35,0));pointer-events:none}
+.rb-rings{position:absolute;left:-7px;top:calc(68px + var(--sat));bottom:92px;width:38px;z-index:10;pointer-events:none}
+.rb-rings i{position:absolute;left:0;width:37px;height:15px;background:url(rb-ring.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(1px 2px 1.5px rgba(95,50,20,.35))}
+.rb-st{position:absolute;left:50%;top:calc(var(--sat) + 60px + (100cqh - 164px - var(--sat) - env(safe-area-inset-bottom,0px) - var(--u) * 540) * .4 - var(--u) * 60);width:calc(var(--u) * 390);height:calc(var(--u) * 610);transform:translateX(-50%)}
+.rb-i{position:absolute;display:block;pointer-events:none}
+.rb-i.pp{filter:drop-shadow(0 1px 1px rgba(120,70,30,.22)) drop-shadow(0 3px 5px rgba(120,70,30,.2))}
+.rb-i.sk{filter:drop-shadow(0 1px 1px rgba(100,55,20,.3)) drop-shadow(0 3px 4px rgba(100,55,20,.22))}
+.rb-t{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.2;pointer-events:none}
+.rb-t.w{white-space:normal;text-align:center;line-height:1.55}
+.rb-t.b{-webkit-text-stroke:.6px currentColor}
+.rb-t.tt{-webkit-text-stroke:1.2px currentColor}
+.rb-b{position:absolute;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:inherit;color:inherit;z-index:12}
+.rb-tabs{position:absolute;right:0;top:calc(var(--sat) + 60px + (100cqh - 164px - var(--sat) - env(safe-area-inset-bottom,0px) - var(--u) * 540) * .4 - var(--u) * 60);width:calc(var(--u) * 70);z-index:11}
+.rb-tab{position:absolute;right:0;height:calc(var(--u) * 50);border:0;padding:0;cursor:pointer;font-family:inherit;color:#6B3A1A;background-color:transparent;background-repeat:no-repeat;background-size:calc(var(--u) * 104) 100%;filter:drop-shadow(-1px 2px 2px rgba(100,55,20,.28));-webkit-tap-highlight-color:transparent;transition:width .18s ease}
+.rb-tab span{display:flex;width:100%;height:100%;align-items:center;justify-content:center;writing-mode:vertical-rl;font-size:calc(var(--u) * 15);line-height:1;letter-spacing:.06em;-webkit-text-stroke:.35px currentColor}
+.rb-tool{position:absolute;inset:0;z-index:7;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(100,55,20,.3)) drop-shadow(0 3px 4px rgba(100,55,20,.22))}
+.rb-tool img{position:absolute;display:block}
+.rb-tool.off{filter:grayscale(.75) opacity(.55)}
+.rb-wk{transform-origin:32% 82%}
+.rb-tool.mk{animation:rbPress .42s ease-out}
+.rb-tool.mk .rb-wk{animation:rbStir .5s linear .2s 2}
+.rb-tool.mk.one{animation:rbPress .42s ease-out,rbRock .5s ease-in-out .4s 2}
+.rb-tool.no{animation:rbNo .32s ease}
+.rb-pop{animation:rbStick .34s cubic-bezier(.3,1.3,.5,1)}
+@keyframes rbPress{0%{transform:scale(1)}28%{transform:scale(1.05,.92)}60%{transform:scale(.985,1.02)}100%{transform:scale(1)}}
+@keyframes rbStir{0%,100%{transform:translate(0,0)}25%{transform:translate(-5%,4%) rotate(-4deg)}50%{transform:translate(-11%,1%) rotate(-7deg)}75%{transform:translate(-5%,-2%) rotate(-3deg)}}
+@keyframes rbRock{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.5deg)}75%{transform:rotate(2.5deg)}}
+@keyframes rbNo{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
+@keyframes rbStick{from{transform:scale(1.14);opacity:.2}to{transform:scale(1);opacity:1}}
+.rb-flip{position:fixed;overflow:hidden;z-index:60;pointer-events:none;perspective:1500px}
+.rb-flip>.rb{transform-origin:12px 50%;backface-visibility:hidden;box-shadow:6px 0 18px rgba(90,50,20,.3)}
+.rb-flip .rb-spine,.rb-flip .rb-rings{visibility:hidden}
+header.rbh{position:relative;z-index:51;border-bottom-color:transparent!important;padding-left:34px!important}
+nav.rbn{z-index:51;background:transparent!important;border-top-color:transparent!important}
+nav.rbn .navc{border-color:#FFF6E6}
+@media (prefers-reduced-motion:reduce){.rb-tool,.rb-tool *,.rb-pop{animation:none!important}}
 </style>
 </head><body><div id="root"></div>
 <template id="tpl">
 <div style="position: relative; width: 100%; height: 100%; box-sizing: border-box; background: #FFF8EE; color: #2B2622; font-family: 'Noto Sans SC', 'PingFang SC', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
 
-  <header style="height: 60px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 18px; border-bottom: 1px solid #F0E6D6">
+  <header class="{{rbHd}}" style="height: 60px; flex: none; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 18px; border-bottom: 1px solid #F0E6D6">
     <span class="dline">{{dailyLine}}</span>
     <div style="display: flex; align-items: center; gap: 8px">
       <div style="display: flex; align-items: center; gap: 6px; background: #FDEBC4; padding: 6px 12px; border-radius: 999px">
@@ -1838,7 +1877,7 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
 </main>
 
 
-  <nav aria-label="主导航" style="position: absolute; left: 0; bottom: 0; width: 100%; height: calc(76px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #F0E6D6; background: #FFFDF8; align-items: center">
+  <nav aria-label="主导航" class="{{rbNv}}" style="position: absolute; left: 0; bottom: 0; width: 100%; height: calc(76px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid #F0E6D6; background: #FFFDF8; align-items: center">
     <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="5">
       <div style="display: flex; justify-content: center">
         <sc-if value="{{tb.center}}" hint-placeholder-val="{{false}}">
@@ -1878,6 +1917,20 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
         <div class="anew-steps"><span>我的</span><i>›</i><span>设置</span><i>›</i><span>分类</span></div>
         <div class="anew-btns"><button type="button" onClick="{{aniNew.later}}" class="anew-later">等一下</button><button type="button" onClick="{{aniNew.go}}" class="anew-go">去设置</button></div>
       </div>
+    </div>
+  </sc-if>
+  <sc-if value="{{rbOn}}" hint-placeholder-val="{{false}}">
+    <div class="rb" role="dialog" aria-label="配方书">
+      <div class="rb-shade"></div>
+      <div class="rb-st">
+        <sc-for list="{{rb.imgs}}" as="ri" hint-placeholder-count="6"><img class="{{ri.c}}" src="{{ri.src}}" alt="" style="left: {{ri.x}}; top: {{ri.y}}; width: {{ri.w}}; height: {{ri.h}}; z-index: {{ri.z}}; rotate: {{ri.r}}"></sc-for>
+        <sc-for list="{{rb.txts}}" as="rt" hint-placeholder-count="6"><span class="{{rt.c}}" style="left: {{rt.x}}; top: {{rt.y}}; font-size: {{rt.s}}; color: {{rt.f}}; width: {{rt.w}}; z-index: {{rt.z}}">{{rt.t}}</span></sc-for>
+        <sc-if value="{{rb.toolOn}}" hint-placeholder-val="{{false}}"><div class="{{rb.toolC}}" style="transform-origin: {{rb.toolO}}"><sc-for list="{{rb.tool}}" as="rl" hint-placeholder-count="1"><img class="{{rl.c}}" src="{{rl.src}}" alt="" style="left: {{rl.x}}; top: {{rl.y}}; width: {{rl.w}}; height: {{rl.h}}"></sc-for></div></sc-if>
+        <sc-for list="{{rb.btns}}" as="rb1" hint-placeholder-count="2"><button type="button" class="rb-b" onClick="{{rb1.go}}" aria-label="{{rb1.a}}" style="left: {{rb1.x}}; top: {{rb1.y}}; width: {{rb1.w}}; height: {{rb1.h}}"></button></sc-for>
+      </div>
+      <div class="rb-tabs"><sc-for list="{{rb.tabs}}" as="rk" hint-placeholder-count="4"><button type="button" class="rb-tab" onClick="{{rk.go}}" aria-pressed="{{rk.on}}" style="top: {{rk.y}}; width: {{rk.w}}; background-image: {{rk.bg}}"><span>{{rk.t}}</span></button></sc-for></div>
+      <div class="rb-spine"></div>
+      <div class="rb-rings"><i style="top: 0"></i><i style="top: 24.2%"></i><i style="top: 48.4%"></i><i style="top: 72.6%"></i><i style="top: 96.8%"></i></div>
     </div>
   </sc-if>
   <sc-if value="{{sheetOpen}}" hint-placeholder-val="{{false}}">
@@ -2907,31 +2960,6 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
             <span style="font-size: 12px; color: #6B625A; line-height: 1.6">{{wareSel.x}}</span>
           </div>
           <button type="button" onClick="{{wareDemoAdd}}" style="display: {{demoDisp}}; border: 1px dashed #C9B999; background: transparent; color: #6E4A12; font-size: 13px; min-height: 44px; border-radius: 12px; cursor: pointer">演示：农场收获，每样 +1</button>
-        </sc-if>
-
-        <sc-if value="{{sh.recipe}}" hint-placeholder-val="{{false}}">
-          <span style="font-size: 12px; color: #6B625A; line-height: 1.6">用仓库里的原料做成新商品，做好的东西进仓库，再拿去货架上卖。</span>
-          <sc-for list="{{recipeGroups}}" as="rg" hint-placeholder-count="2">
-            <div style="display: flex; flex-direction: column; gap: 8px">
-              <span style="font-size: 13px; font-weight: 700; color: #6E4A12">{{rg.title}}</span>
-              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-                <sc-for list="{{rg.cards}}" as="rc" hint-placeholder-count="2">
-                  <div style="background: #FFFFFF; border-radius: 16px; box-shadow: 0 1px 0 #EFE5D4, 0 3px 10px rgba(120,90,50,0.05); border: 2px solid {{rc.line}}; padding: 10px; display: flex; flex-direction: column; gap: 8px; opacity: {{rc.op}}">
-                    <div style="height: 76px; border-radius: 12px; background: #FBF6EC; display: flex; align-items: center; justify-content: center"><img src="{{rc.img}}" alt="" style="height: 66px; width: 100%; object-fit: contain"></div>
-                    <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 4px"><span style="font-size: 15px; font-weight: 700; color: #2B2622">{{rc.name}}</span><span style="font-size: 13px; font-weight: 700; color: #8A5A0E; white-space: nowrap">{{rc.price}}G</span></div>
-                    <div style="display: flex; flex-wrap: wrap; gap: 4px">
-                      <sc-for list="{{rc.ings}}" as="ig" hint-placeholder-count="2">
-                        <span style="display: flex; align-items: center; gap: 3px; font-size: 11px; padding: 2px 6px 2px 2px; border-radius: 999px; background: {{ig.bg}}; color: {{ig.fg}}"><img src="{{ig.img}}" alt="" style="width: 18px; height: 18px; object-fit: contain">{{ig.label}}</span>
-                      </sc-for>
-                    </div>
-                    <span style="font-size: 11px; color: #6B625A; line-height: 1.5">{{rc.note}}</span>
-                    <button type="button" onClick="{{rc.act}}" style="border: none; min-height: 40px; border-radius: 10px; background: {{rc.bg}}; color: {{rc.fg}}; font-size: 13px; font-weight: 700; cursor: pointer">{{rc.label}}</button>
-                  </div>
-                </sc-for>
-              </div>
-            </div>
-          </sc-for>
-          <sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}"><span style="font-size: 13px; color: #2F6B2E; font-weight: 500; line-height: 1.6">{{toast}}</span></sc-if>
         </sc-if>
 
         <sc-if value="{{sh.w1}}" hint-placeholder-val="{{false}}">
@@ -4072,7 +4100,7 @@ var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676d
     var RECIPES = [
       { key: 'pudding', name: '布丁', cat: '甜品 · 放冷藏柜', ings: [['egg', 1], ['milk', 2]], price: 7, cost: 0, note: '鸡蛋加两份牛奶，蒸到不晃就好。' },
       { key: 'tpudding', name: '特浓牛奶布丁', cat: '甜品 · 放冷藏柜', ings: [['bigmilk', 1], ['egg', 1]], price: 10, cost: 40, note: '一周都按时睡觉才有特浓牛奶，最贵的一款。' },
-      { key: 'saltegg', name: '咸鸭蛋', cat: '腌制 · 放单面货架', ings: [['duckegg', 1]], price: 4, cost: 20, note: '要腌 7 天（演示里点了直接做好）。' },
+      { key: 'saltegg', name: '咸鸭蛋', cat: '腌制 · 放单面货架', ings: [['duckegg', 1]], price: 4, cost: 20, note: '鸭蛋裹上盐慢慢腌，切开来蛋黄会流油。' },
       { key: 'cheese', name: '牛乳奶酪', cat: '乳制品 · 放冷藏柜', ings: [['milk', 3]], price: 12, cost: 30, note: '三份牛奶慢慢凝成一整块，切开有一个个小孔。' },
       { key: 'gcheese', name: '山羊奶酪', cat: '乳制品 · 放冷藏柜', ings: [['goatmilk', 2]], price: 14, cost: 40, note: '山羊奶做的白色软奶酪，配一小枝迷迭香。小moo最爱的一款。' },
       { key: 'latte', name: '拿铁', cat: '饮品 · 放熟食柜台', ings: [['milk', 1], ['coffee', 2]], price: 8, cost: 0, note: '两份咖啡豆萃取浓缩，再倒进一瓶热牛奶。也可以直接点熟食柜台上的咖啡机做。' },
@@ -4932,9 +4960,9 @@ var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676d
         self.setState({ obLetterTxt: ctx, mailFlag: false });
         postLetter(letter, (a || b).slice(0, 60), ctx, 'week'); self.setState({ wlHow: '', wlNext: '' });
       },
-      openMill: function () { self.setState({ sheet: 'recipe', fromMill: true, info: null, toast: '' }); },
+      openMill: function () { self.setState({ sheet: 'recipe', fromMill: true, rbKey: null, info: null, toast: '' }); },
       ovImg: (['hfurn', 'hlog', 'stamps', 'hcal'].indexOf(S.sheet) >= 0 || (S.fromHome && (S.sheet === 'mail' || S.sheet === 'hstore'))) ? 'linear-gradient(rgba(43,38,34,0.42), rgba(43,38,34,0.42)), url(' + '46f6cd913b6ce44b19d37ee8048dda31.jpg' + '), linear-gradient(#FFF8EE, #FFF8EE)' : 'none',
-      menuIsWork: menuIsWork, sheetOpen: !!S.sheet, shSkin: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'wood' : '', aniNew: (window.__dmAN = (function () { if (S.sheet || S.ob !== 'done') return null; var seen = S.aniSeen || {}, L = [['chick', 'egg', '小鸡', '鸡蛋', '1f3cda9effd5cf07ff89d547cf2ea2f3.png'], ['duck', 'duck', '鸭子', '鸭蛋', 'cd1d70c7467e57c6adaa09649756ab9c.png'], ['cowbrown', 'milk', '棕色奶牛', '牛奶', '45622cf3aea12a8215c69b839e586724.png'], ['goat', 'goat', '山羊', '羊奶', '3841b6a27b5d285ac61bf1cc0913bd33.png'], ['sheep', 'sheep', '绵羊', '毛线', 'a0d577d3147a19725a633e0c61b83ba4.png']];
+      menuIsWork: menuIsWork, sheetOpen: !!S.sheet && S.sheet !== 'recipe', shSkin: ['field', 'coop', 'barn'].indexOf(S.sheet) >= 0 ? 'wood' : '', aniNew: (window.__dmAN = (function () { if (S.sheet || S.ob !== 'done') return null; var seen = S.aniSeen || {}, L = [['chick', 'egg', '小鸡', '鸡蛋', '1f3cda9effd5cf07ff89d547cf2ea2f3.png'], ['duck', 'duck', '鸭子', '鸭蛋', 'cd1d70c7467e57c6adaa09649756ab9c.png'], ['cowbrown', 'milk', '棕色奶牛', '牛奶', '45622cf3aea12a8215c69b839e586724.png'], ['goat', 'goat', '山羊', '羊奶', '3841b6a27b5d285ac61bf1cc0913bd33.png'], ['sheep', 'sheep', '绵羊', '毛线', 'a0d577d3147a19725a633e0c61b83ba4.png']];
       for (var ai = 0; ai < L.length; ai++) { var a = L[ai]; if (!S[a[0]] || seen[a[0]]) continue; var has = Object.keys(S.map || {}).some(function (k) { if (ACT.indexOf(k) < 0) return false; return (function (v) { return Array.isArray(v) ? v : v ? [v] : []; })(S.map[k]).indexOf(a[1]) >= 0; }); if (has) continue;
         return (function (a) { var mark = function (extra) { var sn = Object.assign({}, S.aniSeen || {}); sn[a[0]] = 1; self.setState(Object.assign({ aniSeen: sn }, extra || {})); };
           return { av: a[4], title: a[2] + '到了！', short: a[2], text: '给它选一个分类，完成这个分类的任务，它就会产出' + a[3] + (a[1] === 'sheep' ? '（3 个任务 1 团）' : '') + '。', go: function () { mark({ sheet: 'cats' }); }, later: function () { mark(); } }; })(a); }
@@ -5119,25 +5147,73 @@ var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676d
       wareSummary: (function () { var n = 0, k = 0; WARE.forEach(function (w) { var c = S.stock[w[0]] || 0; n += c; if (c) k += 1; }); return n + ' 件 · ' + k + ' 种'; })(),
       wareDemoAdd: function () { var st = Object.assign({}, S.stock); WARE.forEach(function (w) { st[w[0]] = (st[w[0]] || 0) + 1; }); self.setState({ stock: st }); },
       recipeSummary: '已解锁 ' + RECIPES.filter(function (r) { return r.cost === 0 || !!S.unl[r.name]; }).length + ' / ' + RECIPES.length,
-      recipeGroups: (function () {
-        var groups = {}, order = [];
-        RECIPES.forEach(function (r) {
-          var have = r.cost === 0 || !!S.unl[r.name], enough = r.ings.every(function (g) { return (S.stock[g[0]] || 0) >= g[1]; }), can = coins >= r.cost;
-          var card = { img: IMG[r.key] || '', name: r.name, price: r.price, note: r.note, op: have ? '1' : '0.85', line: have && enough ? '#F2B84B' : '#EADFCB',
-            ings: r.ings.map(function (g) { var w = WARE.filter(function (x) { return x[0] === g[0]; })[0], n = S.stock[g[0]] || 0, ok = n >= g[1];
-              return { img: w ? w[3] : '', label: (w ? w[1] : g[0]) + ' ' + n + '/' + g[1], bg: ok ? '#E7F2DF' : '#FBE6E3', fg: ok ? '#2F6B2E' : '#B4413A' }; }),
-            label: !have ? (can ? r.cost + ' 金币解锁' : '需要 ' + r.cost + ' 金币') : enough ? '制作 1 个' : '原料不够',
-            bg: !have ? (can ? '#F6D58A' : '#F4EDE2') : enough ? '#F6D58A' : '#F4EDE2', fg: !have ? (can ? '#3D2A08' : '#8A8178') : enough ? '#3D2A08' : '#8A8178',
-            act: function () {
-              if (!have) { if (!can) return; var u = Object.assign({}, S.unl); u[r.name] = true; self.setState({ unl: u, spent: S.spent + r.cost, toast: '解锁了「' + r.name + '」配方！' }); return; }
-              if (!enough) { self.setState({ toast: '仓库里的原料不够做「' + r.name + '」。' }); return; }
-              var st = Object.assign({}, S.stock); r.ings.forEach(function (g) { st[g[0]] -= g[1]; }); st[r.key] = (st[r.key] || 0) + 1;
-              self.setState({ stock: st, toast: '做好 1 个' + r.name + '，放进仓库了。去货架上货就能卖 ' + r.price + 'G。' });
-            } };
-          if (!groups[r.cat]) { groups[r.cat] = []; order.push(r.cat); }
-          groups[r.cat].push(card);
+      rbOn: S.sheet === 'recipe', rbHd: S.sheet === 'recipe' ? 'rbh' : '', rbNv: S.sheet === 'recipe' ? 'rbn' : '',
+      rb: S.sheet !== 'recipe' ? { imgs: [], txts: [], tool: [], btns: [], tabs: [], toolOn: false, toolC: '', toolO: '' } : (function () {
+        var RA = {"p0": "rb-p0.webp", "p1": "rb-p1.webp", "p2": "rb-p2.webp", "p3": "rb-p3.webp", "row": "rb-row.webp", "c1": "rb-c1.webp", "c2": "rb-c2.webp", "ging": "rb-ging.webp", "old": "rb-old.webp", "stripe": "rb-stripe.webp", "q0": "rb-q0.webp", "q1": "rb-q1.webp", "q2": "rb-q2.webp", "disc": "rb-disc.webp", "ok": "rb-ok.webp", "tab0": "rb-tab0.webp", "tab1": "rb-tab1.webp", "tab2": "rb-tab2.webp", "tab3": "rb-tab3.webp", "pudding_st": "rb-puddingst.webp", "tpudding_st": "rb-tpuddingst.webp", "saltegg_st": "rb-salteggst.webp", "cheese_st": "rb-cheesest.webp", "gcheese_st": "rb-gcheesest.webp", "butter_st": "rb-butterst.webp", "latte_st": "rb-lattest.webp", "egg_st": "rb-eggst.webp", "milk_st": "rb-milkst.webp", "bigmilk_st": "rb-bigmilkst.webp", "duckegg_st": "rb-duckeggst.webp", "goatmilk_st": "rb-goatmilkst.webp", "coffee_st": "rb-coffeest.webp", "tpudding_l": "rb-tpuddingl.webp", "saltegg_l": "rb-salteggl.webp", "cheese_l": "rb-cheesel.webp", "gcheese_l": "rb-gcheesel.webp", "butter_l": "rb-butterl.webp", "t_bowl": "rb-tbowl.webp", "t_bowlf": "rb-tbowlf.webp", "t_whisk": "rb-twhisk.webp", "t_whiskp": "rb-twhiskp.webp", "t_whiskt": "rb-twhiskt.webp", "t_churn": "rb-tchurn.webp", "t_jar": "rb-tjar.webp", "t_moka": "rb-tmoka.webp", "line": "rb-line.png"};
+        var TW = { bowl: [440, 336], whisk: [308, 374], churn: [254, 344], jar: [325, 344], moka: [314, 344] };
+        var CATS = [['甜品', 'bowl'], ['乳制品', 'churn'], ['腌制', 'jar'], ['饮品', 'moka']];
+        var u = function (n) { return 'calc(var(--u) * ' + (Math.round(n * 100) / 100) + ')'; };
+        var imgs = [], txts = [], btns = [], BR = '#7B421C', DM = '#A5774E', GR = '#6B8230', RD = '#B4472F';
+        var img = function (src, x, y, w, h, z, r, c) { imgs.push({ src: src, x: u(x), y: u(y), w: u(w), h: h ? u(h) : 'auto', z: z, r: (r || 0) + 'deg', c: 'rb-i ' + (c || '') }); };
+        var fit = function (src, sz, cx, cy, W, H, z, r, c) { var k = Math.min(W / sz[0], H / sz[1]), w = sz[0] * k, h = sz[1] * k; img(src, cx - w / 2, cy - h / 2, w, h, z, r, c); };
+        var txt = function (t, x, y, s, f, c, w, z) { txts.push({ t: t, x: u(x), y: u(y), s: u(s), f: f || BR, c: 'rb-t ' + (c || ''), w: w ? u(w) : 'auto', z: z || 8 }); };
+        var btn = function (a, x, y, w, h, go) { btns.push({ a: a, x: u(x), y: u(y), w: u(w), h: u(h), go: go }); };
+        var SZ = {"p0": [768, 688], "p1": [768, 728], "p2": [510, 520], "p3": [497, 520], "row": [640, 372], "c1": [417, 434], "c2": [440, 370], "ging": [269, 440], "old": [151, 440], "stripe": [207, 440], "q0": [233, 220], "q1": [200, 215], "q2": [223, 216], "disc": [429, 440], "ok": [113, 102], "tab0": [246, 118], "tab1": [246, 118], "tab2": [246, 118], "tab3": [246, 118], "pudding_st": [374, 424], "tpudding_st": [356, 424], "saltegg_st": [424, 205], "cheese_st": [404, 396], "gcheese_st": [364, 363], "butter_st": [384, 221], "latte_st": [332, 424], "egg_st": [137, 162], "milk_st": [108, 162], "bigmilk_st": [119, 178], "duckegg_st": [145, 178], "goatmilk_st": [131, 178], "coffee_st": [147, 178], "tpudding_l": [360, 440], "saltegg_l": [440, 185], "cheese_l": [440, 437], "gcheese_l": [424, 440], "butter_l": [440, 226], "t_bowl": [440, 336], "t_bowlf": [440, 336], "t_whisk": [308, 374], "t_whiskp": [308, 374], "t_whiskt": [308, 374], "t_churn": [254, 344], "t_jar": [325, 344], "t_moka": [314, 344]};
+        var catOf = function (r) { return r.cat.split(' · ')[0]; }, own = function (r) { return r.cost === 0 || !!S.unl[r.name]; };
+        var enough = function (r) { return r.ings.every(function (g) { return (S.stock[g[0]] || 0) >= g[1]; }); };
+        var prod = function (r, cx, cy, W, H, z, rot) { var o = own(r), k = r.key + (o ? '_st' : '_l'); if (!RA[k]) k = r.key + '_st';
+          if (RA[k] && !(r.key === 'latte' && S.cup && S.cup !== 'c1')) fit(RA[k], SZ[k], cx, cy, W, H, z, rot, (o ? 'sk' : '') + (self._rbNew === r.key ? ' rb-pop' : '')); else fit(IMG[r.key] || '', [1, 1], cx, cy, W, H, z, rot, 'sk rb-fit'); };
+        var title = function (s) { var ch = s.split(''), n = ch.length, st = n <= 3 ? 57 : n === 4 ? 49 : n === 5 ? 42 : 36, wd = st * 1.12, x0 = 194 - st * (n - 1) / 2;
+          ch.forEach(function (c, i) { var dy = [2, -2, 1, -1, 2, 0][i % 6]; fit(RA['q' + (i % 3)], SZ['q' + (i % 3)], x0 + i * st, 93 + dy, wd, wd, 6, 0, 'pp'); txt(c, x0 + i * st, 93 + dy, st * .74, BR, 'tt', 0, 7); }); };
+        var ci = Math.max(0, CATS.findIndex(function (c) { return c[0] === (S.rbCat || '甜品'); })), cur = RECIPES.filter(function (r) { return r.key === S.rbKey; })[0];
+        if (cur) ci = Math.max(0, CATS.findIndex(function (c) { return c[0] === catOf(cur); }));
+        var hero = function () { if (ci === 0) img(RA.p0, 24, 68.7, 315.9, 283, 2, 0, 'pp'); else if (ci === 1) img(RA.p1, 24, 81, 315.9, 299.5, 2, 0, 'pp'); else img(RA['p' + ci], 42, 86, 292, ci === 2 ? 276 : 280, 2, ci === 2 ? -2 : 2, 'pp'); };
+        var flip = function (then) { return function () { try { var el = document.querySelector('.rb'); if (el && el.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches && !document.querySelector('.rb-flip')) {
+            var b = el.getBoundingClientRect(), hd = document.querySelector('header.rbh'), nv = document.querySelector('nav.rbn'), y0 = hd ? hd.getBoundingClientRect().bottom : b.top, y1 = nv ? nv.getBoundingClientRect().top - 32 : b.bottom;
+            var w = document.createElement('div'); w.className = 'rb-flip'; w.setAttribute('aria-hidden', 'true'); w.style.cssText = 'left:' + b.left + 'px;top:' + y0 + 'px;width:' + b.width + 'px;height:' + (y1 - y0) + 'px';
+            var c = el.cloneNode(true); c.style.cssText = 'left:0;top:' + (b.top - y0) + 'px;right:auto;bottom:auto;width:' + b.width + 'px;height:' + b.height + 'px'; w.appendChild(c); document.body.appendChild(w);
+            var end = function () { if (w.parentNode) w.parentNode.removeChild(w); }; var an = c.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-92deg)' }], { duration: 420, easing: 'cubic-bezier(.45,.05,.75,.6)', fill: 'forwards' }); an.onfinish = end; setTimeout(end, 700); } } catch (e) {}
+          then(); }; };
+        var tabs = CATS.map(function (c, i) { var on = i === ci; return { t: c[0], on: on ? 'true' : 'false', y: u([116, 176, 236, 296][i]), w: u(on ? 56 : 38), bg: 'url("' + RA['tab' + i] + '")', go: on && !cur ? function () {} : flip(function () { self._rbNew = ''; self._rbAn = ''; self.setState({ rbCat: c[0], rbKey: null, rbPg: 0, toast: '' }); }) }; });
+        var out = { imgs: imgs, txts: txts, btns: btns, tabs: tabs, tool: [], toolOn: false, toolC: '', toolO: '' };
+        var price = function (r) { return own(r) ? (enough(r) ? ['能做', GR] : ['原料不够', DM]) : [r.cost + ' 金币解锁', DM]; };
+        var openR = function (r) { return function () { self._rbNew = ''; self._rbAn = ''; self.setState({ rbKey: r.key, rbCat: catOf(r), toast: '' }); }; };
+        if (!cur) {
+          var all = RECIPES.filter(function (r) { return catOf(r) === CATS[ci][0]; }), pgs = Math.max(1, Math.ceil(all.length / 3)), pg = Math.min(S.rbPg || 0, pgs - 1), L = all.slice(pg * 3, pg * 3 + 3);
+          txt('×', 48, 88, 30, BR, '', 0, 9); btn('关闭配方书', 26, 66, 44, 44, function () { self._rbNew = ''; self.setState({ sheet: S.fromMill ? null : 'store', menu: null, info: null, rbKey: null, toast: '' }); });
+          title(CATS[ci][0]);
+          hero(); fit(RA.stripe, SZ.stripe, 299, 240, 60, 104, 1, 0, 'pp');
+          if (L[0]) { var a = L[0], pa = price(a); var hy = ci === 0 ? 1 : 0; prod(a, hy ? 184 : 187, hy ? 196 : 204, 200, hy ? 150 : 170, 4, -2); txt(a.name, hy ? 180 : 187, hy ? 288 : 306, a.name.length > 5 ? 20 : 23, BR, 'b'); txt(pa[0], hy ? 180 : 187, hy ? 311 : 330, hy ? 14.5 : 16, pa[1], ''); btn(a.name + '，' + pa[0], 60, 122, 250, 222, openR(a)); }
+          if (L[1]) { var b2 = L[1], pb = price(b2), sx = L[2] ? 0 : 62; img(RA.c1, 35 + sx, 348, 178, 194, 3, 0, 'pp'); prod(b2, 121 + sx, 421, 122, 118, 4, 0); txt(b2.name, 121 + sx, 496, b2.name.length > 5 ? 18 : 20, BR, 'b'); txt(pb[0], 121 + sx, 518, 13.5, pb[1], ''); btn(b2.name + '，' + pb[0], 38 + sx, 356, 140, 180, openR(b2)); }
+          if (L[2]) { var c2 = L[2], pc = price(c2); img(RA.c2, 172, 408, 190, 184, 5, 0, 'pp'); prod(c2, 268, 482, 136, 92, 6, 0); txt(c2.name, 268, 543, c2.name.length > 5 ? 18 : 20, BR, 'b', 0, 9); txt(pc[0], 268, 565, 13.5, pc[1], '', 0, 9); btn(c2.name + '，' + pc[0], 184, 418, 170, 164, openR(c2)); }
+          if (L.length === 1) { img(RA.row, 58, 384, 268, 124, 3, 0, 'pp'); txt(L[0].note, 192, 446, 15, '#7E5A3A', 'w', 214); }
+          if (pgs > 1) { txt((pg + 1) + ' / ' + pgs + ' ›', 78, 574, 16, BR); btn('下一页', 48, 552, 62, 44, flip(function () { self.setState({ rbPg: (pg + 1) % pgs }); })); }
+          return out;
+        }
+        var r = cur, o = own(r), en = enough(r), afford = coins >= r.cost, nm = (S.rbMade || {})[r.key] || 0;
+        txt('‹', 48, 88, 32, BR, '', 0, 9); btn('返回' + CATS[ci][0], 26, 66, 44, 44, function () { self._rbNew = ''; self._rbAn = ''; self.setState({ rbKey: null, rbCat: CATS[ci][0] }); });
+        title(r.name); hero();
+        if (ci === 1 || ci === 2) fit(RA.stripe, SZ.stripe, 78, 284, 90, 118, 1, 24, 'pp'); else fit(RA.ging, SZ.ging, 80, 272, 100, 128, 1, -28, 'pp');
+        img(RA.old, 280, 192, 50, 146, 1, 12, 'pp');
+        txt((r.cat.split(' · ')[1] || '') + '，卖 ' + r.price + ' 金币', 192, 131, 13.5, BR); prod(r, 194, o ? 230 : 224, 196, o ? 174 : 156, 4, 0);
+        img(RA.row, 44, 300, 290, 176, 3, 0, 'pp');
+        var two = r.ings.length > 1, ys = two ? [355, 419] : [388];
+        r.ings.slice(0, 2).forEach(function (g, i) { var y = ys[i], w = WARE.filter(function (x) { return x[0] === g[0]; })[0], n = S.stock[g[0]] || 0, ok = n >= g[1], k = g[0] + '_st'; if (RA[k]) fit(RA[k], SZ[k], 100, y, 56, 56, 6, 0, 'sk'); else fit(w ? w[3] : '', [1, 1], 100, y, 48, 48, 6, 0, 'rb-fit');
+          txt((w ? w[1] : g[0]) + ' ×' + g[1], 187, y, (w ? w[1] : g[0]).length > 3 ? 18.5 : 21, BR, 'b'); txt('有 ' + n, 258, y, 13.5, DM); if (ok) fit(RA.ok, SZ.ok, 299, y, 21, 21, 6, 0, ''); else txt('缺 ' + (g[1] - n), 299, y, 14, RD); });
+        if (two) img(RA.line, 68, 386.5, 246, 1.2, 6, 0, '');
+        fit(RA.disc, SZ.disc, 194, 522, 162, 162, 5, 0, 'pp');
+        var tk = CATS[ci][1], P = function (k, cx, cy, w, c) { var s = TW[k.replace(/[pft]$/, '') === 'whisk' ? 'whisk' : k === 'bowlf' ? 'bowl' : k], h = w * s[1] / s[0]; return { src: RA['t_' + k], x: u(cx - w / 2), y: u(cy - h / 2), w: u(w), h: u(h), c: c || '' }; };
+        out.toolOn = true; out.toolO = u(194) + ' ' + u(545); out.toolC = 'rb-tool' + (tk === 'bowl' ? '' : ' one') + (o ? '' : ' off') + (self._rbAn ? ' ' + self._rbAn : '');
+        out.tool = tk === 'bowl' ? [P('whisk', 206, 479, 71, 'rb-wk'), P('bowl', 194, 508, 114), P('whiskp', 206, 479, 71, 'rb-wk'), P('bowlf', 194, 508, 114), P('whiskt', 206, 479, 71, 'rb-wk')] : [P(tk, 194, 500, tk === 'churn' ? 72 : tk === 'jar' ? 92 : 90)];
+        var lb = !o ? (afford ? r.cost + ' 金币解锁' : '还差 ' + (r.cost - coins) + ' 金币') : !en && (!nm || self._rbAn === 'no') ? '原料不够' : nm ? '已做 ' + nm + ' 次' : '点一下，开始做';
+        txt(lb, 194, 566, 16.5, lb === '原料不够' ? DM : BR, 'b', 0, 9);
+        btn(!o ? lb : '制作' + r.name + '，' + lb, 116, 440, 156, 158, function () {
+          if (!o) { if (!afford) { self._rbAn = 'no'; self.setState({ rbT: Date.now() }); return; } var un = Object.assign({}, S.unl); un[r.name] = true; self._rbNew = r.key; self._rbAn = ''; self.setState({ unl: un, spent: S.spent + r.cost }); setTimeout(function () { self._rbNew = ''; }, 500); return; }
+          if (!en) { self._rbAn = 'no'; self.setState({ rbT: Date.now() }); setTimeout(function () { self._rbAn = ''; }, 400); return; }
+          if (self._rbBusy) return; self._rbBusy = true; setTimeout(function () { self._rbBusy = false; self._rbAn = ''; }, 1300);
+          var st = Object.assign({}, S.stock); r.ings.forEach(function (g) { st[g[0]] -= g[1]; }); st[r.key] = (st[r.key] || 0) + 1; var md = Object.assign({}, S.rbMade || {}); md[r.key] = nm + 1; self._rbNew = ''; self._rbAn = 'mk'; self.setState({ stock: st, rbMade: md, toast: '' });
         });
-        return order.map(function (c) { return { title: c, cards: groups[c] }; });
+        return out;
       })(),
       storage: (function () {
         var v = S.stock, T = '15c5e50a24e8f346ed0193cc563d03d1.png';
