@@ -82,6 +82,9 @@ button.tlnode:active,.wgchk.pressing{transform:scale(.82)}
 .tltime small { display: block; font-size: 10px; font-weight: 400; color: #A39684; }
 .tlnode { position: relative; margin-top: 12px; width: 18px; height: 18px; border-radius: 50%; box-sizing: border-box; display: flex; align-items: center; justify-content: center; }
 .tlcard { position: relative; overflow: hidden; border: none; text-align: left; cursor: pointer; background: #FFFFFF; border-radius: 14px; padding: 10px 12px 10px 14px; display: flex; flex-direction: column; gap: 3px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: manipulation; min-width: 0; }
+.tlline { text-align: left; cursor: pointer; border: 0; border-top: 1.5px solid #C98A3A; border-bottom: 1.5px solid #C98A3A; background: none; padding: 9px 0 9px 2px; min-height: 44px; min-width: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; -webkit-tap-highlight-color: transparent; }
+.tlln { min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.45; color: #7A4A14; overflow-wrap: anywhere; }
+.tlle { flex: none; font-size: 12.5px; color: #8A6236; }
 .tlev { text-align: left; cursor: pointer; border: 1.5px solid #EADCC4; border-radius: 14px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; background: repeating-linear-gradient(135deg, #FCF7EE 0 7px, #F6EFE2 7px 14px); min-width: 0; }
 .hanko { align-items: center; justify-content: center; width: 20px; height: 20px; margin-left: 6px; border-radius: 50%; border: 1.5px solid #C2594B; color: #C2594B; font-size: 11px; font-weight: 800; transform: rotate(-12deg); vertical-align: 1px; background: rgba(194,89,75,0.06); }
 .tag { margin-left: 6px; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: 999px; vertical-align: 2px; white-space: nowrap; }
@@ -1313,9 +1316,9 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
                   </button>
                 </sc-if>
                 <sc-if value="{{it.isEvent}}" hint-placeholder-val="{{false}}">
-                  <button type="button" onClick="{{it.tap}}" aria-label="{{it.aria}}" class="tlcard" style="--hc: {{it.color}}; opacity: {{it.op}}; box-shadow: inset 4px 0 0 {{it.color}}, 0 1px 0 #EFE5D4">
-                    <span style="font-size: 15px; font-weight: 500; line-height: 1.45; color: #2B2622"><span style="text-decoration: {{it.deco}}">{{it.name}}</span><span class="tag" style="color: #7A5A2E; background: #F4E8D2">日程</span><span class="tag" style="display: {{it.pinDisp}}; color: #A0721A; background: #FBF0D2">★</span><span class="ctag" style="display: {{it.cfDisp}}">撞时间</span></span>
-                    <span style="font-size: 12px; color: #8A8178">{{it.span}}</span>
+                  <button type="button" onClick="{{it.tap}}" aria-label="{{it.aria}}" class="tlline" style="opacity: {{it.op}}">
+                    <span class="tlln"><span style="text-decoration: {{it.deco}}">{{it.name}}</span><span class="tag" style="display: {{it.pinDisp}}; color: #A0721A; background: #FBF0D2">★</span><span class="ctag" style="display: {{it.cfDisp}}">撞时间</span></span>
+                    <span class="tlle">{{it.till}}</span>
                   </button>
                 </sc-if>
               </div>
@@ -3948,7 +3951,7 @@ class Component extends DCLogic {
     self._rp = RP;
     var evItems = EVENTS.map(function (e) {
       var h = +e.at.split(':')[0], end = hm(e.at, e.mins);
-      return { isTask: false, isEvent: true, isDone: !!e.done, op: e.done ? '0.55' : '1', deco: e.done ? 'line-through' : 'none', chkAria: (e.done ? '取消打卡：' : '打卡：') + e.name, check: function () { self.setState({ events: EVENTS.map(function (x) { return x.id === e.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); }, cfDisp: cfMap[e.id] && conflicts.length ? 'inline-block' : 'none', id: e.id, name: e.travel ? '🚶 ' + e.name : e.name, at: e.at, dur: durTxt(e.mins).replace(/ ?小时/, 'h').replace(/ ?分钟/, 'm'), blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', color: e.travel ? '#D9C29C' : '#BFA27A', dot: e.done ? (e.travel ? '#D9C29C' : '#BFA27A') : '#FFF8EE', nodeLine: 'solid', pinDisp: e.pin ? 'inline-block' : 'none',
+      return { isTask: false, isEvent: true, isDone: !!e.done, op: e.done ? '0.55' : '1', deco: e.done ? 'line-through' : 'none', chkAria: (e.done ? '取消打卡：' : '打卡：') + e.name, check: function () { self.setState({ events: EVENTS.map(function (x) { return x.id === e.id ? Object.assign({}, x, { done: !x.done }) : x; }) }); }, cfDisp: cfMap[e.id] && conflicts.length ? 'inline-block' : 'none', id: e.id, name: e.travel ? '🚶 ' + e.name : e.name, at: e.at, dur: durTxt(e.mins).replace(/ ?小时/, 'h').replace(/ ?分钟/, 'm'), blk: h < 12 ? 'am' : h < 18 ? 'pm' : 'eve', till: (e.fuzzy ? '大概到 ' : '到 ') + end, color: '#C98A3A', dot: e.done ? '#C98A3A' : '#FFF8EE', nodeLine: 'solid', pinDisp: e.pin ? 'inline-block' : 'none',
         span: e.travel ? '路上 · ' + e.at + ' – ' + end + ' · ' + durTxt(e.mins) : e.fuzzy ? '预计 ' + durTxt(e.mins) + ' · 大概 ' + end + ' 结束？' : e.at + ' – ' + end + ' · ' + durTxt(e.mins), aria: (e.travel ? '路程：' : '日程：') + e.name + '，点开可以编辑',
         tap: function () { self.setState({ sheet: 'ev', evSel: e.id }); } };
     });
