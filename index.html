@@ -1129,7 +1129,14 @@ div.shbox.wood:not(#_a):not(#_b):not(#_c):not(#_d){background-color:#FFF8EE!impo
 @keyframes rbNo{0%,100%{transform:translateX(0)}30%{transform:translateX(-4px)}70%{transform:translateX(4px)}}
 @keyframes rbStick{from{transform:scale(1.14);opacity:.2}to{transform:scale(1);opacity:1}}
 .rb-flip{position:fixed;overflow:hidden;z-index:60;pointer-events:none}
-.rb-flip .rb-dim,.rb-flip .rb-cv,.rb-flip .rb-pl,.rb-flip .rb-tabs{visibility:hidden}
+.rb-flip .rb-bk{perspective:none}
+.rb-leaf{position:absolute;left:0;top:0;perspective:calc(var(--b) * 1700);perspective-origin:42% 46%}
+.rb-sl{position:absolute;top:0;transform-origin:0 50%;transform-style:preserve-3d;will-change:transform}
+.rb-sf,.rb-sb{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.rb-sl i{position:absolute;inset:0;opacity:0}
+.rb-sb{transform:rotateY(180deg);background:#F6E6CD url(rb-paper.jpg) 0 0/330px 300px;background-blend-mode:multiply}
+.rb-sf .rb-pg:before{display:block}
+.rb-cast{position:absolute;left:0;top:0;opacity:0;transform-origin:0 50%;background:linear-gradient(90deg,rgba(80,42,12,.75),rgba(80,42,12,.35) 70%,rgba(80,42,12,0));border-radius:4px 9px 9px 4px}
 .rb-flip .rb,.rb-flip .rb *{animation:none!important}
 @media (prefers-reduced-motion:reduce){.rb-tool,.rb-tool *,.rb-pop,.rb.in *{animation:none!important}}
 </style>
@@ -5181,12 +5188,33 @@ var CUPS = { c1: 'fea7f04f9f9e8602d7b9d40dcdc95510.webp', c2: '15fc7a46f49b6676d
         var ci = Math.max(0, CATS.findIndex(function (c) { return c[0] === (S.rbCat || '甜品'); })), cur = RECIPES.filter(function (r) { return r.key === S.rbKey; })[0];
         if (cur) ci = Math.max(0, CATS.findIndex(function (c) { return c[0] === catOf(cur); }));
         var hero = function () { if (ci === 0) img(RA.p0, 24, 68.7, 315.9, 283, 2, 0, 'pp'); else if (ci === 1) img(RA.p1, 24, 81, 315.9, 299.5, 2, 0, 'pp'); else img(RA['p' + ci], 42, 86, 292, ci === 2 ? 276 : 280, 2, ci === 2 ? -2 : 2, 'pp'); };
-        var flip = function (then) { return function () { try { var el = document.querySelector('.rb'); if (el && el.animate && !matchMedia('(prefers-reduced-motion:reduce)').matches && !document.querySelector('.rb-flip')) {
-            var b = el.getBoundingClientRect(), w = document.createElement('div'); w.className = 'rb-flip'; w.setAttribute('aria-hidden', 'true'); w.style.cssText = 'left:' + b.left + 'px;top:' + b.top + 'px;width:' + b.width + 'px;height:' + b.height + 'px';
-            var c = el.cloneNode(true); c.classList.remove('in'); w.appendChild(c); document.body.appendChild(w); var pgx = c.querySelector('.rb-pg');
-            var end = function () { if (w.parentNode) w.parentNode.removeChild(w); }; var an = pgx.animate([{ transform: 'rotateY(0deg)', filter: 'brightness(1)' }, { transform: 'rotateY(-92deg)', filter: 'brightness(.86)' }], { duration: 420, easing: 'cubic-bezier(.45,.05,.75,.6)', fill: 'forwards' }); an.onfinish = end; setTimeout(end, 700); } } catch (e) {}
-          then(); }; };
-        var tabs = CATS.map(function (c, i) { var on = i === ci; return { t: c[0], on: on ? 'true' : 'false', y: 'calc(var(--b) * ' + i * 43 + ')', w: 'calc(var(--b) * ' + (on ? 58 : 54) + ')', bg: 'url("' + RA['tab' + i] + '")', go: on && !cur ? function () {} : flip(function () { self._rbNew = ''; self._rbAn = ''; self.setState({ rbCat: c[0], rbKey: null, rbPg: 0, toast: '' }); }) }; });
+        var flip = function (then, back) { return function () {
+          var el = document.querySelector('.rb'), src = el && el.querySelector('.rb-pg');
+          if (!src || !src.animate || matchMedia('(prefers-reduced-motion:reduce)').matches || document.querySelector('.rb-flip')) { then(); return; }
+          var R = el.getBoundingClientRect(), w = document.createElement('div'); w.className = 'rb-flip'; w.setAttribute('aria-hidden', 'true'); w.style.cssText = 'left:' + R.left + 'px;top:' + R.top + 'px;width:' + R.width + 'px;height:' + R.height + 'px';
+          var sh = el.cloneNode(true); sh.classList.remove('in'); var bk = sh.querySelector('.rb-bk'), op = sh.querySelector('.rb-pg'), rg = sh.querySelector('.rb-rings'), W = src.offsetWidth, H = src.offsetHeight;
+          [].slice.call(sh.children).forEach(function (n) { if (n !== bk) sh.removeChild(n); }); [].slice.call(bk.children).forEach(function (n) { if (n !== op && n !== rg) bk.removeChild(n); });
+          if (!back) bk.removeChild(op); w.appendChild(sh); document.body.appendChild(w);
+          var end = function () { if (w.parentNode) w.parentNode.removeChild(w); }, N = 10, T = 860, sw = W / N;
+          var ease = function (t) { return t <= 0 ? 0 : t >= 1 ? 1 : t < .5 ? 2 * t * t * (1.25 - .5 * t) : 1 - 2 * (1 - t) * (1 - t) * (1.25 - .5 * (1 - t)); };
+          var ang = function (i, t) { return 174 * ease(t * 1.3 - .3 * (1 - i / (N - 1))); };
+          var run = function (from) {
+            var st = document.createElement('div'); st.className = 'rb-leaf'; st.style.width = W + 'px'; st.style.height = H + 'px';
+            var cast = document.createElement('div'); cast.className = 'rb-cast'; cast.style.width = W + 'px'; cast.style.height = H + 'px'; bk.insertBefore(cast, rg); bk.insertBefore(st, rg);
+            var par = st, K = 24, F = function (fn) { var o = []; for (var k = 0; k <= K; k++) { var t = back ? 1 - k / K : k / K; o.push(fn(t)); } return o; }, opt = { duration: T, easing: 'linear', fill: 'both' };
+            for (var i = 0; i < N; i++) { (function (i) {
+              var d = document.createElement('div'), f = document.createElement('div'), b = document.createElement('div'), c = from.cloneNode(true), gs = [0, 1, 2, 3].map(function (n) { var e = document.createElement('i'); e.style.background = 'linear-gradient(' + ((n % 2) ^ (n > 1 ? 1 : 0) ? '270deg' : '90deg') + ',rgba(96,54,18,1),rgba(96,54,18,0))'; return e; });
+              d.className = 'rb-sl'; d.style.cssText = 'left:' + (i ? sw : 0) + 'px;width:' + (sw + .6) + 'px;height:' + H + 'px'; f.className = 'rb-sf'; b.className = 'rb-sb'; if (i === N - 1) { f.style.borderRadius = b.style.borderRadius = '0 9px 9px 0'; }
+              c.style.cssText = 'inset:auto;left:' + (-i * sw) + 'px;top:0;width:' + W + 'px;height:' + H + 'px;box-shadow:none'; f.appendChild(c); f.appendChild(gs[0]); f.appendChild(gs[1]); b.appendChild(gs[2]); b.appendChild(gs[3]); d.appendChild(f); d.appendChild(b); par.appendChild(d); par = d;
+              d.animate(F(function (t) { return { transform: 'rotateY(' + (-(ang(i, t) - (i ? ang(i - 1, t) : 0))).toFixed(2) + 'deg)' }; }), opt);
+              var mid = function (j, t) { return (ang(Math.max(0, Math.min(N - 1, j)), t) + ang(Math.max(0, Math.min(N - 1, j - 1)), t)) / 2; };
+              var sf = function (a) { return .36 * Math.pow(Math.sin(Math.min(90, a) * Math.PI / 180), 1.3); }, sb = function (a) { return .34 * Math.pow(Math.sin(Math.min(90, Math.max(0, 180 - a)) * Math.PI / 180), 1.2); };
+              gs.forEach(function (e, n) { e.animate(F(function (t) { var a = mid(n % 2 ? i + 1 : i, t); return { opacity: (n < 2 ? sf(a) : sb(a)).toFixed(3) }; }), opt); }); })(i); }
+            st.animate(F(function (t) { return { opacity: t < .8 ? 1 : (1 - (t - .8) / .2).toFixed(3) }; }), opt);
+            var cs = cast.animate(F(function (t) { var a = ease(t); return { opacity: (Math.sin(a * Math.PI) * .55 * (1 - a * .4)).toFixed(3), transform: 'scaleX(' + Math.max(.02, 1 - a * .9).toFixed(3) + ')' }; }), opt); cs.onfinish = end; setTimeout(end, T + 300); };
+          try { if (!back) { run(src); then(); } else { then(); setTimeout(function () { try { var np = document.querySelector('#root .rb-pg, .rb:not(.rb-flip .rb) .rb-pg'); run(np && !w.contains(np) ? np : op); } catch (e) { end(); } }, 60); } } catch (e) { end(); }
+        }; };
+        var tabs = CATS.map(function (c, i) { var on = i === ci; return { t: c[0], on: on ? 'true' : 'false', y: 'calc(var(--b) * ' + i * 43 + ')', w: 'calc(var(--b) * ' + (on ? 58 : 54) + ')', bg: 'url("' + RA['tab' + i] + '")', go: on && !cur ? function () {} : flip(function () { self._rbNew = ''; self._rbAn = ''; self.setState({ rbCat: c[0], rbKey: null, rbPg: 0, toast: '' }); }, i < ci) }; });
         var out = { cls: 'rb' + (rbNow ? ' in' : ''), shut: shut, imgs: imgs, txts: txts, btns: btns, tabs: tabs, tool: [], toolOn: false, toolC: '', toolO: '' };
         var price = function (r) { return own(r) ? (enough(r) ? ['能做', GR] : ['原料不够', DM]) : [r.cost + ' 金币解锁', DM]; };
         var openR = function (r) { return function () { self._rbNew = ''; self._rbAn = ''; self.setState({ rbKey: r.key, rbCat: catOf(r), toast: '' }); }; };
